@@ -32,6 +32,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeQueryService: FindingCodeQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
             this.domain = findingCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
+            this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }
 

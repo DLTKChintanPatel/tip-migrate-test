@@ -9,8 +9,7 @@
 */
 
 
-<<outer_block>>
-DECLARE
+DECLARE 
 	filename varchar(10);
 	res NUMBER;
 	
@@ -103,20 +102,16 @@ BEGIN
 				dbms_output.put_line(concat('ATTACHMENT_GRP ', CaStdLinesPk));
 				IF (OldAttachmentGrp > 0 OR OldAttachmentGrpTmp > 0) THEN
 					BEGIN
-						-- Bug 2690104: seed with GREATEST(Z_NEXT_ID, MAX(AT_SN)) so we never collide with rows beyond the stale counter.
-						SELECT GREATEST(NEXT_ID, NVL((SELECT MAX(AT_SN) FROM G_CRIT_ATTACH WHERE BUSINESS_UNIT = BusinessUnit), 0))
-						INTO Atsn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_CRIT_ATTACH' AND FIELD_NAME = 'ATTACHMENT';
+						SELECT NEXT_ID INTO Atsn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_CRIT_ATTACH' AND FIELD_NAME = 'ATTACHMENT';
 						EXCEPTION
 							WHEN NO_DATA_FOUND THEN
-								SELECT NVL(MAX(AT_SN), 0) INTO Atsn FROM G_CRIT_ATTACH WHERE BUSINESS_UNIT = BusinessUnit;
+								Atsn := 0;
 					END;
 					BEGIN
-						-- Bug 2690104: seed with GREATEST(Z_NEXT_ID, MAX(ATTACHMENT_GRP)) so we never collide with groups beyond the stale counter.
-						SELECT GREATEST(NEXT_ID, NVL((SELECT MAX(ATTACHMENT_GRP) FROM G_GRP_TO_ATTACH WHERE BUSINESS_UNIT = BusinessUnit), 0))
-						INTO AttachmentGrp FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_GRP_TO_ATTACH' AND FIELD_NAME = 'ATTACHMENT_GRP';
+						SELECT NEXT_ID INTO AttachmentGrp FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_GRP_TO_ATTACH' AND FIELD_NAME = 'ATTACHMENT_GRP';
 						EXCEPTION
 							WHEN NO_DATA_FOUND THEN
-								SELECT NVL(MAX(ATTACHMENT_GRP), 0) INTO AttachmentGrp FROM G_GRP_TO_ATTACH WHERE BUSINESS_UNIT = BusinessUnit;
+								AttachmentGrp := 0;
 					END;
 					AttachmentGrp := AttachmentGrp + 1;
 				END IF;
@@ -181,28 +176,22 @@ BEGIN
 				
 				IF (OldMtsn > 0) THEN
 					BEGIN
-						-- Bug 2690104: seed with GREATEST(Z_NEXT_ID, MAX(MTSN)) so we never collide with G_MEMO_TEXT001 unique constraint.
-						SELECT GREATEST(NEXT_ID, NVL((SELECT MAX(MTSN) FROM G_MEMO_TEXT WHERE BUSINESS_UNIT = BusinessUnit), 0))
-						INTO Mtsn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_MEMO_TEXT' AND FIELD_NAME = 'MTSN';
+						SELECT NEXT_ID INTO Mtsn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_MEMO_TEXT' AND FIELD_NAME = 'MTSN';
 						EXCEPTION
 							WHEN NO_DATA_FOUND THEN
-								SELECT NVL(MAX(MTSN), -1) INTO Mtsn FROM G_MEMO_TEXT WHERE BUSINESS_UNIT = BusinessUnit;
+								Mtsn := -1;
 					END;
 					Mtsn := Mtsn + 1;
-					-- Bug 2690104: legacy DBs without CA_MEMO_TEXT001 can have duplicate (MTSN, BU) rows;
-					-- ROWNUM = 1 ensures only one row is inserted so G_MEMO_TEXT001 is never violated by the SELECT itself.
 					INSERT INTO G_MEMO_TEXT (G_MEMO_TEXT.BUSINESS_UNIT, G_MEMO_TEXT.MEMO_TEXT, G_MEMO_TEXT.MTSN, G_MEMO_TEXT.R_STATUS)
-					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, outer_block.Mtsn, CA_MEMO_TEXT.R_STATUS
-					FROM CA_MEMO_TEXT WHERE CA_MEMO_TEXT.BUSINESS_UNIT = BusinessUnit AND CA_MEMO_TEXT.MTSN = OldMtsn AND ROWNUM = 1;
+					SELECT BusinessUnit, CA_MEMO_TEXT.MEMO_TEXT, Mtsn, CA_MEMO_TEXT.R_STATUS 
+					FROM CA_MEMO_TEXT WHERE CA_MEMO_TEXT.BUSINESS_UNIT = BusinessUnit AND CA_MEMO_TEXT.MTSN = OldMtsn;
 				END IF;
 				
 				BEGIN
-					-- Bug 2690104: seed with GREATEST(Z_NEXT_ID, MAX(UNIQUESN)) so we never collide with rows beyond the stale counter.
-					SELECT GREATEST(NEXT_ID, NVL((SELECT MAX(UNIQUESN) FROM G_STANDARD_TEXT WHERE BUSINESS_UNIT = BusinessUnit), 0))
-					INTO Uniquesn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_STANDARD_TEXT' AND FIELD_NAME = 'UNIQUESN';
+					SELECT NEXT_ID INTO Uniquesn FROM Z_NEXT_ID WHERE BUSINESS_UNIT = BusinessUnit AND TABLE_NAME = 'G_STANDARD_TEXT' AND FIELD_NAME = 'UNIQUESN';
 					EXCEPTION
 						WHEN NO_DATA_FOUND THEN
-							SELECT NVL(MAX(UNIQUESN), 0) INTO Uniquesn FROM G_STANDARD_TEXT WHERE BUSINESS_UNIT = BusinessUnit;
+							Uniquesn := 0;
 				END;
 				Uniquesn := Uniquesn + 1;
 			
@@ -241,7 +230,7 @@ BEGIN
 	  
     end;
   End If;	 
-END outer_block;
+END;
 /
 
 Exit;

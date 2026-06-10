@@ -54,6 +54,9 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
 
         super.activate();
         this.initializeVariables();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/approvalgroup")) {
             this.domain.clearQueryData();
         }

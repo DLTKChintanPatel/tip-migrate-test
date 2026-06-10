@@ -91,5 +91,4 @@ export interface DmTypePageHeaderRequestDTO extends DomainBase {
     validateAssignedToDueDateWe?: string;
     validateAssignedToDueDateWr?: string;
     requireCommentOnDateExtended?: string;
-    includeInDela?: string;
 }

@@ -2356,17 +2356,7 @@ public class TraceableConfigurationListService {
     }
 
     public TraceableIndenturedViewResponseDTO traceableConfigurationViews(SnUpperLevel req) throws IllegalAccessException, InvocationTargetException {
-        return traceableConfigurationViews(req, new HashSet<Long>());
-    }
-
-    // Bug 2658766: A cyclic indenture (e.g. a lower level whose part/serial resolves back to its own upper level when
-    // the upper-level serial equals the lower-level serial) previously caused infinite recursion -> StackOverflowError
-    // on View Indenture / Print. ancestorUlsns tracks the current parent chain so an upper level that is already an
-    // ancestor is rendered as a leaf instead of being expanded again. The check is only ever true for self-referential
-    // data, so valid (acyclic) indentures are unaffected.
-    private TraceableIndenturedViewResponseDTO traceableConfigurationViews(SnUpperLevel req, Set<Long> ancestorUlsns) throws IllegalAccessException, InvocationTargetException {
         TraceableIndenturedViewResponseDTO response = new TraceableIndenturedViewResponseDTO();
-        ancestorUlsns.add(req.getUlsn());
 
         TraceableIndenturedChartView responseChart = new TraceableIndenturedChartView();
         TraceableIndenturedChartView childChart = new TraceableIndenturedChartView();
@@ -2490,10 +2480,10 @@ public class TraceableConfigurationListService {
             tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), lowerList1.getTraceCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen, lowerList1.getInventoryItemNumber()));
             tempChart.setTraceableItem(isTraceableItem(lowerList1));
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevelTraceableConfiguration(lowerList1, snSetup.getSubstWorkOrder());
-            if(upperLevel != null && !ancestorUlsns.contains(upperLevel.getUlsn())) {
+            if(upperLevel != null) {
                 TraceableIndenturedViewResponseDTO responseTemp = new TraceableIndenturedViewResponseDTO();
 
-                responseTemp = traceableConfigurationViews(upperLevel, ancestorUlsns);
+                responseTemp = traceableConfigurationViews(upperLevel);
                 childChart = responseTemp.getTraceableIndenturedChartView();
                 childChart.setTraceableItem(tempChart.isTraceableItem());
                 chartChildren.add(childChart);
@@ -2604,7 +2594,6 @@ public class TraceableConfigurationListService {
 
         response.setTraceableIndenturedChartView(responseChart);
 
-        ancestorUlsns.remove(req.getUlsn());
         return response;
     }
 
@@ -2830,14 +2819,14 @@ public class TraceableConfigurationListService {
             List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ti.addAll(tiList);
 
-            response.setNcList(nc.stream().distinct().collect(Collectors.toList()));
-            response.setIpList(ip.stream().distinct().collect(Collectors.toList()));
-            response.setTiList(ti.stream().distinct().collect(Collectors.toList()));
+            response.setNcList(nc);
+            response.setIpList(ip);
+            response.setTiList(ti);
         }
         if(isTraceabiltyAvailable || StringUtils.isNotEmpty(req.getUlReceiverNumber())) {
             List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder(), req.getUlReceiverNumber());
             ri.addAll(riList);
-            response.setRiList(ri.stream().distinct().collect(Collectors.toList()));
+            response.setRiList(ri);
         }
 
         return response;
@@ -3802,19 +3791,6 @@ public class TraceableConfigurationListService {
             }
             if (bomUpperLevel == null || bomUpperLevel.isEmpty()) {
                 bomUpperLevel = itemDAO.getBomUpperLevelList(requestDTO.getUlPartNumber(), snSetup.getSubstWorkOrder(), substPartRev, requestDTO.getBusinessUnit());
-            }
-            // Bug 2664284: when the user picked a specific BOM from the Multiple BOM Part Revisions
-            // modal, narrow to that ULSN so the lower-level fetch and SnUpperLevel population use
-            // the chosen BOM instead of an arbitrary get(0). If the selected ULSN no longer matches
-            // any row (stale selection, BOM removed between modal display and OK), fall back to
-            // the unfiltered list rather than creating an empty MBOM.
-            if (bomUpperLevel != null && !bomUpperLevel.isEmpty() && requestDTO.getSelectedBomUlsn() > 0) {
-                List<SnBomUpper> filteredBomUpperLevel = bomUpperLevel.stream()
-                        .filter(b -> b.getUlsn() == requestDTO.getSelectedBomUlsn())
-                        .collect(Collectors.toList());
-                if (!filteredBomUpperLevel.isEmpty()) {
-                    bomUpperLevel = filteredBomUpperLevel;
-                }
             }
             if (bomUpperLevel != null && !bomUpperLevel.isEmpty()) {
                 bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.get(0).getUlsn(), bomUpperLevel.get(0).getUlRev());

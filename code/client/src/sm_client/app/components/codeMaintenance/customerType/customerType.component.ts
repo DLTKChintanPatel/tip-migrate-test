@@ -31,6 +31,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
     constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
             super('customerType', angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
@@ -40,6 +41,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             this.domain = customerTypeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
+            this.vari = this.angularDataService.languageObject;
+            
             if (this.userData.restrictCustomer) {
                 this.navigate(['error'], { queryParams: { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } });
                 return;
@@ -117,7 +120,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -127,8 +130,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     }
 
     openReactiveConfirmModal() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().CUSTOMER_TYPE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -155,7 +158,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             if (data?.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.lang().CUSTOMER_TYPE);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();

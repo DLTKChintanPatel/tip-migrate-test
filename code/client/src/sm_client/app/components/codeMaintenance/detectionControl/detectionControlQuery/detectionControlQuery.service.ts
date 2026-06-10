@@ -1,5 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DetectionControlListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/detectionControlListRequestDTO.model';
 
@@ -15,6 +16,8 @@ export class DetectionControlQueryService {
   }
 
   getDetectionControlList(params: DetectionControlListRequestDTO) {
-    return this.angularDataService.getDetectionControlList(params);
+    return this.angularDataService.getDetectionControlList(params).pipe(
+      map(response => response.body)
+    );
   }
 }

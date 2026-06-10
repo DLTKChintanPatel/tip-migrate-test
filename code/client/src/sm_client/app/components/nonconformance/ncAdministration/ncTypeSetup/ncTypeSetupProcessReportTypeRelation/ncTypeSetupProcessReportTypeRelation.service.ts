@@ -28,7 +28,7 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
     }
 
     getGridColumns(self) {
-        let lang = self.lang();
+        let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'ncTypeSetupProcessReportTypeRelationGrid1',

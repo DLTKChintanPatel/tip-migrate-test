@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 // MIGRATION: UI-Router removed, using NavigationService
@@ -22,7 +22,6 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 	selector: 'md-manufacturing-plan-routing-approvals',
     templateUrl: './mdManufacturingPlanRoutingApprovals.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericApprovalComponent
@@ -31,7 +30,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;
-    isScreenReadOnly = signal<boolean>(false);
+    isScreenReadOnly: boolean;
     continueWithoutSaving: any;
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
     messageDialogBoxService: MessageDialogBoxService;
@@ -47,20 +46,19 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         this.mdManufactruingPlanRoutingComponent = mdManufactruingPlanRoutingComponent;
         super.activate();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.domain.routeScreenReadOnly.set(false);
+        this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
-        // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
-        const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
-            || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
-        if ( !hasRoutingEditAccess || !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
-            this.domain.routeScreenReadOnly.set(true);
+        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
+        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
+                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+            this.domain.routeScreenReadOnly = true;
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus());
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
         } else {
-            this.domain.routeScreenReadOnly.set(true);
+            this.domain.routeScreenReadOnly = true;
         }
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
@@ -68,24 +66,24 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.isScreenReadOnly.set(true);
+            this.isScreenReadOnly = true;
         });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
-
+        
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly()
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly
             || this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
-            || this.domain.currentSelectedRecord.rStatus == 'I');
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
-            this.domain.routeScreenReadOnly.set(true);
+            this.domain.routeScreenReadOnly = true;
         }
-        this.isScreenReadOnly.set(this.domain.routeScreenReadOnly()
-            || (this.domain.alwEditRouteInspStepOnly()
-                && !this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedRoutingOperationStep.launchExternalType", ""))));
+        this.isScreenReadOnly = this.domain.routeScreenReadOnly
+            || (this.domain.alwEditRouteInspStepOnly
+                && !this.domain.allowedOpMethods.includes(lodash.get(this.domain, "currentSelectedRoutingOperationStep.launchExternalType", "")));
 
     }
 
@@ -103,7 +101,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
     }
 
     canAddToPlan(): boolean {
-        return this.domain.findRoutingStart() && !objectIsEmpty(this.domain.routingData.gRouteCode) &&
+        return this.domain.findRoutingStart && !objectIsEmpty(this.domain.routingData.gRouteCode) && 
             this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
@@ -116,7 +114,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;
-        } else if (this.domain.recordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
+        } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {

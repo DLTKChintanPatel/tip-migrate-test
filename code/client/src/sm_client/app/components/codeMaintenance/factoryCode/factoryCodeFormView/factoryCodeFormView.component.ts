@@ -33,6 +33,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     record: any;
     warningMessOkClickAction: any;
 
@@ -46,6 +47,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+        
         this.warningMessOkClickAction = null;
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
@@ -76,7 +79,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
             if (this.record.factoryCode && this.record.factoryCode != "") {
                 this.saveData(this.record);
             } else {
-                this.warningMessage = this.lang().ENTER_FACTORY_CODE;
+                this.warningMessage = this.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#factoryCode').focus();
@@ -120,8 +123,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
             .subscribe( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.lang().FACTORY_CODE);
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let factoryRecord = data.factoryRecord;
@@ -162,7 +165,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

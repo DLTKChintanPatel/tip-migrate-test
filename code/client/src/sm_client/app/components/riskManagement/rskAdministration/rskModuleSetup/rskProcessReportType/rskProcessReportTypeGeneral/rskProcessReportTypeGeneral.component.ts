@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,37 +21,35 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipAttributeDirectivesModule
     ],
-    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonController implements OnInit, OnDestroy {
-    constructor(
-        readonly rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService,
-        angularDataService: AngularDataService,
-        readonly domain: RskProcessReportTypeDomain,
-        navigationService: NavigationService,
-        tipSharedService: TipSharedService,
-        router: Router
-    ) {
-        super("rskProcessReportTypeGeneral", angularDataService, domain, navigationService, tipSharedService, router);
+    rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService;
+    domain: RskProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
+    vari: any[];
+
+    constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, angularDataService: AngularDataService,
+                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskProcessReportTypeGeneral", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
+
+        this.rskProcessReportTypeGeneralService = rskProcessReportTypeGeneralService;
+        this.domain = rskProcessReportTypeDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.record = {};
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        const currentSelectedRecord = this.domain.getCurrentSelectedRecord();
-        const newRecord = this.domain.isNewRecord();
-        if(isObjectNullOrEmpty(currentSelectedRecord) && !newRecord) {
-            this.setRecord(currentSelectedRecord);
+        if(isObjectNullOrEmpty(this.domain.currentSelectedRecord) && !this.domain.newRecord) {
+            this.setRecord(this.domain.currentSelectedRecord);
         }
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-    }
-
-    // Helper method to update record fields (for split ngModel bindings)
-    updateRecordField(field: string, value: any) {
-        this.domain.record.update(r => ({...r, [field]: value}));
-        this.domain.recordIsEdited();
     }
 }

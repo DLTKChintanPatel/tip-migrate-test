@@ -23,7 +23,9 @@ export class DocumentManagement extends DocumentManagementController implements 
     constructor(angularDataService: AngularDataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
         super('documentManagement', angularDataService, navigationService, tipSharedService, router);
 
-        
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {

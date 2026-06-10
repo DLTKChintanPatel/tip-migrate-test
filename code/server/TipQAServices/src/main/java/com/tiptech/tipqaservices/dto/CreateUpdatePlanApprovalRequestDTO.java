@@ -20,7 +20,6 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     private SnSpecInstructions snSpecInstructionsResponse;
     private List<WorkOrderOperationStepModifiedResponseDTO> stepsChangedUnderLatestChangeEvent;
     private   String screenName;
-    private String validatedApproverLoginId;
 
     public List<GPlanAppr> getApprovalList() {
         return approvalList;
@@ -100,13 +99,5 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
 
     public String getScreenName() {
         return screenName;
-    }
-
-    public String getValidatedApproverLoginId() {
-        return validatedApproverLoginId;
-    }
-
-    public void setValidatedApproverLoginId(String validatedApproverLoginId) {
-        this.validatedApproverLoginId = validatedApproverLoginId;
     }
 }

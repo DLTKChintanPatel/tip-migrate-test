@@ -86,12 +86,13 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     ngAfterViewInit(): void {
         this.tmPersonnelToSkillRelationListGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelToSkillRelationListGridContainer, this.tmPersonnelToSkillRelationListGenericName, this.tmPersonnelToSkillRelationListGrid.getGridInstance());
 
-       if (isObjectNullOrEmpty(this.lang())) {
+        if ( this.vari ) {
+            this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
+        } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
                 this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
             });
-        } else {
-            this.tmPersonnelToSkillRelationListGridConfig = this.listGetGridConfig();
         }
 
 		this.loadListGridBasedOnPreviousActions();
@@ -111,7 +112,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     listGetGridConfig () {
         let gridConfig = this.tmPersonnelToSkillRelationListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.tmPersonnelToSkillRelationListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.tmPersonnelToSkillRelationListService.getListGridColumns( this.vari[0] );
         gridConfig.toolbar = this.tmPersonnelToSkillRelationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }

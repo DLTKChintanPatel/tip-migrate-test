@@ -34,7 +34,7 @@ export class TcManageIndentureRoutingService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'launchExternalType',
+                "dataField": 'altOperation',
                 "caption":   lang['OPERATION_METHOD']
             },
             {

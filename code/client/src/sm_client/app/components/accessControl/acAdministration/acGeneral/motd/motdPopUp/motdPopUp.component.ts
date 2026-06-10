@@ -1,5 +1,5 @@
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AfterViewInit, Component, OnInit, ViewChild , input, ChangeDetectorRef} from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -24,11 +24,11 @@ import { map } from 'rxjs/operators';
     ],    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
-    lang = input<any>();
     motdList: ExtendedGMotd[];
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
+    vari: any[];
     currMotd: ExtendedGMotd;
     currentRecordIndex: number;
     currMotdText: string;
@@ -36,7 +36,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
     tipSharedService: TipSharedService;
 
-    constructor(tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
+    constructor(tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -49,6 +49,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         this.currentRecordIndex = 0;
         this.currMotdText = "";
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
     
     ngAfterViewInit(): void {
@@ -60,6 +61,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         this.currMotd = {} as ExtendedGMotd;
         this.currentRecordIndex = 0;
         this.currMotdText = "";
+        this.vari = this.angularDataService.returnLanguage();
         this.fillData();
     }
 
@@ -82,8 +84,6 @@ export class MotdPopUp implements OnInit, AfterViewInit {
             this.tipSharedService.angularDataService.getMemoText( motdTextParams )
                 .pipe(map(response => (response as any).body)).subscribe( (data: any) => {
                     this.currMotdText = data.text;
-                    // Fix for LazyLoadedChildHelper signal migration: Trigger change detection after async data load
-                    this.cdr.detectChanges();
                 } );
         }
     }

@@ -822,11 +822,6 @@
         <comment>Force Date Identified. When checked (T) True, the user is required to enter a date into the Date Identified field.</comment>
       </column>
     </property>
-    <property name="forceCaDateReq" type="string">
-      <column length="1" name="FORCE_CA_DATE_REQ" not-null="true" default="'F'">
-        <comment>Force Date Response Due. When checked (T) True, the user is required to enter a date into the Date Response Due field.</comment>
-      </column>
-    </property>
     <property name="requireCanumber" type="string">
       <column length="1" name="REQUIRE_CANUMBER" not-null="true"/>
     </property>
@@ -1224,7 +1219,7 @@
       </column>
     </property>
     <property name="customerNameValidate" type="string">
-        <column length="1" name="CUSTOMER_NAME_VALIDATE" default="'O'" not-null="true">
+        <column length="1" name="CUSTOMER_NAME_VALIDATE">
             <comment>Customer Name Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
                 input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
                 including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
@@ -1234,7 +1229,7 @@
         </column>
     </property>
     <property name="lockCustomerName" type="string">
-        <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true" default="'F'">
+        <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true">
             <comment>Lock Corrective Action Customer Name Field: When checked (true), this parameter prevents changes to the Customer Name field within TIPQA(TM).
                 Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
                 systems in sync.</comment>

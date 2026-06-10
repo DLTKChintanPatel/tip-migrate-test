@@ -1,7 +1,7 @@
 // LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
-import { Injectable, signal } from '@angular/core';
+import { Injectable } from '@angular/core';
 import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
@@ -44,82 +44,69 @@ export type GtCalResultExt = GtCalResult & {
   providedIn: 'root',
 })
 export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
-    // Signal properties
-    viewOnlyUser = signal<boolean>(false);
-    recordEdited = signal<boolean>(false);
-    gtData = signal<any>({});
-    gtSelectRow = signal<any>({});
-    gtPreviewCriteria = signal<any>([]);
-
-    // Map and collection properties
     memoMap: Map<any, any>;
-    validationMap: Map<any, any>;
-    topicSubscribers: any[] = [];
+    isStateFromGtUIConfig: boolean;
+    gtSelectRow: any;
     gtProcessListGridData: GtProcessItemDTO[];
-    currentGtGridResults: GtProcessItemDTO[];
+    flagChange: boolean;
+    gtMapSource: any;
+    recordEdited: boolean;
+    newRecord: boolean;
+    selectedGtProcessData: GtProcessResponseDTO;
     toolCriteria: gtToolCriteriaDTO[];
-    toolCriteriaOrg: gtToolCriteriaDTO[];
+    lockedSn: number;
     gtCritRequiredTools: GtCritRequiredTools[];
     gtToolUsageData: GtResultToolUsage[];
     allSelectedListRows: any[];
     listOfPreventStatusCode: string[];
-    statusList: GtStatus[];
-    operationStatusList: GOperationStatus[];
+    statusList:  GtStatus[];
+    currentGtGridResults: GtProcessItemDTO[];
     allAttachmentBarSettings: TipAttachmentBarComponent[];
-    allAttachmentBar: TipAttachmentBarComponent[];
-    gtListForReportDownload: any[];
-    processChoices: {id: string, name: string}[];
-    calStatusChoices: {id: string, name: string}[];
-    pmStatusChoices: {id: string, name: string}[];
-    pmTypeChoices: {id: string, name: string}[];
-    pmTypes: string[];
-
-    // Object properties
-    selectedGtProcessData: GtProcessResponseDTO;
+    validationMap: Map<any, any>;
+    commentUpdated: boolean;
+    attachmentUpdated: boolean;
+    toolCriteriaOrg: gtToolCriteriaDTO[];
+    operationStatusList: GOperationStatus[];
+    stateToReturn: any;
+    viewOnlyUser: boolean;
     gtType: GtType;
+    criteriaTabName: string;
+    resultTabName: string;
+    processChoice: string;
     gtCalRecord: GtCalRecordExtended;
     gtProcessIdent: GtCalRecordExtended;
+    currentGtRecordIndex: number;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    currentProcessChoice: string;
     ncPwadmin: NcPwadmin;
-    gtMapSource: any;
+    tipDownloadFileComponent: TipDownloadFileComponent;
+    locus: string;
+    gtPreviewCriteria: any;
     gtProcessOrig: any;
-    stateToReturn: any;
+    tipEmailReportComponent: TipEmailReportComponent;
+    ipInspectMessage: string;
+    processChoices: {id: string, name: string}[];
+    calStatusChoices: {id: string, name: string}[];
+    calStatus: string;
+    pmStatusChoices: {id: string, name: string}[];
+    pmStatus: string;
+    pmTypeChoices: {id: string, name: string}[];
+    pmTypes: string[];
+    gtProcessDataGrid: GridComponent;
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
-
-    // Component references
-    tipDownloadFileComponent: TipDownloadFileComponent;
-    tipEmailReportComponent: TipEmailReportComponent;
-    gtProcessDataGrid: GridComponent;
-
-    // Boolean flags
-    isStateFromGtUIConfig: boolean;
-    flagChange: boolean;
-    newRecord: boolean;
-    commentUpdated: boolean;
-    attachmentUpdated: boolean;
-    lockedByOther = signal<boolean>(false);
+    gtListForReportDownload: any[];
+    allAttachmentBar: TipAttachmentBarComponent[];
+    gtData: any;
+    topicSubscribers: any[] = [];
+    accessType: string;
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;
     isPivotGridUpdated: boolean = false;
-
-    // String properties
-    processChoice: string;
-    criteriaTabName: string;
-    resultTabName: string;
-    currentProcessChoice: string;
-    locus: string;
-    ipInspectMessage: string;
-    calStatus: string;
-    pmStatus: string;
-    recordLockStatusMessage: string;
-    accessType: string;
     listGridLoadModule: string;
-
-    // Number properties
-    lockedSn: number;
-    currentGtRecordIndex: number;
 
     constructor () {
         super();
@@ -127,15 +114,15 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     }
 
     clear () {
-        this.gtData.set({});
+        this.gtData = {};
         this.memoMap = new Map();
         this.isStateFromGtUIConfig = false;
-        this.gtSelectRow.set({});
+        this.gtSelectRow = { };
         this.gtProcessListGridData = [];
         this.flagChange = false;
         this.gtMapSource = null;
         // this.gtSelectRow = [];
-        this.recordEdited.set(false);
+        this.recordEdited = false;
         this.newRecord = false;
         this.selectedGtProcessData = {};
         this.toolCriteria = [];
@@ -150,7 +137,6 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         this.validationMap = new Map();
         this.accessType = null;
         this.gtListForReportDownload = [];
-        this.operationStatusList = [];
         this.initGridStateInfo();
     }
 
@@ -159,12 +145,12 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     }
 
     createRecord() {
-        this.recordEdited.set(true);
+        this.recordEdited = true;
         this.newRecord = true;
     }
 
     saveCancel() {
-        this.recordEdited.set(false);
+        this.recordEdited = false;
         this.newRecord = false;
         this.commentUpdated = false;
         this.attachmentUpdated = false;
@@ -184,9 +170,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         data.push({
             "statusCode": ''
         });
-        const cloned = lodash.cloneDeep(data);
-        this.operationStatusList.length = 0;
-        cloned.forEach((item: GOperationStatus) => this.operationStatusList.push(item));
+        this.operationStatusList = lodash.cloneDeep(data);
     }
 
     resetToolCriteria() {
@@ -206,11 +190,11 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
     }
 
     getGtSelectRow(): any {
-        return this.gtSelectRow();
+        return this.gtSelectRow;
     }
 
     setGtSelectRow(selectRow: any): void {
-        this.gtSelectRow.set(selectRow);
+        this.gtSelectRow = selectRow;
         this.setSelectedHeaderRowIndex(this.currentGtRecordIndex);
     }
 

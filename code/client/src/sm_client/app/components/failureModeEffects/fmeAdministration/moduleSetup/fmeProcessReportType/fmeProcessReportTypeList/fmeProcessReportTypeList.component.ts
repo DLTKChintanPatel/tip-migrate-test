@@ -35,6 +35,8 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     domain: FmeProcessReportTypeDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
+    vari: any[]
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;
@@ -52,6 +54,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
         this.domain = fmeProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -118,7 +121,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = this.fmeProcessReportTypeListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.fmeProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {

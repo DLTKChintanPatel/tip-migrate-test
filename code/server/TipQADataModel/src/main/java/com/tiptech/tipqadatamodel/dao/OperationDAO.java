@@ -138,6 +138,15 @@ public class OperationDAO extends BaseDAO {
             return null;
         }
     }
+
+    public boolean isOperationCommonByHist(Long GOperationHistPk) {
+        GOperation gOp = getOperationByHist(GOperationHistPk);
+        if (!isNull(gOp)) {
+            return "T".equals(gOp.getCommonOperation());
+        } else {
+            return false;
+        }
+    }
     
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
         return getOperationByRev(operationCode, businessUnits, null, null, revision);
@@ -719,10 +728,10 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()) || !StringHelper.isNullorEmpty(request.getDefaultSegmentLabel()))){
+        if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, request.getSegmentName(), request.getDefaultSegmentLabel(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F","F", "F", "F", "F", "F", "F", "F", "", false, null, null, null);
+                    session, request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F","F", "F", "F","F","F","F","F", "F", "F", "F", "F", "F", "F", "", false, null, null, null);
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
@@ -906,8 +915,6 @@ public class OperationDAO extends BaseDAO {
                 item.setOperationCode(operationRecord.getOperationCode());
                 item.setRevision(operationRecord.getRevision());
                 item.setBusinessUnit(operationRecord.getBusinessUnit());
-                item.setPlanNumber(operationRecord.getPlanNumber());
-                item.setPlanRevision(operationRecord.getPlanRevision());
                 session.save(item);
             }
         }
@@ -919,20 +926,20 @@ public class OperationDAO extends BaseDAO {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try {
+        try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             saveOrUpdateOperationCodeCommon(session, operationRecord, isNew, changeEvent, requiredToolList);
             tx.commit();
-            session.close();
+            session.close(); 
             isSuccess = true;
-        } catch (Exception e) {
+        } catch (Exception e) { 
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
+            session.close(); 
             isSuccess = false;
-            throw e;
+            throw e; 
         } 
         return isSuccess;
     }
@@ -992,8 +999,6 @@ public class OperationDAO extends BaseDAO {
                 item.setOperationCode(operationRecord.getOperationCode());
                 item.setRevision(operationRecord.getRevision());
                 item.setBusinessUnit(operationRecord.getBusinessUnit());
-                item.setPlanNumber(operationRecord.getPlanNumber());
-                item.setPlanRevision(operationRecord.getPlanRevision());
                 session.save(item);
             }
         }
@@ -1587,16 +1592,10 @@ public class OperationDAO extends BaseDAO {
     }
     
     public List<OpCritRequiredTools> getOpCriteriaReqToolList(String operationCode, long revision, String businessUnit){
-        return getOpCriteriaReqToolList(operationCode, revision, businessUnit, null, null);
-    }
-
-    public List<OpCritRequiredTools> getOpCriteriaReqToolList(String operationCode, long revision, String businessUnit, Long planNumber, Long planRevision){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", revision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", Objects.requireNonNullElse(planNumber, 0L)));
-        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", Objects.requireNonNullElse(planRevision, 0L)));
         List<OpCritRequiredTools> response = queryList(OpCritRequiredTools.class, conditions);
         return response;
     }

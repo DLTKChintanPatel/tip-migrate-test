@@ -2,9 +2,7 @@ import { BaseRequestDTO } from "./baseRequestDTO.model";
 
 export interface FindCustomElementsRequestDTO extends BaseRequestDTO{
     label?: string;
-    defaultSegmentLabel?: string;
     elementType?: string;
-    elementTypeList?: string[];
     businessUnit?: string;
     appliesToOperation?: string;
     appliesToNC?: string;

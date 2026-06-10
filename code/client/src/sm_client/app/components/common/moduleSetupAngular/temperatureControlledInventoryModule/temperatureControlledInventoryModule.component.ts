@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ElementRef, ViewChild, input } from "@angular/core";
+import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,8 +24,9 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     ]
 })
 export class TemperatureControlledInventoryModuleComponent {
-    lang = input<any>();
+    @Input() lang: any;
     userData: any;
+    vari: any;
     viewOnlyUser: boolean;
     name: string;
     securityGroup: string;
@@ -38,6 +39,7 @@ export class TemperatureControlledInventoryModuleComponent {
     constructor(private temperatureControlledInventoryModuleService: TemperatureControlledInventoryModuleService, private tipSharedService: TipSharedService) {
         this.name = 'temperatureControlledInventoryModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.enums = new Enums();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
@@ -79,8 +81,8 @@ export class TemperatureControlledInventoryModuleComponent {
 
     showWarningMessage(keyFori18nTranslation: string) {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.lang()[translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.lang()[translatedi18nPropertyValue];
+        if (this.vari[0][translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
         }
         this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, this.enums.MESSAGE_DIALOG_BOX.OK);
     }

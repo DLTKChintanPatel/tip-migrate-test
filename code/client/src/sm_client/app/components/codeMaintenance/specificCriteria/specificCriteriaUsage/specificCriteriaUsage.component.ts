@@ -1,6 +1,6 @@
 'use strict';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { SpecificCriteriaUsageService } from './specificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,19 +19,18 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 	selector: 'specific-criteria-usage',
 	templateUrl: './specificCriteriaUsage.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     specificCriteriaUsageService: SpecificCriteriaUsageService;
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dataGrid = viewChild(GridComponent);
-    specificCriteriaUsageListGridConfig = signal<TipGridConfig<any>>(null);
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    specificCriteriaUsageListGridConfig: TipGridConfig<any>;
     specificCriteriaUsageGridHelper: GridHelper;
     specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaUsage = signal<CriteriaUsageDTO[]>([]);
+    specificCriteriaUsage: CriteriaUsageDTO[];
 
     constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService, router);
@@ -51,9 +50,9 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.specificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaUsageGridContainer,
-            this.specificCriteriaUsageGenericName, this.dataGrid().getGridInstance());
-        this.specificCriteriaUsageListGridConfig.set(this.getSpecificCriteriaUsageGridConfig());
+        this.specificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaUsageGridContainer, 
+            this.specificCriteriaUsageGenericName, this.dataGrid.getGridInstance());
+        this.specificCriteriaUsageListGridConfig = this.getSpecificCriteriaUsageGridConfig();
         this.loadListData(this.domain.getCurrentSelectedRecord());
     }
 
@@ -71,10 +70,10 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
             };
             this.specificCriteriaUsageService.getIpCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.specificCriteriaUsage.set(data.criteriaUsageList || []);
+                    this.specificCriteriaUsage = data.criteriaUsageList;
                 }
             });
         }
@@ -82,7 +81,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
 
     getSpecificCriteriaUsageGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaUsageGridContainer);
-        gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.lang() );
+        gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
             mode:           'cell',
             allowUpdating:  false

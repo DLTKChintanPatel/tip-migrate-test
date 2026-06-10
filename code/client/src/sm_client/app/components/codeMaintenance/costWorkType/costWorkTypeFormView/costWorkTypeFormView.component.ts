@@ -31,6 +31,7 @@ export class CostWorkTypeFormView extends BaseComponentController {
     navigationService: NavigationService;
     newCostWorkTypeRecord: any;
     record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -50,7 +51,7 @@ export class CostWorkTypeFormView extends BaseComponentController {
     validationCheck() {
         let validate = true;
         if (!this.record.costWorkType) {
-            let warningMessage = this.lang().PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             validate = false;
         }
@@ -75,7 +76,7 @@ export class CostWorkTypeFormView extends BaseComponentController {
             if (data.message) {
                 let message = data.message;
                 this.warningMessage = this.getVariMessage(message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.lang().COST_WORK_TYPE);
+                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].COST_WORK_TYPE);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.costWorkType) {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.costWorkType, this.filterBy.bind(this));
@@ -102,7 +103,7 @@ export class CostWorkTypeFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

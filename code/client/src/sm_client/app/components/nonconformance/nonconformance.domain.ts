@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable, signal, computed } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
@@ -47,97 +47,71 @@ export type CreateTcModalRecord = {
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
     private readonly KEY_NAME = 'compositeKey';
-
-    // Signal-based reactive properties
-    ncResults = signal<NcSQMListDTO[]>([]);
-    ncData = signal<ExtendedNonconformanceDTO>({});
-    ncType = signal<NcTypeExtDTO>({});
-    ncTypeObject = signal<NcTypeExtDTO | null>(null);
-    selectedListRow = signal<NcSQMListDTO | null>(null);
-    currentGridResults = signal<NcSQMListDTO[]>([]);
-    currentNcRecordIndex = signal<number>(0);
-    ncRecord = signal<Nonconform>({});
-    pwAdmin = signal<NcPwadmin>({});
-    processEnabled = signal<boolean>(false);
-    reassignEnabled = signal<boolean>(false);
-    isNcNonTraceble = signal<boolean>(false);
-    isNcLotControlled = signal<boolean>(false);
-    isNcSerialized = signal<boolean>(false);
-    isNcUpdating = signal<boolean>(false);
-    isNcCreating = signal<boolean>(false);
-    lockedByOther = signal<boolean>(false);
-    ncDispositionHidden = signal<boolean>(false);
-    isHistoryModalOpen = signal<boolean>(false);
-    showLine = signal<boolean>(false);
-    isRecordRefreshing = signal<boolean>(false);
-
-    // Additional signal properties
-    caPwAdmin = signal<CaPwadmin | null>(null);
-    hasCaNumber = signal<boolean>(false);
-    childNcNotSaved = signal<boolean>(false);
-    userHasEditAccess = signal<boolean>(false);
-    isShopFloorNc = signal<boolean>(false);
-    externalCreateFlag = signal<boolean>(false);
-    isCustomDataLoading = signal<boolean>(false);
-    userHasViewAccessNcType = signal<boolean>(false);
-    relatedNcTypeAllowsEdit = signal<boolean>(false);
-    isNcCreateInit = signal<boolean>(false);
-    ncTypeModified = signal<boolean>(false);
-    dispositionManagerDispositionChanged = signal<boolean>(false);
-    updateTcModalOpened = signal<boolean>(false);
-    savedOvrWriteTaskPlan = signal<boolean>(false);
-    fromPartSerialModal = signal<boolean>(false);
-    firstLetterAdded = signal<boolean>(false);
-    addedNewLine = signal<boolean>(false);
-    lineItemUpdated = signal<boolean>(false);
-    ignoreUrl = signal<boolean>(false);
-    saveDispositionCalled = signal<boolean>(false);
-    isDoneButtonClicked = signal<boolean>(false);
-    copyNcTaskPlan = signal<boolean>(false);
-    isFromChildNc = signal<boolean>(false);
-    readOnlyForSupplierRestrictedUser = signal<boolean>(false);
-    isNcHoldOrRelUpdating = signal<boolean>(false);
-
-    // Collections as signals
-    allAttachmentBarComponents = signal<TipAttachmentBarComponent[]>([]);
-    ncProcessTypeList = signal<NcProcessReport[] | null>(null);
-    ncTypeToNcProcessReportList = signal<GetNcTypeToNcProcessReportTypeDTO[] | null>(null);
-    topicSubscribers = signal<any[]>([]);
-    defaultContacts = signal<SupplierContactDTO[]>([]);
-    manufactuerList = signal<GManufacturer[] | null>(null);
-    assignedSerialListForTcUpdate = signal<string[] | null>(null);
-    upperLevelsForTcUpdate = signal<SnUpperLevel[] | null>(null);
-    ncListForDownload = signal<NcSQMListDTO[] | null>(null);
-
-    // Non-reactive properties (keep as-is)
+    ncResults: NcSQMListDTO[];
+    ncData: ExtendedNonconformanceDTO;
     siState: string;
+    ncType: NcTypeExtDTO;
+    isNcNonTraceble: boolean;
+    isNcLotControlled: boolean;
+    isNcSerialized: boolean;
     highestLetter: string;
     isStateFromNcUIConfig: boolean;
+    currentNcRecordIndex: number;
+    currentGridResults: NcSQMListDTO[];
+    selectedListRow: NcSQMListDTO;
+    pwAdmin: NcPwadmin = {};
+    processEnabled: boolean;
+    reassignEnabled: boolean;
     lockedNcsn: number;
     modLinkList: string[];
     currentSelectedLetter: string;
     currentSelectedLine: number;
+    ncTypeObject: NcTypeExtDTO;
+    hasCaNumber: boolean;
+    ncRecord: Nonconform;
     failedLinkedRecMessage: string;
+    childNcNotSaved: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
     updateTcModalRecord: CreateTcModalRecord;
+    lockedByOther: boolean;
     userData: any;
     memoMap: Map<string, string>;
-    supplierRestrictionObj: SupplierRestrictionObj;
+    ncProcessTypeList: NcProcessReport[];
+    ncTypeToNcProcessReportList: GetNcTypeToNcProcessReportTypeDTO[];
+    caPwAdmin: CaPwadmin;
+    userHasEditAccess: boolean;
     startMs: number;
-    previousState: string;
+    previousState: string
+    isShopFloorNc: boolean;
+    externalCreateFlag: boolean;
+    isNcUpdating: boolean;
+    isNcCreating: boolean;
+    isCustomDataLoading: boolean;
+    userHasViewAccessNcType: boolean;
+    relatedNcTypeAllowsEdit: boolean;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    isNcCreateInit: boolean;
+    ncTypeModified: boolean;
     recordLockStatusMessage: string;
     externalDomain: ShopFloorExecutionDomain;
+    dispositionManagerDispositionChanged: boolean;
     sfeWorkOrder: ShopFloorWorkOrderItem;
     sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     stateToReturn: string;
     previousStateToReturn: string = null;
     popupCodeSetupData: PopupSetupResponseDTO;
+    manufactuerList: GManufacturer[];
     parentncsn: number;
     ncRecordSaved: Nonconform;
+    isNcHoldOrRelUpdating: boolean;
+    assignedSerialListForTcUpdate: string[];
+    upperLevelsForTcUpdate: SnUpperLevel[];
     currentUpperLevelForTcUpdate: SnUpperLevel;
     subAssyPartNumberForTcUpdate: string;
     subAssySerialNumberForTcUpdate: string;
     currentIndexOfSerialForTcUpdate: number;
+    updateTcModalOpened: boolean;
     updateConfigFromModalPromise: () => void;
     updateNcType: () => void;
     TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL: string;
@@ -146,15 +120,27 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL: string;
     snPwAdmin: SnPwadmin;
     listGridLoadModule: string;
+    showLine: boolean;
     lastQuery: QueryBuilderQueryType;
     qfQuery: QueryBuilderQueryType;
+    ncDispositionHidden: boolean;
+    tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
     ncLineItemSaved: NclineD;
     ncDataSaved: NonconformanceDTO;
+    savedOvrWriteTaskPlan: boolean;
+    fromPartSerialModal: boolean = false;
     partSerialModalParentNc: number;
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
+    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
+    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
+    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
+	firstLetterAdded: boolean;
+	addedNewLine: boolean;
     stepOrderOkClick: Function;
     ncTypeListModalOkClick: Function;
-
-    // Static configuration (not reactive - no signal needed)
+    topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
         "siteCode":     string;
@@ -169,8 +155,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         "partRevision": string;
         "lotResult":    string
     };
-
-    headerInfo = signal<{
+    headerInfo: {
         revision?: number;
         ncStatus?: string;
         ncType?: string;
@@ -191,24 +176,24 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         ncRecNum?: string;
         ncPn?: string;
         workOrder?: string;
-    }>({});
-
-    gridSettings = signal<any>(null);
-    popupOkClickedData = signal<popupOkClickType | null>(null);
-    lastInsertedTempTpsn = signal<number>(0);
-
-    // Lazy-loaded child components (keep as-is)
-    tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
-    ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
-    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
-    popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
-
-    // Remaining non-reactive properties
+    };
+    lineItemUpdated: boolean;
+    ignoreUrl: boolean;
+    saveDispositionCalled: boolean;
+    isDoneButtonClicked: boolean;
+    gridSettings: any;
     parentStateToReturn: string;
     modLinkNc: string;
+    isHistoryModalOpen: boolean;
+    popupOkClickedData: popupOkClickType;
+    defaultContacts: SupplierContactDTO[];
+    isRecordRefreshing: boolean = false;
+
+    ncListForDownload: NcSQMListDTO[];
+    copyNcTaskPlan: boolean = false;
+    isFromChildNc: boolean;
+	lastInsertedTempTpsn: number;
+    readOnlyForSupplierRestrictedUser: boolean;
 
     constructor () {
         super();
@@ -244,43 +229,43 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     clearSelectedData() {
-        this.headerInfo.set({});
-        this.ncData.set({});
-        this.ncRecord.set({});
-        this.isNcNonTraceble.set(false);
-        this.isNcLotControlled.set(false);
-        this.isNcSerialized.set(false);
+        this.headerInfo = {};
+        this.ncData = {};
+        this.ncRecord = {};
+        this.isNcNonTraceble = false;
+        this.isNcLotControlled = false;
+        this.isNcSerialized = false;
         this.highestLetter = '';
         this.currentSelectedLetter = "";
         this.currentSelectedLine = -1;
-        this.ncType.set({});
-		this.selectedListRow.set(null);
-		this.lastInsertedTempTpsn.set(0);
+        this.ncType = {};
+		this.selectedListRow = {};
+		this.lastInsertedTempTpsn = 0;
     }
 
     clear(): void {
         this.clearSelectedData();
-        this.ncResults.set([]);
+        this.ncResults = [];
         this.siState = null;
-        this.ncTypeObject.set(null);
+        this.ncTypeObject = null;
         this.failedLinkedRecMessage = "";
-        this.hasCaNumber.set(false);
-        this.childNcNotSaved.set(false);
-        this.allAttachmentBarComponents.set([]);
+        this.hasCaNumber = false;
+        this.childNcNotSaved = false;
+        this.allAttachmentBarComponents = [];
         this.updateTcModalRecord = {};
-        this.currentNcRecordIndex.set(0);
-        this.currentGridResults.set([]);
-        this.selectedListRow.set(null);
-        this.processEnabled.set(false);
-        this.reassignEnabled.set(false);
+        this.currentNcRecordIndex = 0;
+        this.currentGridResults = [];
+        this.selectedListRow = null;
+        this.processEnabled = false;
+        this.reassignEnabled = false;
         this.lockedNcsn = 0;
-        this.ncDispositionHidden.set(false);
-        this.isHistoryModalOpen.set(false);
+        this.ncDispositionHidden = false;
+        this.isHistoryModalOpen = false;
         this.clearMemoText();
-        this.defaultContacts.set([]);
+        this.defaultContacts = [];
 		this.initGridStateInfo();
-        this.isFromChildNc.set(false);
-        this.readOnlyForSupplierRestrictedUser.set(false);
+        this.isFromChildNc = false;
+        this.readOnlyForSupplierRestrictedUser = false;
     }
 
 	initGridStateInfo() {
@@ -292,48 +277,48 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {
-        this.pwAdmin.set(pwadmin);
+        this.pwAdmin = pwadmin;
     }
 
     getPwAdmin(): NcPwadmin {
-        return this.pwAdmin();
+        return this.pwAdmin;
     }
 
     setCurrentGridResults(results: NcSQMListDTO[]): void {
-        this.currentGridResults.set(results);
+        this.currentGridResults = results;
     }
 
     getCurrentGridResults(): NcSQMListDTO[] {
-        return this.currentGridResults();
+        return this.currentGridResults;
     }
 
     getSelectedListRow(): NcSQMListDTO {
-        return this.selectedListRow();
+        return this.selectedListRow;
     }
 
     setSelectedListRow(selectedListRow: any): void {
-        this.selectedListRow.set(selectedListRow);
-		this.setSelectedHeaderRowIndex(this.currentNcRecordIndex());
+        this.selectedListRow = selectedListRow;
+		this.setSelectedHeaderRowIndex(this.currentNcRecordIndex);
     }
 
     setNcList(ncList: NcSQMListDTO[]): void {
-        this.ncResults.set(ncList);
+        this.ncResults = ncList;
     }
 
     getNcList(): NcSQMListDTO[] {
-        return this.ncResults();
+        return this.ncResults;
     }
 
     setNcData (result: ExtendedNonconformanceDTO): void {
-        let notUpdateViews = lodash.get(this.ncData(),"ncRecord.notUpdateViews",null);
+        let notUpdateViews = lodash.get(this,"ncData.ncRecord.notUpdateViews",null);
         if (notUpdateViews && result && result.ncRecord) {
             result.ncRecord.notUpdateViews = true;
         }
-        this.ncData.set(result);
+        this.ncData = result;
     }
 
     getNcData(): ExtendedNonconformanceDTO {
-        return this.ncData();
+        return this.ncData;
     }
 
     setSiStateData(result: string): void {
@@ -345,11 +330,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     setNcType(type: NcTypeExtDTO): void {
-        this.ncType.set(type);
+        this.ncType = type;
     }
 
     getNcType(): NcTypeExtDTO {
-        return this.ncType();
+        return this.ncType;
     }
 
     setIsStateFromNcUIConfig(value: boolean): void {
@@ -361,27 +346,27 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     setIsNcSerialized(isNcSerialized: boolean): void {
-        this.isNcSerialized.set(isNcSerialized);
+        this.isNcSerialized = isNcSerialized;
     }
 
     getIsNcSerialized(): boolean {
-        return this.isNcSerialized();
+        return this.isNcSerialized;
     }
 
     setIsNcLotControlled(isNcLotControlled: boolean): void {
-        this.isNcLotControlled.set(isNcLotControlled);
+        this.isNcLotControlled = isNcLotControlled;
     }
 
     getIsNcLotControlled(): boolean {
-        return this.isNcLotControlled();
+        return this.isNcLotControlled;
     }
 
     setIsNcNonTraceble(isNcNonTraceble: boolean): void {
-        this.isNcNonTraceble.set(isNcNonTraceble);
+        this.isNcNonTraceble = isNcNonTraceble;
     }
 
     getIsNcNonTraceble(): boolean {
-        return this.isNcNonTraceble();
+        return this.isNcNonTraceble;
     }
 
     setHighestLetter(highestLetter: string): void {
@@ -418,48 +403,42 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     getProcessEnabled(): boolean {
-        return (this.processEnabled() && !this.isNCOnHold() && this.ncData() && !this.lockedByOther());
+        return (this.processEnabled && !this.isNCOnHold() && this.ncData && !this.lockedByOther);
     }
 
     isCreateCAEnabled(): boolean {
-        const ncData = this.getNcData();
-        const pwAdmin = this.pwAdmin();
-        const caPwAdmin = this.caPwAdmin();
         return (
             (!this.isNCOnHold() &&
-            !this.lockedByOther() &&
-            ncData &&
-            ncData.ncRecord &&
-            (ncData.ncRecord.ncStatus != 'CLS' || (pwAdmin && pwAdmin.alwEditWoRevCls == 'T' && ncData.ncRecord.ncStatus == 'CLS')) &&
-            caPwAdmin &&
-            caPwAdmin.allowDocumentCreation == 'T' &&
-            ncData.ncTypeObject && ncData.ncTypeObject.usingCaTrace == 'T' &&
-            ncData.nclines && ncData.nclines.length > 0) ? true : false);
+            !this.lockedByOther &&
+            this.getNcData() &&
+            this.getNcData().ncRecord &&
+            (this.getNcData().ncRecord.ncStatus != 'CLS' || (this.pwAdmin && this.pwAdmin.alwEditWoRevCls == 'T' && this.getNcData().ncRecord.ncStatus == 'CLS')) &&
+            this.caPwAdmin &&
+            this.caPwAdmin.allowDocumentCreation == 'T' &&
+            this.ncData && this.ncData.ncTypeObject && this.ncData.ncTypeObject.usingCaTrace == 'T' &&
+            this.ncData.nclines && this.ncData.nclines.length > 0) ? true : false);
     }
 
     setProcessEnabled(processEnabled: boolean): void {
-        this.processEnabled.set(processEnabled);
+        this.processEnabled = processEnabled;
     }
 
     getReassignEnabled(): boolean {
-        const ncData = this.getNcData();
-        const pwAdmin = this.pwAdmin();
         return (!this.isNCOnHold() &&
-            ncData &&
-            ncData.ncRecord &&
-            ncData.ncRecord.ncStatus != 'CLS' &&
-            ncData.ncRecord.ncStatus != 'VD' &&
-            !this.lockedByOther() &&
-            pwAdmin.alwReassign == 'T');
+            this.getNcData() &&
+            this.getNcData().ncRecord &&
+            this.getNcData().ncRecord.ncStatus != 'CLS' &&
+            this.getNcData().ncRecord.ncStatus != 'VD' &&
+            !this.lockedByOther &&
+            this.pwAdmin.alwReassign == 'T');
     }
 
     isNCOnHold(): boolean {
-        const ncData = this.ncData();
-        return ((ncData && ncData.ncHoldRel && ncData.ncHoldRel.isOnHold == 'T') ? true : false);
+        return ((this.ncData && this.ncData.ncHoldRel && this.ncData.ncHoldRel.isOnHold == 'T') ? true : false);
     }
 
     setReassignEnabled(reassignEnabled: boolean): void {
-        this.reassignEnabled.set(reassignEnabled);
+        this.reassignEnabled = reassignEnabled;
     }
 
     objectIsEmpty(obj: any): boolean {
@@ -467,37 +446,34 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     isTabDisabled(tabName: string): boolean {
-        const ncTypeObj = this.ncTypeObject();
         let flg = false;
         if ("ncCauseCorrectiveAction" == tabName) {
-            flg = !this.objectIsEmpty(ncTypeObj) && ncTypeObj.activateNca == "F";
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateNca == "F";
         } else if ("ncDisposition" == tabName) {
-            flg = !this.objectIsEmpty(ncTypeObj) && ncTypeObj.activateDis == "F";
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateDis == "F";
         } else if ("ncApprovals" == tabName) {
-            flg = !this.objectIsEmpty(ncTypeObj) && ncTypeObj.activateApp == "F";
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateApp == "F";
         } else if ("ncClosure" == tabName) {
-            flg = !this.objectIsEmpty(ncTypeObj) && ncTypeObj.activateCls == "F";
+            flg = !this.objectIsEmpty(this.ncTypeObject) && this.ncTypeObject.activateCls == "F";
         }
         return flg;
     }
 
     clearProcessReportTypeLists(): void {
-        this.ncProcessTypeList.set(null);
-        this.ncTypeToNcProcessReportList.set(null);
+        this.ncProcessTypeList = null;
+        this.ncTypeToNcProcessReportList = null;
     }
 
     getGridSetting(): any {
-        return this.gridSettings();
+        return this.gridSettings;
     }
 
     setGridSetting(gridSetting): void {
-        this.gridSettings.set(gridSetting);
+        this.gridSettings = gridSetting;
     }
 
 	getTemporaryTpsn(): number {
-        const current = this.lastInsertedTempTpsn();
-        this.lastInsertedTempTpsn.set(current - 1);
-		return current - 1;
+		return --this.lastInsertedTempTpsn;
 	}
 }
 

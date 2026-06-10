@@ -46,6 +46,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     domain: DefectLocationToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     gridListContainer: string;
     gridListGenericName: string;
     gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>;
@@ -111,7 +112,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.defectLocationToDefectRelationDefectCodeService.getListGridColumns(this.lang());
+        gridConfig.columns = this.defectLocationToDefectRelationDefectCodeService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -206,7 +207,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
     }
 
     deleteDefectCodeRelation() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -311,7 +312,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                 }
                 params.defectLocation = lodash.get(this.domain, 'currentSelectedRecord.defectLocation');
             } else {
-                this.messageDialogBoxService.show(this.lang().ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
             }
         }
@@ -332,7 +333,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
             this.defectLocationToDefectRelationDefectCodeService.saveDefectLocationToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_DEFECT_CODE") {
-                        this.messageDialogBoxService.show(this.lang().ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DEFECT_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gdefectLocRelPk != 0) {
                             this.loadDefectCodeRelData();
                             this.clearFlags();
@@ -441,7 +442,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

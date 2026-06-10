@@ -26,9 +26,6 @@ import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";
 import { DmDocumentNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentNextStatusResponseDTO.model";
 import { DmDcoumentManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmDcoumentManagementResponseDTO.model";
-import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
-import { RecordLockingResponseDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model";
-import { SaveRecordLockResponseDTO } from "src/sm_client/app/common/dataservice/dto/saveRecordLockResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -73,15 +70,15 @@ export class DmProcessService {
         return this.angularDataService.getDmRecord(request).pipe(map(result => result.body));
     }
 
-    lockRecord(request: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
+    lockRecord(request: RecordLockingRequestDTO) {
         return this.angularDataService.lockRecord(request).pipe(map(result => result.body));
     }
 
-    recordLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
+    recordLockStatus(request: RecordLockingRequestDTO) {
         return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
     }
     
-    updateRecordLockWithNewSession(request: RecordLockingRequestDTO): Observable<SaveRecordLockResponseDTO> {
+    updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
 

@@ -31,7 +31,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'ca-pop-up',
@@ -46,10 +45,9 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     GridComponent,
     Popup5WhyComponent,
     DxHtmlEditorModule,
-    TipPopupComponent,
-    TipTrueFalseValueDirective
+    TipPopupComponent
   ],
-
+    
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;
@@ -66,6 +64,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     dispPopUps: GDllForms[];
     caCoPopUps: GDllForms[];
     flwPopUps: GDllForms[];
+    vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
     fiveWhyPopUpTitle: string;
     popupCodeSetupData: PopupSetupResponseDTO;
@@ -201,7 +200,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     getCa6mPopUpGridConfig() {
         let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
-        treeListConfig.columns = this.getCa6mPopUpGridColumns(this.lang());
+        treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
         treeListConfig.parentIdExpr = 'parentPk';
         return treeListConfig;
     }
@@ -209,7 +208,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     getCaSupplierRecoveryPopUpGridConfig() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer);
-        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.lang());
+        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

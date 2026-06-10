@@ -100,6 +100,7 @@ export class ChProductComplaintService {
     }
 
     validateCustomerPartRelation(params: ValidateCustomerPartRelationRequestDTO) {
+        debugger
         return this.angularDataService.validateCustomerPartRelation(params).pipe(map(response => response.body));
     }
 

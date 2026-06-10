@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
     consumableInventoryService: ConsumableInventoryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.consumableInventoryService = consumableInventoryService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -56,8 +58,8 @@ export class ConsumableInventory extends BaseComponentController implements OnIn
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().CONSUMABLE_INVENTORY);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CONSUMABLE_INVENTORY);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

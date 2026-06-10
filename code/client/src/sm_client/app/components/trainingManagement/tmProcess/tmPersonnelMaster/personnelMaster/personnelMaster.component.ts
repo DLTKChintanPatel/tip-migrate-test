@@ -28,7 +28,6 @@ import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tm
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'personnel-master',
@@ -43,9 +42,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         PersonnelClassFindFormComponent,
         PersonnelTypeFindFormComponent,
         WorkCenterFindFormComponent,
-        TipInfoDrilldownComponent,
-        TipTrueFalseValueDirective
-    ],
+        TipInfoDrilldownComponent
+    ],    
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

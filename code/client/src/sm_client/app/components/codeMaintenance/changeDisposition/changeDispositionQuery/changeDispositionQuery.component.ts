@@ -24,6 +24,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 })
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ChangeDispositionDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -34,6 +35,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
         this.angularDataService = angularDataService;
         this.domain = changeDispositionDomain;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
     ngOnInit(): void {
         super.onInit();
@@ -44,17 +46,17 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "changeDisposition":     this.domain.queryData.changeDisposition,
-            "changeDispositionDesc": this.domain.queryData.changeDispositionDesc,
-            "rStatus":               this.domain.queryData.active == true ? "A" : "I",
+            "changeDisposition":     this.domain.userData.changeDisposition,
+            "changeDispositionDesc": this.domain.userData.changeDispositionDesc,
+            "rStatus":               this.domain.userData.active == true ? "A" : "I",
             "businessUnit":          this.userData.businessUnit,
-            "queryLbu":              this.domain.queryData.usingChildren
+            "queryLbu":              this.domain.userData.usingChildren
         };
         this.changeDispositionQueryService.getChangeDispositionList(params)
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.changeDispositionRecordList;

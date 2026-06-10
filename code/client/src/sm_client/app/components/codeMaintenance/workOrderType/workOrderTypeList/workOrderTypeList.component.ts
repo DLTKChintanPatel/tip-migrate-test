@@ -1,7 +1,7 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, ChangeDetectorRef} from "@angular/core";
+import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
@@ -24,40 +24,25 @@ import { Router } from '@angular/router';
         CommonModule,
         GridComponent,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    // Signal-based ViewChild
-    dataGrid = viewChild(GridComponent);
-
-    // Signal properties
-    workOrderTypeGridHelper = signal<GridHelper>(null);
-    workOrderTypeGridData = signal<any[]>([]);
-
-    // Computed properties
-    gridListConfig = computed<TipGridConfig<any>>(() => {
-        const helper = this.workOrderTypeGridHelper();
-        if (!helper) {
-            return null;
-        }
-        return this.getListGridConfigs();
-    });
-
-    // Non-signal properties
     workOrderTypeListService: WorkOrderTypeListService;
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     gridContainerGenericName: string;
     gridListContainer: string;
+    gridListConfig: TipGridConfig<any>;
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    workOrderTypeGridHelper: GridHelper;
     workOrderTypeGridDataSource: TipGridDataSource<any>;
-
     constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router,
-                private readonly cdr: ChangeDetectorRef) {
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
         super("workOrderTypeList", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router);
 
         this.workOrderTypeListService = workOrderTypeListService;
@@ -65,6 +50,8 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME;
     }
@@ -86,52 +73,36 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     }
 
     ngAfterViewInit() {
-        const gridComp = this.dataGrid();
-        if (gridComp) {
-            this.domain.dataGrid = gridComp;
-            this.workOrderTypeGridHelper.set(
-                new GridHelper(this.angularDataService, this.gridListContainer, this.gridContainerGenericName, gridComp.getGridInstance())
-            );
-            this.workOrderTypeGridDataSource = new TipGridDataSource(
-                this.domain.getOriginalGridData.bind(this.domain),
-                this.domain.getOriginalGridDataResults.bind(this.domain),
-                this.domain.getCurrentSelectedRecord.bind(this.domain),
-                this.domain.getCurrentRecordIndex.bind(this.domain),
-                this.domain.setOriginalGridDataResults.bind(this.domain),
-                this.domain.setCurrentSelectedRecord.bind(this.domain),
-                this.domain.setCurrentRecordIndex.bind(this.domain)
-            );
-            this.loadData();
-        }
+        this.domain.dataGrid = this.dataGrid;
+        this.workOrderTypeGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
+        this.workOrderTypeGridDataSource = new TipGridDataSource(
+            this.domain.getOriginalGridData.bind(this.domain),
+            this.domain.getOriginalGridDataResults.bind(this.domain),
+            this.domain.getCurrentSelectedRecord.bind(this.domain),
+            this.domain.getCurrentRecordIndex.bind(this.domain),
+            this.domain.setOriginalGridDataResults.bind(this.domain),
+            this.domain.setCurrentSelectedRecord.bind(this.domain),
+            this.domain.setCurrentRecordIndex.bind(this.domain)
+        );
+        this.activate();
     }
 
-    loadData() {
-        if (this.domain.originalGridData) {
-            this.workOrderTypeGridData.set(this.domain.originalGridData);
-        } else {
+    activate() {
+        if (!this.domain.originalGridData) {
             this.domain.originalGridData = [];
-            this.workOrderTypeGridData.set([]);
         }
-        this.cdr.markForCheck();
+        this.gridListConfig = this.getListGridConfigs(this);
     }
 
     updateGridRow() {
-        const gridComp = this.dataGrid();
-        if (gridComp) {
-            let dataGrid = gridComp.getGridInstance();
-            dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
-        }
+        let dataGrid = this.domain.dataGrid.getGridInstance();
+        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
-    getListGridConfigs () {
-        const helper = this.workOrderTypeGridHelper();
-        if (!helper) {
-            return null;
-        }
-
+    getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.workOrderTypeListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.workOrderTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -160,26 +131,24 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                this.domain.currentSelectedRecord = e.selectedRowsData[0];
-                this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
-                this.cdr.markForCheck();
+                self.domain.currentSelectedRecord = e.selectedRowsData[0];
+                self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navToFormViewTab();
+                    self.navToFormViewTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
-                    this.cdr.markForCheck();
+                    self.domain.currentSelectedRecord = e.data;
+                    self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.data);
                     this.updateGridRow();
                 }
             }
         };
-        gridConfig.stateStoring = helper.initGridStateStoring(this.domain.getWorkOrderTypeGridState());
-        gridConfig.toolbar = helper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.workOrderTypeGridHelper.initGridStateStoring(this.domain.getWorkOrderTypeGridState());
+        gridConfig.toolbar = this.workOrderTypeGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

@@ -27,6 +27,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
     inspectionLevelListService: InspectionLevelListService;
     domain: InspectionLevelDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<GSampleLevelsDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -44,6 +45,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
 
         this.domain = inspectionLevelDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     loadData() {
@@ -79,7 +81,7 @@ export class InspectionLevelList extends BaseComponentController implements OnIn
     prepareGridInfo() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSampleLevelsDTO, InspectionLevelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.inspectionLevelListService.getListGridColumns(this.lang()), 
+            this.inspectionLevelListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent)); 
     }
 

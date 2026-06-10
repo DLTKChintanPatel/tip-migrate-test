@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -22,7 +22,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'tm-skill-level-detail',
@@ -32,9 +31,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        FormsModule,
-        TipTrueFalseValueDirective
-    ],
+        FormsModule
+    ],    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelDetailService: TmSkillLevelDetailService;
@@ -42,6 +40,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     commentAttachmentSetting: TipAttachmentSettings;
     commentsText: string;
     dateModified?: string;
@@ -51,8 +50,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(tmSkillLevelDetailService: TmSkillLevelDetailService,
-            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router,
-            private cdr: ChangeDetectorRef) {
+            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
         super("tmSkillLevelDetail", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
 
         this.tmSkillLevelDetailService = tmSkillLevelDetailService;
@@ -78,11 +76,9 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.loadData();
-            this.cdr.markForCheck();
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.createNewRecord();
-            this.cdr.markForCheck();
         });
     }
 
@@ -113,7 +109,6 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.domain.allAttachmentBarComponents = [this.commentTextAttachComponent];
         this.domain.commentTextAttachComponent = this.commentTextAttachComponent;
-        this.domain.commentAttachmentSetting = this.commentAttachmentSetting;
     }
 
     loadCommentData (): void {
@@ -133,7 +128,6 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
                             .subscribe( data => {
                                 let response: MemoResponseDTO = data;
                                 this.commentsText = response.memoHtml;
-                                this.cdr.markForCheck();
                             } );
                     } else {
                         this.commentsText = "";

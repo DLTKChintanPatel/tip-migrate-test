@@ -46,6 +46,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -97,6 +98,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncDailyActivityLogService = ncDailyActivityLogService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -131,7 +133,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     downloadReport() {
         fillUpFromToDatesIfNull(this.record, "dateFrom", "dateTo");
         if (this.record.dateFrom && this.record.dateTo && !this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         this.domain.downloadParams = {method: "PUT", name: 'nc/dailyActivityLog', fields: this.prepParamsForReport()};

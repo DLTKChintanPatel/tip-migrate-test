@@ -1,4 +1,4 @@
-import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
@@ -16,31 +16,23 @@ const FILE_URL_PREFIX = "file:///"
   selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
     FormsModule
   ]
 })
-export class TipAttachmentBarLinkUrlComponent implements OnDestroy {
-  // ✨ Signal inputs (backward compatible)
-  lang = input<any>();
-  forFileUrl = input<boolean>();
-  settings = input<TipAttachmentSettings>();
-
-  // ✨ Signal outputs (backward compatible)
-  saveAttachment = output<ExtendedTipAttachment>();
-
-  // ✨ Signal ViewChild
-  inputModal = viewChild<TemplateRef<any>>('inputModal');
-
-  // ✨ Internal state as signals
-  url = signal<string>("");
-
+export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
+  url: string;
   enums: Enums
   allPromisesUsedForSave: Promise<any>[] = [];
   modalRef: BsModalRef<unknown>;
   restoreTabIndex: Function;
+
+  @Input() vari: any[];
+  @Input() forFileUrl?: boolean;
+  @Input() settings?: TipAttachmentSettings;
+  @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>();
+  @ViewChild('inputModal') inputModal: TemplateRef<any>;
 
   constructor(private messageDialogService: MessageDialogBoxService, private tipAttachmentBarService: TipAttachmentBarService, private bsModalService: BsModalService) {
     this.enums = new Enums();
@@ -51,11 +43,13 @@ export class TipAttachmentBarLinkUrlComponent implements OnDestroy {
     }
   }
 
+  ngOnInit(): void {
+  }
+
   okClicked(): void {
     this.modalRef.hide();
-    const trimmedUrl = this.trimQuotesFromBothEndsForWindows(this.url());
-    this.url.set(trimmedUrl);
-    if (this.forFileUrl()) {
+    this.url = this.trimQuotesFromBothEndsForWindows(this.url);
+    if (this.forFileUrl) {
       this.linkFileChecks();
     } else {
       this.linkUrlChecks();
@@ -67,10 +61,9 @@ export class TipAttachmentBarLinkUrlComponent implements OnDestroy {
   }
 
   showModal(): void {
-    this.url.set("");
+    this.url = "";
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-    const inputModalTemplate = this.inputModal();
-    this.modalRef = this.bsModalService.show(inputModalTemplate, {
+    this.modalRef = this.bsModalService.show(this.inputModal, {
       class: "modal-sm",
       keyboard: true,
       ignoreBackdropClick: true,
@@ -87,37 +80,33 @@ export class TipAttachmentBarLinkUrlComponent implements OnDestroy {
   }
 
   linkUrlChecks(): void {
-    const currentUrl = this.url();
-    const currentLang = this.lang();
-    if (currentUrl.indexOf(FILE_URL_PREFIX) === 0) {
-      this.messageDialogService.show(currentLang?.ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, currentLang?.WARNING);
+    if (this.url.indexOf(FILE_URL_PREFIX) === 0) {
+      this.messageDialogService.show(this.vari[0].ATTEMPTED_TO_ENTER_LOCAL_PATH_AS_WEB_ADDRESS, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].WARNING);
       return;
     }
-    this.linkCommonChecks(currentUrl);
+    this.linkCommonChecks(this.url);
   }
 
   linkFileChecks(): void {
-    const currentUrl = this.url();
-    this.linkCommonChecks(currentUrl.startsWith(FILE_URL_PREFIX) ? currentUrl : `${FILE_URL_PREFIX}${currentUrl}`);
+    this.linkCommonChecks(this.url.startsWith(FILE_URL_PREFIX) ? this.url : `${FILE_URL_PREFIX}${this.url}`);
   }
 
   linkCommonChecks(url: string): void {
-    const currentSettings = this.settings();
     let params: AttachmentUpdateRequestDTO = {
       "updateKind": "Insert",
-      "moduleType": currentSettings.moduleType,
+      "moduleType": this.settings.moduleType,
       "filename": url,
-      "attachmentGrp": currentSettings.attachmentGrp,
+      "attachmentGrp": this.settings.attachmentGrp,
       "storeFile": "F",
       "storeDoc": "F",
-      "businessUnit": currentSettings.businessUnit,
-      "dmsnBusinessUnit": currentSettings.businessUnit,
+      "businessUnit": this.settings.businessUnit,
+      "dmsnBusinessUnit": this.settings.businessUnit,
       "docViewed": "F",
-      "reuseAttachGrp": currentSettings.reuseAttachGrp ? currentSettings.reuseAttachGrp : false,
+      "reuseAttachGrp": this.settings.reuseAttachGrp ? this.settings.reuseAttachGrp : false,
       "attachment": "",
       "proprietary": "F"
     };
-    this.tipAttachmentBarService.doProprietaryCheck(currentSettings, this.lang())
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
       .then((proprietary: string) => {
         params.proprietary = proprietary;
         this.linkUrl(params);
@@ -135,8 +124,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnDestroy {
       })
       .catch(err => {
         let message = err.message ? err.message : err;
-        const currentLang = this.lang();
-        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, currentLang?.ERROR + ":")
+        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
         console.log(err);
       })
     this.allPromisesUsedForSave.push(promise);

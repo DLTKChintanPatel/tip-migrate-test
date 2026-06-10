@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, ElementRef, ViewChild, input } from "@angular/core";
+import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,8 +23,9 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
 })
 export class ReceivingInspectionModuleComponent {
 
-    lang = input<any>();
+    @Input() lang: any;
     userData: any;
+    vari: any;
     viewOnlyUser: boolean;
     name: string;
     securityGroup: string;
@@ -37,6 +38,7 @@ export class ReceivingInspectionModuleComponent {
         private tipSharedService: TipSharedService) {
         this.name = 'receivingInspectionModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
+        this.vari = this.tipSharedService.angularDataService.returnLanguage();
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

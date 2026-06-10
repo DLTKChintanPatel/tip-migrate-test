@@ -31,6 +31,9 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.setDefaultExtRecord();
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnDestroy(): void {

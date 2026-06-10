@@ -26,6 +26,7 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GDispCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,8 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
 
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +53,7 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GDispCodes, DispositionCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.dispositionCodeListService.getListGridColumns(this.lang()), 
+            this.dispositionCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -32,6 +32,7 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
@@ -41,6 +42,7 @@ export class ExportClassificationFormView extends ExportClassificationCommonCont
         this.domain = exportClassificationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }

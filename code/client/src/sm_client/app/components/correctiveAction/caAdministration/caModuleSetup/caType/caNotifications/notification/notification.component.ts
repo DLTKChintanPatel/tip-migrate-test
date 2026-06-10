@@ -10,7 +10,6 @@ import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
 import { CaNotificationService } from './notification.service';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'notification',
@@ -19,9 +18,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     imports: [
         CommonModule,
         FormsModule,
-        NotificationTemplateFindFormComponent,
-        TipTrueFalseValueDirective
-    ],
+        NotificationTemplateFindFormComponent
+    ],    
   })
 export class CaNotification extends CaTypeCommonController implements OnInit, OnDestroy {
     caNotificationService: CaNotificationService;

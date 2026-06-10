@@ -27,6 +27,7 @@ export class TaskCode extends TaskCodeCommonController implements OnInit, OnDest
    
     domain: TaskCodeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     userData: any;
@@ -39,12 +40,15 @@ export class TaskCode extends TaskCodeCommonController implements OnInit, OnDest
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.taskCodeService = taskCodeService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         super.setAccess();
 
-        
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {
@@ -110,7 +114,7 @@ export class TaskCode extends TaskCodeCommonController implements OnInit, OnDest
     }
 
     triggerDelete() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateSegment("I");
@@ -164,8 +168,8 @@ export class TaskCode extends TaskCodeCommonController implements OnInit, OnDest
     }
 
     openReactivateConfirmModal() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().TASK_CODE);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

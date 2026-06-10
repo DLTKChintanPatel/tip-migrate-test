@@ -1,10 +1,13 @@
-import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy, signal } from '@angular/core';
+'use strict';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
+// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';
-import {RskEscalationService} from './rskEscalation.service';
+import { Router } from '@angular/router';import {RskEscalationService} from './rskEscalation.service';
 import {RskEscalationDomain} from './rskEscalation.domain';
+import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -20,23 +23,30 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     CommonModule,
   ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    
   })
-export class RskEscalation extends BaseComponentController implements OnInit, OnDestroy {
-	readonly headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
+export class RskEscalation extends BaseComponentController {
+    rskEscalationService: RskEscalationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    readonly fromEscalation = signal(false);
+    fromEscalation?: boolean = false;
+    constructor(rskEscalationService: RskEscalationService, angularDataService: AngularDataService,
+        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskEscalation", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
 
-    constructor(
-        readonly rskEscalationService: RskEscalationService,
-        angularDataService: AngularDataService,
-        readonly domain: RskEscalationDomain,
-        navigationService: NavigationService,
-        tipSharedService: TipSharedService,
-        router: Router
-    ) {
-        super("rskEscalation", angularDataService, navigationService, domain, tipSharedService, router);
+        this.domain = rskEscalationDomain;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.rskEscalationService = rskEscalationService;
+        this.vari = this.angularDataService.returnLanguage();
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -49,9 +59,9 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     }
 
     reactivateSelectedRecord() {
-        const warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE')
-            .replace("%1%", this.getVariMessage('RSK_ESCALATION'));
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RSK_ESCALATION);
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -67,11 +77,8 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
         // Add delete/reactivate logic here
 
         // Use following methods to remove row from grid and navigation
-        const headerButtonRow = this.headerButtonRowComponent();
-        if (headerButtonRow) {
-            headerButtonRow.removeFromGrid();
-            headerButtonRow.navToTab(CODE_MAINTENANCE_TABS.LIST);
-        }
+        this.headerButtonRowComponent.removeFromGrid();
+        this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
     }
 
     cancelChanges() {
@@ -84,48 +91,40 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     }
 
     prevRecord() {
-        const currentIndex = this.domain.currentRecordIndex();
-        this.domain.setCurrentRecordIndex(currentIndex - 1);
-        const gridResults = this.domain.currentGridResults();
-        this.setRecord(gridResults[this.domain.currentRecordIndex()]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     nextRecord() {
-        const currentIndex = this.domain.currentRecordIndex();
-        this.domain.setCurrentRecordIndex(currentIndex + 1);
-        const gridResults = this.domain.currentGridResults();
-        this.setRecord(gridResults[this.domain.currentRecordIndex()]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() + 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     firstRecord() {
         this.domain.setCurrentRecordIndex(0);
-        const gridResults = this.domain.currentGridResults();
-        this.setRecord(gridResults[this.domain.currentRecordIndex()]);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     lastRecord() {
-        const gridResults = this.domain.currentGridResults();
-        this.domain.setCurrentRecordIndex(gridResults.length - 1);
-        this.setRecord(gridResults[this.domain.currentRecordIndex()]);
+        this.domain.setCurrentRecordIndex(this.domain.getCurrentGridResults().length - 1);
+        this.setRecord(this.domain.getCurrentGridResults()[this.domain.getCurrentRecordIndex()]);
     }
 
     allowPrev() {
-        return this.domain && !this.domain.recordEdited() && this.domain.currentGridResults() && this.domain.currentRecordIndex() > 0;
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() && this.domain.getCurrentRecordIndex() > 0;
     }
 
     allowNext() {
-        const gridResults = this.domain.currentGridResults();
-        const currentIndex = this.domain.currentRecordIndex();
-        return this.domain && !this.domain.recordEdited() && gridResults
-            && currentIndex < gridResults.length - 1;
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+            && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
     isSaveDisable() {
-        return !this.domain.recordEdited() || this.domain.viewOnly();
+        return !this.domain.isRecordEdited() || this.domain.isViewOnly();
     }
-
+    
     isCancelDisable() {
-        return !this.domain.recordEdited();
+        return !this.domain.isRecordEdited();
     }
 
     setRecord(record: any) {
@@ -134,9 +133,8 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     }
 
     isStatusInactive() {
-        const selectedRecord = this.domain.currentSelectedRecord();
-        if (this.domain && selectedRecord) {
-            return selectedRecord["rstatus"] == "I";
+        if (this.domain && this.domain.getCurrentSelectedRecord()) {
+            return this.domain.getCurrentSelectedRecord()["rstatus"] == "I";
         }
         return false;
     }

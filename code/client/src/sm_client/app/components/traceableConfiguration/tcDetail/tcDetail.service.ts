@@ -1906,8 +1906,8 @@ export class TcDetailService {
             associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
         if (!doNotCleartcLowerLevelList) {
-            while ( thisScope.domain.tcLowerLevelList().length > 0 ) {
-                thisScope.domain.tcLowerLevelList.update(arr => { const newArr = [...arr]; newArr.pop(); return newArr; });
+            while ( thisScope.domain.tcLowerLevelList.length > 0 ) {
+                thisScope.domain.tcLowerLevelList.pop();
             }
         }
         let tcLowerLevelListForResultList: TcLowerLevel[] = [];
@@ -1932,7 +1932,7 @@ export class TcDetailService {
                 }
             }
         }
-        this.nextId = thisScope.domain.tcLowerLevelList().length;
+        this.nextId = thisScope.domain.tcLowerLevelList.length;
         tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
             if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
@@ -1950,8 +1950,8 @@ export class TcDetailService {
                 thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
             }
         }
-        thisScope.domain.tcLowerLevelList.update(arr => [...arr, ...tcLowerLevelListForResultList]);
-        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList());
+        thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
+        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
         if (thisScope instanceof TcDetail) {
             thisScope.updateLowerLevelAfterFetchingData();
         }
@@ -2295,10 +2295,7 @@ export class TcDetailService {
 
         let shouldContinue = await this.checkSnCharsAndDuplicates(e, thisScope);
         if (!shouldContinue) {
-            const grid = (thisScope.tcLowerLevelGrid as any)();
-            if (grid) {
-                this.cancelRowUpdating(e, d, grid);
-            }
+            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
             return;
         }
 
@@ -2318,10 +2315,7 @@ export class TcDetailService {
             this.clearLowerLevelValidationFields(e.newData as TcLowerLevel, thisScope);
             d.resolve();
         } else {
-            const grid = (thisScope.tcLowerLevelGrid as any)();
-            if (grid) {
-                this.cancelRowUpdating(e, d, grid);
-            }
+            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
         }
     }
 
@@ -2422,7 +2416,7 @@ export class TcDetailService {
 
     async checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, 
         thisScope: TcComponent, rowUpdating?: boolean): Promise<boolean> {
-        let duplicates = thisScope.domain.tcLowerLevelList().filter(lower =>
+        let duplicates = thisScope.domain.tcLowerLevelList.filter(lower => 
             lower.llSerialNumber == rowdData.llSerialNumber && lower.llPartNumber == rowdData.llPartNumber);
         let allowedMaxDuplicates = 1;
         if (dupCheckResponse.allowDupLlForAQty == 'T' && thisScope.snSetupObj.allowDupLl == 'T') {
@@ -2440,12 +2434,12 @@ export class TcDetailService {
         if (dupCheckResponse.ulSerialNumber || dupCheckResponse.ulPartNumber) {
             thisScope.warningMessage = thisScope.getVariMessage('WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST');
             thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckResponse.ulSerialNumber)
-                .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", String(dupCheckResponse.ulRev)).concat(".\n");
+                .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", dupCheckResponse.ulRev).concat(".\n");
         }
         if (thisScope.snSetupObj.allowDupLl == 'T') {
             thisScope.warningMessage = thisScope.warningMessage.concat("This serial number ")
                 .concat(rowdData.llSerialNumber).concat(" / part number ").concat(rowdData.llPartNumber)
-                .concat(" combination exceeded the maximum allowed of ").concat(String(allowedMaxDuplicates)).concat(".\n");
+                .concat(" combination exceeded the maximum allowed of ").concat(allowedMaxDuplicates).concat(".\n");
         }
         thisScope.warningMessage = thisScope.warningMessage.concat("Please re-enter the correct data on the selected row.");
         
@@ -2485,11 +2479,7 @@ export class TcDetailService {
     }
 
     async handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, rowKey: number, thisScope: TcComponent): Promise<boolean> {
-        if (typeof thisScope.warningMessageYesNo === 'function') {
-            (thisScope.warningMessageYesNo as any).set('');
-        } else {
-            thisScope.warningMessageYesNo = '';
-        }
+        thisScope.warningMessageYesNo = '';
         if (inValidSnPnCombination) {
             return this.handleInValidSnPnCombination(rowKey, thisScope);
         } else if (errorString) {
@@ -2501,10 +2491,7 @@ export class TcDetailService {
     }
 
     async handleInValidSnPnCombination(rowKey: number, thisScope: TcComponent): Promise<boolean> {
-        const grid = (thisScope.tcLowerLevelGrid as any)();
-        if (grid) {
-            this.addClassToGridCells(grid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
-        }
+        this.addClassToGridCells(thisScope.tcLowerLevelGrid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
         let message = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE') + " \n";
         await thisScope.showMessageBox(message, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
         this.focusId = "llSerialNumber";
@@ -2520,10 +2507,7 @@ export class TcDetailService {
         }
         invalidFields = invalidFields.slice(2);
         thisScope.warningMessage = thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_INVALID') + invalidFields;
-        const grid = (thisScope.tcLowerLevelGrid as any)();
-        if (grid) {
-            this.showFailedCellRed(invalidFieldsArray, rowKey, grid);
-        }
+        this.showFailedCellRed(invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
         await thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
         this.focusId = this.dataFieldMap[invalidFieldsArray[0]];
         return false;
@@ -2552,43 +2536,20 @@ export class TcDetailService {
             notFoundFields = notFoundFields.slice(2);
             this.appendToWarningMessageYesNo(thisScope, 'FOLLOWING_FIELDS_ARE_NOT_FOUND');
             this.focusId = this.focusId ?? this.dataFieldMap[notFoundFieldsArray[0]];
-            const currentMsg = typeof thisScope.warningMessageYesNo === 'function' ? (thisScope.warningMessageYesNo as any)() : thisScope.warningMessageYesNo;
-            const updatedMsg = currentMsg.replace('%1%', notFoundFields);
-            if (typeof thisScope.warningMessageYesNo === 'function') {
-                (thisScope.warningMessageYesNo as any).set(updatedMsg);
-            } else {
-                thisScope.warningMessageYesNo = updatedMsg;
-            }
-            const grid = (thisScope.tcLowerLevelGrid as any)();
-            if (grid) {
-                this.showFailedCellYellow(notFoundFieldsArray, rowKey, grid);
-            }
+            thisScope.warningMessageYesNo = thisScope.warningMessageYesNo.replace('%1%', notFoundFields);
+            this.showFailedCellYellow(notFoundFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
         } else {
-            const currentMsg = typeof thisScope.warningMessageYesNo === 'function' ? (thisScope.warningMessageYesNo as any)() : thisScope.warningMessageYesNo;
-            const updatedMsg = currentMsg + '\n' + thisScope.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
-            if (typeof thisScope.warningMessageYesNo === 'function') {
-                (thisScope.warningMessageYesNo as any).set(updatedMsg);
-            } else {
-                thisScope.warningMessageYesNo = updatedMsg;
-            }
+            thisScope.warningMessageYesNo += '\n' + thisScope.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
         }
-        const warningMsg = typeof thisScope.warningMessageYesNo === 'function' ? (thisScope.warningMessageYesNo as any)() : thisScope.warningMessageYesNo;
-        const chocie = await thisScope.showMessageBox(warningMsg, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
+        const chocie = await thisScope.showMessageBox(thisScope.warningMessageYesNo, thisScope.enums.MESSAGE_DIALOG_BOX.YESNO);
         return chocie == thisScope.enums.MESSAGE_DIALOG_BOX.YES;
     }
 
     appendToWarningMessageYesNo(thisScope: TcComponent, newMessage: string): void {
-        const currentMsg = typeof thisScope.warningMessageYesNo === 'function' ? (thisScope.warningMessageYesNo as any)() : thisScope.warningMessageYesNo;
-        let updatedMsg = currentMsg;
-        if (currentMsg.length) {
-            updatedMsg += '\n';
+        if (thisScope.warningMessageYesNo.length) {
+            thisScope.warningMessageYesNo += '\n';
         }
-        updatedMsg += thisScope.getVariMessage(newMessage);
-        if (typeof thisScope.warningMessageYesNo === 'function') {
-            (thisScope.warningMessageYesNo as any).set(updatedMsg);
-        } else {
-            thisScope.warningMessageYesNo = updatedMsg;
-        }
+        thisScope.warningMessageYesNo += thisScope.getVariMessage(newMessage);
     }
 
 	addClassToGridCells(gridComponent: GridComponent, key: any, dataFields: string[], classToAdd: string): void {
@@ -2622,11 +2583,10 @@ export class TcDetailService {
         rowData.validatePartNumber = false;
         rowData.validateReceiverNumber = false;
         rowData.validateInventoryItemNumber = false;
-        const warningMsg = typeof thisScope.warningMessageYesNo === 'function' ? (thisScope.warningMessageYesNo as any)() : thisScope.warningMessageYesNo;
-        if (warningMsg.includes(thisScope.getVariMessage('THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION'))) {
+        if (thisScope.warningMessageYesNo.includes(thisScope.getVariMessage('THE_SHELF_LIFE_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION'))) {
             rowData.validateShelfLifeExpire = false;
         }
-        if (warningMsg.includes(thisScope.getVariMessage('THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION'))) {
+        if (thisScope.warningMessageYesNo.includes(thisScope.getVariMessage('THE_SHELF_LIFE_WIP_EXPIRATION_DATE_ENTERED_IS_PAST_EXPIRATION'))) {
             rowData.validateShelfLifeWipExpire = false;
         }
     }
@@ -2634,7 +2594,7 @@ export class TcDetailService {
     async validateChanges(thisScope: TcComponent): Promise<boolean> {
         let shouldContinue = true;
         let rows = [];
-        thisScope.domain.tcLowerLevelList().forEach(element => {
+        thisScope.domain.tcLowerLevelList.forEach(element => {
             if ((element.isInserted || element.isModified) && !thisScope.canIgnoreLowerLevel(element.llComponentType)) {
                 let row = lodash.cloneDeep(element);
                 row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2654,7 +2614,7 @@ export class TcDetailService {
         qryParms = this.mergeWithCommonData(qryParms);
         let result = await firstValueFrom(this.validateLowerLevel(qryParms));
 
-        for (const row of result.llCheckRows ?? []) {
+        for (const row of result.llCheckRows) {
             shouldContinue = await this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope);
             if (!shouldContinue) {
                 return false;
@@ -2686,7 +2646,7 @@ export class TcDetailService {
         if (thisScope.domain.snSetup.validateConfigAfterChange != 'T') {
             return true;
         }
-        let list = thisScope.domain.tcLowerLevelList().filter(element => !thisScope.canIgnoreLowerLevel(element.llComponentType));
+        let list = thisScope.domain.tcLowerLevelList.filter(element => !thisScope.canIgnoreLowerLevel(element.llComponentType));
         return this.validateTraceByFields(thisScope, list) && this.validateRevDiffernce(thisScope, list) && this.validateSoftwareReq(thisScope, list);
     }
  
@@ -2752,10 +2712,7 @@ export class TcDetailService {
             thisScope.warningMessage += '    - ' + item + '\n';
         }
         thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            const grid = (thisScope.tcLowerLevelGrid as any)();
-            if (grid) {
-                grid.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
-            }
+            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
         });
         return false;
     }
@@ -2785,10 +2742,7 @@ export class TcDetailService {
         let warningMessage = thisScope.getVariMessage('DESIGN_AND_BUILD_REV_MISMATCH');
         warningMessage = warningMessage.replace('%1%', partNumberList.toString());
         thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-            const grid = (thisScope.tcLowerLevelGrid as any)();
-            if (grid) {
-                grid.getGridInstance().selectRows([firstFailedRowKey], false);
-            }
+            thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
         });
         return false;
     }
@@ -2812,10 +2766,7 @@ export class TcDetailService {
             let warningMessage = thisScope.getVariMessage('TC_SOFTWARE_NAME_AND_VERSION_REQUIRED');
             warningMessage = warningMessage.replace('%1%', partNumberList.toString());
             thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-                const grid = (thisScope.tcLowerLevelGrid as any)();
-                if (grid) {
-                    grid.getGridInstance().selectRows([firstFailedRowKey], false);
-                }
+                thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
             });
             return false;
     }
@@ -2862,10 +2813,7 @@ export class TcDetailService {
 
     editReceiverNumber(thisScope: TcComponent): void {
         thisScope.evaluatedLowerRecord.receiverNumber = thisScope.oldTcLowerLevel.receiverNumber;
-        const grid = (thisScope.tcLowerLevelGrid as any)();
-        if (grid) {
-            grid.setFocusAndEditCell(thisScope.evaluatedLowerRecord.id, "receiverNumber");
-        }
+        thisScope.tcLowerLevelGrid.setFocusAndEditCell(thisScope.evaluatedLowerRecord.id, "receiverNumber");
         this.rejectRowUpdatingFunc();
     }
 
@@ -2942,19 +2890,6 @@ export class TcDetailService {
                 "dataField":          'workOrder',
                 "caption":            lang['WORK_ORDER'],
                 "calculateCellValue": (data) => data?.workOrder ? data?.workOrder : substWorkOrder
-            },
-            {
-				"id":	'tcDetailGrid104',
-                "alignment": "center",
-                "dataField": 'ulRev',
-                "caption":   lang['BOM_REVISION']
-            },
-            {
-				"id":	'tcDetailGrid105',
-                "alignment": "center",
-                "dataField": 'dateModified',
-                "caption":   lang['DATE_MODIFIED'],
-                "dataType":  'datetime'
             }
 
         ];

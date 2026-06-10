@@ -28,6 +28,7 @@ export class EventsListComponent extends BaseComponentController implements OnIn
     eventsListService: EventsListService;
     domain: EventsDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnEvent> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,6 +43,8 @@ export class EventsListComponent extends BaseComponentController implements OnIn
 
         this.domain = eventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -51,7 +54,7 @@ export class EventsListComponent extends BaseComponentController implements OnIn
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SnEvent, EventsDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.eventsListService.getListGridColumns(this.lang()),
+            this.eventsListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

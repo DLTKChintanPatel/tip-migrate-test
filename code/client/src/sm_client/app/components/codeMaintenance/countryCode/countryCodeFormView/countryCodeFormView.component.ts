@@ -38,6 +38,7 @@ export class CountryCodeFormView extends BaseComponentController {
     navigationService: NavigationService;
     newCountryCodeRecord: any;
     record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -64,7 +65,7 @@ export class CountryCodeFormView extends BaseComponentController {
 
     validationCheck() {
         if (!this.record.countryCode) {
-            let warningMessage = this.lang().ENTER_COUNTRY_CODE;
+            let warningMessage = this.vari[0].ENTER_COUNTRY_CODE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -86,7 +87,7 @@ export class CountryCodeFormView extends BaseComponentController {
             .subscribe(data => {
                 if (data.message) {
                     let message = data.message;
-                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data.gCountryCode) {
                     let countryCodeRecord = data.gCountryCode;
@@ -109,7 +110,7 @@ export class CountryCodeFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

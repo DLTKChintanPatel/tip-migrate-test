@@ -26,11 +26,6 @@
                 <comment>Adv. Product Quality Type Code Description.</comment>
             </column>
         </property>
-        <property name="fmeStyle" type="string">
-            <column name="FME_STYLE" length="50">
-                <comment>FME Style: Determines the type of FMEA (Design, Process, System, Software, or Service Failure Mode and Effects Analysis).</comment>
-            </column>
-        </property>
         <property name="alwVdFromNew" type="string">
             <column name="ALW_VD_FROM_NEW" length="1" not-null="true">
                 <comment>Allow Void Action From NEW: Sets up the system to allow a CA or NCdocument to be voided by authorized users even after a status of:NEW (New)</comment>
@@ -210,11 +205,6 @@
         <property name="notifiTempltEscalation" type="string">
             <column name="NOTIFI_TEMPLT_ESCALATION" length="100">
                 <comment>Notification template to be used for escalation</comment>
-            </column>
-        </property>
-        <property name="notiTempltAssigned" type="string">
-            <column name="NOTI_TEMPLT_ASSIGNED" length="100">
-                <comment>Notification template to be used when task is assigned</comment>
             </column>
         </property>
         <property name="reqTaskActionDueDate" type="string">
@@ -550,7 +540,7 @@
             </column>
         </property>
         <property name="customerNameValidate" type="string">
-            <column length="1" name="CUSTOMER_NAME_VALIDATE" default="'O'" not-null="true">
+            <column length="1" name="CUSTOMER_NAME_VALIDATE">
                 <comment>Customer Name Validate. Validation: Parameter to set the system for some level of Data validation. The options are:O = Turn off validation (anything
                     input in the field will be accepted)D = Disable field (selecting this option will disable use of the specific field and label on NC screens)L = Look up (any entry,
                     including blank, will be checked against the appropriate Master table within TIPQA' and if not found the system will query the user 'The field you are trying to
@@ -560,7 +550,7 @@
             </column>
         </property>
         <property name="lockCustomerName" type="string">
-            <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true" default="'F'">
+            <column length="1" name="LOCK_CUSTOMER_NAME" not-null="true">
                 <comment>Lock Corrective Action Customer Name Field: When checked (true), this parameter prevents changes to the Customer Name field within TIPQA(TM).
                     Generally, this data field is passed over from the Host system or other module and is owned by that system. Preventing changes within TIPQA(TM) keeps the two
                     systems in sync.</comment>

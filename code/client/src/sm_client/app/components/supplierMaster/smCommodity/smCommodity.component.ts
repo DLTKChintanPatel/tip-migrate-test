@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -28,20 +28,19 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     selector: 'sm-commodity',
     templateUrl: './smCommodity.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule,
         TipInfoDrilldownComponent
-    ],
+    ],    
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smCommodityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smCommodityGridConfig = signal<TipGridConfig<SrCommodityStatusResponseDTO>>(null);
+    smCommodityGridConfig: TipGridConfig<SrCommodityStatusResponseDTO>;
     smCommodityGridHelper: GridHelper;
-    smCommodityGridData = signal<SrCommodityStatusResponseDTO[]>([]);
+    smCommodityGridData: SrCommodityStatusResponseDTO[];
     originalCommodityGridData: SrCommodityStatusResponseDTO[];
     commodityCodeList: GCommCode[];
     supplierStatusCodeList: SrValidStatus[];
@@ -49,22 +48,17 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
-    isSmCommodityViewOnly = signal<boolean>(false);
-    gridCancelDisable = signal<boolean>(true);
+    isSmCommodityViewOnly: boolean;
+    gridCancelDisable: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
-    smCommodityGrid = viewChild.required<GridComponent>('smCommodityGrid');
 
+    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
+        this.infoDrillDown.componentSetter(element);
+    }
+    @ViewChild('smCommodityGrid') smCommodityGrid: GridComponent;
+    
     constructor(public smCommodityService: SmCommodityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smCommodity", domain, tipSharedService, notificationService, supplierMasterService, router);
-
-        // Effect for LazyLoadedChildHelper initialization
-        effect(() => {
-            const element = this.infoDrillDownViewChild();
-            if (element) {
-                this.infoDrillDown.componentSetter(element);
-            }
-        });
     }
 
     ngOnInit(): void {
@@ -82,12 +76,12 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         } else {
             this.userCanEdit = false;
         }
-        this.isSmCommodityViewOnly.set(this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.gridCanEdit = !this.isSmCommodityViewOnly();
-        this.gridCancelDisable.set(true);
+        this.isSmCommodityViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.gridCanEdit = !this.isSmCommodityViewOnly;
+        this.gridCancelDisable = true;
         this.commodityCodeList = [];
         this.supplierStatusCodeList = [];
-        this.smCommodityGridData.set([]);
+        this.smCommodityGridData = [];
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         this.loadSMCommodityGrid();
         this.loadSupplierStatusList();
@@ -103,8 +97,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmCommodityViewOnly.set(!this.userCanEdit);
-                if (this.isSmCommodityViewOnly()) {
+                this.isSmCommodityViewOnly = !this.userCanEdit;
+                if (this.isSmCommodityViewOnly) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -125,8 +119,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmCommodityViewOnly.set(!this.userCanEdit);
-                if (this.isSmCommodityViewOnly()) {
+                this.isSmCommodityViewOnly = !this.userCanEdit;
+                if (this.isSmCommodityViewOnly) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -139,7 +133,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_SAVE', () => {
-            this.gridCancelDisable.set(true);
+            this.gridCancelDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, 'SR_RECORD_CANCEL', () => {
@@ -152,11 +146,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     ngAfterViewInit(): void {
-        // Initialize GridHelper first since grid is now rendered
-        this.smCommodityGridHelper = new GridHelper(this.angularDataService, this.smCommodityGridContainer, this.smCommodityGenericName, this.smCommodityGrid().getGridInstance());
-        // Load data and set config after GridHelper is ready
+        this.smCommodityGridHelper = new GridHelper(this.angularDataService, this.smCommodityGridContainer, this.smCommodityGenericName, this.smCommodityGrid.getGridInstance());
         this.loadData().then(() => {
-            this.smCommodityGridConfig.set(this.getListGridConfig());
+            this.smCommodityGridConfig = this.getListGridConfig();
         });
     }
 
@@ -175,7 +167,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     setScreenViewOnly(): void {
-        this.isSmCommodityViewOnly.set(true);
+        this.isSmCommodityViewOnly = true;
         this.gridCanEdit = false;
     }
 
@@ -194,7 +186,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
-
+        
         this.smCommodityService.getCommodityStatusList(commodityRequestDTO).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -203,8 +195,8 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     }
                 });
             } else {
-                this.smCommodityGridData.set(data.commodityStatusResponseDTO);
-                this.originalCommodityGridData = lodash.cloneDeep(this.smCommodityGridData());
+                this.smCommodityGridData = data.commodityStatusResponseDTO;
+                this.originalCommodityGridData = lodash.cloneDeep(this.smCommodityGridData);
             }
         });
     }
@@ -246,7 +238,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     getListGridConfig(): TipGridConfig<SrCommodityStatusResponseDTO> {
         let gridConfig: TipGridConfig<SrCommodityStatusResponseDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smCommodityService.getListGridColumns(this.lang(), this);
+        gridConfig.columns = this.smCommodityService.getListGridColumns(this.vari[0], this);
         gridConfig.selection =  { "mode": 'multiple' };
         gridConfig.editing = {
             "mode":          'cell',
@@ -272,20 +264,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.data.siteCode = this.domain.currentSiteCode;
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
-            if (!this.validateNewCommodity(e.data)) {
-                // Cancel the premature insert that cell-edit mode triggers after the first cell.
-                e.cancel = true;
-                // Re-open the cell the user still needs to fill so they can complete the row.
-                // Driven by the user's OK click (not a timer) so behaviour is identical in dev and optimized prod builds.
-                let missingField: string = !e.data.commRefNum ? 'commRefNum' : 'supplierStatus';
-                this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    let dataGrid: dxDataGrid = this.smCommodityGrid().getGridInstance();
-                    let newRowIndex: number = dataGrid.getVisibleRows().findIndex(row => row.isNewRow);
-                    if (newRowIndex !== -1) {
-                        dataGrid.editCell(newRowIndex, missingField);
-                    }
-                });
-            }
+            let defer: any = $.Deferred();
+            this.validateNewCommodity(e.data, defer);
+            e.cancel = defer.promise();
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<SrCommodityStatusResponseDTO, SrCommodityStatusResponseDTO>) => {
             this.domain.dataEdited = true;
@@ -295,7 +276,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             e.cancel = true;
             if (e.newData && e.newData.commRefNum) {
                 let isPartNumExist: boolean = false;
-                for (let row of this.smCommodityGridData()) {
+                for (let row of this.smCommodityGridData) {
                     if (row.commRefNum == e.newData.commRefNum) {
                         e.component.cancelEditData();
                         this.showMessageBox('COMMODITY_CODE_ALREADY_EXIST', MESSAGE_DIALOG_BOX.OK);
@@ -329,7 +310,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         if (!options.value) {
             return true;
         }
-        let hasVal: boolean = this.smCommodityGridData().some((element) => {
+        let hasVal: boolean = this.smCommodityGridData.some((element) => {
             return element.commRefNum == options.value && element.srCommodityStatusPk != options.validator._validationGroup.key.srCommodityStatusPk;
         });
         if (hasVal) {
@@ -340,30 +321,36 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         }
     }
 
-    validateNewCommodity(rowData: SrCommodityStatusResponseDTO): boolean {
+    validateNewCommodity(rowData: SrCommodityStatusResponseDTO, defer: any) {
         this.warningMessage = '';
         if (!rowData.commRefNum) {
             this.warningMessage = this.getVariMessage('ENTER_COMM_CODE');
-        } else if (!rowData.supplierStatus) {
+        }
+        if (!rowData.supplierStatus) {
             this.warningMessage = this.getVariMessage('ENTER_SUPPLIER_STATUS');
         }
-        return !this.warningMessage;
+        if (this.warningMessage) {
+            defer.reject(this.warningMessage);
+        } else {
+            defer.resolve();
+        }
     }
 
     clickAdd(): void {
-        let dataGrid: dxDataGrid = this.smCommodityGrid().getGridInstance();
+        let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.addRow();
         this.domain.dataEdited = true;
-        this.gridCancelDisable.set(false);
+        this.gridCancelDisable = false;
     }
 
     clickDelete(): void {
-        let rowKeys: SrCommodityStatusResponseDTO[] = this.smCommodityGrid().getGridInstance().getSelectedRowKeys();
+        let rowKeys: SrCommodityStatusResponseDTO[] = this.smCommodityGrid.getGridInstance().getSelectedRowKeys();
         if (rowKeys.length > 0) {
             this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     rowKeys.forEach(row => {
-                        this.smCommodityGridData.update(data => data.filter(item => item !== row));
+                        let index: number = this.smCommodityGridData.indexOf(row);
+                        this.smCommodityGridData.splice(index, 1);
                         let orignalIndex: number = this.originalCommodityGridData.indexOf(row);
                         this.originalCommodityGridData.splice(orignalIndex, 1);
                         this.deleteGridRows(row);
@@ -384,14 +371,14 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     clickCancel(): void {
-        let dataGrid: dxDataGrid = this.smCommodityGrid().getGridInstance();
+        let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.cancelEditData();
-        this.smCommodityGridData.set(lodash.cloneDeep(this.originalCommodityGridData));
-        this.gridCancelDisable.set(true);
+        this.smCommodityGridData = lodash.cloneDeep(this.originalCommodityGridData);
+        this.gridCancelDisable = true;
     }
 
     saveCommodityStatus(rowData: SrCommodityStatusResponseDTO): void {
-        let dataGrid: dxDataGrid = this.smCommodityGrid().getGridInstance();
+        let dataGrid: dxDataGrid = this.smCommodityGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
             if (rowData) {
                 rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
@@ -411,13 +398,9 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let index: number = this.smCommodityGridData().indexOf(rowData);
-                        this.smCommodityGridData.update(gridData => {
-                            const newData = [...gridData];
-                            newData[index] = data.smRecord;
-                            return newData;
-                        });
-                        this.originalCommodityGridData = lodash.cloneDeep(this.smCommodityGridData());
+                        let index: number = this.smCommodityGridData.indexOf(rowData);
+                        this.smCommodityGridData[index] = data.smRecord;
+                        this.originalCommodityGridData = lodash.cloneDeep(this.smCommodityGridData);
                         this.domain.dataEdited = false;
                     }
                 });
@@ -432,6 +415,6 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
 
     disableDeleteButton(): boolean {
-        return !(this.smCommodityGridData() && this.smCommodityGridData().length > 0);
+        return !(this.smCommodityGridData && this.smCommodityGridData.length > 0);
     }
 }

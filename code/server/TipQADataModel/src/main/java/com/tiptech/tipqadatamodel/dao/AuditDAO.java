@@ -1399,7 +1399,7 @@ public class AuditDAO extends BaseDAO{
                 "                        WHEN EXISTS (\n" +
                 "                            SELECT 1 \n" +
                 "                            FROM SecurityGroupInfo ").append(lockString).append(" \n" +
-                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1\n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
                 "                        ) THEN 0 -- Not restricted if allowed\n" +
                 "                        ELSE 1 -- Restricted if not allowed\n" +
                 "                    END\n" +
@@ -1440,7 +1440,6 @@ public class AuditDAO extends BaseDAO{
                 "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
                 "\t\t                             ELSE \n" +
                 "\t\t                             \tCASE \n" +
-                "\t\t                             \t\t WHEN IMI.PROPRIETARY <> 'T' THEN 1 -- PER=F always passes (JMW-0002.01) [Bug 2705704]\n" +
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL ").append(lockString).append("\n" +
@@ -1642,7 +1641,7 @@ public class AuditDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "amsn", amSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList(AmResult.class, conditions, List.of(new OrderCondition(OrderType.ORDER_BY_ASC, "critCodeOrder")));
+        return queryList(AmResult.class, conditions);
     }
     
     public AmResult getAmResult(Session session, long amResultPk) {
@@ -1861,13 +1860,21 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public AmResult getAmResultByPk(long amResultPk){
+    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit, String blankCritDesc, long critCodeOrder){
         List<QueryCondition> conditions = new ArrayList<>();
-        List<AmResult> amResultList;
+        List<AmResult> amResultList = new ArrayList<>();
         AmResult amResult = null;
-        conditions.add(new QueryCondition(ConditionType.EQ,"amResultPk", amResultPk));
+        conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        if("X".equals(critType)) {
+            conditions.add(new QueryCondition(ConditionType.EQ,"blankCritDesc", blankCritDesc));
+            conditions.add(new QueryCondition(ConditionType.EQ,"critCodeOrder", critCodeOrder));
+        }
         amResultList = queryList(AmResult.class, conditions);
-        if (!amResultList.isEmpty()) {
+        if (amResultList.size() > 0) {
             amResult = amResultList.get(0);
         }
         return amResult;

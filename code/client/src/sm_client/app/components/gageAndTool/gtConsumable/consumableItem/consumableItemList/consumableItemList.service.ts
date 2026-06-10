@@ -29,7 +29,7 @@ export class ConsumableItemListService {
 				"id":	'consumableItemListGrid3',
               alignment: 'center',
               dataField: 'category',
-              caption:   lang['ASSET_CATEGORY']
+              caption:   lang['CATEGORY_CODE']
           },
           {
 				"id":	'consumableItemListGrid4',

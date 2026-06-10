@@ -26,6 +26,8 @@ export class GageRRSummary extends GageRRCommonController implements OnInit, OnD
     domain: GageRRDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     constructor(gageRRSummaryService: GageRRSummaryService, angularDataService: AngularDataService, gageRRAnalysisDomain: GageRRDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("gageRRSummary", angularDataService, navigationService, gageRRAnalysisDomain, tipSharedService, router);
@@ -34,6 +36,7 @@ export class GageRRSummary extends GageRRCommonController implements OnInit, OnD
         this.domain = gageRRAnalysisDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -124,12 +124,11 @@ export class ItemMasterCommonController extends BaseComponentController {
     }
 
     isFieldReadOnly(): boolean {
-        const currentRecord = this.domain.getCurrentSelectedRecord();
         return this.domain.isViewOnly() ||
-            (!this.domain.isNewRecord() &&
-                (this.objectIsNullOrEmpty(currentRecord) ||
-                    currentRecord.businessUnit != this.userData.businessUnit ||
-                    currentRecord.RStatus == "I"
+            (this.domain.newRecord == false &&
+                (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit ||
+                    this.domain.currentSelectedRecord.RStatus == "I"
                 )
             );
     }
@@ -150,7 +149,7 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     setRecord(record): void {
         this.domain.modifiedItemMasterRecord = null;
-        this.domain.setCurrentSelectedRecord(record);
+        this.domain.currentSelectedRecord = record;
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = this.domain.accessType != "E";
         this.domain.createNewDisable = this.domain.accessType != "E";

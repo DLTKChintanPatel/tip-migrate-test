@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild, input, OnChanges, SimpleChanges } from "@angular/core";
+import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,6 @@ import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -36,16 +35,14 @@ import { DxTextAreaModule } from 'devextreme-angular/ui/text-area';
         TipQaUiLabelComponent,
         TipDateFieldComponent,
         TipAttributeDirectivesModule,
-        ValidationSetupComponent,
-        GridComponent,
-        PersonnelIdFindFormComponent,
-        JobCodeFindFormComponent
+        ValidationSetupComponent
     ],})
 
-export class TipPopupUiElements implements AfterViewInit, OnChanges {
+export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
-    lang = input<any>();
+    @Input() lang: any;
     name: string;
+    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -69,6 +66,7 @@ export class TipPopupUiElements implements AfterViewInit, OnChanges {
     gridKey: any;
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
         this.name = 'tipPopupUi';
+        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
     }
@@ -76,16 +74,6 @@ export class TipPopupUiElements implements AfterViewInit, OnChanges {
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
-    }
-
-    ngOnChanges(changes: SimpleChanges): void {
-        // When the popup is reopened with a new CA record, Angular reuses this component
-        // (trackByIndex) and the @Input `element` is replaced — but ngAfterViewInit doesn't
-        // re-run. So the new element's dataGrid stays undefined, breaking the popup-component
-        // CRUD callbacks (saveGridRecord, cancelGridChanges) which check `element.dataGrid`.
-        if (changes['element'] && this.element && this.gridComponent) {
-            this.element.dataGrid = this.gridComponent;
-        }
     }
 
     helpModalListener(name: string, helpPage: string, element: string) : void {
@@ -112,9 +100,6 @@ export class TipPopupUiElements implements AfterViewInit, OnChanges {
                 this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
             }
         });
-        // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
-        quillInstane._dxInstance = instance;
-        removeFontOnPasteFromHtml(quillInstane);
     }
 
     // Grid navigation methods
@@ -395,7 +380,4 @@ export class TipPopupUiElements implements AfterViewInit, OnChanges {
             this.element.gridPopup.saveDataDisable = false;
         }
     }
-
-    trackById = (i: number, item: any) => item?.id ?? item;
-    trackByIndex = (i: number) => i;
 }

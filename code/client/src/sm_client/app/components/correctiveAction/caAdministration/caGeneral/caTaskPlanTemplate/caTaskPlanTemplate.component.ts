@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, viewChild, signal } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -22,12 +22,13 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
   ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    
   })
 export class CaTaskPlanTemplate extends BaseComponentController {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CaTaskPlanTemplateDomain;
-	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(angularDataService: AngularDataService, caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, navigationService : NavigationService,
         private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private caTaskPlanTemplateService: CaTaskPlanTemplateService, router: Router) {
@@ -36,6 +37,7 @@ export class CaTaskPlanTemplate extends BaseComponentController {
         this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
 
         // Initialize domain in constructor to prevent data clearing issues
         this.domain.onBusinessUnitUpdated(this.userData);
@@ -58,7 +60,7 @@ export class CaTaskPlanTemplate extends BaseComponentController {
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params)
             .subscribe(() => {
-                this.headerButtonRowComponent()?.removeFromGrid();
+                this.headerButtonRowComponent.removeFromGrid();
             });
     }
 }

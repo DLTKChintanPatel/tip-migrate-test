@@ -337,7 +337,6 @@ public class NcTypeHist extends DomainBase {
     private String gageValidate;
     private String lockGageCode;
     private String forceReferenceDesig;
-    private String requireRefDesig;
     private String editProgramCodeWoReverse;
     private String restrictTaskComplete;
     private String reqAssignBeforeComplete;
@@ -2946,14 +2945,6 @@ public class NcTypeHist extends DomainBase {
 
     public void setForceReferenceDesig(String forceReferenceDesig) {
         this.forceReferenceDesig = forceReferenceDesig;
-    }
-
-    public String getRequireRefDesig() {
-        return this.requireRefDesig;
-    }
-
-    public void setRequireRefDesig(String requireRefDesig) {
-        this.requireRefDesig = requireRefDesig;
     }
 
     public String getEditProgramCodeWoReverse() {

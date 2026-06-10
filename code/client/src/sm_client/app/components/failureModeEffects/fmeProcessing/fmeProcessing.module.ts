@@ -18,7 +18,6 @@ import { FmeProcessingComponent } from "./fmeProcessing.component";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
-import { FmeTaskPlanModule } from "../fmeTaskPlan/fmeTaskPlan.module";
 
 @NgModule({
     imports: [
@@ -34,7 +33,6 @@ import { FmeTaskPlanModule } from "../fmeTaskPlan/fmeTaskPlan.module";
         TipValidationTypeInfoModule,
         TipAttachmentBarModule,
         ReassigneeFindFormModule,
-        FmeTaskPlanModule,
         FmeProcessingComponent
     ],
 })

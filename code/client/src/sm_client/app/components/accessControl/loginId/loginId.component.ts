@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, viewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { RouterModule } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -11,10 +11,8 @@ import { Router } from '@angular/router';
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
-import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 
 @Component({
-    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'login-id',
     templateUrl: './loginId.html',
     standalone: true,
@@ -23,26 +21,25 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
         RouterModule,
         DxCheckBoxModule,
         FormsModule,
-        PersonnelIdFindFormComponent,
-        TipNavigationBarComponent
-    ],
+        PersonnelIdFindFormComponent
+    ],    
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
-    personnelIdFindFormViewChild = viewChild(PersonnelIdFindFormComponent);
+    @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(element: PersonnelIdFindFormComponent) {
+    this.personnelIdFindForm.componentSetter(element);
+    }
 
     constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
         super("loginId", loginIdService, domain, tipSharedService, router);
         this.domain.setUserData(this.userData);
         super.activate();
 
-        effect(() => {
-            const component = this.personnelIdFindFormViewChild();
-            if (component) {
-                this.personnelIdFindForm.componentSetter(component);
-            }
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.loginIdService.returnLanguage();
         });
+
     }
 
     ngOnInit(): void {
@@ -65,19 +62,16 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
     personnelIdFindFormGridClickOK(rows: PersonnelIdFindFormEvent) {
         if (lodash.size(rows)>0) {
             let selectedRowData = rows[0];
-            this.domain.currentSelectedLoginIdDetail.update(detail => ({...detail, personnelId: selectedRowData.personnelId}));
+            this.domain.currentSelectedLoginIdDetail.personnelId = selectedRowData.personnelId;
             this.domain.headerData.personelId = selectedRowData.personnelId;
-            if (this.domain.isCreatingNew()) {
-                this.domain.currentSelectedLoginIdDetail.update(detail => ({
-                    ...detail,
-                    firstname: selectedRowData.firstname,
-                    lastname: selectedRowData.lastname,
-                    phone: selectedRowData.phone,
-                    email: selectedRowData.email,
-                    inspStampId: selectedRowData.inspStampId,
-                    dfltBusinessUnit: selectedRowData.businessUnit,
-                    firstInitial: selectedRowData.firstInitial
-                }));
+            if (this.domain.isCreatingNew) {
+                this.domain.currentSelectedLoginIdDetail.firstname = selectedRowData.firstname;
+                this.domain.currentSelectedLoginIdDetail.lastname = selectedRowData.lastname;
+                this.domain.currentSelectedLoginIdDetail.phone = selectedRowData.phone;
+                this.domain.currentSelectedLoginIdDetail.email = selectedRowData.email;
+                this.domain.currentSelectedLoginIdDetail.inspStampId = selectedRowData.inspStampId;
+                this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit = selectedRowData.businessUnit;
+                this.domain.currentSelectedLoginIdDetail.firstInitial = selectedRowData.firstInitial;
             }
             this.domain.loginIdDataModified = true;
             this.dataModified();

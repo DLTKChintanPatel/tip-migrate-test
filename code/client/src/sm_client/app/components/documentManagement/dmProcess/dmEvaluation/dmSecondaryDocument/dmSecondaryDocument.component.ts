@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -23,36 +23,32 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
         CommonModule,
         FormsModule,
         TipDownloadFileComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+    ],})
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 	stateName: string;
-	relationIsScreenReadOnly = signal<boolean>(false);
+	relationIsScreenReadOnly: boolean;
 	fileRef: File;
 	checkInFileChooser: HTMLElement;
-    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
 
 	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, private dmSecondaryDocumentService: DmSecondaryDocumentService, angularDataService : AngularDataService, notificationService: NotificationService, protected router: Router) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.angularDataService = angularDataService;
+        var self = this;
     }
 
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        const dmData = this.domain.dmData();
-        // DM_STATUS is CHAR(3) so Oracle returns padded values ("WE " instead of "WE") while SQL Server returns "WE".
-        // Strict === "WE" was failing on Oracle and disabling the Insert button. Trim before comparing.
         if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            dmData && dmData.dmRecord && dmData.dmRecord.dmStatus?.trim() === "WE" &&
-            dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
-            this.relationIsScreenReadOnly.set(false);
+            this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus === "WE" &&
+            this.domain.dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly == false && this.hasTypeEditAccess()) {
+            this.relationIsScreenReadOnly = false;
         } else {
-            this.relationIsScreenReadOnly.set(true);
+            this.relationIsScreenReadOnly = true;
         }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
@@ -67,33 +63,30 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
 	}
 
     allowInsert(): boolean {
-        if (this.relationIsScreenReadOnly()) {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        const dmData = this.domain.dmData();
-        if (!dmData.dmRecord.filenameSecondary) {
+        if (!this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
     }
 
     allowUpdate(): boolean {
-        if (this.relationIsScreenReadOnly()) {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        const dmData = this.domain.dmData();
-        if (dmData.dmRecord.filenameSecondary) {
+        if (this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
     }
 
     allowDelete(): boolean {
-        if (this.relationIsScreenReadOnly()) {
+        if (this.relationIsScreenReadOnly) {
             return true;
         }
-        const dmData = this.domain.dmData();
-        if (dmData.dmRecord.filenameSecondary) {
+        if (this.domain.dmData.dmRecord.filenameSecondary) {
             return false;
         }
         return true;
@@ -106,25 +99,18 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                 if (uploadResponse.message) {
                     this.showWarningMessage(uploadResponse.message);
                 } else {
-                    const dmData = this.domain.dmData();
                     let params: DmDocumentSecondaryDocRequestDTO = {};
                     params.filename = uploadResponse.filename;
                     params.dmrsn = uploadResponse.dmrsn;
 
-                    params.dmsn = dmData.dmRecord.dmsn;
-                    params.businessUnit = dmData.dmRecord.businessUnit;
+                    params.dmsn = this.domain.dmData.dmRecord.dmsn;
+                    params.businessUnit = this.domain.dmData.dmRecord.businessUnit;
                     params.loginId = this.userData.loginId;
                     this.dmSecondaryDocumentService.updateSecondaryDmDocument(params).subscribe(data => {
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            // OnPush + signals: must return a NEW object reference so the signal fires.
-                            // The old mutation pattern (return same ref) left the UI showing stale fields
-                            // until another click triggered change detection.
-                            this.domain.dmData.update(dmData => ({
-                                ...dmData,
-                                dmRecord: data.dmDocument
-                            }));
+                            this.domain.dmData.dmRecord = data.dmDocument;
                             this.domain.makeDmCopy();
                         }
                     });
@@ -147,20 +133,19 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                     this.insertSecondary(true);
                 }
             }
-			(evt.target as HTMLInputElement).value = null;
+			(evt.target as HTMLInputElement).value = null; 
         }, false);
         this.checkInFileChooser.click();
     }
 
     deleteSecondary(): void {
-        let warningMessage = this.lang().DELETE_SECONDARY_DOC;
+        let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    const dmData = this.domain.dmData();
                     let params: DmDocumentSecondaryDocRequestDTO = {
-                        "dmsn":         dmData.dmRecord.dmsn,
-                        "businessUnit": dmData.dmRecord.businessUnit,
+                        "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                        "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                         "loginId":      this.userData.loginId,
                         "isDeleting":   true,
                     };
@@ -168,10 +153,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         if (data.message) {
 							this.showWarningMessage(data.message);
                         } else if (data.dmDocument) {
-                            this.domain.dmData.update(dmData => ({
-                                ...dmData,
-                                dmRecord: data.dmDocument
-                            }));
+                            this.domain.dmData.dmRecord = data.dmDocument;
                             this.domain.makeDmCopy();
                         }
                     });
@@ -180,18 +162,16 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     }
 
     drilldownAssignedTo(): void {
-        const dmData = this.domain.dmData();
-        this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
+        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
                 drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue:dmData.dmRecord.whoModifiedSecondary,
-                businessUnit: dmData.dmRecord.businessUnit
+                drilldownValue:this.domain.dmData.dmRecord.whoModifiedSecondary,
+                businessUnit: this.domain.dmData.dmRecord.businessUnit
             });
     }
 
     downloadImage(): void {
-        const dmData = this.domain.dmData();
-        if (this.domain.dmData && dmData.dmRecord && dmData.dmRecord.filenameSecondary) {
-            this.downloadFile(dmData.dmRecord);
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.filenameSecondary) {
+            this.downloadFile(this.domain.dmData.dmRecord);
         }
     }
 
@@ -209,36 +189,33 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
             "dmsn":  data.dmsn,
             "businessUnit": data.businessUnit
         }
-        let promise1 = this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+        let promise1 = this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
         Promise.all( [ promise1 ] ).then( () => {
         this.angularDataService.getDmNotificationList(params).subscribe(data => {
             if (data.message) {
                 this.showWarningMessage(data.message);
             }else{
-                this.domain.dmData.update(dmData => {
-                    dmData.dmNotoficationsList = data.dmNotifications;
-                    return dmData;
-                });
-            }
+                this.domain.dmData.dmNotoficationsList = data.dmNotifications;
+            } 
         });
-    });
+    });    
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    const dmData = this.domain.dmData();
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable() && dmData.dmRecord && dmData.dmRecord.dmsn) {
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
+                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
-                                        this.domain.saveDataDisable.set(true);
+                                        this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.navigate([this.goingToStateWithoutSaving]);
                                     }
@@ -248,6 +225,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                     }
                 }
                 super.cleanup();
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
@@ -262,4 +240,4 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
         return true;
     }
-}
+}// Missing CommonModule export

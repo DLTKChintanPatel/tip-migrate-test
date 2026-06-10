@@ -31,6 +31,7 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     record: any;
 
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
@@ -42,6 +43,7 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
         this.record = {};
 
     }

@@ -1,13 +1,13 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIAssociatedSubTierSuppliersListingService } from './riAssociatedSubTierSuppliersListing.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -22,7 +22,6 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     selector: 'ri-associated-subtier-suppliers-listing-modal',
     templateUrl: './riAssociatedSubTierSuppliersListing.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -32,8 +31,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 })
 
 export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cancelfunction = output<void>();
-    okfunction = output<void>();
+    @Input() lang: any;
+    @Output() cancelfunction= new EventEmitter<any>();
+    @Output() okfunction= new EventEmitter<any>();
     assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
     associatedSubTierSuppliersGridContainer: string;
     associatedSubTierSuppliersGridGenericName: string;
@@ -44,23 +44,15 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     selectedSubTierRecord:any;
     id: number;
     isFirstTime: boolean;
-    refreshDataSource = signal<number>(0);
+    @ViewChild(GridComponent) dataGrid: GridComponent;
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>()
+    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
+        this.supplierFindForm.componentSetter(element);
+    }
+    @ViewChild('selectassociatedsubtiersupplier', { static: false }) selectassociatedsubtiersupplier: ElementRef;
 
-    dataGrid = viewChild.required<GridComponent>(GridComponent);
-    selectassociatedsubtiersupplier = viewChild.required<ElementRef>('selectassociatedsubtiersupplier');
-
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    supplierFindFormSignal = viewChild(SupplierFindFormComponent);
-
-    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionProcessDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
+    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
         super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
-
-        effect(() => {
-            const element = this.supplierFindFormSignal();
-            if (element) {
-                this.supplierFindForm.componentSetter(element);
-            }
-        });
         
     } 
 
@@ -82,12 +74,11 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid().getGridInstance();
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.domain.currentSelectedAssociatedSubTierSuppliers = [];
-            const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
-            if (gridData && gridData.length > 0) {
-                gridData.forEach(item => {
+            if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+                this.domain.riAssociatedSubTierSuppliersGridData.forEach(item => {
                     if (item.associatedToReceipt === true) {
                         this.domain.currentSelectedAssociatedSubTierSuppliers.push(item);
                     }
@@ -100,10 +91,10 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                         this.domain.saveRiSubTiersFromInitiation = true;
                         //TODO: don't get this modal.
                         //angular.element('#riinitiationmodal').modal('show');
-                        this.okfunction.emit(undefined);
+                        this.okfunction.emit();
                     } else {
                         this.domain.saveRiSubTiersFromInitiation = false;
-                        this.okfunction.emit(undefined);
+                        this.okfunction.emit();
                     }
                 }
             });
@@ -112,13 +103,13 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     clickCancel() {
         this.domain.saveRiSubTiersFromInitiation = false;
-        this.domain.riAssociatedSubTierSuppliersGridData.set([]);
-        this.cancelfunction.emit(undefined);
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
+        this.cancelfunction.emit();
     }
 
     getAssociatedSubTierSupplierGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.associatedSubTierSuppliersGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.riAssociatedSubTierSuppliersListingService.getAssociatedSubTierSuppliersGridColumns(this.lang());
+        gridConfig['columns'] = this.riAssociatedSubTierSuppliersListingService.getAssociatedSubTierSuppliersGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['export'] = {
@@ -171,7 +162,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                     e.component.columnOption("supplierNumber", "allowEditing", false);
                     e.component.columnOption("supplierName", "allowEditing", false);
                 }
-                this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData().indexOf(e.data);
+                this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([this.selectedSubTierRecordIndex]);
             }
         };
@@ -204,10 +195,10 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             "newSubTierId":        this.id++
         };
 
-        this.domain.riAssociatedSubTierSuppliersGridData.update(arr => [...arr, newSubTierRecord]);
+        this.domain.riAssociatedSubTierSuppliersGridData.push(newSubTierRecord);
         this.selectedSubTierRecord = newSubTierRecord;
-        this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData().length - 1;
-        let dataGrid = this.dataGrid().getGridInstance();
+        this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData.length - 1;
+        let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedSubTierRecordIndex]);
 
         if (this.allValidSupplier == null || this.allValidSupplier.length <= 0) {
@@ -240,13 +231,12 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     deleteDisable() {
         let currentSelectedRecord = [];
-        let dataGrid = this.dataGrid()?.getGridInstance();
+        let dataGrid = this.dataGrid?.getGridInstance();
         if (dataGrid) {
             currentSelectedRecord = dataGrid.getSelectedRowsData();
         }
-
-        const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
-        return !(gridData && gridData.length > 0 && currentSelectedRecord && currentSelectedRecord.length == 1);
+        return !(this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0
+                    && currentSelectedRecord && currentSelectedRecord.length == 1);
     }
 
     validateNewRiSubTiers(riSubTierList) {
@@ -268,7 +258,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                 }
                 this.setSupplierNumberOrName(riSubTierList);
                 if (!data.isValid && data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
-                    let warnMessage = this.lang().THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
+                    let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                     return this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
@@ -317,7 +307,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         resolve(false);
                     });
@@ -340,18 +330,18 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
 
     deleteSubTier() {
-        let currentSelectedRecordToDelete = this.dataGrid().getGridInstance().getSelectedRowsData();
-        const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
-        if (gridData && gridData.length > 0 && currentSelectedRecordToDelete) {
-            let index = gridData.indexOf(currentSelectedRecordToDelete[0]);
+        let currentSelectedRecordToDelete = this.dataGrid.getGridInstance().getSelectedRowsData();
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0
+            && currentSelectedRecordToDelete) {
+            let index = this.domain.riAssociatedSubTierSuppliersGridData.indexOf(currentSelectedRecordToDelete[0]);
             if (index != -1) {
-                this.domain.riAssociatedSubTierSuppliersGridData.update(arr => arr.filter((_, i) => i !== index));
+                this.domain.riAssociatedSubTierSuppliersGridData.splice(index, 1);
             }
         }
     }
 
     openSupplierFindForm(index) {
-        if (this.domain.riAssociatedSubTierSuppliersGridData()[index] == this.selectedSubTierRecord) {
+        if (this.domain.riAssociatedSubTierSuppliersGridData[index] == this.selectedSubTierRecord) {
             this.supplierFindForm.loadComponent().then(element =>{
                 element.showFindForm();
             })
@@ -369,8 +359,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
 
     openRIAssociatedSubTierSuppliersListingModal(screenName?: string) {
-        this.refreshDataSource.set(this.refreshDataSource() + 1);
-        ($(this.selectassociatedsubtiersupplier().nativeElement) as any).modal('show');
+        ($(this.selectassociatedsubtiersupplier.nativeElement) as any).modal('show');
         this.isFirstTime = true;
         this.screenName = screenName;
         this.id = 0;

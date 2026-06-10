@@ -82,7 +82,8 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
         this.parentScope = this;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
+        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.gridConfig = this.getGridConfig();
         });
         
@@ -142,7 +143,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
     }
 
     getGridConfig(): TipGridConfig<ChTypeToApprovalGroupDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang());
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0]);
         let gridConfig: TipGridConfig<ChTypeToApprovalGroupDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeToApprovalGroupDTO,
             ChTypeDomain, ChTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 

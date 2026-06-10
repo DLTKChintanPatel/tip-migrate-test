@@ -45,6 +45,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newPartGroupToCommonCritRecord: AmPgrpToCrit;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -70,7 +71,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     locationGridKey: AmPgrpToCrit;
     oldRecord: AmPgrpToCrit;
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
-    private loadRequestId: number = 0;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -120,7 +120,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -142,22 +142,8 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
-        this.amPartGroupToCommonCritListGridData = [];
-        // Bug 2675691: Clear stale dxDataGrid selection state from the previously
-        // displayed Part Group before binding the empty data source. Without this,
-        // selectedRowKeys/focusedRowKey continue to point at the previous PG's row,
-        // so the `–` (delete) button fires a confirmation dialog on what looks like
-        // an empty grid for a row the user never selected.
-        this.currentSelectedRecord = null;
-        const gridInstance = this.dataGrid?.getGridInstance();
-        if (gridInstance) {
-            gridInstance.clearSelection();
-            gridInstance.option('focusedRowKey', null);
-            gridInstance.option('dataSource', this.amPartGroupToCommonCritListGridData);
-        }
         let currentPartGroupCode = this.domain.currentSelectedRecord;
         if (currentPartGroupCode) {
-            const requestId = ++this.loadRequestId;
             let params : GetAmPartGroupToCommonCritListRequestDTO = {
                 "partGroup":          currentPartGroupCode.partGroup,
                 "rStatus":            "A",
@@ -166,29 +152,18 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
                 "queryLbu":           this.domain.queryData.usingChildren,
             };
-            this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data => {
-                if (requestId !== this.loadRequestId) return;
+            this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    // Bug 2675691: Replace the data source by reference (not by mutating
-                    // the existing array's length+push) and re-bind via option(...) so
-                    // dxDataGrid repaints reliably on slower environments (PRD) where
-                    // refresh() alone was not enough to render the loaded rows.
-                    const newData = data.partGroupToCommonCritList || [];
-                    this.amPartGroupToCommonCritListGridData = newData;
-                    this.originalGridData = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData);
+                    this.amPartGroupToCommonCritListGridData = data.partGroupToCommonCritList;
+                    this.originalGridData = lodash.cloneDeep(data.partGroupToCommonCritList);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
-                    const grid = this.dataGrid.getGridInstance();
-                    grid.option('dataSource', this.amPartGroupToCommonCritListGridData);
-                    grid.refresh();
                     if (this.amPartGroupToCommonCritListGridData.length) {
                         this.currentSelectedRecord = this.amPartGroupToCommonCritListGridData[0];
                         this.changeSelectedRow();
-                    } else {
-                        this.currentSelectedRecord = null;
                     }
                 }
             });
@@ -197,7 +172,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGuoupToCommCritRelationGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.partGroupToCommonCritFormViewService.getListGridColumns(this.lang());
+        gridConfig.columns = this.partGroupToCommonCritFormViewService.getListGridColumns(this.vari[0]);
 
         gridConfig['height'] = 500;
 
@@ -270,7 +245,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                     // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
-                        this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         e.row.data.critCode = args.value;
@@ -358,7 +333,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -458,14 +433,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     }
 
     openDeleteConfirmationModal() {
-        // Bug 2675691: Don't prompt to delete when the grid has no rows or nothing
-        // is selected. Even with the loadCommonCritList() selection clear in place,
-        // this guards against any future code path that could leave currentSelectedRecord
-        // out of sync with the visible grid.
-        if (!this.currentSelectedRecord || this.amPartGroupToCommonCritListGridData.length === 0) {
-            return;
-        }
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

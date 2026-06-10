@@ -49,8 +49,6 @@ public class GHostRouteOperationSteps extends DomainBase {
     private String changeUser;
     private Date changeDate;
     private String transtat;
-    private Date startDate;
-    private Date endDate;
 
     public GHostRouteOperationSteps() {
         super();
@@ -366,21 +364,5 @@ public class GHostRouteOperationSteps extends DomainBase {
 
     public void setTranstat(String transtat) {
         this.transtat = transtat;
-    }
-
-    public Date getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(Date startDate) {
-        this.startDate = startDate;
-    }
-
-    public Date getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(Date endDate) {
-        this.endDate = endDate;
     }
 }

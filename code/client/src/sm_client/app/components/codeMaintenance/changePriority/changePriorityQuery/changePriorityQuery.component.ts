@@ -29,6 +29,7 @@ import { CommonModule } from '@angular/common';
 export class ChangePriorityQuery extends BaseComponentController {
     changePriorityQueryService: ChangePriorityQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,15 +42,14 @@ export class ChangePriorityQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = changePriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {
         let params: ChangePriorityListRequestDTO = {
-            changePriority: this.domain.queryData.changePriority,
-            changePriorityDesc: this.domain.queryData.changePriorityDesc,
-            rStatus: this.domain.queryData.active ? 'A' : 'I',
-            businessUnit: this.userData.businessUnit,
-            queryLbu: this.domain.queryData.usingChildren
+            changePriority: this.domain.userData.changePriority,
+            changePriorityDesc: this.domain.userData.changePriorityDesc,
+            businessUnit: this.userData.businessUnit
         };
 
         this.changePriorityQueryService.getChangePriorityList(params)
@@ -57,7 +57,7 @@ export class ChangePriorityQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.changePriorityRecordList || [];
+                    this.domain.originalGridData = data.changePriorityList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

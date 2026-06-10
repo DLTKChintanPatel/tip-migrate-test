@@ -60,7 +60,7 @@ export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController i
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<SupplierCaTransaction>(this.gridListContainer);
-        gridConfig.columns = this.pmrCorrectiveActionService.getPmrCorrectiveActionGridColumns(this.lang());
+        gridConfig.columns = this.pmrCorrectiveActionService.getPmrCorrectiveActionGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();

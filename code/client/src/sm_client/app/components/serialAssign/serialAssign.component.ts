@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -192,6 +192,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.angularDataService = angularDataService;
         this.findFormLoaded = {};
         this.seeAutoCustAssign = false;
+        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.navigationService = navigationService;
 
@@ -262,7 +263,9 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
         let self = this;
 
-        
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnDestroy(): void {
@@ -282,24 +285,24 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
         this.sfeSnRangeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_SNRANGE_GRID_CONTAINER;
         this.sfeSnRangeGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_SNRANGE_GENERIC_NAME;
-        this.snRangeGridConfig = this.getRangeGrid( this.lang() );
+        this.snRangeGridConfig = this.getRangeGrid( this.vari[0] );
         this.snRangeGridData = [];
         this.snRangeGridCanEdit = false;
 
         this.sfeSnReassignGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_SNREASSIGN_GRID_CONTAINER;
         this.sfeSnReassignGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_SNREASSIGN_GENERIC_NAME;
-        this.reassignGridConfig = this.getReassignGrid( this.lang() );
+        this.reassignGridConfig = this.getReassignGrid( this.vari[0] );
         this.reassignGridData = [];
         this.reassignGridCanEdit = true;
 
         this.sfeSnIntCustGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_INTCUSTDATA_GRID_CONTAINER;
         this.sfeSnIntCustGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_INTCUSTDATA_GENERIC_NAME;
-        this.snIntCustGridConfig = this.getIntCustGrid( this.lang() );
+        this.snIntCustGridConfig = this.getIntCustGrid( this.vari[0] );
         this.snIntCustGridData = [];
 
         this.selectBOMPartRevContainer = GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION_CONTAINER;
        // this.selectBOMPartRev = GRID_CONTAINERS_GENERIC_NAMES.SELECT_BOM_PART_REVISION;
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.lang() );
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
 
     activate () {
@@ -426,7 +429,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     getAssignGrid ( self ) {
-        let lang = self.lang();
+        let lang = self.vari[0];
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeSnAssignGridContainer); //Load default config from Grid Component
         gridConfig.columns = self.serialAssignService.getAssignListColumns( lang );
         gridConfig.columnAutoWidth = true;
@@ -1148,7 +1151,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     updateGridConfigAfterEditAcessChange () {
-        this.reassignGridConfig = this.getReassignGrid( this.lang() );
+        this.reassignGridConfig = this.getReassignGrid( this.vari[0] );
     }
 
     openWorkOrderFind () {
@@ -1205,8 +1208,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 } else {
                     if ( self.objectIsEmpty ( data.workOrder ) ) {
                         self.setActiveWorkOrder( {} );
-                        self.warningMessage = self.lang().ENTER_VALID_VARIABLE;
-                        self.warningMessage = self.warningMessage.replace( "%1%", self.lang().WORK_ORDER );
+                        self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                        self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].WORK_ORDER );
                         self.focusId = 'workOrder';
                        // angular.element( '#snAssignWarnModel' ).modal( 'show' );
                         showModal('#snAssignWarnModel');
@@ -1341,8 +1344,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 showModal('#snAssignWarnModel');
                 //angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else if ( self.objectIsEmpty ( data.itemMaster ) ) {
-                self.warningMessage = self.lang().ENTER_VALID_VARIABLE;
-                self.warningMessage = self.warningMessage.replace( "%1%", self.lang().PART_NUMBER );
+                self.warningMessage = self.vari[0].ENTER_VALID_VARIABLE;
+                self.warningMessage = self.warningMessage.replace( "%1%", self.vari[0].PART_NUMBER );
                 self.focusId = 'partNumber';
                 self.workOrderData.partNumber = self.origWoPartNumber;
                 showModal('#snAssignWarnModel');
@@ -1364,7 +1367,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             this.focusId = 'partNumber';
             this.validatingPhantomPart = true;
             this.phantomPart = itemMaster;
-            this.warningMessage = this.lang().PHANTOM_SERIAL_ASSIGN;
+            this.warningMessage = this.vari[0].PHANTOM_SERIAL_ASSIGN;
             this.warningMessage = this.warningMessage.replace( "%1%", itemMaster.partNumber );
             showModal('#sfeSnAssignYesNoModel');
            // angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
@@ -1373,7 +1376,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             this.headerData.phantomQty = 1;
             this.isPhantomPart = false;
             this.phantomPart = {};
-            this.warningMessage = this.lang().PART_NOT_PHANTOM_OR_WO;
+            this.warningMessage = this.vari[0].PART_NOT_PHANTOM_OR_WO;
             this.focusId = 'partNumber';
             showModal('#snAssignWarnModel');
            // angular.element( '#snAssignWarnModel' ).modal( 'show' );
@@ -1450,7 +1453,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     partRevChanged () {
         if ( this.snSetup.checkPartRev == "T" && !this.isNullOrEmpty( this.workOrderData.partRevision ) ) {
             if ( this.workOrderData.partRevision != this.itemMaster.partRevision ) {
-                this.warningMessage = this.lang().PART_REV_DOES_NOT_MATCH;
+                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
                 this.focusId = 'partRevision';
                 showModal('#sfeSnAssignYesNoModel');
             }
@@ -1483,8 +1486,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.serialAssignService.getCustomerData( params ).subscribe( data => {
             // TODO: Fix hlog usage - $log.info( "custChanged: ", data );
             if ( data.message ) {
-                if ( self.lang()[data.message] ) {
-                    self.warningMessage = self.lang()[data.message];
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
                 } else {
                     self.warningMessage = data.message;
                 }
@@ -1559,8 +1562,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
         this.serialAssignService.unassignSerialNumbersFromWO( params ).subscribe ( ( data ) => {
             if ( data.message ) {
-                if ( self.lang()[data.message] ) {
-                    self.warningMessage = self.lang()[data.message];
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
                 } else {
                     self.warningMessage = data.message;
                 }
@@ -1630,7 +1633,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     autoAssignSerials () {
         // TODO: Fix hlog usage - $log.info( "autoAssignSerials" );
         if (this.partIsOnHold) {
-            this.warningMessage = this.lang().CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
             this.attemptedToAssign = true;
             showModal('#sfeSnAssignYesNoModel');
             return;
@@ -1657,7 +1660,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             if ( agencyCode != 'D' || !enterpriseId ) {
                 if ( !this.proceedNoUid ) {
                     this.autoAssignSerialFlag = true;
-                    this.warningMessage = this.lang().NOUID_GENERATION;
+                    this.warningMessage = this.vari[0].NOUID_GENERATION;
                     showModal('#sfeSnAssignYesNoModel');
                     //angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                     return;
@@ -1667,7 +1670,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
                 !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
                 this.workOrderData.partRevision != this.itemMaster.partRevision ) {
-            this.warningMessage = this.lang().PART_REV_DOES_NOT_MATCH;
+            this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
             this.focusId = 'workOrder';
             this.autoAssignRevDiffFlag = true;
             showModal('#sfeSnAssignYesNoModel');
@@ -1706,7 +1709,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.assignableSerialLotQty = this.getSerialQtyToAssign();
 
         if (this.partIsOnHold) {
-            this.warningMessage = this.lang().CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
             this.attemptedToAssign = true;
             showModal('#sfeSnAssignYesNoModel');
             //angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
@@ -1739,7 +1742,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     manualAssignCancelClick() {
         if ( this.totalSerialAssign > 0 ) {
-            this.warningMessage = this.lang().SERIAL_ASSIGN_CANCEL;
+            this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
             this.assignCancelFlag = true;
             this.focusId = "manualAssignOK";
            // angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
@@ -1768,8 +1771,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
         for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
             rowData = this.snRangeGridData[i];
             if ( this.isNullOrEmpty( rowData.custSerialNumber ) ) {
-                this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
-                this.warningMessage = this.warningMessage.replace( "%1%", this.lang().CUSTOMER_SERIAL_NUMBER );
+                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0].CUSTOMER_SERIAL_NUMBER );
                 showModal('#snAssignWarnModel');
                 //angular.element( "#snAssignWarnModel" ).modal( "show" );
                 return false;
@@ -1801,7 +1804,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 if ( !this.proceedNoUid ) {
                     this.processManualCheck = true;
                     this.focusId = field;
-                    this.warningMessage = this.lang().NOUID_GENERATION;
+                    this.warningMessage = this.vari[0].NOUID_GENERATION;
                     showModal("#sfeSnAssignYesNoModel");
                    // angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                     return;
@@ -1811,7 +1814,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
                     !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
                     this.workOrderData.partRevision != this.itemMaster.partRevision ) {
-            this.warningMessage = this.lang().PART_REV_DOES_NOT_MATCH;
+            this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
             this.focusId = 'workOrder';
             this.assignRevDiffFlag = true;
             showModal("#sfeSnAssignYesNoModel");
@@ -1936,7 +1939,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     if (data.message) {
                         switch (data.messageCode) {
                             case 4:
-                                this.warningMessage = this.lang().SERIAL_ALREADY_EXISTS;
+                                this.warningMessage = this.vari[0].SERIAL_ALREADY_EXISTS;
                                 this.focusId = 'ARM_StartSn';
                                 showModal('#snAssignWarnModel');
                               //  angular.element( '#snAssignWarnModel' ).modal( 'show' );
@@ -1970,12 +1973,12 @@ export class SerialAssignComponent extends BaseComponentController implements On
                                     break;
                                 case "M": // warning message
                                     this.serialQtyExceeded = true;
-                                    this.warningMessage = this.lang().SERIAL_QTY_EXCEEDS_YES_NO;
+                                    this.warningMessage = this.vari[0].SERIAL_QTY_EXCEEDS_YES_NO;
                                     showModal('#sfeSnAssignYesNoModel');
                                    // angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                                     break;
                                 case "P": // prevent
-                                    this.warningMessage = this.lang().SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                                    this.warningMessage = this.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                                     showModal('#snAssignWarnModel');
                                    // angular.element( '#snAssignWarnModel' ).modal( 'show' );
                                     break;
@@ -2005,7 +2008,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             // check against forbidden characters
             let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
             if ( regExp.test( this.rangePattern ) ) {
-                let warntext = this.lang().INVALID_SPECIAL_CHARS;
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 this.focusId = "ARM_SnPattern";
                 showModal('#snAssignWarnModel');
@@ -2013,7 +2016,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 return;
             }
             if ( regExp.test( this.rangeStart ) ) {
-                let warntext = this.lang().INVALID_SPECIAL_CHARS;
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 this.focusId = "ARM_StartSn";
                 showModal('#snAssignWarnModel');
@@ -2021,7 +2024,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 return;
             }
             if ( regExp.test( this.rangeEnd ) ) {
-                let warntext = this.lang().INVALID_SPECIAL_CHARS;
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
                 this.focusId = "ARM_EndSn";
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 showModal('#snAssignWarnModel');
@@ -2051,23 +2054,23 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 switch ( data.messageCode ) {
                     case 1: {
                         if (data.message == "SN_MET_ENDING_SN_THRESHOLD") {
-                            self.warningMessage = self.lang().SN_MET_ENDING_SN_THRESHOLD_MANUAL;
+                            self.warningMessage = self.vari[0].SN_MET_ENDING_SN_THRESHOLD_MANUAL;
                         } else {
-                            let msg = self.lang().SN_END_MATCH_EXPECTED;
+                            let msg = self.vari[0].SN_END_MATCH_EXPECTED;
                             self.warningMessage = msg.replace( "%1%", data.messageText );
                         }
                         break;
                     }
                     case 2: {
-                        self.warningMessage = self.lang().SN_START_MATCH_PATTERN;
+                        self.warningMessage = self.vari[0].SN_START_MATCH_PATTERN;
                         break;
                     }
                     case 3: {
-                        self.warningMessage = self.lang().SN_END_MATCH_PATTERN;
+                        self.warningMessage = self.vari[0].SN_END_MATCH_PATTERN;
                         break;
                     }
                     case 4: {
-                        self.warningMessage = self.lang().SERIAL_ALREADY_EXISTS;
+                        self.warningMessage = self.vari[0].SERIAL_ALREADY_EXISTS;
                         break;
                     }
                     case 5: {
@@ -2075,7 +2078,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                         break;
                     }
                     case 6: {
-                        self.invalidSerialRangeMessage = self.lang()[data.message] + " " + data.messageText;
+                        self.invalidSerialRangeMessage = self.vari[0][data.message] + " " + data.messageText;
                         break;
                     }
                     default: {
@@ -2098,12 +2101,12 @@ export class SerialAssignComponent extends BaseComponentController implements On
                             break;
                         case "M": // warning message
                             self.serialQtyExceeded = true;
-                            self.warningMessage = self.lang().SERIAL_QTY_EXCEEDS_YES_NO;
+                            self.warningMessage = self.vari[0].SERIAL_QTY_EXCEEDS_YES_NO;
                             showModal('#sfeSnAssignYesNoModel');
                           //  angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                             break;
                         case "P": // prevent
-                            self.warningMessage = self.lang().SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                            self.warningMessage = self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                             showModal('#snAssignWarnModel');
                           //  angular.element( '#snAssignWarnModel' ).modal( 'show' );
                             break;
@@ -2129,7 +2132,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
     cancelAddSerials () {
         this.serialAddCancel = true;
-        this.warningMessage = this.lang().SN_ASSIGN_CANCEL_CONTINUE;
+        this.warningMessage = this.vari[0].SN_ASSIGN_CANCEL_CONTINUE;
         showModal('#sfeSnAssignYesNoModel');
         //angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
     }
@@ -2226,8 +2229,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
 
         this.serialAssignService.reassignSerialNumbersToWO( params ).subscribe ( ( data ) => {
             if ( data.message ) {
-                if ( self.lang()[data.message] ) {
-                    self.warningMessage = self.lang()[data.message];
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
                     if (data.messageData) {
                         self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
                     }
@@ -2256,17 +2259,17 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.userAcceptedWarningMsgs = false;
         if ( this.snSetup.custSnValidate == "L" ) {
             if ( this.snSetup.csnUniqOrSnPn == "P" ) {
-                this.warningMessage = this.lang().SN_ASSIGN_CUST_PNSN_EXISTS_YESNO;
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_PNSN_EXISTS_YESNO;
             } else {
-                this.warningMessage = this.lang().SN_ASSIGN_CUST_SN_EXISTS_YESNO;
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_SN_EXISTS_YESNO;
             }
             showModal("#sfeSnAssignYesNoModel");
             //angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
         } else {
             if ( this.snSetup.csnUniqOrSnPn == "P" ) {
-                this.warningMessage = this.lang().SN_ASSIGN_CUST_PNSN_EXISTS;
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_PNSN_EXISTS;
             } else {
-                this.warningMessage = this.lang().SN_ASSIGN_CUST_SN_EXISTS;
+                this.warningMessage = this.vari[0].SN_ASSIGN_CUST_SN_EXISTS;
             }
             this.warningMessage = this.warningMessage.replace( "%1%", message );
             showModal("#snAssignWarnModel");
@@ -2385,7 +2388,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.tccData.ulComments = '';
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
-                this.warningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
+                this.warningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
                 showModal('#warningMessYesNoSerialAssign');
             } else if ( this.enableDefaultOperationCodeForNewTC ) {
                 this.useDefaultOpCode( true );
@@ -2407,10 +2410,10 @@ export class SerialAssignComponent extends BaseComponentController implements On
             this.configurationPartRev = data.partRev ? data.partRev : this.snSetup.substPartRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     showModal("#noTcBomWarningMessYesNo");
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.lang().SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1%", this.configurationPartRev );
                     showModal("#singleTcBomWarningMessYesNo");
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
@@ -2513,7 +2516,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( !useTraceableBomConfirmed ) {
             if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
                 showModal('#warningMessYesNoUseTraceableBom');
-                this.warningMessage = this.lang().DO_YOU_WANT_TO_USE_BOM;
+                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
                 return;
             }
         }
@@ -2535,20 +2538,20 @@ export class SerialAssignComponent extends BaseComponentController implements On
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
                     if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
-                        self.validationWarningMessage = self.lang().WARNING_ENTER_VALID_OPERATION_CODE;
+                        self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
                         showModal('#validationWarningMess');
                     } else if ( self.snSetup.operationValidate === 'L' ) {
-                        self.validationWarningMessage = self.lang().SOFT_OPERATION_CODE_YES_NO;
+                        self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
                         self.operationCodeField = true;
                         showModal('#validationWarningMessYesNo');
                     } else {
-                        self.validationWarningMessage = self.lang().INVALID_OPERATION_CODE;
+                        self.validationWarningMessage = self.vari[0].INVALID_OPERATION_CODE;
                         showModal('#validationWarningMess');
                     }
                 } else if ( data.message == "NO_TRACEABLE_BOM_FOR_PN" ) {
-                    self.validationWarningMessage = self.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     self.NO_TRACEABLE_BOM_FOR_PN = true;
                     showModal('#validationWarningMessYesNo');
                 } else {
@@ -2642,9 +2645,9 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     this.softValidateReassignRowFunc = null;
                     let cntExceeded = ( self.getSerialQtyToAssign() <= self.reassignGridData.length );
                     if ( self.snGtrThanWoQty == "P" && cntExceeded ) {
-                        self.warningMessage = self.lang().SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                        self.warningMessage = self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                         showModal('#snAssignWarnModel');
-                        defer.reject( self.lang().SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY );
+                        defer.reject( self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY );
                     } else {
                         if (data.serialAssign && data.serialAssign.workOrder) {
                             row.prevWorkOrder = data.serialAssign.workOrder;
@@ -2653,7 +2656,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     }
                 } else {
                     if (this.snSetup.snValidate === 'V') {
-                        self.warningMessage = self.lang().PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
+                        self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
                         showModal('#snAssignWarnModel');
                         defer.reject( self.warningMessage );
                     } else {
@@ -2661,7 +2664,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                             this.validateReassignRow(row, defer, e);
                         };
                         this.softValidateReassignRow = true;
-                        this.warningMessage = self.lang().THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE;
+                        this.warningMessage = self.vari[0].THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE;
                         showModal("#sfeSnAssignYesNoModel");
                     }
                 }
@@ -2681,7 +2684,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
                 !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
                 this.workOrderData.partRevision != this.itemMaster.partRevision ) {
-            this.warningMessage = this.lang().PART_REV_DOES_NOT_MATCH;
+            this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
             this.focusId = 'workOrder';
             this.reassignRevDiffFlag = true;
             showModal('#sfeSnAssignYesNoModel');
@@ -2694,11 +2697,11 @@ export class SerialAssignComponent extends BaseComponentController implements On
                     break;
                 case "M": // warning message
                     this.reassignQtyExceeded = true;
-                    this.warningMessage = this.lang().SERIAL_QTY_EXCEEDS_YES_NO;
+                    this.warningMessage = this.vari[0].SERIAL_QTY_EXCEEDS_YES_NO;
                     showModal('#sfeSnAssignYesNoModel');
                     break;
                 case "P": // prevent
-                    this.warningMessage = this.lang().SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
+                    this.warningMessage = this.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                     showModal('#snAssignWarnModel');
                     break;
             }

@@ -34,6 +34,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
     defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -50,6 +51,7 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
         this.domain = defectToFactoryRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

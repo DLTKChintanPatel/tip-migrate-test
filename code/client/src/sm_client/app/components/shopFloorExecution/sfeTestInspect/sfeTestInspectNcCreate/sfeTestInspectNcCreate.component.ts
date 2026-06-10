@@ -1,5 +1,5 @@
 'use strict';
-import { OnInit, OnDestroy, AfterViewInit, Component, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -32,37 +32,36 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         GridComponent,
         FormsModule
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	siRecordData: any;
 	serialNums: any;
 	sourceNcGridContainer: string;
 	ncTypeListGridContainer: string;
-	hasSelected = signal<boolean>(false);
+	hasSelected: boolean;
 	sourceNcgridCanEdit: boolean;
 	isSerialized: any;
 	sourceNCGenericName: string;
-	gridConfiguration = signal<TipGridConfig<any> | null>(null);
-	ncTypeListGridConfig = signal<TipGridConfig<NcTypeExtDTO> | null>(null);
+	gridConfiguration: TipGridConfig<any>;
+	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
 	isNcCreating: boolean;
 	ncRecord: Nonconform;
 	ncLineItem: Ncline;
 	ncRecordParams: NcCreateAndUpdateRequestDTO;
 	ncType: any;
 	serialMaster: any[];
-	defectList = signal<any[]>([]);
+	defectList: any[];
 	entryStateParams: any;
-	ncTypeListGridData = signal<NcTypeExtDTO[]>([]);
+	ncTypeListGridData: NcTypeExtDTO[];
 	validData: boolean;
 	warningYesNoMessage: any;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     defects: any[];
-    ncTypeListDataGrid = viewChild<GridComponent>('ncTypeListGrid');
-    sourceNcListDataGrid = viewChild<GridComponent>('sourceNcListGrid');
+    @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
+    @ViewChild('sourceNcListGrid') sourceNcListDataGrid: GridComponent;
 
 	constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectNcCreateService: SfeTestInspectNcCreateService, router: Router) {
 
@@ -71,43 +70,28 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 	ngOnInit(): void {
 		super.onInit();
-
-        const currentParams = this.navigationService.getCurrentParams();
-
-        // Retrieve params from sessionStorage (fallback to router state)
-        const storedParams = sessionStorage.getItem('ncCreateParams');
-
-        if (storedParams) {
-            try {
-                this.entryStateParams = JSON.parse(storedParams);
-                // Clear it after reading to avoid stale data
-                sessionStorage.removeItem('ncCreateParams');
-            } catch (e) {
-                this.entryStateParams = currentParams.data || currentParams || window.history.state?.data || window.history.state;
-            }
-        } else {
-            // Fallback to router state if sessionStorage is empty
-            this.entryStateParams = currentParams.data || currentParams || window.history.state?.data || window.history.state;
-        }
-
-        this.stateParams = currentParams;
-		this.siRecordData = this.entryStateParams?.nonconformanceListDto;
+		this.entryStateParams = this.navigationService.getCurrentParams().data;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+		this.siRecordData = this.navigationService.getCurrentParams().data?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
-
-        this.serialNums = (this.entryStateParams?.nonconformanceListDto?.defects?.length>0 && this.entryStateParams?.nonconformanceListDto?.defects[0]?.serials) ? this.entryStateParams?.nonconformanceListDto?.defects[0].serials : {};
-
+        this.serialNums = (this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects.length>0 && this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials) ? this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials : {};
         this.defects = this.siRecordData?.defects;
-
         if(this.siRecordData){
             this.createDefectList(this.defects);
         }
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.activate();
-        this.hasSelected.set(false);
+        this.hasSelected = false;
         this.sourceNcgridCanEdit = false;
         this.sourceNCGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_NC_GENERIC_NAME;
         this.isSerialized = this.siRecordData?.isSerialized; //view is not shown if isSerialized is false.
+
+        if (!this.vari) {
+			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+            });
+        }
 
         if(this.stateParams.ncNumber != null && this.stateParams.ncsn != null) {
             this.getNcRecord(this.stateParams.ncNumber, this.stateParams.ncsn);
@@ -119,7 +103,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	}
 	
 	ngAfterViewInit(): void {
-		this.gridConfiguration.set(this.getGridConfiguration());
+		this.gridConfiguration = this.getGridConfiguration();
 	}
 
     activate(): void {
@@ -133,16 +117,8 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     createDefectList(defectList: any): void {
-        const newDefectList: any[] = [];
-
-        if (!defectList || defectList.length === 0) {
-            return;
-        }
-
+        this.defectList = [];
         for (let defectData of defectList) {
-            // Use serials from defectData if available, fallback to this.serialNums
-            let serials = defectData.serials || this.serialNums;
-
             let param = {
                 "critCode":        defectData.critCode,
                 "critSN":          defectData.critSN,
@@ -156,32 +132,30 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 "loginId":         defectData.loginId,
                 "modLinkFrom":     defectData.modLinkFrom,
                 "modLinkSn":       defectData.modLinkSn,
-                "serials":         serials,
+                "serials":         defectData.serials,
                 "componentPart":   defectData.componentPart,
                 "componentSerial": defectData.componentSerial,
                 "refDesignator":   defectData.refDesignator,
                 "supplier":        defectData.supplier,
                 "siteCode":        defectData.siteCode,
                 "serial":          null,
-                "lineQty":         (serials && serials.length > 0) ? 1 : this.siRecordData.ncQtyNc
+                "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
             };
-
-            if (serials && serials.length > 0) {
-                for (let i = 0; i < serials.length; i++) {
+            if (this.serialNums && this.serialNums.length > 0) {
+                for (let i = 0; i < this.serialNums.length; i++) {
                     let tempParam = lodash.cloneDeep(param);
-                    tempParam.serial = serials[i];
-                    newDefectList.push(tempParam);
+                    tempParam.serial = this.serialNums[i];
+                    this.defectList.push(tempParam);
                 }
             } else {
-                newDefectList.push(param);
+                this.defectList.push(param);
             }
         }
-        this.defectList.set(newDefectList);
     }
 
     getGridConfiguration(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sourceNcGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.lang());
+        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
             "mode": 'row',
             "allowUpdating": this.sourceNcgridCanEdit,
@@ -189,7 +163,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            this.hasSelected.set(e.selectedRowsData.length > 0);
+            this.hasSelected = e.selectedRowsData.length > 0;
         };
         gridConfig['onRowClick'] = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -206,12 +180,9 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     onclickCreateNC(): void {
-        const grid = this.sourceNcListDataGrid();
-        if (grid) {
-            let selectedKeys = grid.getGridInstance().getSelectedRowKeys();
-            if (selectedKeys.length > 0) {
-                this.generateNC();
-            }
+        let selectedKeys = this.sourceNcListDataGrid.getGridInstance().getSelectedRowKeys(); 
+        if (selectedKeys.length > 0) {
+            this.generateNC();
         }
     }
 
@@ -226,13 +197,13 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     createNc(): void {
         //Clear domain data
-        this.ncTypeListGridConfig.set(this.getNcTypeListGridConfigs());
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         this.sfeTestInspectNcCreateService.getNcTypeList()
             .subscribe(data => {
                 if (data.message) {
                     this.navigate(['error'], { "data": data.message });
                 } else {
-                    this.ncTypeListGridData.set(data.ncTypeList.filter( (obj) => {
+                    this.ncTypeListGridData = data.ncTypeList.filter( (obj) => {
                         if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/testinspect')) {
                             if (obj.appliesToSn == 'T') {
                                 return obj;
@@ -240,7 +211,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                         } else if (obj.appliesToSfeSn == 'T') {
                             return obj;
                         }
-                    }));
+                    });
 					showModal('#NcTypeSelect');
                 }
             });
@@ -248,7 +219,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     getNcTypeListGridConfigs(): TipGridConfig<NcTypeExtDTO> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getNcTypeListGridColumns(this.lang());
+        gridConfig['columns'] = this.sfeTestInspectNcCreateService.getNcTypeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
@@ -257,13 +228,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            const grid = this.ncTypeListDataGrid();
-            if (grid) {
-                let dataGrid = grid.getGridInstance();
-                let keys = dataGrid.getSelectedRowKeys();
-                if (keys.length == 0) {
-                    e.component.selectRowsByIndexes([0]);
-                }
+            let dataGrid = this.ncTypeListDataGrid.getGridInstance();
+            let keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes([0]);
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -287,28 +255,24 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     ncTypeSelectOkClick(): void {
-        const grid = this.ncTypeListDataGrid();
-        if (grid) {
-            let dataGrid = grid.getGridInstance();
-            let selectedRows = dataGrid.getSelectedRowsData();
+        let dataGrid = this.ncTypeListDataGrid.getGridInstance();
+        let selectedRows = dataGrid.getSelectedRowsData();
 
-            if (selectedRows.length > 0) {
-                let ncType = selectedRows[0];
-                this.domain.clearNcData();
-                this.domain.setNcType(ncType);
-                hideModal("#NcTypeSelect");
-                this.saveNcDataToDb();
-            }
+        if (selectedRows.length > 0) {
+            let ncType = selectedRows[0];
+            this.domain.clearNcData();
+            this.domain.setNcType(ncType);
+			hideModal("#NcTypeSelect");
+            this.saveNcDataToDb();
         }
     }
 
     saveNcDataToDb(accepted?: any) {
-        const defectList = this.defectList();
         this.ncRecord.ncPn = this.entryStateParams.nonconformanceListDto.partNumber;
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
         this.ncRecord.ncLn = this.entryStateParams.nonconformanceListDto.lineNumber;
-        this.ncRecord.ncSupplier = defectList[0].supplier, // Here we use defectList[0] because we have supplier and site code only in single defects
-        this.ncRecord.supplier = defectList[0].supplier;
+        this.ncRecord.ncSupplier = this.defectList[0].supplier, // Here we use this.defectList[0] because we have supplier and site code only in single defects
+        this.ncRecord.supplier = this.defectList[0].supplier;
         this.ncRecord.ncReleaseNum = this.entryStateParams.nonconformanceListDto.releaseNumber;
         this.ncRecord.businessUnit = this.userData.businessUnit;
         this.ncRecord.ncType = this.domain.getNcType().typeCode;
@@ -318,7 +282,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.ncRecord.ncQtyNc = this.entryStateParams.nonconformanceListDto.ncQtyNc;
         this.ncRecord.ncLotQty = this.entryStateParams.nonconformanceListDto.lotQty;
         this.ncRecord.ncQtyInsp = this.entryStateParams.nonconformanceListDto.ncQtyInsp;
-        this.ncRecord.siteCode = defectList[0].siteCode;
+        this.ncRecord.siteCode = this.defectList[0].siteCode;
         this.ncRecord.customerNumber = this.userData.restrictCustomer;
         this.ncRecord.modLinkSn = this.entryStateParams.nonconformanceListDto.modLinkSn;
         //this.ncRecord.ncCommodity = this.entryStateParams.siRecordData.commRefNum;
@@ -357,7 +321,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];
-        for (let i = 0; i < defectList.length; i++) {
+        for (let i = 0; i < this.defectList.length; i++) {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
@@ -435,7 +399,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.warningMessage.set('') ;
+            this.warningMessage = '' ;
             this.domain.focusId = "";
             this.validData = true;
             this.domain.savedDataWarningMsgs = [];
@@ -448,10 +412,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 let valType: string = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
                      this.validData = false;
-                    str =  this.lang().ENTER_VALID_VARIABLE;
+                    str =  this.vari[0].ENTER_VALID_VARIABLE;
                     errorMsg += ( str.replace( "%1%", key ) + '\n' );
                 } else {
-                    str =  this.lang().YES_NO_VARIABLE;
+                    str =  this.vari[0].YES_NO_VARIABLE;
                     str = str.replace("%1%", key);
                     let pair = [ key, str ];
                      this.domain.savedDataWarningMsgs.push( pair );
@@ -499,10 +463,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     softWarningMessageClickYes(): void {
         switch ( this.warningYesNoMessage ) {
-            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 // this.saveDataToDb(); //! TODO Migration No function definition Need to test
                 break;
-            case this.lang().DELETE_RECORD_CONFIRM:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 // this.deleteDataFromDb(); //! TODO Migration No function definition Need to test
                 break;
             default:
@@ -523,8 +487,8 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     softWarningMessageClickNo(): void {
-        switch ( this.warningMessage() ) {
-            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+        switch ( this.warningMessage ) {
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
                 this.doFocus('#' + this.domain.focusId);
@@ -609,8 +573,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     serialCreateList(index: number): void {
         if (index < this.ncRecordParams.ncLineList.length) {
-            const defectList = this.defectList();
-            let serial = defectList[index].serial;
+            let serial = this.defectList[index].serial;
             let letter = this.ncRecordParams.ncLineList[index].ncLetter;
             let param: NcCreateRequestDTO = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -623,11 +586,10 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 
     createNcDefects(index: number): void {
-        const defectList = this.defectList();
         this.ncdefects =
             {
                 "ncsn":        this.ncRecord.ncsn,
-                "defectCode":  defectList[index].defectCode,
+                "defectCode":  this.defectList[index].defectCode,
                 "modLinkFrom": 'SN',
                 "modLinkSn":   0
             };

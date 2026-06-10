@@ -26,6 +26,8 @@ export class CmProcessReportTypeGeneral extends CmProcessReportTypeCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
+    vari: any[];
+
     constructor(cmProcessReportTypeGeneralService: CmProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

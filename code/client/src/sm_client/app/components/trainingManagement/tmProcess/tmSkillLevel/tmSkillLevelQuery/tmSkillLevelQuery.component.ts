@@ -34,6 +34,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 export class TmSkillLevelQuery extends TmSkillLevelCommonController implements OnInit, OnDestroy {
     tmSkillLevelQueryService: TmSkillLevelQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -91,7 +92,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
                 this.domain.clearGridRelatedInfo();
                 // this.domain.headerFlagsReset();
                 this.domain.originalGridData = response.gInspSkillLevel;
-                this.domain.currentGridResults = response.gInspSkillLevel.slice();
+                this.domain.currentGridResults = lodash.cloneDeep(response.gInspSkillLevel);
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.queryComponent.navToTab(TM_SKILL_LEVEL_TABS.LIST);

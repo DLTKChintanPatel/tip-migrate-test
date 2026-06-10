@@ -1,6 +1,6 @@
 'use strict';
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -30,12 +30,13 @@ import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataserv
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -50,7 +51,7 @@ import { SaveLabelDataRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { LabelGtCal } from 'src/sm_client/app/common/dataservice/domain/labelGtCal.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import dxHtmlEditor, { ValueChangedEvent } from 'devextreme/ui/html_editor';
+import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -62,13 +63,11 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_c
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TipQaUiSignalComponent } from "../../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -77,7 +76,7 @@ import { TipQaUiSignalComponent } from "../../../tipBasicComponents/tip-qa-ui-si
         TipDownloadFileComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        TipQaUiSignalComponent,
+        TipQaUiComponent,
         StandardTextFindFormComponent,
         AssetNumberFindFormComponent,
         LocationFindFormComponent,
@@ -90,35 +89,24 @@ import { TipQaUiSignalComponent } from "../../../tipBasicComponents/tip-qa-ui-si
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
-    historyList = signal<StandardToolUsedHistoryObj[]>([]);
-    loadDataFlag = signal<boolean>(true);
-    stdToolNumDataGrid = viewChild<GridComponent>('stdToolNum');
-    savedDataWarningMsgs = signal<string[]>([]);
-    userAcceptedAllWarnings = signal<boolean>(false);
-    skipPassFailValidation = signal<boolean>(false);
-    toolValidWarningAccepted = signal<boolean>(false);
-    calibResultDataModified = signal<boolean>(false);
-    isLoadingMemoData = signal<boolean>(false); // Flag to prevent false change detection during data loading
-    completeLabel = signal<string>('');
-    inspectorsRemarksSettingsSignal = signal<TipAttachmentSettings>({
-        "isViewOnly":          false,
-        "moduleType":          "GT",
-        "canInsertAttachment": true,
-        "maxAttachmentSize":   0,
-        "allowProprietary":    false,
-        "canShowProprietary":  false,
-        "businessUnit":        "",
-        "attachmentGrp":       0,
-        "viewingDoc":          false,
-    });
-    orignalCalibRec = signal<GtUpdateCaliResultsRequestObj>({} as GtUpdateCaliResultsRequestObj);
-    gtMaster = signal<GtMaster>({} as GtMaster);
-    lookUpUIElementById = signal<any[]>([]);
-    downloadOptions = signal<DropDownType[]>([]);
-    reportType = signal<DropDownType>({});
-    remarkText = signal<string>(''); // Signal for DxHtmlEditor binding
+    historyList: StandardToolUsedHistoryObj[];
+    loadDataFlag: boolean;
+    @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
+    savedDataWarningMsgs: string[];
+    userAcceptedAllWarnings: boolean;
+    skipPassFailValidation: boolean;
+    toolValidWarningAccepted: boolean;
+    calibResultDataModified: boolean;
+    isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
+    completeLabel: string;
+    inspectorsRemarksSettings: TipAttachmentSettings;
+    orignalCalibRec: GtUpdateCaliResultsRequestObj;
+    gtMaster: GtMaster;
+    lookUpUIElementById: any[];
+    downloadOptions: DropDownType[];
+    reportType: DropDownType;
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
-    generalFields = signal<TipQaUiElement[]>([]);
+    generalFields: TipQaUiElement[];
 
     supplierFindFormComponent = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     locationFindFormCompnent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -127,7 +115,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    stdToolNumHistoryDataGrid = viewChild<GridComponent>('stdToolNumHistory');
+    remarkText: string;
+    @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
     warningYesNoMessage: string;
     critCodeString: string;
     focusId: string;
@@ -184,12 +173,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
-        this.stdToolNumGridData.set([]);
+        this.stdToolNumGridData = [];
 
         this.historyListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
-        this.historyList.set([]);
-        this.loadDataFlag.set(true);
+        this.historyList = [];
+        this.loadDataFlag = true;
         this.currentCalibRec = {};
         this.parentScope = this;
         this.initializeData();
@@ -198,32 +187,33 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.stdToolNumGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid().getGridInstance()));
-        this.auditListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid().getGridInstance()));
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.stdToolNumGridConfig.set(this.getListGridConfig());
-            });
+        this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid.getGridInstance());
+        if ( this.vari ) {
+            this.stdToolNumGridConfig = this.getListGridConfig();
         } else {
-            this.stdToolNumGridConfig.set(this.getListGridConfig());
+            this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+                this.vari = this.tipSharedService.angularDataService.returnLanguage();
+                this.stdToolNumGridConfig = this.getListGridConfig();
+            });
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
     }
 
     initializeData(): void {
-        this.savedDataWarningMsgs.set([]);
-        this.userAcceptedAllWarnings.set(false);
-        this.skipPassFailValidation.set(false);
-        this.toolValidWarningAccepted.set(false);
-        this.calibResultDataModified.set(false);
-        this.domain.recordEdited.set(false);
-        this.completeLabel.set(this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.getVariMessage('COMPLETE')) : this.getVariMessage('COMPLETE'));
-        this.downloadOptions.set([
-            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
-        ]);
-        this.reportType.set(this.downloadOptions()[0]);
+        this.savedDataWarningMsgs = [];
+        this.userAcceptedAllWarnings = false;
+        this.skipPassFailValidation = false;
+        this.toolValidWarningAccepted = false;
+        this.calibResultDataModified = false;
+        this.domain.recordEdited = false;
+        this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.getVariMessage('COMPLETE')) : this.getVariMessage('COMPLETE');
+        this.downloadOptions = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        this.reportType = this.downloadOptions[0];
         this.loadData();
         this.getStandardToolNumbers();
     }
@@ -248,11 +238,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     loadData(): void {
-        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {};
-            params.gtsn = this.domain.gtSelectRow().gtsn;
-            params.businessUnit = this.domain.gtSelectRow().businessUnit;
-            params.toolNum = this.domain.gtSelectRow().toolNum;
+            params.gtsn = this.domain.gtSelectRow.gtsn;
+            params.businessUnit = this.domain.gtSelectRow.businessUnit;
+            params.toolNum = this.domain.gtSelectRow.toolNum;
             this.gtProcessCaliResultsService.getGtCalibrationRecord(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -262,19 +252,16 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     this.prevAttachGrp = this.currentCalibRec.attachmentGrp;
                     this.currentCalibRec.siteCodeList = [];
                     this.currentCalibRec.passOrFailDropDownList = ['', 'P', 'F'];
-                    this.orignalCalibRec.set(lodash.cloneDeep(data));
-                    this.gtMaster.set(!lodash.isEmpty(data.gtMasterRec) ? data.gtMasterRec : {});
+                    this.orignalCalibRec = lodash.cloneDeep(data);
+                    this.gtMaster = !lodash.isEmpty(data.gtMasterRec) ? data.gtMasterRec : {};
                     this.checkSupplier();
-                    this.inspectorsRemarksSettingsSignal.update(settings => {
-                        settings.attachmentGrp = !lodash.isEmpty(this.currentCalibRec) ? this.currentCalibRec.attachmentGrp : 0;
-                        return settings;
-                    });
+                    this.inspectorsRemarksSettings.attachmentGrp = !lodash.isEmpty(this.currentCalibRec) ? this.currentCalibRec.attachmentGrp : 0;
                     this.covertDateFieldsForUI();
                     this.loadCalResults();
                     this.loadUILayouts();
                     this.loadResultRemarks();
-                    if ( this.tipSharedService.navigationService.getCurrentParams().ncNumber && this.tipSharedService.navigationService.getCurrentParams().ncStatus && this.loadDataFlag()) {
-                        this.loadDataFlag.set(false);
+                    if ( this.tipSharedService.navigationService.getCurrentParams().ncNumber && this.tipSharedService.navigationService.getCurrentParams().ncStatus && this.loadDataFlag) {
+                        this.loadDataFlag = false;
                         let eventParams: LinkedNcEmittedEventsType = {
                             ncRecord: {
                                 ncNumber: this.tipSharedService.navigationService.getCurrentParams().ncNumber,
@@ -289,7 +276,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             });
         } else {
             this.currentCalibRec = {};
-            this.orignalCalibRec.set({});
+            this.orignalCalibRec = {};
             this.prevAttachGrp = 0;
             this.loadUILayouts();
         }
@@ -298,38 +285,38 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     loadUILayouts(): void {
         this.defaultUiFields();
         let uiView: TipQaUiElement[][] = this.getUILayoutView();
-        if (!this.objectIsEmpty(this.currentCalibRec) && !this.objectIsEmpty(this.domain.gtSelectRow())) {
+        if (!this.objectIsEmpty(this.currentCalibRec) && !this.objectIsEmpty(this.domain.gtSelectRow)) {
             uiView.forEach(view => {
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
             });
         }
-        this.lookUpUIElementById.set(super.createAndLoadLookUpMap( uiView ));
+        this.lookUpUIElementById = super.createAndLoadLookUpMap( uiView );
         if (!this.currentCalibRec.gtMasterRec) {
             this.currentCalibRec.gtMasterRec = {};
         }
-        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
             if (!this.screenIsReadOnly()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                this.checkRecordLockStatus(this.domain.gtSelectRow().gtsn).then( data => {
+                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
                     if (!this.objectIsEmpty(data)) {
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal('#gtCalibResultsWarningModal');
-                        } else if ( data.isLocked && this.domain.lockedByOther()) {
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 showModal('#gtCalibResultsWarningModal');
                             }
                         } else {
-                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow());
+                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
                         }
                     }
                 });
             }
         }
-        this.enableDisableShowHideFields(this.lookUpUIElementById(), this.currentCalibRec.gtMasterRec, "C", null);
-        if (this.domain.viewOnlyUser()) {
+        this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentCalibRec.gtMasterRec, "C", null);
+        if (this.domain.viewOnlyUser) {
             this.setScreenViewOnly();
         }
     }
@@ -340,7 +327,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     screenIsReadOnly(): boolean {
-        return this.domain.viewOnlyUser() || !this.domain.gtSelectRow() || !this.domain.gtSelectRow().gtsn || this.domain.gtSelectRow().inspStatus == "W" || this.domain.lockedByOther();
+        return this.domain.viewOnlyUser || !this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.lockedByOther;
     }
 
     isReadOnlyOrNoEditClsAccess(): boolean {
@@ -348,11 +335,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     hasEditClsAccess(): boolean {
-        return this.domain.gtSelectRow().inspStatus != 'C' || (this.domain.gtSelectRow().inspStatus == 'C' && this.domain.gtData().gtPwadmin?.editClosedCal == 'T');
+        return this.domain.gtSelectRow.inspStatus != 'C' || (this.domain.gtSelectRow.inspStatus == 'C' && this.domain.gtData.gtPwadmin?.editClosedCal == 'T');
     }
 
     setAttachmentSettings(): void {
-        this.inspectorsRemarksSettingsSignal.set({
+        this.inspectorsRemarksSettings = {
             "isViewOnly":          this.isReadOnlyOrNoEditClsAccess(),
             "moduleType":          "GT",
             "canInsertAttachment": true,
@@ -362,29 +349,24 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-        });
-        this.setupAttachBars(this.inspectorsRemarksSettingsSignal());
+        };
+        this.setupAttachBars(this.inspectorsRemarksSettings);
         this.domain.allAttachmentBar = [ this.inspectorRemarksAttachmentBarComponent ];
     }
 
     loadResultRemarks(): void {
         let self = this;
         this.currentCalibRec.isRemarkRevised = 'F';
-        this.isLoadingMemoData.set(true); // Disable change detection during memo loading
+        this.isLoadingMemoData = true; // Disable change detection during memo loading
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.currentCalibRec.remarkText = data;
-            self.orignalCalibRec.update(rec => {
-                rec.remarkText = data;
-                return rec;
-            });
-            // Update the signal bound to the editor
-            self.remarkText.set(data);
+            self.orignalCalibRec.remarkText = data;
             // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
             setTimeout(() => {
-                self.isLoadingMemoData.set(false);
+                self.isLoadingMemoData = false;
             }, 100);
         }).catch(err => {
-            this.isLoadingMemoData.set(false); // Re-enable change detection even on error
+            this.isLoadingMemoData = false; // Re-enable change detection even on error
             this.warningMessage = this.getVariMessage(err);
             showModal('#gtCalibResultsWarningModal');
         });
@@ -392,16 +374,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     inspectorsRemarksSaveEvent(attachmentGrp: number): void {
         this.currentCalibRec.attachmentGrp = attachmentGrp;
-        this.inspectorsRemarksSettingsSignal.update(settings => {
-            settings.attachmentGrp = attachmentGrp;
-            return settings;
-        });
+        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
         this.screenDataModified();
     }
 
     getListGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.stdToolNumGridContainer);
-        gridConfig.columns = this.gtResultsService.getListGridColumns(this.lang());
+        gridConfig.columns = this.gtResultsService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -423,7 +402,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.viewOnlyUser() || !this.hasEditClsAccess() ) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.domain.viewOnlyUser || !this.hasEditClsAccess() ) {
                 e.component.columnOption("toolNum", "allowEditing", false);
             } else {
                 e.component.columnOption("toolNum", "allowEditing", true);
@@ -436,18 +415,18 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         gridConfig.onEditorPreparing = (e) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
-        gridConfig.stateStoring = this.stdToolNumGridHelper().initGridStateStoring();
-        gridConfig.toolbar = this.stdToolNumGridHelper().getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
 
     getUILayoutView(): TipQaUiElement[][] {
-        return [ this.generalFields() ];
+        return [ this.generalFields ];
     }
 
     defaultUiFields(): void {
-        this.generalFields.set([ {
+        this.generalFields = [ {
             "id":                "startDate",
             "elementType":       "date",
             "displayLabelID":    "DATE_STARTED",
@@ -692,13 +671,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "maxlength":             60,
             "helpdoc_key":           "LOCATION_CODE"
         }
-    ]);
+    ];
     }
 
     checkSupplier(): void {
-        if (this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0 && this.domain.gtSelectRow().businessUnit &&
+        if (this.currentCalibRec && this.currentCalibRec.gtsn > 0 && this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit &&
                 this.currentCalibRec.supplier && this.currentCalibRec.gtMasterRec && this.currentCalibRec.gtMasterRec.calIntOrExt == "E") {
-            this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.domain.gtSelectRow().businessUnit);
+            this.commonValidateSupplierAndGetSiteCodes(this.currentCalibRec, this.currentCalibRec.supplier, this.domain.gtSelectRow.businessUnit);
         }
     }
 
@@ -740,10 +719,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     openStandardRemarks(): void {
         let copyToAttachmentDTO = {
-            "moduleType":    this.inspectorsRemarksSettingsSignal().moduleType,
+            "moduleType":    this.inspectorsRemarksSettings.moduleType,
             "rStatus":       "A",
-            "businessUnit":  this.inspectorsRemarksSettingsSignal().businessUnit,
-            "attachmentGrp": this.inspectorsRemarksSettingsSignal().attachmentGrp
+            "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+            "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, copyToAttachmentDTO, "appliesToGtResult");
@@ -751,26 +730,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     standardTextFindFormGridClickOK (standardText: StandardTextFindFormOkClickEvent): void {
-        let newRemarkText: string;
         if ( this.currentCalibRec.remarkText ) {
-            newRemarkText = this.currentCalibRec.remarkText + "\n" + standardText.memoText;
+            this.remarkText = this.currentCalibRec.remarkText + "\n" + standardText.memoText;
+            this.currentCalibRec.remarkText = this.remarkText;
         } else {
-            newRemarkText = standardText.memoText;
+            this.remarkText = standardText.memoText;
+            this.currentCalibRec.remarkText = this.remarkText;
         }
-
-        // Update the signal (bound to editor), currentCalibRec, and orignalCalibRec
-        this.remarkText.set(newRemarkText);
-        this.currentCalibRec.remarkText = newRemarkText;
-        this.orignalCalibRec.update(rec => {
-            rec.remarkText = newRemarkText;
-            return rec;
-        });
-
         if (standardText.attachmentGrpUpdated && standardText.attachmentGrpUpdated) {
-            this.inspectorsRemarksSettingsSignal.update(settings => {
-                settings.attachmentGrp = standardText.attachmentGrp;
-                return settings;
-            });
+            this.inspectorsRemarksSettings.attachmentGrp = standardText.attachmentGrp;
             this.currentCalibRec.attachmentGrp = standardText.attachmentGrp;
         }
         this.currentCalibRec.isRemarkRevised = 'T';
@@ -801,7 +769,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.warningMessage = this.getVariMessage('ENTER_PASS_FAIL_VALUE_ON_REUSLTS_TAB');
                 showModal('#gtCalibResultsWarningModal');
                 return;
-            } else if (this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation()) {
+            } else if (this.domain.gtType.reqPassFail == "M" && !this.skipPassFailValidation) {
                 this.warningYesNoMessage = this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB');
                 showModal('#gtCalibResultsYesNoWarningModal')
                 return;
@@ -936,11 +904,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "isCompleting":             isComplete ? true : false,
             "isUpdating":               !isComplete,
             "gtCalRecordDTO":           currentCalibRec,
-            "userAcceptedAllWarnings":  this.userAcceptedAllWarnings(),
+            "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
             "gtType":                   this.domain.gtType.gtype,
-            "businessUnit":             this.domain.gtSelectRow().businessUnit,
-            "gtsn":                     this.domain.gtSelectRow().gtsn,
-            "toolValidWarningAccepted": this.toolValidWarningAccepted() ? true : false,
+            "businessUnit":             this.domain.gtSelectRow.businessUnit,
+            "gtsn":                     this.domain.gtSelectRow.gtsn,
+            "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,
             "recordType":               "CALIBRATION"
         };
         this.gtProcessCaliResultsService.updateGtCalibResultRecord(params).subscribe(data =>{
@@ -952,30 +920,30 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.handleFailedToolValidation(data);
             } else {
                 this.updateDmWhereUsedList();
-                this.userAcceptedAllWarnings.set(false);
-                this.skipPassFailValidation.set(false);
-                this.toolValidWarningAccepted.set(false);
-                this.calibResultDataModified.set(false);
-                this.domain.recordEdited.set(false);
+                this.userAcceptedAllWarnings = false;
+                this.skipPassFailValidation = false;
+                this.toolValidWarningAccepted = false;
+                this.calibResultDataModified = false;
+                this.domain.recordEdited = false;
                 if (isComplete) {
-                    this.domain.gtSelectRow.update(row => ({ ...row, inspStatus: "C" }));
-
+                    this.domain.gtSelectRow.inspStatus = "C";
+                    
                     // Update gridStateInfo.pageData to keep it synchronized with the updated record
                     if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
                         const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
                         if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
-                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow();
+                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
                         }
                     }
-
+                    
                     // Update allSelectedRows to keep cross-page selection data synchronized
                     // Use server-provided compositeKey which reflects the query context (before status change)
-                    const identifierKey = this.domain.gtSelectRow().compositeKey;
+                    const identifierKey = this.domain.gtSelectRow.compositeKey;
                     console.log('DEBUG_INITIATION_FIX: Completion - Using query context key:', identifierKey);
-                    this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow());
+                    this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 }
-                if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-                    this.unlockRecord(this.domain.gtSelectRow().gtsn);
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    this.unlockRecord(this.domain.gtSelectRow.gtsn);
                 }
                 this.loadData();
             }
@@ -1041,14 +1009,14 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     showConfirmationWarningsForToolCriteria(messageList: string[], index: number): void {
         if (index == messageList.length) {
-            this.toolValidWarningAccepted.set(true);
+            this.toolValidWarningAccepted = true;
             this.validateBeforeCompletion();
         } else {
             this.messageDialogBoxService.show(messageList[index], MESSAGE_DIALOG_BOX.YESNO).then(action => {
                 if (action == MESSAGE_DIALOG_BOX.YES) {
                     this.showConfirmationWarningsForToolCriteria(messageList, index + 1);
                 } else {
-                    this.toolValidWarningAccepted.set(false);
+                    this.toolValidWarningAccepted = false;
                 }
             });
         }
@@ -1056,19 +1024,21 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     handleFailedValidation(message: string, warningLangValue: string): void {
         let failedValueString: string = message.split("=")[1];
-        let errorMessage: string = warningLangValue;
+        let errorMessage: string = "";
+        errorMessage = warningLangValue;
         errorMessage = errorMessage.replace("%1%", failedValueString);
-        this.messageDialogBoxService.show(this.getVariMessage(errorMessage), MESSAGE_DIALOG_BOX.OK);
+        this.warningMessage = this.getVariMessage(errorMessage);
+        showModal('#gtCalibResultsWarningModal');
     }
 
     warningYesNoClickYes(): void {
         switch (this.warningYesNoMessage) {
             case this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB'):
-                this.skipPassFailValidation.set(true);
+                this.skipPassFailValidation = true;
                 this.validateBeforeCompletion();
                 break;
             case this.getVariMessage('GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO').replace("%1%", this.critCodeString):
-                this.toolValidWarningAccepted.set(true);
+                this.toolValidWarningAccepted = true;
                 this.validateBeforeCompletion();
                 break;
             default:
@@ -1079,13 +1049,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     warningYesNoClickNo(): void {
         switch (this.warningYesNoMessage) {
             case this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB'):
-                this.skipPassFailValidation.set(false);
+                this.skipPassFailValidation = false;
                 setTimeout( () => {
                     $("#passOrFail").trigger('focus')
                 }, 200);
                 break;
             case this.getVariMessage('GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO').replace("%1%", this.critCodeString):
-                this.toolValidWarningAccepted.set(false);
+                this.toolValidWarningAccepted = false;
                 break;
             default:
                 break;
@@ -1093,12 +1063,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     warningYesNoClickYes2(): void {
-        let index: number = this.savedDataWarningMsgs().indexOf(this.focusId);
+        let index: number = this.savedDataWarningMsgs.indexOf(this.focusId);
         if (index > -1) {
-            this.savedDataWarningMsgs.update(msgs => {
-                msgs.splice(index, 1);
-                return msgs;
-            });
+            this.savedDataWarningMsgs.splice(index, 1);
         }
         hideModal('#gtCalibResultsYesNoWarningModal2');
         this.showNextWarningMessage();
@@ -1110,17 +1077,17 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     showNextWarningMessage(): boolean {
-        if (lodash.size(this.savedDataWarningMsgs()) > 0) {
-            let key: string = this.savedDataWarningMsgs()[0];
+        if (lodash.size(this.savedDataWarningMsgs) > 0) {
+            let key: string = this.savedDataWarningMsgs[0];
 
             this.focusId = key;
             this.warningYesNoMessage2 = this.getVariMessage('YES_NO_VARIABLE');
-            this.warningYesNoMessage2 = this.warningYesNoMessage2.replace("%1%", this.getVariMessage([this.lookUpUIElementById()[key].displayLabelID]));
+            this.warningYesNoMessage2 = this.warningYesNoMessage2.replace("%1%", this.getVariMessage([this.lookUpUIElementById[key].displayLabelID]));
 
             showModal("#gtCalibResultsYesNoWarningModal2");
             return false;
         } else {
-            this.userAcceptedAllWarnings.set(true);
+            this.userAcceptedAllWarnings = true;
             return true;
         }
     }
@@ -1142,8 +1109,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             this.warningMessage = '';
             this.focusId = "";
             this.validData = true;
-            this.savedDataWarningMsgs.set([]);
-            this.userAcceptedAllWarnings.set(false);
+            this.savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
 
             let errors: string = JSON.parse(message);
             let str: string = "";
@@ -1152,25 +1119,25 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             Object.keys(errors).forEach(key => {
                 if (errors[key] == 'V' || errors[key] == 'N') {
                     this.validData = false;
-                    this.lookUpUIElementById()[key].drawRedBorder = true;
+                    this.lookUpUIElementById[key].drawRedBorder = true;
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
-                    errorMsg += str.replace("%1%", this.getVariMessage([this.lookUpUIElementById()[key].displayLabelID])) + '\n';
+                    errorMsg += str.replace("%1%", this.getVariMessage([this.lookUpUIElementById[key].displayLabelID])) + '\n';
                     if (this.focusId == "") {
                         this.focusId = key;
                     }
                 } else {
-                    this.savedDataWarningMsgs.update(msgs => [...msgs, key]);
+                    this.savedDataWarningMsgs.push(key);
                 }
             });
 
             if (!this.validData) {
                 // If there are Errors, user cannot continue.
-                this.savedDataWarningMsgs.set([]);
+                this.savedDataWarningMsgs = [];
                 this.warningMessage = this.getVariMessage(errorMsg);
                 showModal('#gtCalibResultsWarningModal');
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (lodash.size(this.savedDataWarningMsgs()) > 0) {
+                if (lodash.size(this.savedDataWarningMsgs) > 0) {
                     this.showNextWarningMessage();
                 }
             }
@@ -1187,8 +1154,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     allowGenerateNc(): boolean {
         let allowNcCreate: boolean = true;
 
-        if (!this.currentCalibRec || !this.domain.gtSelectRow() || this.domain.gtSelectRow().inspStatus == 'C' ||
-                !this.domain.gtSelectRow().businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T') {
+        if (!this.currentCalibRec || !this.domain.gtSelectRow || this.domain.gtSelectRow.inspStatus == 'C' ||
+                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T') {
             allowNcCreate = false;
         }
         return allowNcCreate;
@@ -1197,15 +1164,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     generateNc(): void {
         let record: any = Object.assign({}, this.currentCalibRec);
 
-        record.partNumber = this.gtMaster().partNumber;
-        record.partRevision = this.gtMaster().partRevision;
-        record.owningContract = this.gtMaster().owningContract;
-        record.modelNum = this.gtMaster().modelNum;
-        record.location = this.gtMaster().location;
-        record.poNumber = this.gtMaster().poNumber;
-        record.lineNumber = this.gtMaster().lineNumber;
-        record.commRefNum = this.gtMaster().commRefNum;
-        record.toolNumDesc = this.gtMaster().toolNumDesc;
+        record.partNumber = this.gtMaster.partNumber;
+        record.partRevision = this.gtMaster.partRevision;
+        record.owningContract = this.gtMaster.owningContract;
+        record.modelNum = this.gtMaster.modelNum;
+        record.location = this.gtMaster.location;
+        record.poNumber = this.gtMaster.poNumber;
+        record.lineNumber = this.gtMaster.lineNumber;
+        record.commRefNum = this.gtMaster.commRefNum;
+        record.toolNumDesc = this.gtMaster.toolNumDesc;
         this.generateNcInfo(record);
     }
 
@@ -1303,11 +1270,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     openAssetNumberFindFormModal(index: number): void {
-        let datagrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
+        let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData: any = {
-            "gtype":       this.domain.gtData().gtype,
-            "stockRoom":   this.domain.gtData().stockroom,
+            "gtype":       this.domain.gtData.gtype,
+            "stockRoom":   this.domain.gtData.stockroom,
             "calStandard": true,
             "readOnly":    false
         };
@@ -1318,8 +1285,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     openAssetNumberFindFormModalMutiple(): void {
             let gtData = {
-                "gtype":       this.domain.gtData().gtype,
-                "stockRoom":   this.domain.gtData().stockroom,
+                "gtype":       this.domain.gtData.gtype,
+                "stockRoom":   this.domain.gtData.stockroom,
                 "calStandard": true,
                 "readOnly":    false
             };
@@ -1331,7 +1298,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
             for (let i = 0;i < response.selectedRows.length;i++) {
-                let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
+                let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
                 let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
@@ -1346,7 +1313,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.addToolToGridDataSource(response.selectedRows[i]);
             }
         } else if (!response.multiSelect && response.selectedRows) {
-            let existingTools: string[] = this.stdToolNumGridData() ? this.stdToolNumGridData().map(row => row.toolNum) : [];
+            let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
             if (existingTools.includes(response.selectedRows[0].toolNum)) {
                 this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
                 this.warningMessage = this.warningMessage.replace("%1%", response.selectedRows[0].toolNum);
@@ -1363,7 +1330,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     addToolToGridDataSource(record?: any): void {
         let row: StandardToolUsedObj = {
             "gtCalStdUsedPk":      0,
-            "gtsn":                this.domain.gtSelectRow().gtsn,
+            "gtsn":                this.domain.gtSelectRow.gtsn,
             "toolNum":             !lodash.isEmpty(record) ? record.toolNum : "",
             "businessUnit":        !lodash.isEmpty(record) ? record.businessUnit : this.userData.businessUnit,
             "dateUsed":            null,
@@ -1373,35 +1340,35 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "dateModified":        null,
             "toolDesc":            !lodash.isEmpty(record) ? record.toolNumDesc : ""
         };
-        this.stdToolNumGridData.update(data => [...data, row]);
+        this.stdToolNumGridData.push(row);
         this.toolGridDataModified();
     }
 
     toolGridDataModified(): void {
-        this.gridDataModified.set(true);
+        this.gridDataModified = true;
         //Lock the record
-        if (this.domain.gtSelectRow() && !lodash.isEmpty(this.domain.gtSelectRow().gtsn) && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
-            super.lockRecord(this.domain.gtSelectRow().gtsn);
+        if (this.domain.gtSelectRow && !lodash.isEmpty(this.domain.gtSelectRow.gtsn) && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
         }
     }
 
     cancelToolGridEdit(): void {
-        this.stdToolNumGridData.set(lodash.cloneDeep( this.origStdToolNumGridData ));
-        this.gridDataModified.set(false);
-        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-            super.unlockRecord(this.domain.gtSelectRow().gtsn);
+        this.stdToolNumGridData = lodash.cloneDeep( this.origStdToolNumGridData );
+        this.gridDataModified = false;
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            super.unlockRecord(this.domain.gtSelectRow.gtsn);
         }
     }
 
     addSingleToolRecord(): void {
         this.addToolToGridDataSource();
-        this.selectedRelationIndex = this.stdToolNumGridData().length - 1;
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
+        this.selectedRelationIndex = this.stdToolNumGridData.length - 1;
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
     }
 
     deleteTool(): void {
-        let dataGrid: dxDataGrid = this.stdToolNumDataGrid().getGridInstance();
+        let dataGrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         let rowKeys: any[] = dataGrid.getSelectedRowKeys();
         if (!rowKeys || !rowKeys[0]) {
             this.warningMessage = this.getVariMessage('PLEASE_SELECT_A_ROW_TO_PERFORM_DELETE');
@@ -1415,14 +1382,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     saveToolGridData(): void {
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
-                "stdToolUsedList": this.stdToolNumGridData(),
-                "gtsn":            this.domain.gtSelectRow().gtsn,
-                "businessUnit":    this.domain.gtSelectRow().businessUnit,
+                "stdToolUsedList": this.stdToolNumGridData,
+                "gtsn":            this.domain.gtSelectRow.gtsn,
+                "businessUnit":    this.domain.gtSelectRow.businessUnit,
                 "inspType":        "CALIBRATION"
             };
             this.gtProcessCaliResultsService.saveUpdateDeleteCalibStdTools(params).subscribe(data =>{
                 if (data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=") && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage = this.getVariMessage(data.message);
+                    showModal("#gtCalibResultsWarningModal");
                 } else if (data.message && data.message.includes("STD_TOOL_INVALID_FAILED=")) {
                     this.handleFailedValidation(data.message, this.getVariMessage('FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM'));
                 } else if (data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
@@ -1435,10 +1403,11 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     validateSavingToolData(): boolean {
-        if (this.stdToolNumGridData()) {
-            for (let i = 0; i < this.stdToolNumGridData().length;i++) {
-                if (!this.stdToolNumGridData()[i].toolNum) {
-                    this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI'), MESSAGE_DIALOG_BOX.OK);
+        if (this.stdToolNumGridData) {
+            for (let i = 0; i < this.stdToolNumGridData.length;i++) {
+                if (!this.stdToolNumGridData[i].toolNum) {
+                    this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
+                    showModal("#gtCalibResultsWarningModal");
                     return false;
                 }
             }
@@ -1447,24 +1416,19 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     screenDataModified(): void {
-        this.calibResultDataModified.set(true);
-        this.domain.recordEdited.set(true);
+        this.calibResultDataModified = true;
+        this.domain.recordEdited = true;
         //Lock the record
-        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.lockedSn != this.domain.gtSelectRow().gtsn) {
-            super.lockRecord(this.domain.gtSelectRow().gtsn);
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
         }
     }
 
-    onInspectorRemarkTextChanged(event: ValueChangedEvent): void {
+    remarkChanged(): void {
         // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
-        if (this.isLoadingMemoData()) {
+        if (this.isLoadingMemoData) {
             return;
         }
-
-        // Update the signal with the new value from the editor
-        const newValue = event.value;
-        this.remarkText.set(newValue);
-        this.currentCalibRec.remarkText = newValue;
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1476,15 +1440,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                if (this.domain.recordEdited()) {
+                if (this.domain.recordEdited) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal( '#gtCalibResultsWarningModal' );
                     doLogout = false;
                 } else {
-                    if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther();
-                        super.unlockRecord(this.domain.gtSelectRow().gtsn);
-                        this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow().gtsn + this.userData.businessUnit, this);
+                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                        this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
+                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
                     //this.domain.lockedByOther = false;
                     if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
@@ -1500,9 +1464,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 break;
             case "tip:logout":
                 super.cleanup();
-                if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn > 0) {
-                    super.unlockRecord(this.domain.gtSelectRow().gtsn);
-                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow().gtsn + this.userData.businessUnit, this);
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1511,10 +1475,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     printCert(): void {
-        if (this.domain.gtSelectRow() && this.domain.gtSelectRow().gtsn && this.domain.gtSelectRow().businessUnit) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.gtSelectRow.businessUnit) {
             let params: GetCalRecordRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow().gtsn,
-                "businessUnit": this.domain.gtSelectRow().businessUnit,
+                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
             };
             this.gtProcessCaliResultsService.getCalRecord(params)
                 .subscribe(data => {
@@ -1532,8 +1496,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 });
         }
     }
-
-    /*
+    
+    /* 
     * TODO: There are 10 functions commented out below which were previously used to Pring labels and download certificates.
     * New functions to download labels and certificates are also provided afterwards
     */
@@ -1577,10 +1541,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     prepParamsForCertReport (): GtCertificationLetterDTO {
         let params: GtCertificationLetterDTO = {
-            "gtsn":         this.domain.gtSelectRow().gtsn,
+            "gtsn":         this.domain.gtSelectRow.gtsn,
             "showImage":    true,
-            "businessUnit": this.domain.gtSelectRow().businessUnit,
-            "isReportTypePDF": this.reportType().value == "EXCEL" ? false : true
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+            "isReportTypePDF": this.reportType.value == "EXCEL" ? false : true
         };
         return params;
     }
@@ -1617,9 +1581,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     prepParamsForCsv(): LabelGtCal {
         return {
-            "toolNum":         this.domain.gtSelectRow().toolNum,
-            "toolDesc":        this.domain.gtSelectRow().toolNumDesc,
-            "partNumber":      this.gtMaster().partNumber,
+            "toolNum":         this.domain.gtSelectRow.toolNum,
+            "toolDesc":        this.domain.gtSelectRow.toolNumDesc,
+            "partNumber":      this.gtMaster.partNumber,
             "calCompleteDate": frmtDateToDate(this.currentCalibRec.completeDate),
             "calDueDate":      frmtDateToDate(this.currentCalibRec.calDueDate),
             "passFail":        this.currentCalibRec.passOrFail,
@@ -1677,7 +1641,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     validateRequestData(): boolean {
         let isValid: boolean = true;
-        if (!this.domain.gtSelectRow().gtsn || !this.userData.businessUnit) {
+        if (!this.domain.gtSelectRow.gtsn || !this.userData.businessUnit) {
             isValid = false;
         }
         return isValid;
@@ -1716,22 +1680,26 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     prepParamsForReportLable(): GtCalResultRequestDTO {
         return {
-            "gtsn": this.domain.gtSelectRow().gtsn,
+            "gtsn": this.domain.gtSelectRow.gtsn,
             "businessUnit": this.userData.businessUnit,
             "labelType": this.labelType,
         };
     }
 
     setEditorConfig(): void {
+        let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
-            // Remove font styling on paste
+            quillInstane.on('text-change', (delta, oldDelta, source: string) => {
+                if (source == 'user') {
+                    self.remarkChanged();
+                }
+            });
             removeFontOnPasteFromHtml(quillInstane);
-            // Note: Value changes are now handled by onValueChanged event in the template
         };
         editorConfig.readOnly = this.isReadOnlyOrNoEditClsAccess();
         setHtmlConfigToComponent(this.inspRemarkContainerEditorComponent, editorConfig);
@@ -1800,20 +1768,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.inspectorRemarksAttachmentBarComponent.settings();
-        this.inspectorsRemarksSettingsSignal.set({
-            ...settings,
-            prevAttachGrp: this.prevAttachGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow().toolNum,
-                null, "Inspector's Remarks", this.domain.gtSelectRow().gtsn)
-        });
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.inspectorsRemarksSettingsSignal()],
-            this.inspectorRemarksAttachmentBarComponent.attachmentService,
-            this.inspectorRemarksAttachmentBarComponent.lang()
-        );
+        this.inspectorRemarksAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
+        this.inspectorRemarksAttachmentBarComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.gtSelectRow.toolNum,
+            null, "Inspector's Remarks", this.domain.gtSelectRow.gtsn);
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.inspectorRemarksAttachmentBarComponent]);
     }
 }
 

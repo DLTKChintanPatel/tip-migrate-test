@@ -741,7 +741,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         } else {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
-        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), request.getFactoryDesc(), businessUnits, request.getLocateCode());
+        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), request.getFactoryDesc(), businessUnits);
         response.setFactoryList(factoryList);
 
         return response;

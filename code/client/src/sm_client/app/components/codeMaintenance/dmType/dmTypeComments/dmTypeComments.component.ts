@@ -41,6 +41,10 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
 		ngOnInit(): void {
 			super.onInit();
 			this.manageScreenAccess();
+			this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+				this.vari = this.angularDataService.returnLanguage();
+			});
+
 			this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
 				this.commentAttachmentSetting.attachmentGrp = 0;
 				this.domain.dmType.isAttachmentModified = "F";
@@ -97,7 +101,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
 
         this.setupAttachBars( this.commentAttachmentSetting );
         this.domain.allAttachmentBarComponent = [ this.dmTypeCommentsAttachmentComponent ];
-        this.domain.allAttachmentSettings = [ this.commentAttachmentSetting ];
     }
 
     loadCommentData(dmType: ExtendedDmType): void {

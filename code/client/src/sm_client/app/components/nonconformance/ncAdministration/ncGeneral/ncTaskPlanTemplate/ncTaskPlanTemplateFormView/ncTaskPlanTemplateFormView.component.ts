@@ -62,6 +62,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
     ncTaskPlanTemplateLowerGridHelper: GridHelper;
     selectedRelation: TaskPlanTemplateLowerDTO;
@@ -155,7 +156,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.saveData();
         });
         this.getAttachmentSettings();
-        this.taskPlanTypeList = this.ncTaskPlanTemplateFormViewService.getTaskPlanTypeList(this.lang());
+        this.taskPlanTypeList = this.ncTaskPlanTemplateFormViewService.getTaskPlanTypeList(this.vari[0]);
         this.initializeNcPwAdmin();
     }
 
@@ -186,7 +187,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         if (!this.dataGrid?.getGridInstance()) return;
         if (this.ncPwAdmin?.allowEditDescTaskPlanTemp === 'T') {
             const newColumns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(
-                this.lang(),
+                this.vari[0],
                 this.taskPlanTypeList,
                 this.ncPwAdmin
             );
@@ -293,7 +294,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(this.lang(), this.taskPlanTypeList, this.ncPwAdmin);
+        gridConfig.columns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(this.vari[0], this.taskPlanTypeList, this.ncPwAdmin);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -422,7 +423,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -437,7 +438,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         };
         this.ncTaskPlanTemplateFormViewService.deleteTaskCodeTemplateData(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.ncTaskPlanTemplateRelationList = lodash.get(data, 'taskPlanTemplateNameData', []);
@@ -522,7 +523,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 };
                 params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
             } else {
-                warningMessage = this.getVariMessage(this.lang().ENTER_VALID_TASK_CODE);
+                warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_TASK_CODE);
                 break;
             }
         }
@@ -552,7 +553,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     .saveNcTaskPlanTaskCodeTemplate(params)
                     .subscribe(data => {
                         if (data.message) {
-                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             if (!this.multiSelectFormViewFindForm) {
                                 this.setParamOnError();
@@ -774,7 +775,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     validationCheck() {
         if (!this.record.templateName || !this.record.templateName.trim()) {
-            this.messageDialogBoxService.show(this.lang().INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.vari[0].INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('templateName');
             });
             return true;
@@ -797,7 +798,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 .subscribe(data => {
                     $log.info('saveUpdateNcTaskPlanTemplate: ', data);
                     if (data.message) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let savedRecord = data.templateNameList.filter(item => item.templateName == this.record.templateName)[0];
@@ -821,7 +822,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -849,31 +850,21 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     updateDmWhereUsedList(savedData: TaskPlanTemplateLowerDTO[]): void {
-        const taskCodeSettings = this.ncTaskCodeAttachment.settings();
-        this.ncTaskCodeAttachmentSettings = {
-            ...taskCodeSettings,
-            prevAttachGrp: taskCodeSettings.attachmentGrp,
-            dmWhereUsedDTOList: []
-        };
+        this.ncTaskCodeAttachment.settings.prevAttachGrp = this.ncTaskCodeAttachment.settings.attachmentGrp;
+        this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of savedData) {
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                this.ncTaskCodeAttachmentSettings.dmWhereUsedDTOList.push({
+                this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:     this.ncTaskCodeAttachmentSettings.moduleType,
+                    moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
                     businessUnit:   savedRow.businessUnit,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Corrective Action/Preventive Action Description",
                 });
             }
         };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.ncTaskCodeAttachmentSettings],
-            this.ncTaskCodeAttachment.attachmentService,
-            this.ncTaskCodeAttachment.lang()
-        );
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskCodeAttachment]);
     }
 }

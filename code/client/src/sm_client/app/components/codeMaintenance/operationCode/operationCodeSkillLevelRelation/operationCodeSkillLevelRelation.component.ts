@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { ChangeDetectionStrategy, Component, computed, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -30,7 +30,6 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 	selector: 'operation-code-skill-level-relation',
     templateUrl: './operationCodeSkillLevelRelation.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -41,38 +40,25 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService;
+    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
     tipSharedService : TipSharedService;
     qyeryButton: boolean;
     isDataModified: boolean;
-    operationCodeSkillLevelRelationListGridContainer = signal<string>("");
-    operationCodeSkillLevelRelationListGenericName = signal<string>("");
-    operationCodeSkillRelationListData = signal<OperationSkillRelationDTO[]>([]);
+    operationCodeSkillLevelRelationListGridContainer: string;
+    operationCodeSkillLevelRelationListGenericName: string;
+    operationCodeSkillRelationListData: OperationSkillRelationDTO[];
     currentBuData: ParentChileBuListResponseDTO;
-    deleteDisbaleForSkillLevelBu = signal<boolean>(true);
-    operationCodeSkillLevelRelationListGridConfig = signal<TipGridConfig<any>>(null);
-    gridHelper = signal<GridHelper>(null);
-    screenIsViewOnly = signal<boolean>(false);
+    deleteDisbaleForSkillLevelBu: boolean;
+    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>;
+    gridHelper: GridHelper;
+    screenIsViewOnly: boolean;
     originalSkillRelationData: OperationSkillRelationDTO[];
-    warningMessage = signal<string>("");
-    skillRelationGrid = viewChild<GridComponent>('skillRelationGrid');
-    findFormComponent = viewChild(InspectionSkillLevelFindFormComponent);
-    skillLevelFindFormComponent = viewChild(SkillLevelFindFormComponent);
-
-    // Computed signal for delete button state
-    deleteDisable = computed(() =>
-        this.screenIsViewOnly() || this.deleteDisbaleForSkillLevelBu()
-        || (!this.operationCodeSkillRelationListData() || this.operationCodeSkillRelationListData().length == 0)
-    );
-
-    // ✅ Computed signal for create/add button state (matches original design before signal migration)
-    createDisable = computed(() =>
-        this.screenIsViewOnly()
-    );
-
-    readonly refreshDataSource = signal<number>(0);
+    @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
+    @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
+    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
     constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
@@ -81,18 +67,19 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         // Initialize all objects to prevent undefined errors (Phase 3.1)
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
-        this.warningMessage.set("");
+        this.warningMessage = "";
         this.qyeryButton = false;
         this.domain.firstLoad = false;
         this.isDataModified = false;
-        this.operationCodeSkillLevelRelationListGridContainer.set(GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER);
-        this.operationCodeSkillLevelRelationListGenericName.set(GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME);
-        this.operationCodeSkillRelationListData.set([]);
-        this.domain.saveDataDisable.set(true);
+        this.operationCodeSkillLevelRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
+        this.operationCodeSkillLevelRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
+        this.operationCodeSkillRelationListData = [];
+        this.domain.saveDataDisable = true;
         this.currentBuData = {};
-        this.deleteDisbaleForSkillLevelBu.set(true);
-        this.domain.createNewDisable.set(false);
+        this.deleteDisbaleForSkillLevelBu = true;
+        this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         let self_ = this;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
@@ -109,8 +96,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             self_.cancelData();
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.screenIsViewOnly.set(true);
-            this.domain.deleteDisable.set(true);
+            this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -123,7 +110,6 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
             this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
-
     }
 
     ngOnInit(): void {
@@ -136,28 +122,27 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper.set(new GridHelper(this.angularDataService, this.operationCodeSkillLevelRelationListGridContainer(), this.operationCodeSkillLevelRelationListGenericName(), this.skillRelationGrid()?.getGridInstance()));
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeSkillLevelRelationListGridContainer, this.operationCodeSkillLevelRelationListGenericName, this.skillRelationGrid.getGridInstance());
         this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
     }
 
     loadData () {
         this.loadSkillLevelRelationList();
-        this.operationCodeSkillLevelRelationListGridConfig.set(this.skillRelationSetGridConfig( this ));
+        this.operationCodeSkillLevelRelationListGridConfig = this.skillRelationSetGridConfig( this );
     }
 
     initializeVariables() {
-        // ✅ FIX: Add optional chaining for OnPush timing safety
-        if ( this.domain.currentSelectedOperationRecord?.rstatus == "I" || this.domain.currentSelectedOperationRecord?.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord?.planNumber)) {
-            this.domain.deleteDisable.set(true);
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+            this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
-                this.warningMessage.set(this.lang().NOT_AUTHORIZED_G_OPERATION);
-                this.navigate(['error'], { "data": this.warningMessage() });
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
-                this.domain.createNewDisable.set(true);
+                this.domain.createNewDisable = true;
             }
         } else {
-            this.domain.deleteDisable.set(false);
-            this.domain.createNewDisable.set(false);
+            this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
         }
     }
 
@@ -179,11 +164,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     openSkillLevelForm () {
         // showModal('#skillLevelQuery');
         // openSkillLevelFindForm( this, 'SN' );
-        this.skillLevelFindFormComponent()?.showFindForm();
+        this.skillLevelFindFormComponent.showFindForm();
     }
     skillRelationSetGridConfig ( self ) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeSkillLevelRelationListGridContainer());
-        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.lang() );
+        let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeSkillLevelRelationListGridContainer);
+        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -197,7 +182,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let dataGrid = this.skillRelationGrid()?.getGridInstance();
+            let dataGrid = this.skillRelationGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( selectedRows && selectedRows.length > 0 ) {
                 dataGrid.selectRows( selectedRows[0], false );
@@ -206,21 +191,15 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // Check if selectedRowsData exists, has at least one element, and has the gOperationToSkill property
-            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0]?.gOperationToSkill) {
-                if (e.selectedRowsData[0].gOperationToSkill.businessUnit == this.userData.businessUnit) {
-                    this.deleteDisbaleForSkillLevelBu.set(false);
-                } else {
-                    this.deleteDisbaleForSkillLevelBu.set(true);
-                }
+            if (e.selectedRowsData[0].gOperationToSkill.businessUnit == this.userData.businessUnit) {
+                this.deleteDisbaleForSkillLevelBu = false;
             } else {
-                // Default to disabled if no valid selection
-                this.deleteDisbaleForSkillLevelBu.set(true);
+                this.deleteDisbaleForSkillLevelBu = true;
             }
         };
 
-        gridConfig.stateStoring = this.gridHelper().initGridStateStoring();
-        gridConfig.toolbar =  this.gridHelper().getToolBarConfig(gridConfig['columns']);
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
+        gridConfig.toolbar =  this.gridHelper.getToolBarConfig(gridConfig['columns']);
 
         return gridConfig;
     }
@@ -235,32 +214,35 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     disabledButton() {
-        this.domain.deleteDisable.set(true);
-        this.domain.saveDataDisable.set(true);
+        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable = true;
         if ( !this.domain.accessType ) {
-            this.warningMessage.set(this.lang().NOT_AUTHORIZED_G_OPERATION);
-            this.navigate(['error'], { "data": this.warningMessage() });
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+            this.navigate(['error'], { "data": this.warningMessage });
         }
     }
+    deleteDisable() {
+        return this.screenIsViewOnly || this.deleteDisbaleForSkillLevelBu
+            || (!this.operationCodeSkillRelationListData || this.operationCodeSkillRelationListData.length == 0);
+    }
     loadSkillLevelRelationList () {
-        this.screenIsViewOnly.set(!this.domain.isRecordEditableBasedOnOpMethod());
-        // ✅ FIX: Use optional chaining for consistency and safety
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord?.rstatus == "I" || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord?.planNumber)
+        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
-            this.screenIsViewOnly.set(true);
+            this.screenIsViewOnly = true;
             this.disabledButton();
         } else if ( this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit) {
             if (this.currentBuData.parentChildBuList.indexOf( this.domain.currentSelectedOperationRecord.businessUnit ) == -1) {
-                this.screenIsViewOnly.set(true);
+                this.screenIsViewOnly = true;
             } else if (this.currentBuData.parentBu) {
-                this.screenIsViewOnly.set(true);
+                this.screenIsViewOnly = true;
             }
             this.disabledButton();
         }
         if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
                 if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
-                    this.screenIsViewOnly.set(true);
+                    this.screenIsViewOnly = true;
                 }
             }
         }
@@ -273,18 +255,16 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             };
             this.operationCodeSkillLevelRelationService.getOperationSkillRelationList( params ).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage.set(data.message);
+                    this.warningMessage = data.message;
                     showModal("#operationCodeSkillRelationWarningModal");
 
                 } else {
                     if ( data.opSkillRelationList ) {
-                        this.operationCodeSkillRelationListData.set(data.opSkillRelationList);
+                        this.operationCodeSkillRelationListData = data.opSkillRelationList;
                     } else {
-                        this.operationCodeSkillRelationListData.set([]);
+                        this.operationCodeSkillRelationListData = [];
                     }
-                    this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData() );
-                    // ✅ Trigger refresh for THIS component
-                    this.refreshDataSource.update(v => v + 1);
+                    this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData );
                 }
                 if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
                     this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
@@ -294,7 +274,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     openInspSkillLevelFindForm () {
-        this.findFormComponent()?.showFindForm();
+        this.findFormComponent.showFindForm();
     }
 
     inspSkillLevelFindFormGridClickOK ( selectedRows ) {
@@ -306,9 +286,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             let isSkillLevelExist = false;
             let duplicateSkill = "";
             parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                for ( let i = 0;i < this.operationCodeSkillRelationListData().length; i++ ) {
-                    if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData()[i].gOperationToSkill.skillLevel
-                        && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData()[i].gOperationToSkill.businessUnit) {
+                for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
+                    if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel
+                        && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.businessUnit) {
                         isSkillLevelExist = true;
                         duplicateSkill = selectedRows[j].skillLevel;
                         break parentLoop;
@@ -317,7 +297,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             }
 
             if ( isSkillLevelExist ) {
-                this.warningMessage.set("A duplicate Skill Level (" + duplicateSkill + ") already exists in the database. Please re-enter.");
+                this.warningMessage = "A duplicate Skill Level (" + duplicateSkill + ") already exists in the database. Please re-enter.";
                // angular.element( "#operationCodeSkillRelationWarningModal" ).modal( "show" );
                showModal("#operationCodeSkillRelationWarningModal");
             } else {
@@ -335,10 +315,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                         "gOperationToSkill": opCodeToSkillRel,
                         "skillDesc":         desc
                     };
-                    this.operationCodeSkillRelationListData.update(list => [...list, element]);
+                    this.operationCodeSkillRelationListData.push( element );
                 }
-                // ✅ Trigger refresh for THIS component
-                this.refreshDataSource.update(v => v + 1);
                 this.dataModified();
             }
         }
@@ -352,25 +330,23 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 "isOpCodeToSkillLevelRelUpdated": true,
                 "isOpCodeToDefectCodeRelUpdated": false,
                 "operationRecord":                this.domain.currentSelectedOperationRecord,
-                "opeartionCodeToSkillLevelList":  this.operationCodeSkillRelationListData(),
+                "opeartionCodeToSkillLevelList":  this.operationCodeSkillRelationListData,
                 "operationCodeToDefectCodeList":  []
             };
             this.operationCodeSkillLevelRelationService.saveOrUpdateOperationCodeData( params ).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage.set(data.message);
+                    this.warningMessage = data.message;
                     showModal("#operationCodeSkillRelationWarningModal");
                   //  angular.element( "#operationCodeSkillRelationWarningModal" ).modal( "show" );
                 } else {
                     if ( data.opSkillRelationList ) {
-                        this.operationCodeSkillRelationListData.set(data.opSkillRelationList);
+                        this.operationCodeSkillRelationListData = data.opSkillRelationList;
                     } else {
-                        this.operationCodeSkillRelationListData.set([]);
+                        this.operationCodeSkillRelationListData = [];
                     }
-                    this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData() );
-                    // ✅ Trigger refresh for THIS component
-                    this.refreshDataSource.update(v => v + 1);
+                    this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData );
                     this.isDataModified = false;
-                    this.domain.saveDataDisable.set(true);
+                    this.domain.saveDataDisable = true;
                     if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                         this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
                     }
@@ -380,7 +356,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     deleteSkillLevel () {
-        let dataGrid = this.skillRelationGrid()?.getGridInstance();
+        let dataGrid = this.skillRelationGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
@@ -398,9 +374,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     cancelData () {
-        this.operationCodeSkillRelationListData.set(this.originalSkillRelationData);
+        this.operationCodeSkillRelationListData = this.originalSkillRelationData;
         this.isDataModified = false;
-        this.domain.saveDataDisable.set(true);
+        this.domain.saveDataDisable = true;
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
@@ -414,7 +390,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -440,11 +416,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     dataModified () {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.cancelData();
-            this.screenIsViewOnly.set(true);
+            this.screenIsViewOnly = true;
             return;
         }
         this.isDataModified = true;
-        this.domain.saveDataDisable.set(false);
+        this.domain.saveDataDisable = false;
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);

@@ -87,7 +87,7 @@ export class GtMasterGridViewService {
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   lang.ASSET_CATEGORY
+                "caption":   lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',

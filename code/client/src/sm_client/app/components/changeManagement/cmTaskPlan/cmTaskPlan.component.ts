@@ -568,7 +568,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     this.prepareCmTaskPlanGridData(isSaveButtonClick);
 
                     if (data.message){
-                        let infoMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let infoMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.showMessageBox(infoMessage, MESSAGE_DIALOG_BOX.OK);
                     }
                     super.unlockCm(this.cmRecord.cmsn);
@@ -753,7 +753,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getCmTaskCodeGridConfig(): TipGridConfig<GTaskCode> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.cmTaskCodeGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.lang());
+        gridConfig.columns = this.cmTaskPlanService.getCmTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
             "mode":     "multiple"
         };
@@ -939,7 +939,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<GTaskPlanTemplateDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.lang());
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.cmTaskTemplateText = '';
@@ -955,7 +955,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<GTaskPlanTemplateLowerDetailsDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.lang());
+        gridConfig.columns = this.cmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -1271,25 +1271,23 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             "businessUnit":   this.userData.businessUnit
         }
         this.infoDrillDown.loadComponent().then(element => {
-            element.showInfoDrilldown(this.lang().ASSIGNED_TO, params);
+            element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, params);
         });
     }
 
     updateDmWhereUsedList(): void {
-        const taskDescCurrentSettings = this.taskDescriptionAttachmentComponent.settings();
-        const taskResultCurrentSettings = this.taskResultAttachmentComponent.settings();
-
-        const taskDescDmWhereUsedDTOList = [];
-        const taskResultDmWhereUsedDTOList = [];
-
+        this.taskDescriptionAttachmentComponent.settings.prevAttachGrp = this.taskDescriptionAttachmentComponent.settings.attachmentGrp;
+        this.taskResultAttachmentComponent.settings.prevAttachGrp = this.taskResultAttachmentComponent.settings.attachmentGrp;
+        this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList = [];
+        this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList = [];
         for (let savedRow of this.cmTaskPlanGridData) {
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
-                taskDescDmWhereUsedDTOList.push({
+                this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp:  savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType:     taskDescCurrentSettings.moduleType,
-                    businessUnit:   taskDescCurrentSettings.businessUnit,
+                    moduleType:     this.taskDescriptionAttachmentComponent.settings.moduleType,
+                    businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Task Instructions",
@@ -1297,11 +1295,11 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
-                taskResultDmWhereUsedDTOList.push({
+                this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.attachGrpResult : 0,
                     attachmentGrp:  savedRow.attachGrpResult ?? 0,
-                    moduleType:     taskResultCurrentSettings.moduleType,
-                    businessUnit:   taskResultCurrentSettings.businessUnit,
+                    moduleType:     this.taskResultAttachmentComponent.settings.moduleType,
+                    businessUnit:   this.taskResultAttachmentComponent.settings.businessUnit,
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Results/Action Taken",
@@ -1309,24 +1307,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 });
             }
         };
-
-        this.taskDescriptionAttachSettings = {
-            ...taskDescCurrentSettings,
-            prevAttachGrp: taskDescCurrentSettings.attachmentGrp,
-            dmWhereUsedDTOList: taskDescDmWhereUsedDTOList
-        };
-        this.taskResultsAttachSettings = {
-            ...taskResultCurrentSettings,
-            prevAttachGrp: taskResultCurrentSettings.attachmentGrp,
-            dmWhereUsedDTOList: taskResultDmWhereUsedDTOList
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.taskDescriptionAttachSettings, this.taskResultsAttachSettings],
-            this.taskDescriptionAttachmentComponent.attachmentService,
-            this.taskDescriptionAttachmentComponent.lang()
-        );
+        TipAttachmentBarComponent.updateDmWhereUsedList([this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

@@ -753,17 +753,7 @@ public class ItemDAO extends BaseDAO {
             gItemMasterExt.setgItemMasterPk(gItemMaster.getGItemMasterPk());
             session.persist(gItemMasterExt);
         } else {
-            // Bug 2707063: derive next revision from MAX(G_ITEM_MASTER_AUDIT.revision)
-            // for this PN+BU rather than trusting the passed entity. Defensive against
-            // stale client-supplied revision AND any pre-existing master/audit drift.
-            // Guarantees no unique-index (G_ITEM_MASTER_AUDIT001) duplicate-key error.
-            Long maxAuditRev = session.createQuery(
-                    "SELECT MAX(audit.revision) FROM GItemMasterAudit audit " +
-                    "WHERE audit.partNumber = :pn AND audit.businessUnit = :bu", Long.class)
-                .setParameter("pn", gItemMaster.getPartNumber())
-                .setParameter("bu", gItemMaster.getBusinessUnit())
-                .uniqueResult();
-            gItemMaster.setRevision((maxAuditRev != null ? maxAuditRev : 0L) + 1);
+            gItemMaster.setRevision(gItemMaster.getRevision() + 1);
             trimObjectProperties(Arrays.asList(gItemMaster));
             trimObjectProperties(Arrays.asList(gItemMasterExt));
             session.merge(gItemMaster);
@@ -5520,7 +5510,7 @@ public class ItemDAO extends BaseDAO {
                 "                        WHEN EXISTS (\n" +
                 "                            SELECT 1 \n" +
                 "                            FROM SecurityGroupInfo "+lockString+" \n" +
-                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 1\n" +
+                "                            WHERE ALLOW_PROPRIETARY_ATTACHMENTS = 'T'\n" +
                 "                        ) THEN 0 -- Not restricted if allowed\n" +
                 "                        ELSE 1 -- Restricted if not allowed\n" +
                 "                    END\n" +
@@ -5561,7 +5551,6 @@ public class ItemDAO extends BaseDAO {
                 "\t\t                            -- Login ID / Country Do Not Match, Do Not Show Part\n" +
                 "\t\t                             ELSE \n" +
                 "\t\t                             \tCASE \n" +
-                "\t\t                             \t\t WHEN IMI.PROPRIETARY <> 'T' THEN 1 -- PER=F always passes (JMW-0002.01) [Bug 2705704]\n" +
                 "\t\t                             \t\t WHEN EXISTS (\n" +
                 "\t\t\t\t                                         SELECT 1 \n" +
                 "\t\t\t\t                                        FROM ExportLicenses EL "+lockString+"\n" +

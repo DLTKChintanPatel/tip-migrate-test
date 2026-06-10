@@ -55,7 +55,7 @@
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
         <property name="screenName" type="string">
-            <column length="80" name="SCREEN_NAME"/>
+            <column length="80" name="SCREEN_NAME" not-null="true"/>
         </property>
     </class>
 

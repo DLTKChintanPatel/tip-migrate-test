@@ -1087,9 +1087,8 @@ public class InterfaceDAO extends BaseDAO {
                 currentBatch = query.executeUpdate();
                 totalDeleted += currentBatch;
 
-                // Flush to release locks, then clear L1 cache to prevent heap accumulation
+                // Commit batch to release locks
                 session.flush();
-                session.clear();
 
             } catch (Exception e) {
                 // Log the error but don't fail completely - may be temporary lock

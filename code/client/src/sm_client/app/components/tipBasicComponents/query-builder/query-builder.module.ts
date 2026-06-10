@@ -48,8 +48,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
-        DxCheckBoxModule,
         TipQaUiModule,
+        DxCheckBoxModule,
         TipAttributeDirectivesModule,
         //Find form module imports - start
         BinLocationFindFormModule,

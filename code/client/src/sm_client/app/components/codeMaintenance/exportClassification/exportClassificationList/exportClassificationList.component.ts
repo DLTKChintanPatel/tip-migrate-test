@@ -33,6 +33,8 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -96,7 +98,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = self.exportClassificationListService.getListGridColumns(this.lang());
+        gridConfig.columns = self.exportClassificationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

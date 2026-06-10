@@ -1,0 +1,29 @@
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { DevExtremeModule } from "devextreme-angular";
+import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        RskTypeRelProcessReport
+    ],
+})
+class RskTypeRelProcessReportModule {}
+
+export { RskTypeRelProcessReportModule };

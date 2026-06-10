@@ -9,12 +9,11 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <button id='tipInfoDrilldownButton1' type="button" class="btn btn-primary btn-md" style="float: right;" 
-                            data-dismiss="modal" [disabled]="getDisabled()">{{lang()?.OK}}</button>
+                            data-dismiss="modal" [disabled]="getDisabled()">{{lang.OK}}</button>
                     </div>
                 </div>
                 <table class="table table-borderless">
-                    <div hidden>{{refreshDataSource()}}</div>
-                    <tr *ngFor="let item of infoDrilldownData; trackBy: trackByIndex">
+                    <tr *ngFor="let item of infoDrilldownData">
                         <th scope="row" style="vertical-align: top">{{getLangTrans(item.key)}}</th>
                         <td [innerHTML]="item.value"> </td>
                     </tr>

@@ -1622,23 +1622,17 @@ public class CommonCodeMaintService {
             List<SnEventPartNumberRel> partNumberRelList =
                     snEventDAO.getActualEventPartNumberRelList(createLogEvent.getBusinessUnit(), createLogEvent.getEventType(),
                             "A", createLogEvent.getEventRevision());
-            if (!partNumberRelList.isEmpty()) {
-                List<CreateLogEventStateDTO> filteredItems = new ArrayList<>();
-                for (CreateLogEventStateDTO item : items) {
-                    for (SnEventPartNumberRel partNumberRel : partNumberRelList) {
-                        if (item.getPartNumber().equals(partNumberRel.getPartNumber())
-                                && item.getBusinessUnit().equals(partNumberRel.getOrigBusinessUnit())) {
-                            filteredItems.add(item);
-                            break;
-                        }
+            List<CreateLogEventStateDTO> filteredItems = new ArrayList<>();
+            for (CreateLogEventStateDTO item : items) {
+                for (SnEventPartNumberRel partNumberRel : partNumberRelList) {
+                    if (item.getPartNumber().equals(partNumberRel.getPartNumber())
+                            && item.getBusinessUnit().equals(partNumberRel.getOrigBusinessUnit())) {
+                        filteredItems.add(item);
+                        break;
                     }
                 }
-                items = filteredItems;
             }
-        }
-        if (items.isEmpty()) {
-            response.setMessage("EVENT_PN_RESTRICTION");
-            return response;
+            items = filteredItems;
         }
         Map<Pair<String, String>, List<GUiElements>> relatedSegmentMap = new HashMap<>();
         Map<Pair<String, String>, String> intervalControlledMap = new HashMap<>();
@@ -5075,16 +5069,7 @@ public class CommonCodeMaintService {
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
-
-        // Bug Fix 2581788: Return history record instead of current record to ensure INST_MTSN points to GT_MEMO_HIST
-        // This matches the client's useHistory="T" parameter that queries GT_MEMO_HIST for instruction text
-        GtCalCriteriahst gtCalCriteriaHst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnits, newgtCalCriteria.getCritSn());
-
-        // Convert history record to GtCalCriteria for response
-        gtCalCriteria = new GtCalCriteria();
-        String[] excludedPropertiesForResponse = {"gtCalCriteriahstPk"};
-        BeanUtils.copyProperties(gtCalCriteriaHst, gtCalCriteria, excludedPropertiesForResponse);
-
+        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
         response.setGtCalCriteria(gtCalCriteria);
         return response;
     }
@@ -6433,11 +6418,7 @@ public class CommonCodeMaintService {
     public GtMasterUsageResponseListDTO getGtMasterUsage(GtMasterUsageRequestDTO req) {
         GtMasterUsageResponseListDTO responselist = new GtMasterUsageResponseListDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        // Bug 2669523 retest: aggregate SFE_TOOL_USAGE + IP_RESULT_TOOL_USAGE +
-        // GT_RESULT_TOOL_USAGE with GT_MASTER_USAGE so GT Master > Asset Usage
-        // tab shows assets recorded via every path. Other callers of the DAO
-        // (e.g. GtReportService) still use the original unaggregated method.
-        List<GtMasterUsage> gtMasterUsagelist = gtMasterUsageDAO.getAggregatedAssetUsage(businessUnits, req);
+        List<GtMasterUsage> gtMasterUsagelist = gtMasterUsageDAO.getGtMasterUsage(businessUnits, req);
         List<GtMasterUsageResponseDTO> responseList = new ArrayList<GtMasterUsageResponseDTO>();
         for (GtMasterUsage gtmasteruse : gtMasterUsagelist) {
             GtMasterUsageResponseDTO response = new GtMasterUsageResponseDTO();
@@ -6923,51 +6904,36 @@ public class CommonCodeMaintService {
                 if (gtMaster.getLocation() != req.getLocation()) {
                     gtMaster.setLocation(req.getLocation());
                 }
-                // Tracks whether this iteration actually persisted a GT_TST_STATION change.
-                // The GT_MASTER (sub asset) revision bump must only run when something changed,
-                // otherwise we both bump the revision for no-ops and risk a redundant/failing
-                // GT_MASTER update when the association already exists.
-                boolean tstStationChanged = false;
                 if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
                     gtMaster.setTestStationNum(null);
-                    tstStationChanged = true;
                 } else if (isValidSubToolNumber(req)) {
-                    // alreadyExistInTstStation() (used by isValidSubToolNumber) only guards against
-                    // the sub asset being attached to a DIFFERENT tool (NOT_IN toolNum). It cannot
-                    // detect a same-tool re-add, so an existing (toolNum, subToolNum, businessUnit)
-                    // would reach session.save() and crash on unique index GT_TST_STATION001.
-                    // Catch the same-tool duplicate explicitly before inserting.
-                    if (req.isIsNew()
-                            && gtTstStationDAO.getGtTstStation(req.getBusinessUnit(), toolNum, req.getSubToolNum()) != null) {
-                        notSavedSubToolList.add(req.getSubToolNum());
+                    gtMaster.setTestStationNum(toolNum);
+                    if (req.isIsNew()) {
+                        gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
+                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+
+                        //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
                     } else {
-                        gtMaster.setTestStationNum(toolNum);
-                        if (req.isIsNew()) {
-                            gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
-                            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-                        } else {
-                            gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
-                            gtTstStation.setToolNum(toolNum);
-                            gtTstStation.setSubToolNum(req.getSubToolNum());
-                            gtTstStation.setBusinessUnit(req.getBusinessUnit());
-                            gtTstStation.setWhoModified(whoModified);
-                            gtTstStation.setDateModified(dateModified);
-                            gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-                        }
-                        tstStationChanged = true;
+                        gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
+                        gtTstStation.setToolNum(toolNum);
+                        gtTstStation.setSubToolNum(req.getSubToolNum());
+                        gtTstStation.setBusinessUnit(req.getBusinessUnit());
+                        gtTstStation.setWhoModified(whoModified);
+                        gtTstStation.setDateModified(dateModified);
+                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+                        //         gtMasterDAO.saveOrUpdate(gtMaster, false);
+
                     }
                 } else {
                     notSavedSubToolList.add(req.getSubToolNum());
                 }
 
-                //update sub asset record only when the test station was actually changed
-                if (tstStationChanged) {
-                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                    gtMaster.setWhoModified(whoModified);
-                    gtMaster.setDateModified(dateModified);
-                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                }
+                //update sub asset record
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMaster.setWhoModified(whoModified);
+                gtMaster.setDateModified(dateModified);
+                gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
                 GtTstStationRequestDTO gtTstStationRequest = new GtTstStationRequestDTO();
                 gtTstStationRequest.setToolNum(toolNum);

@@ -24,6 +24,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class TmRoomSetupQuery extends BaseComponentController {
     tmRoomSetupQueryService: TmRoomSetupQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -36,6 +37,7 @@ export class TmRoomSetupQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = tmRoomSetupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData(): void {

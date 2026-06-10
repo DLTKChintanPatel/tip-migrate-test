@@ -13,8 +13,6 @@ import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservic
 
 export class LogEventsQueryService {
     angularDataService: AngularDataService;
-    cachedEventTypeList: string[] = null;
-
     constructor(angularDataService: AngularDataService){
         this.angularDataService = angularDataService;
     }

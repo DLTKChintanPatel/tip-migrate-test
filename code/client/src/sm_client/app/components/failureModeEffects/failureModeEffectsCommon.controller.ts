@@ -88,7 +88,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     drilldownAssignedTo(): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -97,7 +97,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             return;
         }
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.domain.getFmeRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
@@ -354,10 +354,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         if (fmeData) {
             this.domain.setFmeData(fmeData);
             this.domain.setFmeRecord({ ...this.domain.getFmeRecord(), ...this.domain.getFmeRecordAdditionalInfo() });
-            // Populate fmeStyle from fmeType
-            if (fmeData.fmeType && fmeData.fmeType.fmeStyle) {
-                this.domain.getFmeRecord().fmeStyle = fmeData.fmeType.fmeStyle;
-            }
             this.formatStringToDate(this.domain.getFmeRecord());
             this.resetFmeRecordTextAttachmentEditFlags(this.domain.getFmeRecord());
             this.domain.setHeaderInfo(this.domain.getFmeRecord());
@@ -407,7 +403,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     getAllDateFieldsOfFmeRecord(): string[] {
         return [ 'fmeDateCreat', 'dateModified', 'dueDate', 'fmeExtension', 'dateRiskCompleted',
-            'taskPlanDateCompleted',
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
     }
 
@@ -707,7 +702,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
 
@@ -837,31 +832,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    protected isSegmentLabelEditAllowed(): boolean {
-        return this.isFromUIConfig;
-    }
-
-    /**
-     * Resets segmentLabelEditEnabled on all elements in the given views.
-     * Called after processUILayoutString() because mergeUiLayout() may restore
-     * a stale segmentLabelEditEnabled:true from saved layout JSON.
-     */
-    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
-        const allowed = this.isSegmentLabelEditAllowed();
-        views.forEach(view => {
-            if (view) {
-                view.forEach(element => {
-                    if (element.isCustomElement) {
-                        element.segmentLabelEditEnabled = allowed;
-                        if (!allowed) {
-                            element.onSegmentLabelEdit = undefined;
-                        }
-                    }
-                });
-            }
-        });
-    }
-
     /**Call this function for each custom element */
     prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
@@ -872,14 +842,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
-        if (this.isSegmentLabelEditAllowed()) {
-            elementToView.onSegmentLabelEdit = (newLabel: string) => {
-                elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
-                this.updateFmeType(this);
-            };
-        }
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
@@ -1101,7 +1063,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
-                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

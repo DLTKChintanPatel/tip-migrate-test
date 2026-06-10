@@ -335,8 +335,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "toolNum":      this.queryToolNumber || '',
             "critCode":     this.queryCriteriaCode || '',
-            "businessUnit": this.userData.businessUnit,
-            "active":       true
+            "businessUnit": this.userData.businessUnit
         };
         this.specificCalibrationCopyWizardModalService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
@@ -374,7 +373,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     getSpecCalCopyWizListGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.specCalCopyWizListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getGridColumns( this.lang(), null);
+        gridConfig.columns = this.getGridColumns( this.vari[0], null);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -526,7 +525,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     getSpecCalCopyWizCurrSelectGridConfig(): TipGridConfig<GtCalCritValidateDTO> {
         let gridConfig: TipGridConfig<GtCalCritValidateDTO> = GridComponent.getGridDefaultConfig(this.specCalCopyWizCurrSelectGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getGridColumns( this.lang(), true);
+        gridConfig.columns = this.getGridColumns( this.vari[0], true);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -579,7 +578,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     getSpecCalCopyWizPrevDataGridConfig(): TipGridConfig<GtCalCriteria> {
         let gridConfig: TipGridConfig<GtCalCriteria> = GridComponent.getGridDefaultConfig(this.specCalCopyWizListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getGridColumns( this.lang(), null);
+        gridConfig.columns = this.getGridColumns( this.vari[0], null);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

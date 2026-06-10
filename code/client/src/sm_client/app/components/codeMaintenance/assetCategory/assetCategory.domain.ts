@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+'use strict';
+import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -13,28 +14,20 @@ export type AssetCategoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCategoryResponseDTO, AssetCategoryDomainEventTypes> {
-    queryData: AssetCategoryQueryData = {} as any;
-    readonly originalGridDataSignal = signal<GtCategoryResponseDTO[]>([]);
-    readonly currentSelectedRecord = signal<GtCategoryResponseDTO>(null);
-    readonly currentRecordIndex = signal<number>(0);
-    readonly currentGridResults = signal<GtCategoryResponseDTO[]>([]);
-    readonly recordEdited = signal<boolean>(false);
-    readonly viewOnly = signal<boolean>(false);
-    readonly newRecord = signal<boolean>(false);
-    readonly dataGrid = signal<GridComponent>(null);
-
+    currentRecordIndex: number;
+    currentGridResults: (GtCategoryResponseDTO) [];
+    recordEdited: boolean;
+    currentSelectedRecord: GtCategoryResponseDTO;
+    originalGridData: (GtCategoryResponseDTO) [];
+    newRecord: boolean;
+    queryData: AssetCategoryQueryData;
     businessUnit: string;
+    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-
-    get originalGridData() {
-        return this.originalGridDataSignal();
-    }
-    set originalGridData(value: GtCategoryResponseDTO[]) {
-        this.originalGridDataSignal.set(value);
-    }
+    viewOnly: boolean;
 
     constructor () {
         super();
@@ -52,34 +45,30 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
-    clear() {
+    clear () {
         this.queryData = {
             active: true
         };
-        this.setOriginalGridData([]);
-        this.setCurrentSelectedRecord(null);
-        this.setCurrentRecordIndex(0);
-        this.setCurrentGridResults([]);
-        this.setRecordEdited(false);
-        this.setViewOnly(false);
-        this.setNewRecord(false);
-        this.setDataGrid(null);
+        this.recordEdited = false;
+        this.newRecord = false;
+        this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
     getOriginalGridData() {
-        return this.originalGridDataSignal();
+        return this.originalGridData;
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults();
+        return this.currentGridResults;
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord();
+        return this.currentSelectedRecord;
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex();
+        return this.currentRecordIndex;
     }
 
     getGridSetting() {
@@ -87,19 +76,19 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     setOriginalGridData(originalGridData: GtCategoryResponseDTO[]) {
-        this.originalGridDataSignal.set(originalGridData);
+        this.originalGridData = originalGridData;
     }
 
     setCurrentGridResults(currentGridResults: GtCategoryResponseDTO[]) {
-        this.currentGridResults.set(currentGridResults);
+        this.currentGridResults = currentGridResults;
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: GtCategoryResponseDTO) {
-        this.currentSelectedRecord.set(currentSelectedRecord);
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex.set(currentRecordIndex);
+        this.currentRecordIndex = currentRecordIndex;
     }
 
     setGridSetting(gridSetting) {
@@ -119,8 +108,8 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     clearFlags() {
-        this.recordEdited.set(false);
-        this.newRecord.set(false);
+        this.recordEdited = false;
+        this.newRecord = false;
     }
 
     getNewRecord(userData: any) {
@@ -130,38 +119,38 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid.set(dataGrid);
+        this.dataGrid = dataGrid;
     }
 
     getDataGrid() {
-        return this.dataGrid();
+        return this.dataGrid;
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly.set(viewOnly);
+        this.viewOnly = viewOnly;
     }
 
     isViewOnly() {
-        return this.viewOnly();
+        return this.viewOnly;
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited.set(recordEdited);
+        this.recordEdited = recordEdited;
     }
 
     isRecordEdited() {
-        return this.recordEdited();
+        return this.recordEdited;
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord.set(newRecord);
+        this.newRecord = newRecord;
     }
 
     isNewRecord() {
-        return this.newRecord();
+        return this.newRecord;
     }
 
-    clearQueryData() {
+    clearQueryData(){
         this.queryData = {
             active: true
         };
@@ -170,7 +159,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
 }
 
 interface AssetCategoryQueryData {
-    active?: boolean;
+    active?: boolean; 
     usingChildren?: boolean;
     category?: string;
     categoryDesc?: string;

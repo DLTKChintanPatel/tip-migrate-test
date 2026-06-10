@@ -155,12 +155,6 @@ export class FmeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'fmeStyle',
-                "dataType":  'string',
-                "caption":   lang.FME_STYLE
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'typeRev',
                 "dataType":  'number',
                 "caption":   lang.FME_TYPE_REVISION
@@ -446,18 +440,6 @@ export class FmeListService {
                 "dataField": 'taskSequence',
                 "dataType":  'number',
                 "caption":   lang.LINE_NO
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'operation',
-                "dataType":  'string',
-                "caption":   lang.OPERATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'step',
-                "dataType":  'string',
-                "caption":   lang.STEP
             },
             {
                 "alignment": 'center',

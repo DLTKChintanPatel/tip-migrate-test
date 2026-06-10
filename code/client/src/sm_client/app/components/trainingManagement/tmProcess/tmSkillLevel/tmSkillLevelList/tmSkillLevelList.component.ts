@@ -30,6 +30,7 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
     tmSkillLevelListService: TmSkillLevelListService;
     domain: TmSkillLevelDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GInspSkillLevel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -45,6 +46,8 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
 
         this.domain = tmSkillLevelDomain;
         this.angularDataService = tipSharedService.angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -55,7 +58,7 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GInspSkillLevel, TmSkillLevelDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmSkillLevelListService.getListGridColumns(this.lang()), 
+            this.tmSkillLevelListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

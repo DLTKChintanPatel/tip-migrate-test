@@ -53,6 +53,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     angularDataService: AngularDataService;
     domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
@@ -92,28 +93,11 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.skillLevelDesc = "";
         this.expanded = false;
         this.dxTextBoxHeight = 250;
-        // Bug 2674600: initialize to [] so dxDataGrid's [dataSource] starts as an empty array, not
-        // undefined. If we leave it undefined on first render, dxDataGrid latches "no data source"
-        // and the [dataSource] update on first View History click is ignored — grid stays blank.
-        this.amSpecificCriteriaHistoryList = [];
     }
 
     ngOnInit(): void {
         super.onInit();
         this.loadDescriptionListsData();
-        // Bug 2674600: create the history gridHelper and set its gridConfig BEFORE the view renders.
-        // If we wait for ngAfterViewInit, the hidden <tip-grid> inside the audit-trail modal will have
-        // already rendered with a null gridConfig, causing dxDataGrid to initialize without stateStoring.
-        // From that point, customLoad never fires (no getGridLayout API call) and the grid renders blank
-        // on first open. By setting gridConfig here, tip-grid's first render uses the real config with
-        // stateStoring present, so dxDataGrid registers customLoad during its initial creation.
-        //
-        // GridHelper's customLoad only uses angularDataService + genericConfigName (not the dxDataGrid
-        // instance), so it's safe to construct with null here; we patch in the real instance during
-        // ngAfterViewInit when the viewChild is available, in case toolbar handlers need it later.
-        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.gridHistoryContainer,
-            this.gridHistoryGenericName, null as any);
-        this.amSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig();
     }
 
     ngOnDestroy(): void {
@@ -125,10 +109,8 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.recordEdited = true;
             this.domain.memoTextEdited = false;
         }
-        // Bug 2674600: helper was already constructed in ngOnInit so dxDataGrid would see stateStoring
-        // on first render. Patch the real dxDataGrid instance in now that the viewChild is available —
-        // toolbar handlers and other GridHelper methods that operate on the grid need this.
-        this.amSpecificCriteriaHistoryListGridHelper.instance = this.dataGrid.getGridInstance();
+        this.amSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.gridHistoryContainer, 
+            this.gridHistoryGenericName, this.dataGrid.getGridInstance());
         this.setEditorConfig();
     }
 
@@ -137,7 +119,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.amSpecificCriteriaFormViewService.getAmCriteriaDropDownInfo()
             .subscribe( data =>{
                 if ( data.message ) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     Promise.resolve(false);
                 } else {
@@ -247,13 +229,13 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     validationCheck() {
         if (!this.domain.record.critCode || !this.domain.record.critCode.trim()) {
-            this.messageDialogBoxService.show(this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('critCode');
             });
             return true;
         }
         if (!this.domain.record.auditType && !this.domain.record.partNumber && !this.domain.record.supplier && !this.domain.record.location && !this.domain.record.processCode) {
-            this.messageDialogBoxService.show(this.lang().INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.vari[0].INVALID_CRITERIA_HEADER, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         return false;
@@ -290,7 +272,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                     warningMessage = warningMessage.replace('%1%', 'Specific Criteria Code');
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
@@ -318,7 +300,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.amSpecificCriteriaFormViewService.getMemo( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setInstructionElement(data?.memoHtml);
@@ -347,25 +329,13 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.amSpecificCriteriaFormViewService.getAmSpecificCriteriaHistory( params )
                 .subscribe( data =>{
                     if ( data.message ) {
-                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.auditMemoText = "";
-                        this.amSpecificCriteriaHistoryList = [];
-                        if (data.amCriteriaList) {
-                            this.amSpecificCriteriaHistoryList = data.amCriteriaList;
-                        }
-                        // Bug 2674600: dxDataGrid inside a hidden Bootstrap modal renders with 0
-                        // size and never paints rows; the populated [dataSource] is applied but
-                        // ignored until something (a click on the html-editor, a resize) forces
-                        // a measure + repaint — that's why data only showed on the second click.
-                        // Hook the one-time shown.bs.modal event so we refresh the grid *after*
-                        // the modal animation finishes and the grid container has real width/
-                        // height. Same pattern as amCommonCriteriaFormView.openAuditTrail.
-                        $('#amSpecificCriteriaAuditTrailModal').one('shown.bs.modal', () => {
-                            this.dataGrid?.getGridInstance()?.refresh();
-                        });
                         showModal('#amSpecificCriteriaAuditTrailModal');
+                        this.auditMemoText = "";
+                        this.amSpecificCriteriaHistoryList = data.amCriteriaList ? data.amCriteriaList : [];
+                        this.amSpecificCriteriaHistoryListGridConfig = this.listGetGridConfig();
                     }
                 });
         }
@@ -373,7 +343,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridHistoryContainer);
-        gridConfig.columns = this.amSpecificCriteriaFormViewService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.amSpecificCriteriaFormViewService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -445,7 +415,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -469,29 +439,16 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
     }
 
     updateDmWhereUsedList(): void {
-        const instructionSettings = this.instructionAttachmentBar.settings();
-        this.instructionAttachSettings = {
-            ...instructionSettings,
-            prevAttachGrp: instructionSettings.attachmentGrp,
-            attachmentGrp: this.domain.record.attachmentGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                this.domain.record.critCode, "Criteria Instructions", null)
-        };
-
-        const templateSettings = this.dmTemplateAttachmentBar.settings();
-        this.dmTemplateAttachSettings = {
-            ...templateSettings,
-            prevAttachGrp: templateSettings.attachmentGrp,
-            attachmentGrp: this.domain.record.attachmentGrpTemplate,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                this.domain.record.critCode, "Criteria DM Template", null)
-        };
-
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.instructionAttachSettings, this.dmTemplateAttachSettings],
-            this.instructionAttachmentBar.attachmentService,
-            this.instructionAttachmentBar.lang()
-        );
+        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.domain.record.critCode, "Criteria Instructions", null);
+        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
+            this.domain.record.critCode, "Criteria DM Template", null);
+        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
+        dmAttachmentBarComponents.forEach(att => {
+            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        });
+        this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
+        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;
+        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
 }

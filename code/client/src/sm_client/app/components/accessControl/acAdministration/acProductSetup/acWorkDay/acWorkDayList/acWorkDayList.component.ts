@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -38,11 +38,11 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     acWorkDayListService: AcWorkDayListService;
     domain: AcWorkDayDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     dateStart: string;
     dateEnd: string;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
-    refreshDataSource = signal<number>(0);
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
@@ -59,6 +59,8 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
         this.domain = acWorkDayDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -70,7 +72,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AcWorkDayDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.acWorkDayListService.getListGridColumns(this.lang()), 
+            this.acWorkDayListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -94,13 +96,16 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.records;
+                // let dataGrid = getGridInstance(this.acwdGridContainer);
+                // dataGrid.refresh();
                 this.domain.currentRecordIndex = 0;
                 if (data.records && data.records.length > 0) {
                     this.domain.currentSelectedRecord = data.records[0];
                 } else {
                     this.domain.currentSelectedRecord = {};
                 }
-                this.refreshDataSource.update(v => v + 1);
+                // this.changeSelectedRow(this);
+                // this.gridScrollToRow(dataGrid, this.domain.currentRecordIndex);
             }
         });
     }

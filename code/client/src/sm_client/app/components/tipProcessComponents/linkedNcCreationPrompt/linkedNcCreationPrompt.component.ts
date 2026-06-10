@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnInit, Output, signal, ViewChild, input } from "@angular/core";
+import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavigationService } from '../../../services/navigation.service';
@@ -18,8 +18,6 @@ import {NcTypeRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncTypeR
 import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
 import {hideModal, showModal} from "../../../utils/htmlComponentUtils";
-import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
-import * as lodash from 'lodash';
 import {NcLineItem} from "../../nonconformance/nonconformanceCommon.controller";
 import {GtRepair} from "src/sm_client/app/common/dataservice/domain/gtRepair.model";
 import {NcTypeExtDTO} from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
@@ -124,7 +122,6 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
   selector: 'tip-linked-nc-creation-prompt',
   templateUrl: './linkedNcCreationPrompt.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent
@@ -132,7 +129,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {
-	lang = input<any>();
+	@Input() lang: any;
     @Output() cancelCreationUnlock = new EventEmitter();
     @Output() createLinkedNcCallback: EventEmitter<LinkedNcEmittedEventsType> = new EventEmitter<LinkedNcEmittedEventsType>();
 
@@ -181,14 +178,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     ncTypeListGridData: NcTypeExtDTO[];
     lettersForCreateNCListData: SerialListType;
     ncTypeCode: string;
-    refreshDataSource = signal<number>(0);
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;
     @ViewChild('ncTypeModal', { static: false }) ncTypeModalElement: ElementRef;
 
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
-
+    
     router: Router;
     navigationService: NavigationService;
 
@@ -279,13 +275,12 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             if (this.lettersForCreateNCListData.length > 1) {
                 //view Multi select letter modal
                 showModal(this.letterSelectForNcElement.nativeElement);
-                this.refreshDataSource.set(this.refreshDataSource() + 1);
                 let gridInstance = this.letterDataGrid.getGridInstance();
                 if (!gridInstance.columnOption(this.letterFieldName)) {
                     let newColumn : TipGridColumn = {
                         "alignment": 'center',
                         "dataField": this.letterFieldName,
-                        "caption":   this.lang()?.LETTER
+                        "caption":   this.lang.LETTER
                     };
                     let columns : TipGridColumn[] = gridInstance.option("columns") as TipGridColumn[];
                     columns.push(newColumn);
@@ -295,7 +290,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.selectedLetters = this.lettersForCreateNCListData;
                 this.initNC();
             } else {
-                this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
+                this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
                 this.showWarningMessage(this.warningMessage).then(() => {
                     this.cancelBeforeCreate();
                 });
@@ -303,7 +298,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         } else if (this.serialList && this.serialList.length > 0) {
             for (let serial of this.serialList) {
                 if (serial[this.ncDataField]) {
-                    this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
+                    this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
                     this.showWarningMessage(this.warningMessage).then(() => {
                         this.cancelBeforeCreate();
                     });
@@ -314,7 +309,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             this.initNC();
         } else {
             if (this.defaultLine[this.ncDataField]) {
-                this.warningMessage = this.lang()?.LINKED_NC_ALREADY_EXIST;
+                this.warningMessage = this.lang.LINKED_NC_ALREADY_EXIST;
                 this.showWarningMessage(this.warningMessage).then(() => {
                     this.cancelBeforeCreate();
                 });
@@ -329,7 +324,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     getLetterDataGridConfig() : TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.letterDataGridContainer);
-        gridConfig.columns = this.getLetterDataGridColumns(this.lang());
+        gridConfig.columns = this.getLetterDataGridColumns(this.lang);
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -363,7 +358,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         this.angularDataService.getNcTypeList(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                this.warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.showWarningMessage(this.warningMessage);
             } else {
                 this.ncTypeListGridData = data.ncTypeList;
@@ -376,11 +371,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 }
                 if (this.ncTypeListGridData.length > 1) {
                     showModal(this.ncTypeModalElement.nativeElement);
-                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 } else if (this.ncTypeListGridData.length == 1) {
                     this.createNcWithNcType(this.ncTypeListGridData[0]);
                 } else {
-                    this.showWarningMessage(this.lang()?.NO_TYPES_AVAILABLE);
+                    this.showWarningMessage(this.lang.NO_TYPES_AVAILABLE);
                 }
             }
         });
@@ -439,7 +433,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForCh(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
+                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -457,7 +451,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
+                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -475,7 +469,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForDM(params).pipe(map(response => response.body))).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
+                        this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         if (data.customElementsData) {
@@ -553,8 +547,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             if (ncType.forceSerialUse == 'T' && this.parentRecord.workOrder) {
                 if (!this.parentRecord.serialnum) {
-                    this.warningMessage = this.lang()?.NC_REQUIRES_SERIAL_NUMBERS;
-                    this.showWarningMessage(this.lang()?.NC_REQUIRES_SERIAL_NUMBERS);
+                    this.warningMessage = this.lang.NC_REQUIRES_SERIAL_NUMBERS;
+                    this.showWarningMessage(this.lang.NC_REQUIRES_SERIAL_NUMBERS);
                     return;
                 }
             }
@@ -648,14 +642,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     createNcWithNcTypeRouting(ncType : NcTypeExtDTO, ncRecordParams : NcCreateAndUpdateRequestDTO ) : void {
-        // Fix: clone parentLines and selectedLetters in SEPARATE cloneDeep calls so they
-        // get independent caches and produce distinct cloned objects. After this, the JSON
-        // serialization has no repeated object references and the receiving side gets
-        // real objects in both arrays.
         let ncDataInfo : LinkedNcRecordCreateDataInfo = {
             "ncRecordParams":              ncRecordParams,
-            "parentLines":                 lodash.cloneDeep(this.parentLines),
-            "selectedLetters":             lodash.cloneDeep(this.selectedLetters),
+            "parentLines":                 this.parentLines,
+            "selectedLetters":             this.selectedLetters,
             "letterFieldName":             this.letterFieldName,
             "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
@@ -664,82 +654,45 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             "inspOrigin":                  this.inspOrigin
         };
 
-        sessionStorage.setItem('ncDataInfo', JSON.stringify(ncDataInfo, getCircularReplacer()));
-
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                    "ncType": ncType,
-                    "ncDataInfo": ncDataInfo,
-                    "stateToReturn": this.stateInfoService.getCurrentState(),
-                    "fromModule": "RI",
-                    "isCreateFromOtherMod": true
-                });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                    "ncType": ncType,
-                    "ncDataInfo": ncDataInfo,
-                    "stateToReturn": this.stateInfoService.getCurrentState(),
-                    "fromModule": "GT_REPAIR",
-                    "isCreateFromOtherMod": true
-                });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
-            //For GT PROCESS
+            //For GT REPAIR
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                    "ncType": ncType,
-                    "ncDataInfo": ncDataInfo,
-                    "stateToReturn": this.stateInfoService.getCurrentState(),
-                    "fromModule": "GT_PROCESS",
-                    "isCreateFromOtherMod": true
-                });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                    "ncType": ncType,
-                    "ncDataInfo": ncDataInfo,
-                    "stateToReturn": this.stateInfoService.getCurrentState(),
-                    "fromModule": "DM",
-                    "isCreateFromOtherMod": true
-                });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                    "ncType": ncType,
-                    "ncDataInfo": ncDataInfo,
-                    "stateToReturn": this.stateInfoService.getCurrentState(),
-                    "fromModule": "SN",
-                    "isCreateFromOtherMod": true
-                });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else  if (this.parentModule == 'CH') {
             this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                "ncType": ncType,
-                "ncDataInfo": ncDataInfo,
-                "stateToReturn": this.stateInfoService.getCurrentState(),
-                "fromModule": "CH",
-                "isCreateFromOtherMod": true
-            });
+                ncType: ncType });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
                 if (!data.message && data.nonconformance && data.nonconformance.ncsn) {
                     this.handleCreatedNcRecord(data.nonconformance);
                 } else {
-                    this.warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
+                    this.warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     if (this.warningMessage) {
                         this.showWarningMessage(this.warningMessage);
                     } else {
-                        this.warningMessage = this.lang()?.UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
+                        this.warningMessage = this.lang.UNABLE_TO_CREATE_NC_DUE_TO_UNKNOWN_ERROR;
                         this.showWarningMessage(this.warningMessage);
                     }
                 }
@@ -814,7 +767,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
                         } else {
-                            this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
+                            this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         }
                         this.showWarningMessage(this.warningMessage);
                     } else {
@@ -832,7 +785,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     getNcTypeListGridConfigs() : TipGridConfig<NcTypeExtDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTypeGridContainerLinkedNc);
-        gridConfig.columns = this.getNcTypeListGridColumns(this.lang());
+        gridConfig.columns = this.getNcTypeListGridColumns(this.lang);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -950,6 +903,21 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     showWarningMessage(msg) {
-        return this.messageDialogBoxService.show(msg, new Enums().MESSAGE_DIALOG_BOX.OK)
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)
+    }
+
+    getVariMessage( keyFori18nTranslation) : string {
+        let vari = this.lang;
+        /** Trim the key first and then
+         * if it exists in property file return value  else return key
+         **/
+        let translatedi18nPropertyValue = "";
+        if (keyFori18nTranslation) {
+            translatedi18nPropertyValue = keyFori18nTranslation.trim();
+            if (vari[translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = vari[translatedi18nPropertyValue];
+            }
+        }
+        return translatedi18nPropertyValue;
     }
 }

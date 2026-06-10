@@ -33,6 +33,8 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
 	domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
+
     workShiftGridContainer: string;
     workShiftGenericName: string;
     workShiftGridConfig: TipGridConfig<any>;
@@ -105,7 +107,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workShiftGridContainer);
-        gridConfig.columns = self.workShiftListService.getListGridColumns(this.lang());
+        gridConfig.columns = self.workShiftListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, input } from "@angular/core";
+import { Component, Input, Output, EventEmitter, AfterViewInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
@@ -8,7 +8,6 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
   selector: 'tip-condition-format-list',
@@ -16,13 +15,12 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
-        TipTrueFalseValueDirective
+        FormsModule
     ],})
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;
     @Input() moduleType: string = "";
-    lang = input<Map<string, string>>();
+    @Input() lang: Map<string, string>;
     @Input() columns: ConditionalFieldItem[];
     @Output() add = new EventEmitter();
     @Output() edit = new EventEmitter<ConditionFormatParamType>();
@@ -141,6 +139,4 @@ export class TipConditionFormatListComponent {
     deleteCancel() {
         hideModal("#deleteConditionModal");
     }
-
-    trackByIndex = (i: number) => i;
 }

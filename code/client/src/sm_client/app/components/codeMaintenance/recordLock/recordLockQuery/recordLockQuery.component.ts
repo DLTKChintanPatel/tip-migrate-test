@@ -38,6 +38,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('recordLockQuery', angularDataService, navigationService, recordLockDomain, tipSharedService, router);
         
@@ -46,6 +47,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
 
         if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/recordlock')) {
             this.domain.clear();
@@ -86,7 +88,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         } else if (!lockDateFrom && lockDateTo) {
             lockDateFrom = lockDateTo;
         } else if (lockDateFrom && lockDateTo && this.validateDateRange(lockDateFrom, lockDateTo) < 0) {
-            let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -129,7 +131,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     dateChanged(dateField) {
         if (this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
             this.domain.queryData[dateField] = null;
-            let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
+            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }

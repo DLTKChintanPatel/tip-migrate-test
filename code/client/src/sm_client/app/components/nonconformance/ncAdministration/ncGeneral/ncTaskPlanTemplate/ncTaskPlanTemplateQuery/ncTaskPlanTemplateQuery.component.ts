@@ -29,6 +29,7 @@ import { CommonModule } from '@angular/common';
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -42,6 +43,7 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
         this.angularDataService = angularDataService;
         this.domain = ncTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

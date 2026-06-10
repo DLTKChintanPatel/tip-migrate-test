@@ -25,6 +25,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
     assetStatusListService: AssetStatusListService;
     domain: AssetStatusDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AssetStatusResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,8 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
 
         this.domain = assetStatusDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +52,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AssetStatusResponseDTO, AssetStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.assetStatusListService.getListGridColumns(this.lang()), 
+            this.assetStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -23,6 +23,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ProgramToProjectRelation extends BaseComponentController implements OnInit, OnDestroy{
     programToProjectRelationService: ProgramToProjectRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ProgramToProjectRelationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -36,6 +37,7 @@ export class ProgramToProjectRelation extends BaseComponentController implements
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.programToProjectRelationService = programToProjectRelationService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

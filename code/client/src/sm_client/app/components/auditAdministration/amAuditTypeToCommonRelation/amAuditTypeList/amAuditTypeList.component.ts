@@ -24,6 +24,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     amAuditTypeListService: AmAuditTypeListService;
     domain: AmAuditTypeToCommonRelationDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -37,6 +38,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_GENERIC_NAME;
         this.domain = amAuditTypeToCommonRelationDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -46,7 +48,7 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmType, AmAuditTypeToCommonRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.amAuditTypeListService.getListGridColumns(this.lang()), 
+            this.amAuditTypeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

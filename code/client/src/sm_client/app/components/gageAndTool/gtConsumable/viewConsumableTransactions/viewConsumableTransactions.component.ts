@@ -28,6 +28,7 @@ import { CommonModule } from '@angular/common';
 export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
     viewConsumableTransactionsService: ViewConsumableTransactionsService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.viewConsumableTransactionsService = viewConsumableTransactionsService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

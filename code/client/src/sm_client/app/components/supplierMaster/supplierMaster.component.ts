@@ -1,5 +1,5 @@
-﻿import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from "@angular/core";
+import * as lodash from 'lodash';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,7 @@ import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/su
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
-import { TipNavigationBarComponent, TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
@@ -38,50 +38,46 @@ enum reportOptionEnum {
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html',
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
         FormsModule,
         TipDownloadFileComponent,
-        SupplierMasterAuditTrailComponent,
-        TipNavigationBarComponent
-    ],
+        SupplierMasterAuditTrailComponent
+    ],    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     auditTrailModal = new LazyLoadedChildHelper<SupplierMasterAuditTrailComponent>();
-    auditTrailModalViewChild = viewChild<SupplierMasterAuditTrailComponent>(SupplierMasterAuditTrailComponent);
+    @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
+        this.auditTrailModal.componentSetter(element);
+    }
     processReport: ProcessReportOption;
     smListForReport: SupplierListResultDTO[];
-
-    // Signal wrapper for srCategoryList to enable reactive updates with OnPush
-    srCategoryListSignal = signal<any[]>([]);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService,
         public changeManagementService: SupplierMasterService, router: Router) {
         super('suppliermaster', domain, tipSharedService, notificationService, changeManagementService, router);
             this.domain.setUserData(this.userData);
-
-            effect(() => {
-                const element = this.auditTrailModalViewChild();
-                if (element) {
-                    this.auditTrailModal.componentSetter(element);
-                }
-            });
         }
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
+        if (!this.vari) {
+            this.initLanguage();
+        }
         this.userData = this.angularDataService.getUser().getUserData();
-        this.activateBySiteCode.set(this.userData.businessUnitObj.activateSupplierBySiteCode == 'T');
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         super.activate();
         this.getPwadmin();
     }
 
     ngAfterViewInit(): void {
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnDestroy(): void {
@@ -140,8 +136,6 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     openSrCategoryModal(): void {
         this.domain.selectedSrCategoryForNewSmRecord = null;
         this.populateSrCategoryListForCreatingSmRecord().then(() => {
-            // Trigger signal update for reactive state management with OnPush
-            this.srCategoryListSignal.set(this.srCategoryList);
             showModal("#srCategorySelectionModal");
         });
     }
@@ -191,7 +185,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
 
     triggerDelete(): void {
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         showModal('#smWarningDelete');
     }
 
@@ -239,7 +233,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (await this.isReportRequestValid()) {
             const params = this.prepParamsForReport();
             const listContainer = (params.reportOption != reportOptionEnum.LIST_OF_ALL_SM) ? "vnumberList" : null;
-            this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params, listContainer: listContainer});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params, listContainer: listContainer});
         }
     }
 

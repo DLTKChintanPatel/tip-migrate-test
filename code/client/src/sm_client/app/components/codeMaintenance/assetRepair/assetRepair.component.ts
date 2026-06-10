@@ -30,6 +30,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{
     assetRepairService: AssetRepairService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,6 +44,7 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetRepairService = assetRepairService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/assetrepair")) {
             this.domain.clear();
@@ -60,8 +62,8 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().ASSET_REPAIR);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_REPAIR);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -105,7 +107,7 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
             .subscribe( data => {
                 console.log( 'deleteAssetRepair: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

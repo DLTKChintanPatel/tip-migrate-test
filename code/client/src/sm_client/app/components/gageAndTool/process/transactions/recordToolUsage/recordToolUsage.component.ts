@@ -49,6 +49,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     domain: RecordToolUsageDomain;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
+    vari: any[];
     recordToolUsageGridContainer: string;
 	recordToolUsageGridGenericName: string;
     isCreatingNewRecordTool: Boolean;
@@ -75,6 +76,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
         super("recordToolUsage", angularDataService, navigationService, recordToolUsageDomain, tipSharedService, router);
         this.domain = recordToolUsageDomain;
         this.angularDataService = angularDataService;
+        this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         this.recordToolUsageService = recordToolUsageService;
         this.recordToolUsageGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RECORD_TOOL_USAGE_GRID_CONTAINER;
@@ -131,7 +133,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     getGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordToolUsageGridContainer);
-        gridConfig.columns = self.recordToolUsageService.getGridColumns(this.lang());
+        gridConfig.columns = self.recordToolUsageService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -278,11 +280,11 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
                 };
                 this.saveRecordTool(params);
             } else {
-                let warningMessage = this.lang().DUPLICATE_RECORD;
+                let warningMessage = this.vari[0].DUPLICATE_RECORD;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
-            let warningMessage = this.lang().ENTER_VALID_TOOL_NUMBER;
+            let warningMessage = this.vari[0].ENTER_VALID_TOOL_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -290,7 +292,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     saveRecordTool(params) {
         this.recordToolUsageService.saveOrUpdateRecordToolUsages(params).subscribe(data => {
             if (data && data.message) {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.removeFromRecordToolGrid();
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.domain.recordToolEdited = false;
@@ -303,7 +305,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     }
 
     openDeleteRecordToolConfirmation() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.removeFromRecordToolGrid();
@@ -329,7 +331,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     openWorkOrderOperationStepsFindForm() {
         if (!this.recordToolIsScreenReadOnly) {
             if (!this.domain.workOrder) {
-                let warningMessage = this.lang().PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
+                let warningMessage = this.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.openOperationFindForm();
@@ -383,7 +385,7 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
             };
             this.recordToolUsageService.getWorkOrder(params).subscribe(data => {
                 if (data && data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     let shouldUpdateWorkOrder = false;
                     this.domain.workOrderChanged(shouldUpdateWorkOrder);

@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, input, signal } from "@angular/core";
+import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,40 +19,38 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
     ]
 })
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
-	// Signal-based inputs - Angular 20 migration
-	lang = input<any>();
-    gridId = input<string>();
-    gridData = input<any[]>();
-
-    // Signal properties - converted during Angular 20 migration for OnPush change detection
-    gridListConfig = signal<TipGridConfig<any>>(null);
-    gridContainer = signal<string>('');
+	@Input() lang: any;
+    @Input() gridId: string;
+    @Input() gridData: any[];
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
+    gridContainer: string;
+    gridListConfig: TipGridConfig<any>;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
+		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
     
     ngOnInit(): void {
-        this.gridContainer.set("sfeClockFailedDataGridContainer");
+        this.gridContainer = "sfeClockFailedDataGridContainer";
     }
 
 	ngAfterViewInit(): void {
-        this.gridListConfig.set(this.getOpCodeFailedDataGridConfig());
+        this.gridListConfig = this.getOpCodeFailedDataGridConfig();
 	}
 
     getOpCodeFailedDataGridConfig() {
         let self = this;
-        var gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer());
+        var gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         var customGridConfig = {
             "dataSource": {
                 "store": {
                     "type": "array",
                     "key":  "operationCode",
-                    "data": this.gridData()
+                    "data": this.gridData
                 }
             },
             "columnAutoWidth": false,
@@ -99,7 +97,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                             "columns": [ {
                                 "alignment": 'center',
                                 "dataField": "serialNumber",
-                                "caption":   self.lang().SERIAL_NUMBER
+                                "caption":   self.lang.SERIAL_NUMBER
                             }
                             ],
                             "dataSource": {
@@ -122,27 +120,27 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": "stepOrder",
-            "caption":   this.lang()?.STEP_ORDER
+            "caption":   this.lang.STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderSub",
-            "caption":   this.lang()?.SUB_STEP_ORDER
+            "caption":   this.lang.SUB_STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": "stepOrderDesc",
-            "caption":   this.lang()?.STEP_ORDER_DESC
+            "caption":   this.lang.STEP_ORDER_DESC
         },
         {
             "alignment": 'center',
             "dataField": "operationCode",
-            "caption":   this.lang()?.OPERATION_CODE
+            "caption":   this.lang.OPERATION_CODE
         },
         {
             "alignment": 'center',
             "dataField": "operationCodeDesc",
-            "caption":   this.lang()?.OPERATION_CODE_DESC
+            "caption":   this.lang.OPERATION_CODE_DESC
         }
         ];
         return columns;

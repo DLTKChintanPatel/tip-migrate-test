@@ -27,6 +27,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ChEscalation extends BaseComponentController implements OnInit, OnDestroy{
     chEscalationService: ChEscalationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ChEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,9 +43,12 @@ export class ChEscalation extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.chEscalationService = chEscalationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
     }
 
     ngOnInit(): void {

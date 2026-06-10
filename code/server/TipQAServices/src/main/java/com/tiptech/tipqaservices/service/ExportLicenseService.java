@@ -183,17 +183,12 @@ public class ExportLicenseService {
                             hm.put(partNumber, Boolean.FALSE);
                         }
                     } else {
-                    // JMW-0002.01: Item Master Proprietary / Restricted bypass — non-proprietary parts must pass regardless of country/license (Bug 2630314)
-                    if (!isItemMasterProprietaryOrRestricted) {
-                        hm.put(partNumber, Boolean.FALSE);
-                    } else {
                     //Export License Relation Relation
                     if(isExportLicenseRelationValidAndExists) {
                             hm.put(partNumber, Boolean.FALSE);
                         } else {
                             hm.put(partNumber, Boolean.TRUE);
                         }
-                    }
                     }
                 }
             } else { // No Export License
@@ -286,16 +281,11 @@ public class ExportLicenseService {
                             hm.put(partNumber, Boolean.FALSE);
                         }
                     } else {
-                        // JMW-0002.01: Item Master Proprietary / Restricted bypass — non-proprietary parts must pass regardless of country/license (Bug 2630314)
-                        if (!isItemMasterProprietaryOrRestricted) {
+                        //Export License Relation Relation
+                        if (isExportLicenseRelationValidAndExists) {
                             hm.put(partNumber, Boolean.FALSE);
                         } else {
-                            //Export License Relation Relation
-                            if (isExportLicenseRelationValidAndExists) {
-                                hm.put(partNumber, Boolean.FALSE);
-                            } else {
-                                hm.put(partNumber, Boolean.TRUE);
-                            }
+                            hm.put(partNumber, Boolean.TRUE);
                         }
                     }
                 }

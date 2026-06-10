@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
@@ -36,6 +36,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     idx: number;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -49,24 +50,17 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     constructor(gageRRAppraiserService: GageRRAppraiserService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
-                private cdr: ChangeDetectorRef) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("gageRRAppraiser", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRAppraiserService = gageRRAppraiserService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
             this.loadDetails();
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
-            this.cdr.detectChanges();
-        });
-
-        this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, (event) => {
-            this.cdr.detectChanges();
         });
 
         $(document).on('wheel', 'input[type=number]', function (e) {
@@ -99,12 +93,11 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         this.gageRRAppraiserService.getGageRrDetailsResults(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getGageRrDetailsResults", data);
             if (data.message) {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.domain.details = data.details;
                 self.domain.origDetails = lodash.cloneDeep(self.domain.details);
-                self.cdr.detectChanges();
             }
         });
     }
@@ -226,7 +219,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -135,7 +135,6 @@ public class DmType  extends DomainBase {
     private String notiTempltEscalation;
     private String requireCompleteCm;
     private String programValidate;
-    private String includeInDela;   // JMW-0006: 'Y' = include docs of this DM Type in DELA index; default 'N'
 
     public DmType() {
     }
@@ -931,14 +930,6 @@ public class DmType  extends DomainBase {
 
     public void setProgramValidate(String programValidate) {
         this.programValidate = programValidate;
-    }
-
-    public String getIncludeInDela() {
-        return includeInDela;
-    }
-
-    public void setIncludeInDela(String includeInDela) {
-        this.includeInDela = includeInDela;
     }
 
     public String getRecordBusinessUnitKey() {

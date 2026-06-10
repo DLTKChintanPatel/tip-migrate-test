@@ -26,6 +26,7 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
     supplierStatusListService: SupplierStatusListService;
     domain: SupplierStatusDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SrValidStatus> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,6 +42,9 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
 
         this.domain = supplierStatusDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
+
     }
     
     ngOnInit(): void {
@@ -50,7 +54,7 @@ export class SupplierStatusList extends BaseComponentController implements OnIni
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<SrValidStatus, SupplierStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.supplierStatusListService.getListGridColumns(this.lang()), 
+            this.supplierStatusListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         this.gridInfo.gridConfig.onCellPrepared =  (e) => {
             if (e.rowType == "data" && e.column.dataField == "statusCode") {

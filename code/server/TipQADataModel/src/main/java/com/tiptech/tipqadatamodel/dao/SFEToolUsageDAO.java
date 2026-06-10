@@ -7,9 +7,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.hibernate.Session;
@@ -39,12 +37,11 @@ public class SFEToolUsageDAO extends BaseDAO{
         NativeQuery query;
         List<SFEToolUsageDTO> response = new ArrayList();
         
-        String gtBusinessUnit = !isNullorEmpty(req.getUserBusinessUnit()) ? req.getUserBusinessUnit() : req.getBusinessUnit();
         sql.append("SELECT STU.TOOL_NUM, GT.TOOL_NUM_DESC, GT.TOOL_FAMILY, STU.OPERATION_CODE, STU.STEP_ORDER, STU.STEP_ORDER_SUB, STU.WORK_ORDER, STU.PART_NUMBER, STU.BUSINESS_UNIT \n");
         sql.append("FROM SFE_TOOL_USAGE STU \n");
         sql.append("LEFT OUTER JOIN GT_MASTER GT \n");
-        sql.append("  ON STU.TOOL_NUM = GT.TOOL_NUM \n");
-        sql.append("  AND GT.BUSINESS_UNIT = :gtBusinessUnit \n");
+        sql.append("  ON STU.BUSINESS_UNIT = GT.BUSINESS_UNIT \n");
+        sql.append("  AND STU.TOOL_NUM = GT.TOOL_NUM \n");
         sql.append("WHERE STU.BUSINESS_UNIT = :businessUnit \n");
         if ( !isNullorEmpty(req.getOperationCode())) {
             sql.append("AND STU.OPERATION_CODE = :operation \n");
@@ -62,10 +59,9 @@ public class SFEToolUsageDAO extends BaseDAO{
             sql.append("AND STU.PART_NUMBER = :partNumber \n");
         }
         sql.append("ORDER BY STU.TOOL_NUM" );
-
+           
         query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("gtBusinessUnit", gtBusinessUnit);
         if ( !isNullorEmpty(req.getOperationCode())) {
             query.setParameter("operation", req.getOperationCode());
         }
@@ -98,41 +94,8 @@ public class SFEToolUsageDAO extends BaseDAO{
             dto.setPartNumber((String)queryResponse[7]);
             dto.setBusinessUnit((String)queryResponse[8]);
             response.add(dto);
-        }
-
-        // Bug 2669523: Append rows from GT_MASTER_USAGE (assets recorded via the
-        // GT > Record Tool Usage menu) so they're visible in the SFE Asset Usage
-        // Entry modal for the same WO + Operation + Step + SubStep + BU. Both
-        // screens share the same logical key but historically wrote to different
-        // tables (SFE_TOOL_USAGE vs GT_MASTER_USAGE) — Product (James Wright)
-        // confirmed 2026-05-21 that cross-screen visibility is required. Reuses
-        // the existing getSFEToolUsage() method (already in production for the
-        // /sf/shopRecordTools endpoint) so no new SQL is introduced. Dedup by
-        // composite key in case the same usage exists in both tables.
-        List<SFEToolUsageDTO> gtUsageRows = getSFEToolUsage(req);
-        if (gtUsageRows != null && !gtUsageRows.isEmpty()) {
-            Set<String> existingKeys = new HashSet<>();
-            for (SFEToolUsageDTO existing : response) {
-                existingKeys.add(buildAssetUsageDedupKey(existing));
-            }
-            for (SFEToolUsageDTO gtRow : gtUsageRows) {
-                if (!existingKeys.contains(buildAssetUsageDedupKey(gtRow))) {
-                    response.add(gtRow);
-                }
-            }
-        }
+        }            
         return response;
-    }
-
-    private static String buildAssetUsageDedupKey(SFEToolUsageDTO dto) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(dto.getToolNum() == null ? "" : dto.getToolNum()).append('|');
-        sb.append(dto.getOperation() == null ? "" : dto.getOperation()).append('|');
-        sb.append(dto.getStepOrder() == null ? "" : dto.getStepOrder().toString()).append('|');
-        sb.append(dto.getStepOrderSub() == null ? "" : dto.getStepOrderSub().toString()).append('|');
-        sb.append(dto.getWorkOrder() == null ? "" : dto.getWorkOrder()).append('|');
-        sb.append(dto.getBusinessUnit() == null ? "" : dto.getBusinessUnit());
-        return sb.toString();
     }
 
     public List<SFEToolUsageDTO> getSFEToolUsage(SFEToolUsageRequestDTO req) throws Exception{

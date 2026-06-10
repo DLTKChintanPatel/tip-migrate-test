@@ -36,7 +36,7 @@ export class GtMasterTestStationService {
     }
 
     getListGridColumns(self): TipGridColumn[] {
-        let lang: Map<string, string> = self.lang();
+        let lang: Map<string, string> = self.vari[0];
         let columns: TipGridColumn[] = [
             {
                 alignment: 'center',
@@ -182,7 +182,7 @@ export class GtMasterTestStationService {
             {
                 alignment: 'center',
                 dataField: 'subToolNum',
-                caption:   lang['SUB_TOOL_NUMBER']
+                caption:   lang['SECURITY_GROUP']
             },
             {
                 alignment: 'center',

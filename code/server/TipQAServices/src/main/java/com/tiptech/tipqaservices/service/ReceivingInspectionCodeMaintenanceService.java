@@ -182,7 +182,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 
@@ -371,7 +370,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         Date now = isNull(request.getTransactionDate()) ? dateUtils.getCurrentUTCDate() : request.getTransactionDate();
         long riCriteriaPk = 0;
         long critSn = 0;
-        Long newCritRev = null;
         RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
             List<String> bu = businessUnitService.getBusinessUnitList(requestData.getBusinessUnit());
@@ -387,8 +385,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             riCriteria = riCommCritDAO.getRiCommonCriteria(requestData.getCritCode(), requestData.getBusinessUnit());
             if(!isNull(riCriteria)){
                 riCriteriaPk = riCriteria.getRiCommCritPk();
-                newCritRev = riCriteria.getCritRev() + 1;
-                requestData.setCritRev(newCritRev);
+                requestData.setCritRev(riCriteria.getCritRev()+1);
             }
             else{
                 request.setMessage("RI_COMMON_CRIT_NOT_FOUND");
@@ -417,24 +414,13 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
 
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting()){
-            if (request.isIsUpdating() && request.getCritRecordPresentFields() != null
-                    && !request.getCritRecordPresentFields().isEmpty()) {
-                // Partial update: copy only fields present in the request JSON; absent fields keep their DB value.
-                PropertyHelper.copyProperties(requestData, riCriteria,
-                        PropertyHelper.computeIgnoredProperties(requestData, request.getCritRecordPresentFields()));
-            } else {
-                org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
-            }
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
 
             if(riCriteriaPk != 0){
                 riCriteria.setRiCommCritPk(riCriteriaPk);
             }
             if(critSn != 0){
                 riCriteria.setCritSn(critSn);
-            }
-            // Re-apply the server-managed revision bump after the (partial) copy so the revision still increments when the API payload omits critRev.
-            if(request.isIsUpdating() && newCritRev != null){
-                riCriteria.setCritRev(newCritRev);
             }
 
             if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
@@ -455,7 +441,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if("F".equals(riSetup.getReqCritApproval())){
                 riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
-                riCriteria.setApprovedBy(userInfo.getLoginId());
+                riCriteria.setApprovedBy("system");
                 riCriteria.setIsApprovedByModified("F");
             } else if(!isNull(riCriteria.getIsApprovedByModified()) && riCriteria.getIsApprovedByModified().equals("T")) {
                 riCriteria.setDateApproved(now);
@@ -649,7 +635,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiCriteria riCriteriaHist = null;
         long riCriteriaPk = 0;
         long critSn =0;
-        Long newCritRev = null;
 //        RiCommCritHist maxRevCritHist = null;
         if(fromGenericIntf) {
             this.initializeOrUpdateRiCrit(request, requestData, riSetup);
@@ -688,9 +673,7 @@ public class ReceivingInspectionCodeMaintenanceService {
                 riCriteriaHist.setRStatus("I");
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 critSn = riCriteria.getCritSn();
-                newCritRev = riCriteria.getCritRev() + 1L;
-                requestData.setCritRev(newCritRev);
-
+                requestData.setCritRev(riCriteria.getCritRev()+1L);
             } else {
                 request.setMessage("RI_SPEC_CRIT_NOT_FOUND");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -720,14 +703,7 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         if(riCriteria != null && isNullorEmpty(request.getMessage()) && !request.isIsDeleting() && !request.isIsReactivating()){
             // TODO: Validate the data based on requirements
-            if (request.isIsUpdating() && request.getCritRecordPresentFields() != null
-                    && !request.getCritRecordPresentFields().isEmpty()) {
-                // Partial update: copy only fields present in the request JSON; absent fields keep their DB value.
-                PropertyHelper.copyProperties(requestData, riCriteria,
-                        PropertyHelper.computeIgnoredProperties(requestData, request.getCritRecordPresentFields()));
-            } else {
-                org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
-            }
+            org.springframework.beans.BeanUtils.copyProperties(requestData, riCriteria);
 
             if ( request.isIsCreating() ) {
                 // perform validations
@@ -742,10 +718,6 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             if(critSn != 0){
                 riCriteria.setCritSn(critSn);
-            }
-            //Re-apply the server-managed revision bump after the (partial) copy so the history INSERT does not collide with the active row on RI_CRITERIA001 (CRIT_SN, CRIT_REV, BUSINESS_UNIT).
-            if(request.isIsUpdating() && newCritRev != null){
-                riCriteria.setCritRev(newCritRev);
             }
 
             if(riCriteriaHist != null) {
@@ -899,18 +871,6 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
 
     public void setRiCriteriaDefaults( RiCriteria rec ) {
-        if(rec.getMeasurementReq() == null){
-            rec.setMeasurementReq("F");
-        }
-        if(rec.getFirstarticle() == null){
-            rec.setFirstarticle("F");
-        }
-        if(rec.getEngineering() == null){
-            rec.setEngineering("F");
-        }
-        if(rec.getLotByLot() == null){
-            rec.setLotByLot("F");
-        }
         if(rec.getPeriodicInsp() == null){
             rec.setPeriodicInsp("F");
         }
@@ -922,21 +882,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
         if(rec.getRStatus() == null){
             rec.setRStatus("A");
-        }
-        if(rec.getAccountability() == null){
-            rec.setAccountability("C");
-        }
-        if(rec.getMeasurementType() == null){
-            rec.setMeasurementType("A");
-        }
-        if(rec.getToleranceType() == null){
-            rec.setToleranceType("D");
-        }
-        if(rec.getToolNumbersRequired() == null){
-            rec.setToolNumbersRequired("F");
-        }
-        if(rec.getAllowAttributeSpecs() == null){
-            rec.setAllowAttributeSpecs("F");
         }
     }
 
@@ -1390,28 +1335,11 @@ public class ReceivingInspectionCodeMaintenanceService {
     public GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(RiCommodityToCritSaveOrUpdateRequestDTO request) throws SQLException{
         GetRiCommodityToCommonCritListResponseDTO response = new GetRiCommodityToCommonCritListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<Set<String>> perItemPresentFields = request.getRiCommodityToCommListPresentFields();
         for (int i = 0; i < request.getRiCommodityToCommList().size(); i++) {
-            RiCommodityToCommonDTO requestItem = request.getRiCommodityToCommList().get(i);
-            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, requestItem.getCritCode());
+            RiCommCrit comCrit = criteriaDAO.getRiCriteria(businessUnitList, request.getRiCommodityToCommList().get(i).getCritCode());
             if (!isNull(comCrit)) {
-                RiCommToCrit critRelRecord = null;
-                Set<String> itemPresentFields = (perItemPresentFields != null && i < perItemPresentFields.size())
-                        ? perItemPresentFields.get(i) : null;
-                // Partial update: load existing entity by PK so absent fields keep their DB value.
-                if (!requestItem.isIsCreating() && !requestItem.isIsDeleting()
-                        && requestItem.getRiCommToCritPk() > 0
-                        && itemPresentFields != null && !itemPresentFields.isEmpty()) {
-                    critRelRecord = criteriaDAO.getRiCommToCritByPk(requestItem.getRiCommToCritPk());
-                    if (critRelRecord != null) {
-                        PropertyHelper.copyProperties(requestItem, critRelRecord,
-                                PropertyHelper.computeIgnoredProperties(requestItem, itemPresentFields));
-                    }
-                }
-                if (critRelRecord == null) {
-                    critRelRecord = new RiCommToCrit();
-                    copyProperties(requestItem, critRelRecord);
-                }
+                RiCommToCrit critRelRecord = new RiCommToCrit();
+                copyProperties(request.getRiCommodityToCommList().get(i), critRelRecord);
                 List<RiCommToCrit> existingCriteria = criteriaDAO.getRiCommodityToCritList(critRelRecord.getCommRefNum(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
                 if(!request.getRiCommodityToCommList().get(i).isIsDeleting()
                         && ((request.getRiCommodityToCommList().get(i).isIsCreating() && existingCriteria.size() > 0 )
@@ -2222,12 +2150,10 @@ public class ReceivingInspectionCodeMaintenanceService {
         }
 
         if("T".equalsIgnoreCase(riSetup.getAddPageHeader()) && !isNull(riSetup.getPageHeaderMtsn())) {
-            String headerText = reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn());
-            parameters.put("reportSetupHeaderText", capReportHeaderFooterText(headerText));
+            parameters.put("reportSetupHeaderText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageHeaderMtsn()));
         }
         if("T".equalsIgnoreCase(riSetup.getAddPageFooter()) && !isNull(riSetup.getPageFooterMtsn())) {
-            String footerText = reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn());
-            parameters.put("reportSetupFooterText", capReportHeaderFooterText(footerText));
+            parameters.put("reportSetupFooterText", reportService.getPrintableTextFromMtsn("RI", request.getBusinessUnit(), riSetup.getPageFooterMtsn()));
         }
 
         parameters.put("reportHeader", "Receiving Inspection");
@@ -2260,28 +2186,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
 
         return response;
-    }
-
-    /**
-     * Caps the report setup header/footer text so it cannot stretch the columnHeader
-     * band beyond the page height. Strips HTML tags (which JasperReports may otherwise
-     * use to grow a textField regardless of textAdjust=CutText) and truncates to a
-     * conservative length. Prevents the "Infinite loop creating new page due to column
-     * header overflow" exception when the configured page-header/footer memo is large.
-     */
-    private String capReportHeaderFooterText(String html) {
-        if (html == null || html.isEmpty()) {
-            return html;
-        }
-        String plain = html.replaceAll("(?is)<[^>]+>", " ")
-                           .replaceAll("&nbsp;", " ")
-                           .replaceAll("\\s+", " ")
-                           .trim();
-        int maxLen = 200;
-        if (plain.length() > maxLen) {
-            plain = plain.substring(0, maxLen) + "...";
-        }
-        return plain;
     }
 
     private List<MemoTextForReportDTO> getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {

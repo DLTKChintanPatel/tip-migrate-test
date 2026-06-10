@@ -33,6 +33,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -73,6 +74,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncNcToCaRelationService = ncNcToCaRelationService;
+        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
         this.record = {};
@@ -131,7 +133,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.record.partNumber = null;
         this.record.processCode = null;
         this.record.showSqlQuery = false;
-        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }
 
     //Find Form Start

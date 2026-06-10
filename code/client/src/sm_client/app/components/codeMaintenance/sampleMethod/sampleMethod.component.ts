@@ -25,6 +25,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class SampleMethod extends BaseComponentController implements OnInit, OnDestroy{
     sampleMethodService: SampleMethodService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: SampleMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,6 +41,7 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.sampleMethodService = sampleMethodService;
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -71,7 +73,7 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
         this.sampleMethodService.saveOrUpdateSampleMethod(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
-                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

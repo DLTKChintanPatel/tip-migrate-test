@@ -12,7 +12,7 @@ import { ChAppr } from 'src/sm_client/app/common/dataservice/domain/chAppr.model
 import { CaAppr } from 'src/sm_client/app/common/dataservice/domain/caAppr.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
@@ -84,10 +84,20 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		this.userData = this.angularDataService.getUser().getUserData();
 		this.domain = domain;
 		this.ncApprovalsService = ncApprovalsService;
+
+		// Initialize vari array to prevent undefined errors in template
+		// Must be done AFTER super() call, as BaseComponentController sets this.vari
+		if (!this.vari || !this.vari[0]) {
+			this.vari = [];
+		}
     }
 
     ngOnInit(): void {
         super.onInit();
+        const lang = this.angularDataService.returnLanguage();
+        if (lang && lang.length > 0) {
+            this.vari = lang;
+        }
 		this.ncApprovalsDataCount = [];
         this.chApprovalsDataCount = [];
         this.caApprovalsDataCount = [];
@@ -164,12 +174,17 @@ export class TransferComponent extends BaseComponentController implements OnInit
 							} else {
 								this.hasLanguageLoadedForUnAuthenticated = true;
 							}
+							this.setLanguage();
 							this.waitForLanguage(1);
 					});
 			});
+		} else {
+			this.setLanguage();
 		}
 
-		
+		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG',  () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 
 		this.currentUserType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
         if(!this.shouldPreventGeneralWarnOk) {
@@ -222,7 +237,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 					.pipe(map(response => response.body))
                     .subscribe(data => {
                         if ( data.isValid === false) {
-                            this.warningMessage = this.lang().APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
+                            this.warningMessage = this.vari[0].APPROVAL_UNSUCCESSFUL_ATTEMPT_TO_RE_AUTHO;
 							showModal('#reAuthAttempt');
                         } else {
                             if ( data.isValid === true ) {
@@ -258,18 +273,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             // Users are getting into a loop of Password change successful or failed every login
                             window.localStorage.removeItem('moduleName');
                             if (message == "SUCCESS") {
-                                this.warningMessage = this.lang().PW_CHANGE_SUCCESS;
+                                this.warningMessage = this.vari[0].PW_CHANGE_SUCCESS;
 								showModal('#ssoLoginChangeAcc');
                             } else {
                                 if (message) {
-                                    this.error = this.lang()[message];
+                                    this.error = this.vari[0][message];
                                 }
                                 //angular.element('#modifyPassword').modal('hide');
 								showModal('#pwChangeFailed');
                             }
                         });
                     } else {
-                        this.warningMessage = this.lang().PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
+                        this.warningMessage = this.vari[0].PASSWORD_CHANCE_UNSUCESSFUL_TRY_AGAIN;
 						showModal('#reAuthAttempt');
                     }
                     return;
@@ -360,36 +375,15 @@ export class TransferComponent extends BaseComponentController implements OnInit
             this.setStateParamsForSaml();
         }
 
-        // Bug 2688227: read the email deep-link params straight off the URL, the way the
-        // reference branch (production/101912-Release) did via UI-Router's
-        // `uiRouter.globals.params`. After the Angular Router migration the params are read
-        // from history.state instead, which is empty on a fresh email-link load
-        // (index.spa.html?state=...&<record-sn>=...&businessUnit=...#/app/transfer), so the
-        // routing block below would fall through to the dashboard. Falling back to
-        // window.location.search restores the reference behaviour for the active-session
-        // deep link. The SAML flow already does the equivalent via setStateParamsForSaml.
-        if (!this.stateParams.state && window.location.search) {
-            const emailLinkParams = new URLSearchParams(window.location.search);
-            if (emailLinkParams.has('state')) {
-                emailLinkParams.forEach((value, key) => {
-                    this.stateParams[key] = value;
-                });
-            }
-        }
-
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
-                // Bug 2688227: accept both Angular Router slash-path AND legacy UI-Router
-                // dot-state-name. Production branch (1019111-Release) emits email URLs as
-                // state=app.nonconformance.ncidentification — current branch only checks the
-                // slash-path, which is why NC/CA/CH/CM/APQ/RSK email links opened the dashboard.
-                if (state && (state.includes("/app/nonconformance") || state.includes("app.nonconformance"))) {
+                if (state && state.includes("/app/nonconformance")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
-                            document.title = "TIPQA - " + this.lang().NONCONFORMANCE;
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
                             this.navigate(['/app/nonconformance/ncidentification'], paramsToNC, false);
                             return;
@@ -403,7 +397,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             //window.location.replace(url.href);
 
                             //Clear the url-params by setting inherit to false
-                            document.title = "TIPQA - " + this.lang().NONCONFORMANCE;
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             this.navigate(['/app/nonconformance/ncidentification'], params, false);
                             return;
                         }
@@ -413,12 +407,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.RIfrmRIInspect2 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/receivinginspection") || state.includes("app.receivinginspection"))) {
+                if (state && state.includes("/app/receivinginspection")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
-                            document.title = "TIPQA - " + this.lang().RECEIVING_INSPECTION;
+                            document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
                             this.navigate(['/app/receivinginspection/receivinginspectionidentification'], paramsToRI, false);
                             return;
@@ -429,17 +423,17 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/ipinspect") || state.includes("app.ipinspect"))) {
+                if (state && state.includes("/app/ipinspect")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
                         if (query) {
-                            document.title = "TIPQA - " + this.lang().IN_PROCESS_INSPECTION;
+                            document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
                             this.navigate(['/app/ipinspect/ipinspectident'], paramsToIP, false);
                             return;
                         }
-                    } else if (state.includes("/app/ipinspect/ipinspectlist") || state.includes("app.ipinspect.ipinspectlist")) {
+                    } else if (state.includes("/app/ipinspect/ipinspectlist")) {
                         this.navigate(['/app/ipinspect/ipinspectlist'], {}, false);
                         return;
                     }
@@ -454,7 +448,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/correctiveaction") || state.includes("app.correctiveaction"))) {
+                if (state && state.includes("/app/correctiveaction")) {
                     let params = {
                         "casn": this.stateParams.casn
                     };
@@ -467,7 +461,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CH identification from other app
             if (this.userData.menuAccessMap.CHfrmChProcess502 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/complainthandling") || state.includes("app.complainthandling"))) {
+                if (state && state.includes("/app/complainthandling")) {
                     let params = {
                         "chsn": this.stateParams.chsn
                     };
@@ -480,7 +474,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/documentmanagement/dmprocess") || state.includes("app.documentmanagement.dmprocess"))) {
+                if (state && state.includes("/app/documentmanagement/dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
@@ -501,7 +495,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
                 console.log("Line 466 transfer audit process=======>"+state);
-                if (state && (state.includes("/app/auditprocess") || state.includes("app.auditprocess"))) {
+                if (state && state.includes("/app/auditprocess")) {
                     console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
@@ -516,7 +510,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to APQ identification from other app
             if (this.userData.menuAccessMap.APQfrmApqProcess1075 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/advproductquality") || state.includes("app.advproductquality"))) {
+                if (state && state.includes("/app/advproductquality")) {
                     let params = {
                         "apqsn": this.stateParams.apqsn
                     };
@@ -530,7 +524,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CM identification from other app
             if (this.userData.menuAccessMap.CMfrmCmProcess1130 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/changemanagement") || state.includes("app.changemanagement"))) {
+                if (state && state.includes("/app/changemanagement")) {
                     let params = {
                         "cmsn": this.stateParams.cmsn
                     };
@@ -544,7 +538,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to RSK identification from other app
             if (this.userData.menuAccessMap.RSKfrmRskProcess1114 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && (state.includes("/app/riskmanagement") || state.includes("app.riskmanagement"))) {
+                if (state && state.includes("/app/riskmanagement")) {
                     let params = {
                         "rsksn": this.stateParams.rsksn
                     };
@@ -588,38 +582,34 @@ export class TransferComponent extends BaseComponentController implements OnInit
         let url = new URL(originalUrl);
         this.stateParams.state = url.searchParams.get("state");
         this.stateParams.module = url.searchParams.get("module");
-        // Bug 2688227: SAML param extraction must also recognise the legacy dot-state-name
-        // format that production (1019111-Release) and the unchanged email URL templates
-        // (NC, CA, CH, CM, APQ, RSK) still emit, in addition to the new slash-path form.
-        const s = this.stateParams.state;
-        if (s && (s.includes("/app/nonconformance") || s.includes("app.nonconformance"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/nonconformance")) {
             this.stateParams.ncsn = url.searchParams.get("ncsn");
         }
-        if (s && (s.includes("/app/receivinginspection") || s.includes("app.receivinginspection"))) {
+        if(this.stateParams.state && this.stateParams.state.includes("/app/receivinginspection")){
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (s && (s.includes("/app/ipinspect") || s.includes("app.ipinspect"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/ipinspect")) {
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (s && (s.includes("/app/correctiveaction") || s.includes("app.correctiveaction"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/correctiveaction")) {
             this.stateParams.casn = url.searchParams.get("casn");
         }
-        if (s && (s.includes("/app/complainthandling") || s.includes("app.complainthandling"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/complainthandling")) {
             this.stateParams.chsn = url.searchParams.get("chsn");
         }
-        if (s && (s.includes("/app/documentmanagement/dmprocess") || s.includes("app.documentmanagement.dmprocess"))) {
+        if (this.stateParams.state?.includes("/app/documentmanagement/dmprocess")) {
             this.stateParams.dmsn = url.searchParams.get("dmsn");
         }
-        if (s && (s.includes("/app/auditprocess") || s.includes("app.auditprocess"))) {
+        if (this.stateParams.state?.includes("/app/auditprocess")) {
             this.stateParams.amsn = url.searchParams.get("amsn");
         }
-        if (s && (s.includes("/app/advproductquality") || s.includes("app.advproductquality"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/advproductquality")) {
             this.stateParams.apqsn = url.searchParams.get("apqsn");
         }
-        if (s && (s.includes("/app/changemanagement") || s.includes("app.changemanagement"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/changemanagement")) {
             this.stateParams.cmsn = url.searchParams.get("cmsn");
         }
-        if (s && (s.includes("/app/riskmanagement") || s.includes("app.riskmanagement"))) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/riskmanagement")) {
             this.stateParams.rsksn = url.searchParams.get("rsksn");
         }
     }
@@ -641,11 +631,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
 				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body))
 					.subscribe(data => {
 						if (data.message) {
-							this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+							this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
 							showModal("#generalWarnOk");
 						} else {
 							hideModal("#supervisorOverride");
-							this.warningMessage = this.lang().AUTHENTICATION_SUCCESSFUL;
+							this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
 							showModal("#generalWarnOk");
 							setTimeout(() => {
 								this.clearOverrideLocalStorage();
@@ -669,11 +659,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
 				this.angularDataService.saveSkillOverride(params).pipe(map(response => response.body))
 					.subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         showModal("#generalWarnOk");
                     } else {
 						hideModal("#supervisorOverride");
-                        this.warningMessage = this.lang().AUTHENTICATION_SUCCESSFUL;
+                        this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
 						showModal("#generalWarnOk");
 						setTimeout(() => {
                             this.clearOverrideLocalStorage();
@@ -691,14 +681,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
             window.localStorage.setItem('sfeMatAllocationItemNumbers', JSON.stringify(inventoryOverrideItemNumbers));
             window.localStorage.setItem('whoApproved', this.userData.loginId);
 			hideModal("#supervisorOverride");
-            this.warningMessage = this.lang().AUTHENTICATION_SUCCESSFUL;
+            this.warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
 			showModal("#generalWarnOk");
 			setTimeout(() => {
                 this.clearMaterialExpLocalStorage();
             }, 300);
         } else {
             this.drawRedBorder = true;
-            this.authenticateWarningMessage = this.lang().SUPPERVISOR_COMMENT_WARNING;
+            this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
             this.errorMessageShow = true;
         }
     }
@@ -794,17 +784,17 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     if ( message.indexOf( "exception" ) >= 0 ) {
                         this.warningMessage = message;
                     } else {
-                        this.warningMessage = this.lang()[message];
+                        this.warningMessage = this.vari[0][message];
                     }
 					showModal('#warningMessAppr');
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
                         //Process to Next state of NC Approval
                         this.ncProcess(true);
 						showModal('#approvalSuccessfulModal');
                     } else {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_REJECTED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
 						showModal('#approvalSuccessfulModal');
                     }
 					setTimeout(() => {
@@ -882,7 +872,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.angularDataService.getApprovalData( params ).pipe(map(response => response.body))
                             .subscribe( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = this.lang()[result.message];
+                                    this.warningMessage = this.vari[0][result.message];
                                     showModal('#warningMessNcAppr');
                                 } else {
                                     this.loginIdData = result.loginIdList;
@@ -913,18 +903,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.ncApprovalsService.processToNextNcStatus( params ).subscribe( data =>{
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                        this.warningMessage = this.lang().DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                        this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
 						showModal('#warningMessNcAppr');
-                    } else if (data.message.includes(this.lang().A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                    } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.warningMessage = data.message;
 						showModal('#warningMessNcAppr');
                     } else {
-                        this.warningMessage = this.lang().COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
 						showModal('#warningMessNcAppr');
                     }
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                        this.warningMessage = this.lang().IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                        this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
 						showModal('#warningMessNcAppr');
                     }
                 }
@@ -948,8 +938,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
         this.angularDataService.saveOrUpdateDmAppr(params).pipe(map(response => response.body))
 		.subscribe(data => {
             if ( data.message ) {
-                if (this.lang()[data.message]) {
-                    this.warningMessage = this.lang()[data.message];
+                if (this.vari[0][data.message]) {
+                    this.warningMessage = this.vari[0][data.message];
 					showModal('#warningMessAppr');
                 } else {
                     this.warningMessage = data.message;
@@ -957,11 +947,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 }
             } else {
                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                    this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_APPROVED;
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
 					showModal('#approvalSuccessfulModal');
                     this.dmProcess(true);
                 } else {
-                    this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_REJECTED;
+                    this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
 					showModal('#approvalSuccessfulModal');
                 }
 				setTimeout(() => {
@@ -1019,8 +1009,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
             .subscribe( data => {
                 $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    if (this.lang()[data.message]) {
-                        this.warningMessage = this.lang()[data.message];
+                    if (this.vari[0][data.message]) {
+                        this.warningMessage = this.vari[0][data.message];
 						showModal('#warningMessAppr');
                     } else {
                         this.warningMessage = data.message;
@@ -1028,12 +1018,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     }
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
 						showModal('#approvalSuccessfulModal');
                         //Process to Next state of CA Approval
                         this.caProcess(null, true);
                     } else {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_REJECTED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
 						showModal('#approvalSuccessfulModal');
                     }
 
@@ -1105,8 +1095,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			.subscribe(data => {
 				$log.info('Received: ', data);
 				if (data.message) {
-					if (this.lang()[data.message]) {
-						this.warningMessage = this.lang()[data.message];
+					if (this.vari[0][data.message]) {
+						this.warningMessage = this.vari[0][data.message];
 						showModal('#warningMessCaAppr');
 					} else {
 						this.warningMessage = data.message;
@@ -1139,11 +1129,11 @@ export class TransferComponent extends BaseComponentController implements OnInit
 					showModal('#warningMessAppr');
                 } else {
                     if (window.localStorage.getItem("approvalStatus") == "ACC") {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_APPROVED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_APPROVED;
 						showModal('#approvalSuccessfulModal');
                         this.chProcess(true);
                     } else {
-                        this.warningMessage = this.lang().APPROVAL_SUCCESSFULLY_REJECTED;
+                        this.warningMessage = this.vari[0].APPROVAL_SUCCESSFULLY_REJECTED;
 						showModal('#approvalSuccessfulModal');
                     }
 
@@ -1206,8 +1196,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
 							this.angularDataService.getApprovalData(params).pipe(map(response => response.body))
 								.subscribe(result => {
 									if (result.message) {
-										if (this.lang()[result.message]) {
-											this.warningMessage = this.lang()[result.message];
+										if (this.vari[0][result.message]) {
+											this.warningMessage = this.vari[0][result.message];
 										} else {
 											this.warningMessage = result.message;
 										}
@@ -1243,7 +1233,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 this.newpassword = "";
                 this.confirmpassword = "";
             } else {
-                let messageMap = this.lang();
+                let messageMap = this.vari[0];
                 if (message) {
                     this.error = messageMap[message];
                 }
@@ -1398,12 +1388,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if ( this.forcePasswordChange === 'T' ) {
             this.openForcePassword();
         } else {
-            if (isObjectNullOrEmpty(this.lang())) {
+            if ( this.vari && this.vari[0] ) {
+                this.doTransfer();
+            } else {
 				this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+					this.vari = this.angularDataService.returnLanguage();
                     this.doTransfer();
 				});
-            } else {
-                this.doTransfer();
             }
         }
     }

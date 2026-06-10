@@ -32,6 +32,7 @@ import { Router } from '@angular/router';
 })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CmEscalationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -42,6 +43,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
         this.angularDataService = angularDataService;
         this.domain = cmEscalationDomain;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
     }
 
@@ -77,7 +79,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         if (!this.domain.queryData.selectedStatus) {
-            let warningMessage = this.lang().SELECT_AT_LEAST_ONE_STATUS;
+            let warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -94,7 +96,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'cmEscalationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.cmList;

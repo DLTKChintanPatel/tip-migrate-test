@@ -79,9 +79,8 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.srLetterDistributionList;
-                    this.domain.currentGridResults = data.srLetterDistributionList;
                     this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = data.srLetterDistributionList && data.srLetterDistributionList.length > 0 ? data.srLetterDistributionList[0] : null;
+                    this.domain.currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });

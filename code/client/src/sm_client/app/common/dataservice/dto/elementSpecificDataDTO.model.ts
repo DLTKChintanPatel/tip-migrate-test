@@ -7,5 +7,4 @@ export interface ElementSpecificDataDTO extends BaseDTO {
     canFlowOver?: string;
     recordAssetGroupsGrid?: GUiAssetSpecData[];
     canPrint?: string;
-    segmentLabel?: string;
 }

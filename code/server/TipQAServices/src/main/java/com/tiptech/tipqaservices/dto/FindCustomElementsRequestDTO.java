@@ -9,16 +9,13 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import java.util.Map;
 
 
 public class FindCustomElementsRequestDTO {
     
     private String label;
-    private String defaultSegmentLabel;
     private String elementType;
-    private List<String> elementTypeList;
     private String businessUnit;
     private String appliesToOperation;
     private String appliesToNC;
@@ -71,28 +68,12 @@ public class FindCustomElementsRequestDTO {
         this.label = label;
     }
 
-    public String getDefaultSegmentLabel() {
-        return defaultSegmentLabel;
-    }
-
-    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
-        this.defaultSegmentLabel = defaultSegmentLabel;
-    }
-
     public String getElementType() {
         return elementType;
     }
 
     public void setElementType(String elementType) {
         this.elementType = elementType;
-    }
-
-    public List<String> getElementTypeList() {
-        return elementTypeList;
-    }
-
-    public void setElementTypeList(List<String> elementTypeList) {
-        this.elementTypeList = elementTypeList;
     }
 
     public String getBusinessUnit() {

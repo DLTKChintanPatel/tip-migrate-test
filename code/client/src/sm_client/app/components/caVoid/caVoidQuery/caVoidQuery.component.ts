@@ -1,6 +1,6 @@
 'use strict';
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, Inject, viewChild, signal, computed} from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -24,26 +24,6 @@ import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-
-interface CaVoidQueryData {
-    canumber?: string;
-    caStatus?: string[];
-    caPn?: string;
-    caCommodity?: string;
-    caWhoResp?: string;
-    caPo?: string;
-    caLn?: number;
-    caSupplier?: string;
-    caSupPn?: string;
-    modLinkFrom?: string;
-    modLinkSn?: number;
-    workOrder?: string;
-    statusList?: Array<{id: string, name: string}>;
-    modLinkFromList?: Array<{id: string, name: string}>;
-    supplierSiteCodeMap?: { [key: string]: string[] };
-}
-
 @Component({
 	selector: 'ca-void-query',
 	templateUrl: './caVoidQuery.html',
@@ -61,61 +41,53 @@ interface CaVoidQueryData {
         ReassigneeFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
     angularDataService: AngularDataService;
-    domain : CaVoidDomain;
+    vari: any[];
+    domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
-    tipQaUiComponent = viewChild(TipQaUiComponent);
-    workOrderFindForm = viewChild(WorkOrderFindFormComponent);
-    partNumberFindForm = viewChild(PartNumberFindFormComponent);
-    supplierFindForm = viewChild(SupplierFindFormComponent);
-    commodityFindForm = viewChild(CommodityFindFormComponent);
-    correctiveActionFindForm = viewChild(CorrectiveActionFindFormComponent);
-    reassigneeFindForm = viewChild(ReassigneeFindFormComponent);
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
+    @ViewChild(CommodityFindFormComponent) commodityFindForm: CommodityFindFormComponent;
+    @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindForm: CorrectiveActionFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
-    query = signal<CaVoidQueryData>({});
-    criticalView = computed<TipQaUiElement[]>(() => {
-        const queryData = this.query();
-        return this._buildCriticalView(queryData);
-    });
-    constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService,
-        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
+    criticalView?: TipQaUiElement[];
+    constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService, 
+        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caVoidQuery", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
-
+        
         this.caVoidQueryService = caVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = caVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+
+        this.defaultUiFields();
+        this.domain.queryData.statusList = this.buildStatusList();
+        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+        this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
+        this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        const statusList = this.buildStatusList();
-        const modLinkFromList = this.buildLinkedModuleList();
-        this.query.set({
-            statusList: statusList,
-            caStatus: statusList.map(item => item.id),
-            modLinkFromList: modLinkFromList,
-            modLinkFrom: modLinkFromList[0].id
-        });
-
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
-            const statusList = this.buildStatusList();
-            const modLinkFromList = this.buildLinkedModuleList();
-            this.query.set({
-                statusList: statusList,
-                caStatus: statusList.map(item => item.id),
-                modLinkFromList: modLinkFromList,
-                modLinkFrom: modLinkFromList[0].id
-            });
+            this.defaultUiFields();
+            this.domain.queryData.statusList = this.buildStatusList();
+            this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+            this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
+            this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
         });
     }
 
@@ -124,11 +96,15 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     queryData(){
-        let params = Object.assign({}, this.query(), { "statusList": undefined, "modLinkFromList": undefined });
-        if (this.query().caStatus && this.query().caStatus.length > 0) {
-            params.caStatus = this.query().caStatus;
+        let params = Object.assign({}, this.domain.queryData, { "statusList": undefined });
+        if (this.domain.queryData.caStatus) {
+            if ( Array.isArray(this.domain.queryData.caStatus) ) {
+                params.caStatus = this.domain.queryData.caStatus;
+            } else {
+                params.caStatus = [ this.domain.queryData.caStatus ];
+            }
         } else {
-            this.warningMessage = this.lang().MUST_SELECT_STATUS;
+            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -143,9 +119,8 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 this.domain.originalGridData = data?.list;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
-            this.cdr.markForCheck();
         });
     }
 
@@ -153,25 +128,13 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         let list = [
             { "id": "NEW", "name": this.getVariMessage('NEW') },
             { "id": "WCA", "name": this.getVariMessage('WCA') },
-            { "id": "WA", "name":  this.getVariMessage('WA')},
+            { "id": "WA", "name": this.getVariMessage('WA') },
             { "id": "WFL", "name": this.getVariMessage('WFL') },
             { "id": "WCL", "name": this.getVariMessage('WCL') },
             { "id": "CLS", "name": this.getVariMessage('CLS') }
         ];
         return list;
     }
-
-    // buildStatusList() {
-    //     let list = [
-    //         { "id": "NEW", "name": this.getVariMessage('NEW') },
-    //         { "id": "WCA", "name": this.getVariMessage('WCA') },
-    //         { "id": "WA", "name": this.getVariMessage('WA') },
-    //         { "id": "WFL", "name": this.getVariMessage('WFL') },
-    //         { "id": "WCL", "name": this.getVariMessage('WCL') },
-    //         { "id": "CLS", "name": this.getVariMessage('CLS') }
-    //     ];
-    //     return list;
-    // }
 
     buildLinkedModuleList() {
         let list = [
@@ -187,8 +150,8 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         return list;
     }
 
-    _buildCriticalView(queryData: CaVoidQueryData): TipQaUiElement[] {
-        return [
+    defaultUiFields() {
+        this.criticalView = [
             {
                 "id":               "canumber",
                 "elementType":      "searchableinput",
@@ -198,7 +161,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "canumber",
                 "maxlength":        10,
                 "ngClickEvent":     this.openCaNumberFindForm.bind(this),
@@ -213,7 +176,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        queryData,
+                "dataSource":        this.domain.queryData,
                 "dropdownselection": "statusList",
                 "bindValue":         "caStatus",
                 "allOpenEvent":      this.allOpenCaStatus.bind(this),
@@ -230,7 +193,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "caPn",
                 "maxlength":        50,
                 "ngClickEvent":     this.lookupPartNumber.bind(this),
@@ -245,7 +208,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "caCommodity",
                 "maxlength":        81,
                 "ngClickEvent":     this.lookupCommodity.bind(this),
@@ -260,7 +223,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "caWhoResp",
                 "maxlength":        10,
                 "ngClickEvent":     this.openPersonApprovalGroupFindForm.bind(this),
@@ -275,7 +238,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     queryData,
+                "dataSource":     this.domain.queryData,
                 "maxlength":      20,
                 "bindValue":      "caPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -289,7 +252,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     queryData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "caLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
             },
@@ -302,7 +265,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "caSupplier",
                 "maxlength":        30,
                 "ngClickEvent":     this.lookupSupplier.bind(this),
@@ -317,7 +280,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     queryData,
+                "dataSource":     this.domain.queryData,
                 "maxlength":      50,
                 "bindValue":      "caSupPn",
                 "helpdoc_key":    "SUPPLIER_PART_NUMBER"
@@ -331,7 +294,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        queryData,
+                "dataSource":        this.domain.queryData,
                 "bindValue":         "modLinkFrom",
                 "helpdoc_key":       "LINKED_MODULE"
             },
@@ -344,7 +307,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     queryData,
+                "dataSource":     this.domain.queryData,
                 "bindValue":      "modLinkSn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             },
@@ -357,7 +320,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       queryData,
+                "dataSource":       this.domain.queryData,
                 "bindValue":        "workOrder",
                 "maxlength":        50,
                 "ngClickEvent":     this.lookupWorkOrder.bind(this),
@@ -367,73 +330,69 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openCaNumberFindForm() {
-        this.correctiveActionFindForm()?.showFindForm();
+        this.correctiveActionFindForm.showFindForm();
     }
 
     correctiveActionFindFormClickOk(data) {
         if ( data && data[0].canumber) {
-            this.query.update(q => ({ ...q, canumber: data[0].canumber }));
+            this.domain.queryData.canumber = data[0].canumber;
         }
     }
 
     lookupWorkOrder() {
-        this.workOrderFindForm()?.showFindForm();
+        this.workOrderFindForm.showFindForm();
     }
 
     workOrderFindFormClickOk(data) {
-        this.query.update(q => ({ ...q, workOrder: data.workOrder }));
+        this.domain.queryData.workOrder = data.workOrder;
     }
 
     lookupSupplier() {
-        this.supplierFindForm()?.showFindForm();
+        this.supplierFindForm.showFindForm();
     }
 
     supplierFindFormClickOk(data) {
-        this.query.update(q => ({ ...q, caSupplier: data[0].supplierNumber }));
+        this.domain.queryData.caSupplier = data[0].supplierNumber;
     }
 
     openPersonApprovalGroupFindForm() {
-        this.reassigneeFindForm()?.showPersonApprovalFindForm();
+        this.reassigneeFindForm.showPersonApprovalFindForm();
     }
 
     approvalGroupFindFormGridClickOK(data) {
         if (data && data[0]) {
             if (data[0].apprGrp || data[0].description) {
-                this.query.update(q => ({ ...q, caWhoResp: data[0].apprGrp }));
+                this.domain.queryData.caWhoResp = data[0].apprGrp;
             } else if (data[0].loginId) {
-                this.query.update(q => ({ ...q, caWhoResp: data[0].loginId }));
+                this.domain.queryData.caWhoResp = data[0].loginId;
             }
         }
     }
 
     lookupCommodity() {
-        this.commodityFindForm()?.showFindForm();
+        this.commodityFindForm.showFindForm();
     }
 
     commodityFindFormClickOk(data) {
-        this.query.update(q => ({ ...q, caCommodity: data[0].commRefNum }));
+        this.domain.queryData.caCommodity = data[0].commRefNum;
     }
-
+    
     lookupPartNumber() {
-        this.partNumberFindForm()?.showFindForm();
+        this.partNumberFindForm.showFindForm();
     }
 
     partNumberFindFormClickOk(data) {
-        this.query.update(q => ({ ...q, caPn: data[0].partNumber }));
+        this.domain.queryData.caPn = data[0].partNumber;
     }
 
     allOpenCaStatus(element?: any) {
-        this.query.update(q => ({
-            ...q,
-            caStatus: q.statusList.map(item => item.id).filter(id => id !== 'CLS')
-        }));
+        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
+        let index = this.domain.queryData.caStatus.indexOf('CLS');
+        this.domain.queryData.caStatus.splice(index, 1);
     }
 
     clearCaStatus(element?: any) {
-        this.query.update(q => ({
-            ...q,
-            caStatus: []
-        }));
+        this.domain.queryData.caStatus = [];
     }
 
 }

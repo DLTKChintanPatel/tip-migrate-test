@@ -12,7 +12,6 @@ public class ElementSpecificDataDTO extends BaseDTO {
     private String canFlowOver;
     private List<GUiAssetSpecData> recordAssetGroupsGrid;
     private String canPrint;
-    private String segmentLabel;
 
     public long getElementId() {
         return elementId;
@@ -60,13 +59,5 @@ public class ElementSpecificDataDTO extends BaseDTO {
 
     public void setCanPrint(String canPrint) {
         this.canPrint = canPrint;
-    }
-
-    public String getSegmentLabel() {
-        return segmentLabel;
-    }
-
-    public void setSegmentLabel(String segmentLabel) {
-        this.segmentLabel = segmentLabel;
     }
 }

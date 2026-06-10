@@ -19,7 +19,6 @@ import com.tiptech.tipqaservices.dto.SaveDeleteRiCommonCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.service.ReceivingInspectionCodeMaintenanceService;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,12 +28,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-
 @RestController(value = "ReceivingInspectionCodeMaintenanceControllerAPI")
 public class ReceivingInspectionCodeMaintenanceController {
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
@@ -43,18 +36,11 @@ public class ReceivingInspectionCodeMaintenanceController {
     private ReceivingInspectionCodeMaintenanceService riCodeMaintenanceService;
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @RequestMapping(value = "/api/ri/saveDeleteRiSpecificCriteria", method = RequestMethod.PUT)
     public @ResponseBody
-    SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecificCriteria(@RequestBody Map<String, Object> rawRequest) throws Throwable{
+    SaveDeleteRiSpecCritRequestDTO saveUpdateDeleteRiSpecificCriteria(@RequestBody SaveDeleteRiSpecCritRequestDTO request) throws Throwable{
         SaveDeleteRiSpecCritRequestDTO response = null;
-        SaveDeleteRiSpecCritRequestDTO request = objectMapper.convertValue(rawRequest, SaveDeleteRiSpecCritRequestDTO.class);
-        Object rawCritRecord = rawRequest == null ? null : rawRequest.get("critRecord");
-        if (rawCritRecord instanceof Map) {
-            request.setCritRecordPresentFields(new HashSet<String>(((Map<String, Object>) rawCritRecord).keySet()));
-        }
         try {
             if(request.validate()){
                 request.setIsFromApi(true);
@@ -88,13 +74,8 @@ public class ReceivingInspectionCodeMaintenanceController {
 
     @RequestMapping(value = "/api/ri/saveDeleteRiCommonCriteria", method = RequestMethod.PUT)
     public @ResponseBody
-    SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody Map<String, Object> rawRequest)throws Throwable{
+    SaveDeleteRiCommonCritRequestDTO saveDeleteRiCommonCriteria(@RequestBody SaveDeleteRiCommonCritRequestDTO request)throws Throwable{
         SaveDeleteRiCommonCritRequestDTO response = null;
-        SaveDeleteRiCommonCritRequestDTO request = objectMapper.convertValue(rawRequest, SaveDeleteRiCommonCritRequestDTO.class);
-        Object rawCritRecord = rawRequest == null ? null : rawRequest.get("critRecord");
-        if (rawCritRecord instanceof Map) {
-            request.setCritRecordPresentFields(new HashSet<String>(((Map<String, Object>) rawCritRecord).keySet()));
-        }
         try {
             if(request.validate()){
                 request.setIsFromApi(true);
@@ -163,21 +144,8 @@ public class ReceivingInspectionCodeMaintenanceController {
 
     @RequestMapping(value = "/api/ri/riCommodityToCommonCritSaveOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
-    GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(@RequestBody Map<String, Object> rawRequest) {
+    GetRiCommodityToCommonCritListResponseDTO riCommodityToCommonCritSaveOrUpdate(@RequestBody RiCommodityToCritSaveOrUpdateRequestDTO request) {
         GetRiCommodityToCommonCritListResponseDTO response = null;
-        RiCommodityToCritSaveOrUpdateRequestDTO request = objectMapper.convertValue(rawRequest, RiCommodityToCritSaveOrUpdateRequestDTO.class);
-        Object rawList = rawRequest == null ? null : rawRequest.get("riCommodityToCommList");
-        if (rawList instanceof List) {
-            List<Set<String>> perItemFields = new ArrayList<Set<String>>();
-            for (Object item : (List<Object>) rawList) {
-                if (item instanceof Map) {
-                    perItemFields.add(new HashSet<String>(((Map<String, Object>) item).keySet()));
-                } else {
-                    perItemFields.add(null);
-                }
-            }
-            request.setRiCommodityToCommListPresentFields(perItemFields);
-        }
         try {
             if (request != null && request.validate()) {
                 response = riCodeMaintenanceService.riCommodityToCommonCritSaveOrUpdate(request);

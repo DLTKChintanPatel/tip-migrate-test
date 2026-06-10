@@ -38,6 +38,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
     router: Router;
+    vari: any[];
     hasOracleInterface: boolean;
     poAuditGridContainer: string;
     poAuditGenericName: string;
@@ -57,12 +58,18 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.router = router;
+        this.vari = this.angularDataService.languageObject;
         this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;
         this.poAuditGridData = [];
         this.currentShipmentIndex = 0;
         this.purchaseData = this.purchasingDetailService.purchaseData;
         this.purchasingDetailService.allAttachmentBarSettings = [];
+        let self = this;
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', function() {
+            self.vari = self.angularDataService.returnLanguage();
+            self.purchasingDetailService.vari = self.vari;
+        });
         this.purchasingDetailService.shipFirst = false;
         this.purchasingDetailService.shipPrev = false;
         this.purchasingDetailService.shipNext = false;
@@ -129,7 +136,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
     needToSaveOrCancel() {
-        let warningMessage = this.lang().SAVE_DATA_WARNING;
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -250,7 +257,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -289,8 +296,8 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
 
     openReactivateConfirmModal() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().PURCHASING_DETAIL);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PURCHASING_DETAIL);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -360,7 +367,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     //Inspection plan is a report
     getInspectionPlan() {
         if (this.purchasingDetailService.currentPOLine.inspRequired == 'F') {
-            this.warningMessage = this.lang().NO_PO_PREVIEW_CRITERIA;
+            this.warningMessage = this.vari[0].NO_PO_PREVIEW_CRITERIA;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let params = {
@@ -443,7 +450,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         let self = this;
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.poAuditGridContainer);
-        gridConfig.columns = self.purchasingDetailService.getPoAuditTrailListGridColumns(self.lang());
+        gridConfig.columns = self.purchasingDetailService.getPoAuditTrailListGridColumns(self.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;

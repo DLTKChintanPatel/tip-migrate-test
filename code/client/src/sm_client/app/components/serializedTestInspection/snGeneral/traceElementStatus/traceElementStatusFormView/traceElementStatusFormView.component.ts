@@ -55,6 +55,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     domain: TraceElementStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     historyListGridContainer: string;
     historyListGenericName: string;
@@ -135,6 +136,10 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
                 self.springlogout();
             }
         });
+
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
+            self.vari = self.angularDataService.returnLanguage();
+        } );
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ()=> {
             self.loadDates();
@@ -285,7 +290,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     getHistoryListGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyListGridContainer);
-        gridConfig.columns = this.traceElementStatusFormViewService.getHistoryListGridColumns( this.lang() );
+        gridConfig.columns = this.traceElementStatusFormViewService.getHistoryListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -323,7 +328,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

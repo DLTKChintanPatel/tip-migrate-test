@@ -142,7 +142,6 @@ public class CaTypeHist  extends DomainBase {
      private String allowPortalViewWoCause;
      private String priorityRatingValidate;
      private String forceCaDateIdentified;
-     private String forceCaDateReq;
      private String requireCanumber;
      private String useCaToProcess;
      private String useCaTypeToFactory;
@@ -1539,13 +1538,6 @@ public class CaTypeHist  extends DomainBase {
     
     public void setForceCaDateIdentified(String forceCaDateIdentified) {
         this.forceCaDateIdentified = forceCaDateIdentified;
-    }
-    public String getForceCaDateReq() {
-        return this.forceCaDateReq;
-    }
-
-    public void setForceCaDateReq(String forceCaDateReq) {
-        this.forceCaDateReq = forceCaDateReq;
     }
     public String getRequireCanumber() {
         return this.requireCanumber;

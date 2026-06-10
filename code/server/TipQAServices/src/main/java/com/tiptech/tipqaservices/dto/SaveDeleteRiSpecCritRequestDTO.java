@@ -6,20 +6,16 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.tiptech.tipqadatamodel.domain.RiCritRequiredTools;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  *
  * @author Dhaivat
  */
-@JsonIgnoreProperties(ignoreUnknown = true)
 public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
     private RiCriteria critRecord;
     private String businessUnit;
@@ -32,8 +28,6 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
     private CustomElementCreateRequestDTO customElement;
     private boolean isFromQIF;
     private boolean isFromApi;
-    @JsonIgnore
-    private Set<String> critRecordPresentFields;
 
     public RiCriteria getCritRecord() {
         return critRecord;
@@ -117,13 +111,5 @@ public class SaveDeleteRiSpecCritRequestDTO extends BaseRequestDTO{
 
     public void setIsFromApi(boolean isFromApi) {
         this.isFromApi = isFromApi;
-    }
-
-    public Set<String> getCritRecordPresentFields() {
-        return critRecordPresentFields;
-    }
-
-    public void setCritRecordPresentFields(Set<String> critRecordPresentFields) {
-        this.critRecordPresentFields = critRecordPresentFields;
     }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild, input } from "@angular/core";
+import { Component, Input, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -11,7 +11,6 @@ import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { DxTextBoxModule } from "devextreme-angular";
 import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -38,12 +37,11 @@ export type SubscriptionParentInfo = {
         CommonModule,
         FormsModule,
         GridComponent,
-        LoginIdFindFormComponent,
-        DxTextBoxModule
+        LoginIdFindFormComponent
     ]
 })
 export class TipProcessSubscriptionComponent implements OnInit {
-    lang = input<any>();
+    @Input() vari: any;
     @Input() headerTitle: string;
     @Input() gridContainer: string;
     @Input() gridGenericName: string;
@@ -68,6 +66,16 @@ export class TipProcessSubscriptionComponent implements OnInit {
     processSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set subscriptionGridInit(element: GridComponent) {
         this.processSubscriptionGrid = element;
+        if(this.processSubscriptionGrid != element) {
+            this.processSubscriptionGrid = element;
+        }
+        if(element && this.dataSource && !this.processSubscriptionGridConfig) {
+            this.setGridHelper();
+            this.subscriptionIdentifierLoaded
+                .then(() => {
+                    this.processSubscriptionGridConfig = this.getSubscriptionGridConfig();
+                })
+        }
     }
     loginFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
@@ -109,12 +117,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (this.processSubscriptionGrid) {
             this.setGridHelper();
             this.processSubscriptionGridConfig = this.getSubscriptionGridConfig();
-            this.loadSubscriptionList();
-        } else {
-            this.subscriptionIdentifierLoaded.then(() => {
-                this.loadSubscriptionList();
-            });
         }
+        this.loadSubscriptionList();
     }
 
     loadSubscriptionList() {
@@ -128,10 +132,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 });
                 this.currentGridResults = this.mapSource.store()._array;
                 if(this.processSubscriptionGrid) {
-                    // repaint() recalculates dimensions (hidden container fix) and reloads data.
-                    setTimeout(() => {
-                        this.processSubscriptionGrid.getGridInstance().repaint();
-                    }, 100);
+                    this.processSubscriptionGrid.getGridInstance().refresh();
                 }
             })
             .catch(message => this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK));
@@ -233,7 +234,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     getSubscriptionGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.getSubscriptionGridColumns( this.lang(), this.subscriptionIdentifiers );
+        gridConfig.columns = this.getSubscriptionGridColumns( this.vari[0], this.subscriptionIdentifiers );
         if(this.dataSource) {
             gridConfig.columns = this.dataSource.processColumns(gridConfig.columns);
         }
@@ -627,12 +628,12 @@ export class TipProcessSubscriptionComponent implements OnInit {
     }
 
     showMessageBox(message, option) {
-        this.messageDialogBoxService.show(getVariMessage(this.lang(), message), option);
+        this.messageDialogBoxService.show(getVariMessage(this.vari, message), option);
     }
 
     subscriptionClickOk() {
         if (this.modified) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang(), "SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(getVariMessage(this.vari, "SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal('#processSubscriptionModal')
         }
@@ -641,10 +642,6 @@ export class TipProcessSubscriptionComponent implements OnInit {
     openSubscriptionPrompt(params: SubscriptionParentInfo) {
         this.parentInfo = params;
         this.configure();
-        // repaint() after modal animation completes fixes DxDataGrid dimensions rendered inside a hidden container.
-        $('#processSubscriptionModal').one('shown.bs.modal', () => {
-            this.processSubscriptionGrid?.getGridInstance()?.repaint();
-        });
         showModal('#processSubscriptionModal');
     }
 }// Missing CommonModule export

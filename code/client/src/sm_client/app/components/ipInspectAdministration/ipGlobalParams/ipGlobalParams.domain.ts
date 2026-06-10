@@ -3,7 +3,7 @@ import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type ipGlobalParamsEventType = "RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "NAV_TO_ACTIVATION" | "INITIATE_NEW_RECORD";
@@ -30,7 +30,6 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
     currentRecordIndex: number;
     currentGridResults: IpSetup[];
     allAttachmentBarComponents : TipAttachmentBarComponent[];
-    allAttachmentBarSettings: TipAttachmentSettings[];
     gridSettings: any;
     aqlArrayList: aqlType[];
     classCodeElementArrayList: string[];
@@ -70,7 +69,6 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.allAttachmentBarComponents = [];
-        this.allAttachmentBarSettings = [];
         this.gridSettings = {};
     }
 
@@ -83,7 +81,6 @@ export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventT
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
         this.allAttachmentBarComponents = [];
-        this.allAttachmentBarSettings = [];
         this.gridSettings = {};
     }
 

@@ -1,9 +1,6 @@
 'use strict';
 
-import { Component, input } from "@angular/core";
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { Component, Input } from "@angular/core";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
@@ -46,17 +43,12 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
 
 @Component({
     selector: 'adv-product-quality-module',
-    templateUrl: './advProductQualityModule.html',
-    standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule,
-        DxCheckBoxModule
-    ]
+    templateUrl: './advProductQualityModule.html'
 })
 export class AdvProductQualityModuleComponent {
-    lang = input<any>();
+    @Input() lang: any;
     userData: any;
+    vari: any;
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
@@ -70,6 +62,7 @@ export class AdvProductQualityModuleComponent {
         this.name = 'advProductQualityModule';
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
         this.advProductQualityModuleService = advProductQualityModuleService;
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

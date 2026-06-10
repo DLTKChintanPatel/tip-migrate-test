@@ -34,6 +34,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
     navigationService: NavigationService;
     newCaHumanFactoryCategoryRecord: any;
     record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -77,7 +78,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
                     // DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = message.replace("%1%", this.lang().HUMAN_FACTORY_CATEGORY);
+                    this.warningMessage = message.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
                     this.messageDialogBoxService.show(this.warningMessage,new Enums().MESSAGE_DIALOG_BOX.OK);
                     reject([]);
                 } else {
@@ -115,7 +116,7 @@ export class CaHumanFactoryCategoryFormView extends BaseComponentController impl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.lang().SAVE_DATA_WARNING;
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

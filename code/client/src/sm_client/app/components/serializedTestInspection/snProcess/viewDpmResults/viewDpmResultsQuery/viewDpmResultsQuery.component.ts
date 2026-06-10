@@ -40,6 +40,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsQueryService: ViewDpmResultsQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -72,6 +73,8 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
+        this.vari = this.angularDataService.languageObject;
+
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmViewDPMResults5?.accessType;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -96,6 +99,10 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             } else {
                 self.springlogout();
             }
+        });
+
+        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
+            this.vari = this.angularDataService.returnLanguage();
         });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('viewdpmresults')) {

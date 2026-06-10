@@ -9,8 +9,6 @@ public class LoggedInUsersRequestDTO {
     private String workflow;
     private String readOnly;
 
-    private boolean lastActivity;
-
     public String getApi() {
         return api;
     }
@@ -65,13 +63,5 @@ public class LoggedInUsersRequestDTO {
 
     public void setReadOnly(String readOnly) {
         this.readOnly = readOnly;
-    }
-
-    public boolean isLastActivity() {
-        return lastActivity;
-    }
-
-    public void setLastActivity(boolean lastActivity) {
-        this.lastActivity = lastActivity;
     }
 }

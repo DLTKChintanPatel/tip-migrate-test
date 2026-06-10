@@ -19,15 +19,14 @@ import { PreventionControlFindFormModule } from "src/sm_client/app/components/co
 import { FailureModeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/failureModeFindForm/failureModeFindForm.module";
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxTextBoxModule } from "devextreme-angular";
-import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
-import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.module";
+import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        RouterModule,
-        TipAgGridModule,
         FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipZoomMemoFormModule,
         LoginIdFindFormModule,
         GridModule,
@@ -40,6 +39,5 @@ import { TipAgGridModule } from "../../tipBasicComponents/ag-grid/tip-ag-grid.mo
         TipTaskPlanCommonModule,
         FmeTaskPlanComponent
     ],
-    exports: [FmeTaskPlanComponent]
 })
 export class FmeTaskPlanModule {};

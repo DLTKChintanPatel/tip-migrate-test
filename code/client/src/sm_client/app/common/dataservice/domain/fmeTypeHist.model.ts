@@ -4,7 +4,6 @@ export interface FmeTypeHist extends DomainBase {
     type?: string;
     typeRev?: number;
     typeDesc?: string;
-    fmeStyle?: string;
     alwVdFromNew?: string;
     alwVdFromWp?: string;
     alwVdFromWa?: string;
@@ -35,7 +34,6 @@ export interface FmeTypeHist extends DomainBase {
     notifiTempltEscalation?: string;
     reqTaskActionDueDate?: string;
     sendTaskEmailAssigned?: string;
-    notiTempltAssigned?: string;
     sendTaskEmailPrior?: string;
     notifiTempltTaskCompleted?: string;
     commentsMtsn?: number;

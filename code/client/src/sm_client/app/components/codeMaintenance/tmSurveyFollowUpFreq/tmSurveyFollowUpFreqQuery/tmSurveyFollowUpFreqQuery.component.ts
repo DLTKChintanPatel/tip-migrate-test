@@ -25,6 +25,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class TmSurveyFollowUpFreqQuery extends BaseComponentController {
     tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -37,6 +38,7 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = tmSurveyFollowUpFreqDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData(): void {

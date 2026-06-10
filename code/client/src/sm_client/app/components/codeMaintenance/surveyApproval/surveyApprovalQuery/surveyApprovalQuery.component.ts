@@ -32,6 +32,7 @@ import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
 export class SurveyApprovalQuery extends BaseComponentController {
     surveyApprovalQueryService: SurveyApprovalQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -44,6 +45,7 @@ export class SurveyApprovalQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = surveyApprovalDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

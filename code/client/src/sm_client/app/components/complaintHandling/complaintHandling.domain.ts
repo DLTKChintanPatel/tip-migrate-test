@@ -1,4 +1,4 @@
-import { Injectable, signal, WritableSignal } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
@@ -46,8 +46,7 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "SAVE_CONFIGURATION"
     | "LANGUAGE_READY"
     | "UI_CONFIG_LANGUAGE_CHANGED"
-    | "RECORD_REFRESHED"
-    | "CUSTOMER_PART_VALIDATION_FAILED";
+    | "RECORD_REFRESHED";
 
 export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
@@ -68,11 +67,11 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     chTypeObject: ChType;
     chData: ComplaintHandlingDTO;
     siState: string;
-    lockedChsn = signal<number>(0);
+    lockedChsn: number;
     defaultContacts: SupplierContactDTO[];
     pwAdmin: ChPwadmin;
-    processEnabled = signal<boolean>(false);
-    reassignEnabled = signal<boolean>(false);
+    processEnabled: boolean;
+    reassignEnabled: boolean;
     shouldAutoAllocateSerial: boolean;
     isStateFromChUIConfig: boolean;
     keyMap: Map<string, string[]>;
@@ -88,20 +87,18 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     supplierRestrictionObj: SupplierRestrictionObj;
     isShopFloorCh: boolean;
     externalCreateFlag: boolean;
-    isChUpdating = signal<boolean>(false);
-    isChCreating = signal<boolean>(false);
-    userHasEditAccess = signal<boolean>(false);
+    isChUpdating: boolean;
+    isChCreating: boolean;
+    userHasEditAccess: boolean;
     userHasViewAccessForChType: boolean;
-    isProcessing: boolean = false;
-    isSaving: boolean = false;
-    relatedChTypeAllowsEdit = signal<boolean>(false);
-    userCanViewProduct = signal<boolean>(false);
-    userCanViewComplaint = signal<boolean>(false);
-    userCanViewEvaluation = signal<boolean>(false);
-    userCanViewCCA = signal<boolean>(false);
-    userCanViewApprovals = signal<boolean>(false);
-    userCanViewClosure = signal<boolean>(false);
-    lockedByOther = signal<boolean>(false);
+    relatedChTypeAllowsEdit: boolean;
+    userCanViewProduct: boolean;
+    userCanViewComplaint: boolean;
+    userCanViewEvaluation: boolean;
+    userCanViewCCA: boolean;
+    userCanViewApprovals: boolean;
+    userCanViewClosure: boolean;
+    lockedByOther: boolean;
     caPwadmin: CaPwadmin;
     ncPwadmin: NcPwadmin;
     causeCorrectiveActions: ChCca[];
@@ -145,7 +142,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     sfeOperation: ShopFloorOperationInfo;
     sfeClockState: SfeClock;
     isFromChUIConfig: boolean;
-    currentNumber = signal<number>(-1);
+    currentNumber: number;
     stateToReturn: string;
     thisContext: any;
     lastQuery: QueryBuilderQueryType;
@@ -169,11 +166,11 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     clear (): void {
         this.initGridStateInfo();
         this.headerInfo = {};
-        this.lockedChsn.set(0);
+        this.lockedChsn = 0;
         this.defaultContacts = [];
         this.pwAdmin = {};
-        this.processEnabled.set(false);
-        this.reassignEnabled.set(false);
+        this.processEnabled = false;
+        this.reassignEnabled = false;
         this.shouldAutoAllocateSerial = false;
         this.isStateFromChUIConfig = false;
         this.standartTextAppliesToModule = "";
@@ -285,19 +282,19 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     }
 
     getProcessEnabled (): boolean {
-        return this.processEnabled();
+        return this.processEnabled;
     }
 
     setProcessEnabled ( processEnabled: boolean ): void {
-        this.processEnabled.set(processEnabled);
+        this.processEnabled = processEnabled;
     }
 
     getReassignEnabled (): boolean {
-        return this.reassignEnabled();
+        return this.reassignEnabled;
     }
 
     setReassignEnabled ( reassignEnabled: boolean ): void {
-        this.reassignEnabled.set(reassignEnabled);
+        this.reassignEnabled = reassignEnabled;
     }
 
     objectIsEmpty(obj): boolean {

@@ -33,45 +33,23 @@ public class TestInspectionValidateController {
 
     @RequestMapping(value = "testInspectValidate/validateTestInspect", method = RequestMethod.PUT)
     public TestInspectValidationResponseDTO testInspectList(@RequestBody TestInspectValidationRequestDTO request) {
-        TestInspectValidationResponseDTO response = new TestInspectValidationResponseDTO();
-        response.setValidated(false);
-
+        TestInspectValidationResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"SNfrmSnTestInsp5"};
-
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (request != null && request.validate()) {
                     response = testInspectValidateService.validateTestInspect(request);
-
-                    // Ensure response is never null
-                    if (response == null) {
-                        logger.error("Service returned null response");
-                        response = new TestInspectValidationResponseDTO();
-                        response.setMessage("Validation service returned null response");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                        response.setValidated(false);
-                    }
-                } else {
-                    logger.warn("Request validation failed");
-                    response.setMessage("Invalid request parameters");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    response.setValidated(false);
                 }
-            } else {
-                logger.warn("User does not have access to menu: SNfrmSnTestInsp5");
-                response.setMessage("Unauthorized Access");
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                response.setValidated(false);
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
             }
         } catch (Throwable e) {
-            logger.error("Exception in validateTestInspect: " + e.getMessage(), e);
+            logger.error(e.getMessage(), e);
             response = new TestInspectValidationResponseDTO();
-            response.setMessage(e.getMessage() != null ? e.getMessage() : "An error occurred during validation");
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setValidated(false);
         }
-
         return response;
     }
 }

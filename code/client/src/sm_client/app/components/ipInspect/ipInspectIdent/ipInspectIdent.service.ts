@@ -1,3 +1,5 @@
+'use strict';
+
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {IPInspectionResponseDTO} from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import {map} from "rxjs/operators";
@@ -53,7 +55,7 @@ export class IpInspectIdentService {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     domain?.locus() == "SFE" ? isSerialized() : false,
+                "isReadOnly":     (domain && domain.locus && domain.locus == "SFE") ? isSerialized() : false,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -465,7 +467,7 @@ export class IpInspectIdentService {
                 "bindValue":         "customerNumber",
                 "ngClickEventName":  "openCustomerFind",
                 "ngChangeEventName": "valChanged",
-                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails().ipRec, this.angularDataService),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
             },
             {
                 "id":                "customerName",

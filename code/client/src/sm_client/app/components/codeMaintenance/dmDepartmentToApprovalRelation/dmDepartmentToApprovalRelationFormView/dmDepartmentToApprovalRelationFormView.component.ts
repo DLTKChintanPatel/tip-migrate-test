@@ -46,6 +46,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: GDepartments;
+    vari: any[];
     readOnly: boolean;
     relationGridInfo: CodeMaintenanceGridInfo<GDepartmentToAprovalRelationsDetailsDTO> = {};
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -137,7 +138,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
 
     getDmDeptToLoginRelGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.relationGridInfo.gridContainer);
-        gridConfig.columns = this.dmDepartmentToApprovalRelationFormViewService.getRelationGridColumns(this.lang());
+        gridConfig.columns = this.dmDepartmentToApprovalRelationFormViewService.getRelationGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -336,7 +337,6 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             this.domain.currentSelectedRelation.approvalGroup = data[0].approver;
             this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
-            this.dataGrid.getGridInstance().refresh();
         }
     }
 

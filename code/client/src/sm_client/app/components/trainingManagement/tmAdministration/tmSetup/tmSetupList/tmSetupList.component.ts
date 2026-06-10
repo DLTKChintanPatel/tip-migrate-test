@@ -58,6 +58,11 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         
         this.listGridData = [];
         
+        if ( !this.vari ) {
+            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
+                this.vari = this.angularDataService.returnLanguage();
+            });
+        }
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.updateGridRow();
         });
@@ -153,7 +158,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.tmSetupListService.getListGridColumns( this.lang() );
+        gridConfig.columns = this.tmSetupListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

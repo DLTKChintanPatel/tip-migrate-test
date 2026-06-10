@@ -28,6 +28,8 @@ export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
+    vari: any[];
+
     constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

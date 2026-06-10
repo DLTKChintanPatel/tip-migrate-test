@@ -39,6 +39,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 })
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
+    vari: any[];
     domain: RepairOrderDomain;
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -53,6 +54,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = repairOrderDomain;
+        this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -104,7 +106,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.repairOrderQueryService.getRepairOrderList(params)
             .subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.repairOrderList;

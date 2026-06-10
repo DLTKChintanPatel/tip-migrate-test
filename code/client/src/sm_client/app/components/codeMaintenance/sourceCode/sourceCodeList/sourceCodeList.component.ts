@@ -25,6 +25,7 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
     sourceCodeListService: SourceCodeListService;
     domain: SourceCodeDomain;
     angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,6 +41,8 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
 
         this.domain = sourceCodeDomain;
         this.angularDataService = angularDataService;
+
+        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -49,7 +52,7 @@ export class SourceCodeList extends BaseComponentController implements OnInit, O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, SourceCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.sourceCodeListService.getListGridColumns(this.lang()), 
+            this.sourceCodeListService.getListGridColumns(this.vari[0]), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

@@ -45,6 +45,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     domain: RiMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('samplingDataGrid') dataGrid: GridComponent;
     @ViewChild('samplingDataGridHist') dataGridHist: GridComponent;
@@ -209,7 +210,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMasterRelationSamplingGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationSamplingService.getListGridColumns(this.lang());
+        gridConfig.columns = this.riMasterRelationSamplingService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -388,7 +389,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             "useAsSamp":    "T",
             "rStatus":      "A",
             "businessUnit": this.domain.record.businessUnit,
-            "discontinue":  "F",
+            "discontinue":  "T",
             "changeEvent":  null,
             "isEdited":     "F",
             // "isNew":        "T"
@@ -402,7 +403,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -424,7 +425,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         params.riSampleLevelList[0].rStatus = "I";
         this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 let origIndex = this.domain.riMasterRelationSamplingList.findIndex(rel => rel.planCode == this.selectedRelation.planCode &&
@@ -462,19 +463,19 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         for (let i=0; i<recordsToSave.length; i++) {
             let currentRecord = recordsToSave[i];
             if (isNullOrEmpty(currentRecord.planCode)) {
-                let warningMessage = this.getVariMessage(this.lang().PLEASE_ENTER_PLAN_CODE);
+                let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_PLAN_CODE);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             } else if (isNullOrEmpty(currentRecord.currLevel)) {
-                let warningMessage = this.getVariMessage(this.lang().PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING);
+                let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
             }
             for(let j=0; j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
                 if (this.domain.riMasterRelationSamplingList[j].planCode == currentRecord.planCode) {
-                    let warningMessage = this.getVariMessage(this.lang().DUPLICATE_PLAN_CODE_EXIST);
+                    let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PLAN_CODE_EXIST);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     error = true;
                 }
@@ -496,7 +497,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             };            
             this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.loadData(this.riMasterRelationRelationGridData);
@@ -571,7 +572,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
 
     samplingHistoryListGetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMasterRelationSamplingHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riMasterRelationSamplingService.getListGridColumns(this.lang());
+        gridConfig.columns = this.riMasterRelationSamplingService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;

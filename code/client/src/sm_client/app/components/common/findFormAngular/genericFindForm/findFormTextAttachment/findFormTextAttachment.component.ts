@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Output, input, model, viewChild } from "@angular/core";
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,22 +19,28 @@ import { Properties } from "devextreme/ui/html_editor";
     ]
 })
 export class FindFormTextAttachmentComponent implements AfterViewInit{
-    lang = input<Map<string, string>>();
-    attachmentSettings = model<TipAttachmentSettings>();
-    editorConfig = input<Properties>();
-    memoText = model<string>();
-    editable = input<boolean>(false);
+    @Input() lang: Map<string, string>;
+    @Input() attachmentSettings: TipAttachmentSettings;
+    @Input() editorConfig: Properties;
+    @Input() memoText: string;
+    @Input() editable: boolean = false;
+    vari: any[] = [];    
     @Output() onAttachmentSave = new EventEmitter<number>();
-
-    attachmentBarComponent = viewChild<TipAttachmentBarComponent>("findFormAttachment");
-    htmlEditorComponent = viewChild<DxHtmlEditorComponent>("findFormHtmlEditor");
+    @Output() memoTextChange = new EventEmitter<string>();
+    
+    @ViewChild("findFormAttachment") attachmentBarComponent: TipAttachmentBarComponent;
+    @ViewChild("findFormHtmlEditor") htmlEditorComponent: DxHtmlEditorComponent;
 
     constructor() {
+      
+    }
 
+    ngOnInit(): void {
+        this.vari.push(this.lang);
     }
 
     ngAfterViewInit(): void {
-        setHtmlConfigToComponent(this.htmlEditorComponent(), this.editorConfig());
+        setHtmlConfigToComponent(this.htmlEditorComponent, this.editorConfig);
     }
 
     attachmentSaveEvent(grp: number) {
@@ -42,10 +48,10 @@ export class FindFormTextAttachmentComponent implements AfterViewInit{
     }
 
     getAttachmentBarComponent() {
-        return this.attachmentBarComponent();
+        return this.attachmentBarComponent;
     }
 
     getHtmlEditorComponent() {
-        return this.htmlEditorComponent();
+        return this.htmlEditorComponent;
     }
 }

@@ -5,36 +5,36 @@
         <li id="generalUiConfigTab" role="presentation" routerLinkActive="active" >
             <a id="generalUiConfig" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliercategory/suppliercategoryuiconfig/general']"
                 aria-controls="" role="tab">
-                {{lang().GENERAL}}
+                {{vari[0].GENERAL}}
             </a>
         </li>
         <li id="addressUiConfigTab" role="presentation" routerLinkActive="active" >
             <a id="addressUiConfig" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliercategory/suppliercategoryuiconfig/address']"
                 aria-controls="" role="tab">
-                {{lang().ADDRESS}}
+                {{vari[0].ADDRESS}}
             </a>
         </li>
         <li id="reportSetupUiConfigTab" role="presentation" routerLinkActive="active" >
             <a id="reportSetupUiConfig" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliercategory/suppliercategoryuiconfig/reportsetup']"
                 aria-controls="" role="tab">
-                {{lang().REPORT_SETUP}}
+                {{vari[0].REPORT_SETUP}}
             </a>
         </li>
         <li id="surveyResultsUiConfigTab" role="presentation" routerLinkActive="active" >
             <a id="surveyResultsUiConfig" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliercategory/suppliercategoryuiconfig/surveyresults']"
                 aria-controls="" role="tab">
-                {{lang().SURVEY_RESULTS}}
+                {{vari[0].SURVEY_RESULTS}}
             </a>
         </li>
         <li id="currentRatingUiConfigTab" role="presentation" routerLinkActive="active" >
             <a id="currentRatingUiConfig" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliercategory/suppliercategoryuiconfig/currentrating']"
                 aria-controls="" role="tab">
-                {{lang().CURRENT_RATING}}
+                {{vari[0].CURRENT_RATING}}
             </a>
         </li>
         <tip-language-options
             [localizationService]="domain.localizationService"
-            [lang]="lang()"
+            [lang]="vari[0]"
             [isVisible]="true"
             [className]="languageOptionClassName"
             [elementId]="'supplierCategoryUiConfigLanguageOptionId'"

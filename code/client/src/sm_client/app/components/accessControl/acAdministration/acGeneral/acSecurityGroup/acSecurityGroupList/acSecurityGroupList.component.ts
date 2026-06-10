@@ -83,7 +83,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
 
     getGridConfigs(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridSecurityGroupListContainer); //Load default config from Grid Component
-        gridConfig.columns = self.acSecurityGroupListService.getSecurityGroupListGridColumns(this.lang());
+        gridConfig.columns = self.acSecurityGroupListService.getSecurityGroupListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'virtual'
         };

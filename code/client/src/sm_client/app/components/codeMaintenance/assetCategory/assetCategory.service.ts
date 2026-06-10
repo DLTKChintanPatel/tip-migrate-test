@@ -1,3 +1,4 @@
+'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryRequestDTO.model';

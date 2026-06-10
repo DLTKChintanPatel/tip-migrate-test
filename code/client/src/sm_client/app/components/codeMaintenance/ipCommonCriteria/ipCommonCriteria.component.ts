@@ -1,5 +1,5 @@
 import { RouterModule, Router } from '@angular/router';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,8 +20,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         RouterModule,
         FormsModule,
         CapitalizeDirective
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
@@ -36,11 +35,13 @@ export class IpCommonCriteria extends IpCommonCriteriaController implements OnIn
         
         this.ipCommonCriteriaService = ipCommonCriteriaService;
 
-        this.ipCommonCriteriaDomain.setRequiredToolsList([]);
-        this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
-        this.ipCommonCriteriaDomain.setAllAttachmentBarComponents([]);
+        this.ipCommonCriteriaDomain.requiredToolsList = [];
+        this.ipCommonCriteriaDomain.requiredToolChanged = false;
+        this.ipCommonCriteriaDomain.allAttachmentBarComponents = [];
 
-        
+        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 
     }
 

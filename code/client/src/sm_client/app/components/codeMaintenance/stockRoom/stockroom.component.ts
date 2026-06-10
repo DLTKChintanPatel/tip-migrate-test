@@ -1,12 +1,11 @@
 'use strict';
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';
-import {StockroomService} from './stockroom.service';
+import { Router } from '@angular/router';import {StockroomService} from './stockroom.service';
 import {StockroomDomain} from './stockroom.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -26,18 +25,29 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
-})
+  ]
+  })
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
-	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
+    stockroomService: StockroomService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(readonly stockroomService: StockroomService, readonly angularDataService: AngularDataService,
-        readonly domain: StockroomDomain, readonly messageDialogBoxService: MessageDialogBoxService,
-        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
-        super("stockroom", angularDataService, navigationService, domain, tipSharedService, router);
+    constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
+        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
 
+        this.domain = stockroomDomain;
+        this.angularDataService = angularDataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.stockroomService = stockroomService;
+        this.vari = this.angularDataService.returnLanguage();
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -50,8 +60,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.lang().STOCKROOM);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCKROOM);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -82,15 +92,12 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
                 // TODO: Fix hlog usage - $log.info('deleteStockRoom: ', data);
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    const headerComp = this.headerButtonRowComponent();
-                    if (headerComp) {
-                        headerComp.removeFromGrid();
-                        headerComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                    }
+                    this.headerButtonRowComponent.removeFromGrid();
+                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             } );
     }

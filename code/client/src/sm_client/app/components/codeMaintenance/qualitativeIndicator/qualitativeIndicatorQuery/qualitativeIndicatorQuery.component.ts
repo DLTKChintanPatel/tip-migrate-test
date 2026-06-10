@@ -29,6 +29,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class QualitativeIndicatorQuery extends BaseComponentController {
     qualitativeIndicatorQueryService: QualitativeIndicatorQueryService;
     angularDataService: AngularDataService;
+    vari: any[];
     domain: QualitativeIndicatorDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -41,6 +42,7 @@ export class QualitativeIndicatorQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = qualitativeIndicatorDomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

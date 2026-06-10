@@ -25,6 +25,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   })
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
+    vari: any[];
     domain: CmEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -35,6 +36,7 @@ export class CmEscalation extends BaseComponentController implements OnInit, OnD
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

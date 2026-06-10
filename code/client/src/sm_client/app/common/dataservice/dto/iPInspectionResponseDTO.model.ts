@@ -15,7 +15,6 @@ import { IpSkipLot } from '../domain/ipSkipLot.model';
 import { IpRecordToProcDTO } from '../dto/ipRecordToProcDTO.model';
 import { IpCritRequiredTools } from '../domain/ipCritRequiredTools.model';
 import { DefectCodeSubsetDTO } from './defectCodeSubsetDTO.model';
-import { CauseCodeSubsetDTO } from './causeCodeSubsetDTO.model';
 export interface IPInspectionResponseDTO extends BaseDTO {
     ipRec?: IPInspectRecord;
     serialList?: SerialDTO[];
@@ -25,7 +24,6 @@ export interface IPInspectionResponseDTO extends BaseDTO {
     ipTypeObj?: IpType;
     ipPwadmin?: IpPwadmin;
     defectCodeList?: DefectCodeSubsetDTO[];
-    causeCodeList?: CauseCodeSubsetDTO[];
     ipToolUsageData?: IpToolUsageDTO[];
     ipSetup?: IpSetup;
     gSkillsToEmpList?: GSkillsToEmp[];
