@@ -6268,9 +6268,9 @@ public class NonconformanceService {
 
         insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
         //ip closure will update operation steps. having both update was causing over allocation issues.
-        if (!"IP".equals(aNonconformance.getModLinkFrom())) {
+      //  if (!"IP".equals(aNonconformance.getModLinkFrom()) ) {
             this.updateGWorkOrderOperationsSteps(aNonconformance, isFromInterface);
-        }
+     //   }
         aNonconformance.setNcStatus("CLS");
         aNonconformance.setNextEscDate(null);
         aNonconformance.setLastEscLoginid("");
@@ -8828,8 +8828,10 @@ public class NonconformanceService {
         //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NclineCls tempLine : ncClsList) {
             String tempLineKey = tempLine.getNcLetter() + "_" + tempLine.getLineNumber();
+
             if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
                 NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit(), buList);
+
                 if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                     BigDecimal lineQty = closureLetterSerialsMap.getOrDefault(tempLineKey, List.of())
                         .stream().map(SerialDTO::getQuantity).reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -8955,11 +8957,14 @@ public class NonconformanceService {
         inspectionRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
         inspectionRequest.setIpCompletingFromLinkedNcClosing(true);
         inspectionRequest.setNcsn(nonconformRec.getNcsn());
+
         SaveInspectionRowRequestDTO inspectionResponse = inspectionService.saveInspectionRow(inspectionRequest, isFromInterface);
+
         if(inspectionRequest.isIsCompleting()) {
             createSpcSessionAfterCompletingIpFromNc(ipResponse);
         }
         boolean isSerializedInspection = ( inspectionRequest.getSerialNumbers() != null && !inspectionRequest.getSerialNumbers().isEmpty() );
+
         if (isSerializedInspection && inspectionRequest.isIsCompleting()) {
             ipRecord = inspectionDAO.getIpRecord(inspectionRequest.getBusinessUnit(), inspectionRequest.getIpsn() );
             if ("T".equals(ipType.getCreateSnTransRecord())) {
@@ -8999,7 +9004,6 @@ public class NonconformanceService {
 
     private List<SerialNumberSaveDTO> doIpModLinkTraceableClose(Nonconform nonconformRec, IPInspectionResponseDTO ipResponse, List<String> buList, Map<String, List<SerialDTO>> closureLetterSerialsMap) {
         closureLetterSerialsMap.clear();
-
         List<SerialNumberSaveDTO> serialList = new ArrayList<>();
         for (SerialDTO ipSerial : ipResponse.getSerialList()) {
             BigDecimal remainingQty = ipSerial.getQuantity() != null ? ipSerial.getQuantity() : BigDecimal.ZERO;
