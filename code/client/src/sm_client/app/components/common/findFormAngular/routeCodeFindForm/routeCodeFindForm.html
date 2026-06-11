@@ -6,7 +6,7 @@
                 <label>{{ lang()?.ROUTE_CODE }}</label>
             </div>
             <div class="col-md-8">
-                <input id='routeCodeFindForm1' type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" readonly>
+                <input id='routeCodeFindForm1' type="text" class="form-control" [(ngModel)]="routeCodeRowData.routeCode" [attr.data-refresh]="refreshDataSource()" readonly>
             </div>
         </div>
     </div>
