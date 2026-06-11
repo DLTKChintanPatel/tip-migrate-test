@@ -520,6 +520,14 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                                 this.domain.currentGridResults[this.domain.currentWoRecordIndex] = lodash.cloneDeep(this.domain.selectedListRow);
                             }
                             this.domain.selectedListRow.priority = params.priority;
+                            // Bug 2715533: sync the saved row into the list grid's page cache so it
+                            // survives record navigation (super.convertDates restores the grid's
+                            // Date-object format). Same post-save pattern as gtMaster/assetTransaction.
+                            if (!this.domain.newRecord) {
+                                const gridRow = lodash.cloneDeep(this.domain.selectedListRow);
+                                super.convertDates(gridRow);
+                                this.domain.updateSelectedHeaderRowData(gridRow);
+                            }
                             this.workOrderData = lodash.cloneDeep(this.domain.selectedListRow);
                             this.convertDate();
                             this.convertDates(this.workOrderData);
