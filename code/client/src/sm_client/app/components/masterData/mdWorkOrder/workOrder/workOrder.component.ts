@@ -800,6 +800,10 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.routingRevision = woData.routingRevision || "";  // TFS-2506375: Auto-populate Routing Revision from Work Order if exists
                         this.workOrderData.planNumber = woData.planNumber;  // TFS-2506375: Auto-populate Plan Number from Work Order
                         this.workOrderData.planRevision = woData.planRevision;  // TFS-2506375: Auto-populate Plan Revision from Work Order
+                        // Bug 2715533: the assignments above mutate the signal's object in place, which
+                        // leaves its reference unchanged and never notifies the OnPush view. Re-set the
+                        // signal with a new reference so the routing fields render immediately.
+                        this.workOrderDataSignal.set({ ...this.workOrderData });
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
                         this.getWorkOrderAssociatedPlan();
@@ -901,6 +905,10 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     this.workOrderData.planRevision = routeCodeRowData.planRevision;
                     this.workOrderData.workOrderTemplateUsed = "";  // TFS-2506375: Renamed from woRoutingTemplate
                     this.workOrderData.woRoutingTemplateRev = null;
+                    // Bug 2715533: the assignments above mutate the signal's object in place, which
+                    // leaves its reference unchanged and never notifies the OnPush view. Re-set the
+                    // signal with a new reference so 'Template Route Code Used' renders immediately.
+                    this.workOrderDataSignal.set({ ...this.workOrderData });
                     this.skipSpecificRouting = false;
                     this.domain.recordEdited = true;
                     this.dataChanged();

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input, signal } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -52,6 +52,12 @@ export class RouteCodeFindFormComponent implements OnInit {
     partNumberMRUValues: string[];
     ncNumberMRUValues: string[];
     routeCodeRowData: FindFormDataType;
+    // Bug 2715533: the grid row-selection callback (setRouteCodeRowData) fires inside a
+    // setTimeout, and this find form renders as a child of the OnPush Work Order component,
+    // so the setTimeout tick stops at that non-dirty ancestor and never re-checks the
+    // readonly Route Code field. Bumping this signal (read in the template) marks the view
+    // for check so the field tracks the newly selected row. Same pattern as assetNumberFindForm.
+    refreshDataSource = signal<number>(0);
     parentPlanNumber: number;
     currentBusinessUnitOnly?: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -91,6 +97,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 
     setRouteCodeRowData(data) {
         this.routeCodeRowData = data;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
         this.loadRouteCodeStepOperations();
     }
 
