@@ -1022,12 +1022,40 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
 
+        List<Boolean> bracketStack = new ArrayList<>();
+        String pendingOpenBracket = null;
+        boolean justOpenedBracket = false;
         boolean firstRow = true;
         boolean firstCriteria = true;
         for (String crit : qOptions.getCriteria()) {
             if (firstRow) {
                 sql.append(crit).append(" 1 = 1 \n");
                 firstRow = false;
+                bracketStack.add(false);
+                continue;
+            }
+
+            String trimmedCrit = crit.trim();
+
+            if (trimmedCrit.equals("AND (") || trimmedCrit.equals("OR (")) {
+                pendingOpenBracket = crit;
+                continue;
+            }
+
+            if (trimmedCrit.equals(")")) {
+                if (pendingOpenBracket != null) {
+                    pendingOpenBracket = null;
+                } else if (!bracketStack.isEmpty()) {
+                    boolean routedToPmList = bracketStack.remove(bracketStack.size() - 1);
+                    if (routedToPmList) {
+                        pMDueDateQoptionGtMasterCriteriaList.add(crit);
+                    } else {
+                        sql.append(crit).append("\n");
+                    }
+                } else {
+                    sql.append(crit).append("\n");
+                }
+                justOpenedBracket = false;
                 continue;
             }
 
@@ -1036,17 +1064,35 @@ public class GtMasterDAO extends BaseDAO {
                 firstCriteria = false;
             }
 
+            boolean goesToPmList = crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE") || crit.contains("GT_MASTER.");
+
+            if (pendingOpenBracket != null) {
+                if (goesToPmList) {
+                    pMDueDateQoptionGtMasterCriteriaList.add(pendingOpenBracket);
+                    bracketStack.add(true);
+                } else {
+                    sql.append(pendingOpenBracket).append("\n");
+                    bracketStack.add(false);
+                }
+                pendingOpenBracket = null;
+                justOpenedBracket = true;
+            }
+
+            if (!justOpenedBracket && !startsWithAndOr(crit)) {
+                crit = "AND " + crit;
+            }
+            justOpenedBracket = false;
+
             if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
                 pMDueDateQoptionGtMasterCriteriaList.add(
                         crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
                 );
-            }  else if(crit.contains("GT_MASTER.")) {
+            } else if (crit.contains("GT_MASTER.")) {
                 pMDueDateQoptionGtMasterCriteriaList.add(
                     crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
                 );
             } else {
-                sql.append(crit);
-                sql.append("\n");
+                sql.append(crit).append("\n");
             }
         }
 
@@ -1174,12 +1220,40 @@ public class GtMasterDAO extends BaseDAO {
             }
         }
 
+        List<Boolean> bracketStack = new ArrayList<>();
+        String pendingOpenBracket = null;
+        boolean justOpenedBracket = false;
         boolean firstRow = true;
         boolean firstCriteria = true;
         for (String crit : qOptions.getCriteria()) {
             if (firstRow) {
                 sql.append(crit).append(" 1 = 1 \n");
                 firstRow = false;
+                bracketStack.add(false);
+                continue;
+            }
+
+            String trimmedCrit = crit.trim();
+
+            if (trimmedCrit.equals("AND (") || trimmedCrit.equals("OR (")) {
+                pendingOpenBracket = crit;
+                continue;
+            }
+
+            if (trimmedCrit.equals(")")) {
+                if (pendingOpenBracket != null) {
+                    pendingOpenBracket = null;
+                } else if (!bracketStack.isEmpty()) {
+                    boolean routedToPmList = bracketStack.remove(bracketStack.size() - 1);
+                    if (routedToPmList) {
+                        pMDueDateQoptionGtMasterCriteriaList.add(crit);
+                    } else {
+                        sql.append(crit).append("\n");
+                    }
+                } else {
+                    sql.append(crit).append("\n");
+                }
+                justOpenedBracket = false;
                 continue;
             }
 
@@ -1188,17 +1262,35 @@ public class GtMasterDAO extends BaseDAO {
                 firstCriteria = false;
             }
 
+            boolean goesToPmList = crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE") || crit.contains("GT_MASTER.");
+
+            if (pendingOpenBracket != null) {
+                if (goesToPmList) {
+                    pMDueDateQoptionGtMasterCriteriaList.add(pendingOpenBracket);
+                    bracketStack.add(true);
+                } else {
+                    sql.append(pendingOpenBracket).append("\n");
+                    bracketStack.add(false);
+                }
+                pendingOpenBracket = null;
+                justOpenedBracket = true;
+            }
+
+            if (!justOpenedBracket && !startsWithAndOr(crit)) {
+                crit = "AND " + crit;
+            }
+            justOpenedBracket = false;
+
             if (crit.contains("GT_PREVENT_MAINTENANCE.PM_DUE_DATE")) {
                 pMDueDateQoptionGtMasterCriteriaList.add(
                         crit.replace("GT_PREVENT_MAINTENANCE.PM_DUE_DATE", "FIRST_PM_DUE_DATE")
                 );
-            }  else if(crit.contains("GT_MASTER.")) {
+            } else if (crit.contains("GT_MASTER.")) {
                 pMDueDateQoptionGtMasterCriteriaList.add(
                         crit.replaceAll("GT_MASTER.", "GtMasterQuery.")
                 );
             } else {
-                sql.append(crit);
-                sql.append("\n");
+                sql.append(crit).append("\n");
             }
         }
 
