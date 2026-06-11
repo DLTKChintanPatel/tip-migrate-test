@@ -662,7 +662,12 @@ public class ShopFloorService {
                             Map.of("dbName", tableAlias,
                                     "columnName1", "ELEMENT_VALUE",
                                     "aliasName1", "cd_" + elementId,
-                                    "dataType", customField.getDataType()));
+                                    "dataType", customField.getDataType(),
+                                    // ELEMENT_VALUE is physically VARCHAR(255) regardless of the
+                                    // element's logical data type. Flag it so numeric filters are
+                                    // wrapped in a safe convert instead of forcing a per-row
+                                    // varchar->numeric conversion that crashes the page query.
+                                    "storedAsString", "true"));
                 }
             }
         }

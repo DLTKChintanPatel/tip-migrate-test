@@ -206,11 +206,21 @@ public class PaginationUtilDAO extends BaseDAO {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("NOT LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
             } else {
+                String leftExpr = dbColumnInfo.toString();
                 if ("'null'".equals(filterValue)) {
                     filterValue = "NULL";
                     operator = "=".equals(operator) ? "IS" : "<>".equals(operator) ? "IS NOT" : operator;
+                } else if (isNumberStoredAsString(mappedColumn)) {
+                    // The column is presented as numeric but is physically VARCHAR (e.g. the generic
+                    // custom-data ELEMENT_VALUE store). Comparing it directly against a numeric literal
+                    // makes SQL Server / Oracle implicitly convert the VARCHAR column to numeric for
+                    // every scanned row, which throws "Error converting data type varchar to numeric"
+                    // (ORA-01722) the moment a non-numeric/blank value is streamed back during
+                    // ResultSet.next(). A safe, NULL-returning convert keeps the comparison numeric
+                    // while letting non-numeric rows simply fall out instead of aborting the page query.
+                    leftExpr = wrapSafeNumericConvert(leftExpr);
                 }
-                baseResultInfo.append(dbColumnInfo + " " + operator + " " + filterValue);
+                baseResultInfo.append(leftExpr + " " + operator + " " + filterValue);
             }
 
             return baseResultInfo.toString();
@@ -637,6 +647,32 @@ public class PaginationUtilDAO extends BaseDAO {
         } catch (NumberFormatException e) {
             return false;
         }
+    }
+
+    /**
+     * True when a mapped column is presented to the UI as a number but is physically stored as a
+     * VARCHAR (e.g. the generic custom-data {@code ELEMENT_VALUE} value store). Such columns must
+     * not be compared directly against a numeric literal — see {@link #wrapSafeNumericConvert}.
+     * The flag is opt-in: only column maps that explicitly set {@code storedAsString=true} are
+     * affected, so genuinely numeric columns keep their existing (sargable) comparison.
+     */
+    private boolean isNumberStoredAsString(Map<String, String> mappedColumn) {
+        return mappedColumn != null
+                && "number".equals(mappedColumn.get("dataType"))
+                && "true".equals(mappedColumn.get("storedAsString"));
+    }
+
+    /**
+     * Wraps a column expression in a database-appropriate, error-free numeric conversion. Rows whose
+     * stored text is not a valid number convert to {@code NULL} (and therefore never satisfy a
+     * numeric comparison) rather than aborting the whole result set. SQL Server uses
+     * {@code TRY_CONVERT}; Oracle (12.2+) uses {@code TO_NUMBER(... DEFAULT NULL ON CONVERSION ERROR)}.
+     */
+    private String wrapSafeNumericConvert(String columnExpression) {
+        if (isMSSQLDatabase()) {
+            return "TRY_CONVERT(DECIMAL(38,10), " + columnExpression + ")";
+        }
+        return "TO_NUMBER(" + columnExpression + " DEFAULT NULL ON CONVERSION ERROR)";
     }
 
     /**

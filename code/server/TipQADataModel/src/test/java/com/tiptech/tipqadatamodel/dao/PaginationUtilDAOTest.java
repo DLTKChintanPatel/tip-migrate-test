@@ -360,6 +360,100 @@ class PaginationUtilDAOTest extends BaseDAOTest {
             // Assert
             assertThat(result).isEmpty();
         }
+
+        // --- varchar->numeric conversion safety (custom-data ELEMENT_VALUE store) ---
+
+        private Map<String, Map<String, String>> numberStoredAsStringMapping() {
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            Map<String, String> torque = new HashMap<>();
+            torque.put("dbName", "scds_torque");
+            torque.put("columnName1", "ELEMENT_VALUE");
+            torque.put("aliasName1", "cd_torque");
+            torque.put("dataType", "number");
+            torque.put("storedAsString", "true");
+            columnMapping.put("torque", torque);
+            return columnMapping;
+        }
+
+        @Test
+        @DisplayName("should wrap a number-stored-as-string column in TRY_CONVERT on SQL Server")
+        void shouldWrapNumberStoredAsStringInSafeConvertOnMssql() throws Exception {
+            // Arrange
+            ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.MSSQL;
+            JsonNode filterOptions = objectMapper.readTree("[[\"torque\", \"=\", 5]]");
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(
+                    filterOptions, numberStoredAsStringMapping(), filterParameters);
+
+            // Assert - the column is converted safely; the bare "ELEMENT_VALUE = 5" is never emitted
+            assertThat(result).contains("TRY_CONVERT(DECIMAL(38,10), scds_torque.ELEMENT_VALUE) = 5");
+            assertThat(result).doesNotContain("scds_torque.ELEMENT_VALUE = 5");
+        }
+
+        @Test
+        @DisplayName("should wrap a number-stored-as-string column in TO_NUMBER on Oracle")
+        void shouldWrapNumberStoredAsStringInSafeConvertOnOracle() throws Exception {
+            // Arrange
+            ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
+            try {
+                JsonNode filterOptions = objectMapper.readTree("[[\"torque\", \">\", 10]]");
+                Map<String, Object> filterParameters = new HashMap<>();
+
+                // Act
+                String result = paginationUtilDAO.parseFilterOptionsToSqlString(
+                        filterOptions, numberStoredAsStringMapping(), filterParameters);
+
+                // Assert
+                assertThat(result)
+                        .contains("TO_NUMBER(scds_torque.ELEMENT_VALUE DEFAULT NULL ON CONVERSION ERROR) > 10");
+            } finally {
+                ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.MSSQL;
+            }
+        }
+
+        @Test
+        @DisplayName("should NOT wrap a genuinely numeric column (no regression for normal number columns)")
+        void shouldNotWrapGenuinelyNumericColumn() throws Exception {
+            // Arrange - same numeric value/operator, but the column is physically numeric (no flag)
+            JsonNode filterOptions = objectMapper.readTree("[[\"amount\", \">\", 100]]");
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            Map<String, Map<String, String>> columnMapping = new HashMap<>();
+            Map<String, String> amount = new HashMap<>();
+            amount.put("dbName", "AMOUNT_TABLE");
+            amount.put("columnName1", "AMOUNT_VALUE");
+            amount.put("dataType", "number");
+            columnMapping.put("amount", amount);
+
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(
+                    filterOptions, columnMapping, filterParameters);
+
+            // Assert - unchanged, sargable comparison; no convert wrapper introduced
+            assertThat(result).contains("AMOUNT_TABLE.AMOUNT_VALUE > 100");
+            assertThat(result).doesNotContain("TRY_CONVERT");
+            assertThat(result).doesNotContain("TO_NUMBER");
+        }
+
+        @Test
+        @DisplayName("should short-circuit non-numeric text on a number-stored-as-string column (no convert emitted)")
+        void shouldShortCircuitNonNumericTextOnNumberStoredAsStringColumn() throws Exception {
+            // Arrange - the existing numeric guard still applies BEFORE any convert wrapping, so a
+            // non-numeric search term can never produce a column<->literal comparison in the first place
+            JsonNode filterOptions = objectMapper.readTree("[[\"torque\", \"=\", \"abc\"]]");
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            // Act
+            String result = paginationUtilDAO.parseFilterOptionsToSqlString(
+                    filterOptions, numberStoredAsStringMapping(), filterParameters);
+
+            // Assert - short-circuited to 1=0 (the outer array wraps it in parentheses), never wrapped
+            assertThat(result).contains("1=0");
+            assertThat(result).doesNotContain("TRY_CONVERT");
+            assertThat(result).doesNotContain("ELEMENT_VALUE");
+        }
     }
 
     @Nested
