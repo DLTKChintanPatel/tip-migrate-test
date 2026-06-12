@@ -81,7 +81,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{lang().DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <tip-date-field
-                                    (onValueChanged)="valueChanged()"
+                                    (onValueChanged)="calDueDateManuallyChanged()"
                                     className="form-control"
                                     inputId="calDueDateFromSupplier"
                                     [(value)]="domain.currentSelectedRecord.calDueDate"

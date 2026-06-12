@@ -148,6 +148,8 @@ export interface finalInterface extends cureenttype {
 
 export interface CurrentSelectedRecordType extends GtType, GtMaster, GtLocationResponseListDTO {
     inDateCompleted?: Date,
+    // Transient (not persisted): set when the user types the due date, blocks auto-recalc (Bug 2255699/2192907).
+    calDueDateManuallyEdited?: boolean,
 };
 
 export interface GridRecordInterface extends SelectedRowsInterface, CurrentSelectedRecordType {};
