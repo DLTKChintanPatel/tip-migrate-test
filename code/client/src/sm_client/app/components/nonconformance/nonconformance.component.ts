@@ -2190,7 +2190,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
             // This ensures the ncFlagCount values are updated after NC operations
             if (this.domain.isShopFloorNc() && this.domain.externalDomain.dispatchEvent) {
-                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+                this.dispatchSfeUpdateOpStatusGuarded();
             }
         }
         let ncRec = this.domain.getNcData();
@@ -2235,7 +2235,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
             // Trigger grid refresh when returning to SFE from NC completion
             if (this.domain.isShopFloorNc() && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
-                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+                this.dispatchSfeUpdateOpStatusGuarded();
             }
 
             this.navigate([stateToGo], params);
@@ -2265,6 +2265,30 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
+        }
+    }
+
+    /**
+     * Bug 2706514 (reopen): the SFE subscriber for UPDATE_OP_STATUS calls startOperationIfNotStarted(),
+     * which uses domain.currentOperationInfo.woOperationStepRecord — i.e., the op step the operator
+     * has currently selected in the SFE grid, NOT the step this NC was created against. If the operator
+     * selected a different Waiting/Available step before clicking Done on the NC, dispatching the event
+     * would silently auto-start that unrelated step (operation_status flipped from 'W' to 'S' server-side
+     * with no actual work performed). Skip the dispatch when the operator has navigated away.
+     *
+     * On the same op step the dispatch is a no-op anyway (current step is now 'C' after closure, which
+     * does not satisfy startOperationIfNotStarted's W/A gate), so this guard only changes behavior in
+     * the broken case.
+     */
+    private dispatchSfeUpdateOpStatusGuarded(): void {
+        const ncSfeOp     = lodash.get(this.domain, 'sfeOperation.woOperationStepRecord');
+        const currentSfeOp = lodash.get(this.domain, 'externalDomain.currentOperationInfo.woOperationStepRecord');
+        const sameStep = !!ncSfeOp && !!currentSfeOp
+            && ncSfeOp.operationCode === currentSfeOp.operationCode
+            && Number(ncSfeOp.stepOrder ?? 0)    === Number(currentSfeOp.stepOrder ?? 0)
+            && Number(ncSfeOp.stepOrderSub ?? 0) === Number(currentSfeOp.stepOrderSub ?? 0);
+        if (sameStep) {
+            this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
         }
     }
 

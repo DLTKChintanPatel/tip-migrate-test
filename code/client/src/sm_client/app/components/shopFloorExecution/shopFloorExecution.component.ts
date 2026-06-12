@@ -5596,6 +5596,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     processTravelerReport(): void {
+        // Re-read the selection straight from the grid at submit time. The onSelectionChanged
+        // snapshot can be captured while the grid is still rendering inside the just-opened
+        // modal, which intermittently truncated "Select All". getSelectedRowsData() returns the
+        // authoritative selected set once the grid is fully loaded.
+        const travelerReportGrid = this.traverReportDataGrid()?.getGridInstance();
+        if (travelerReportGrid) {
+            this.domain.travelerReportSelectedSteps = travelerReportGrid.getSelectedRowsData();
+        }
         // This was already buggy before I got to it. We need to add a check for if no Work Order Steps are selected.
         if (this.domain.travelerReportSelectedSteps.length < 1) {
             this.messageDialogBoxService.show(this.getVariMessage("MUST_SELECT_A_ROW"), MESSAGE_DIALOG_BOX.OK);
