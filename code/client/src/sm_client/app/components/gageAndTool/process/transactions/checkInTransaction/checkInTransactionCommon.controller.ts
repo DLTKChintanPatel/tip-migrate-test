@@ -44,6 +44,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
                 this.domain.transactionTreeData = this.domain.transactionTreeData.map(item => {
                     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && this.domain.gtSetup.calculateToolUsage != 'I';
                     item.maintenanceDetailsUpdated = false;
+                    item.calDueDateManuallyEdited = false;
                     return item;
                 });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
