@@ -99,6 +99,14 @@ public class StgPersonnelDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.IN, "rStatus", Arrays.asList(rStatusArr)));
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
-        return queryList(StgPersonnel.class, conditions, session);
+        // Process staging records in the chronological order they were imported from the host,
+        // so an earlier Update is always applied before a later Delete for the same employee.
+        // Without an explicit order the rows come back in an undefined sequence (e.g. via the
+        // (DFLT_BUSINESS_UNIT, R_STATUS, TRANS_TYPE) index, where 'D' sorts before 'U'), which
+        // processed the Delete before the Update and left deactivated users active. (Bug 2644860)
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "hostLastImportDate"));
+        orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "stgPersonnelId"));
+        return queryList(StgPersonnel.class, conditions, orders, session);
     }
 }
