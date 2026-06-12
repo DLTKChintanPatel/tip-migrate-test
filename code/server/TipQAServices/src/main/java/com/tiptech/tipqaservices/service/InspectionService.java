@@ -4326,28 +4326,39 @@ public class InspectionService {
                 warning.setDuplicateWarning("NO_REMAINING_QTY_TO_INSPECT");
             }
 
-            List<String> overlap = new ArrayList<>();
+            // Distinct serial numbers that already have an existing (original) inspection transaction.
+            // Built as a Set so a traceable element with multiple transaction rows is counted only once.
+            Set<String> inspectedSerials = transactData.stream()
+                    .map(IpTransact::getSerialNum)
+                    .filter(serialNum -> !isNullorEmpty(serialNum))
+                    .collect(Collectors.toSet());
 
-            for (SerialDTO serialList1 : serialList) {
-                for (IpTransact transactData1 : transactData) {
-                    if (!isNullorEmpty(serialList1.getSerialNum()) && serialList1.getSerialNum().equals(transactData1.getSerialNum())) {
-                        overlap.add(serialList1.getSerialNum());
-                    }
+            // Distinct, serial-tracked elements selected for this inspection (ignore blank/non-serialized elements).
+            List<String> selectedSerials = serialList.stream()
+                    .map(SerialDTO::getSerialNum)
+                    .filter(serialNum -> !isNullorEmpty(serialNum))
+                    .distinct()
+                    .collect(Collectors.toList());
+
+            // Partition the selection into elements that were already inspected (overlap) and those that were not.
+            List<String> overlap = new ArrayList<>();
+            List<String> nonOverlapping = new ArrayList<>();
+            for (String serialNum : selectedSerials) {
+                if (inspectedSerials.contains(serialNum)) {
+                    overlap.add(serialNum);
+                } else {
+                    nonOverlapping.add(serialNum);
                 }
             }
 
-            //Can not have mixed inspections
-            if (ipRec.getReinspect().equals("T") && overlap.size() != serialList.size()) {
+            //Can not have mixed inspections: a re-inspection must not include an element that has no prior inspection
+            if ("T".equals(ipRec.getReinspect()) && !nonOverlapping.isEmpty()) {
                 warning.setDuplicateWarning("SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION");
-                List<String> nonOverlapping = serialList.stream()
-                        .map(SerialDTO::getSerialNum)
-                        .filter(serial -> !overlap.contains(serial))
-                        .collect(Collectors.toList());
                 warning.setReinspectionWarnData(nonOverlapping);
             }
 
             //Can not inspect already inspected tracable elements
-            if (ipRec.getReinspect().equals("F") && overlap.size() > 0) {
+            if ("F".equals(ipRec.getReinspect()) && !overlap.isEmpty()) {
                 warning.setDuplicateWarning("IP_DUPLICATE_NON_REINSPECT");
                 warning.setReinspectionWarnData(overlap);
             }
