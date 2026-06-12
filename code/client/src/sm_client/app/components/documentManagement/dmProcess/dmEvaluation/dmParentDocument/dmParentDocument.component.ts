@@ -2609,7 +2609,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         const dmData = this.domain.dmData();
         if (dmData && dmData.dmType && !this.isFromUIConfiguration) {
             const dmType = dmData.dmType;
-            if (dmData.dmRecord.dmStatus === "WE") {
+            const status = dmData.dmRecord.dmStatus;
+            const isPastWeEditable = (status === "WA" || status === "WR" || status === "REL")
+                && this.userData?.menuAccessMap?.DMtsEvaluation659?.accessType === "E"
+                && this.domain.pwAdmin()?.alwEditWoRev === "T";
+            if (status === "WE") {
                 if (this.lookUpUIElementById.get("docTitle")) {
                     this.lookUpUIElementById.get("docTitle").isRequired = false;
                     if (dmType.titleValidate === "T") {
@@ -2629,6 +2633,30 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 }
                 if (this.lookUpUIElementById.get("documentRevision")) {
+                    this.lookUpUIElementById.get("documentRevision").isRequired = false;
+                    if (dmType.documentrevValidate === "T") {
+                        this.lookUpUIElementById.get("documentRevision").isRequired = true;
+                    }
+                }
+            } else if (isPastWeEditable) {
+                // Bug 2591644: mirror the WE validate-flag logic for fields explicitly
+                // editable past WE. Field-level guard (editXWoReverse === "T") matches
+                // checkEditPastWe()'s unlock conditions exactly. dmReferenceDoc has no
+                // edit-without-reverse flag, so it stays read-only here and needs no
+                // required-flag handling — kept out of this block intentionally.
+                if (this.lookUpUIElementById.get("docTitle") && dmType.editTitleWoReverse === "T") {
+                    this.lookUpUIElementById.get("docTitle").isRequired = false;
+                    if (dmType.titleValidate === "T") {
+                        this.lookUpUIElementById.get("docTitle").isRequired = true;
+                    }
+                }
+                if (this.lookUpUIElementById.get("documentIdentifier") && dmType.editIdentifierWoReverse === "T") {
+                    this.lookUpUIElementById.get("documentIdentifier").isRequired = false;
+                    if (dmType.identifierValidate === "T") {
+                        this.lookUpUIElementById.get("documentIdentifier").isRequired = true;
+                    }
+                }
+                if (this.lookUpUIElementById.get("documentRevision") && dmType.editDocRevisionWoReverse === "T") {
                     this.lookUpUIElementById.get("documentRevision").isRequired = false;
                     if (dmType.documentrevValidate === "T") {
                         this.lookUpUIElementById.get("documentRevision").isRequired = true;
