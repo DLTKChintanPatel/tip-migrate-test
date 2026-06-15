@@ -9,8 +9,8 @@
              per-work-order aggregation lookups (SerialCounts, OpenNcCounts) and the
              latest-row-per-work-order lookups (SN_TRANS_CURR / SN_TRANS_HIST) be driven by
              index range scans / top-1 seeks instead of full-table GROUP BY / window scans.
-             Indexes lead with the correlation keys (WORK_ORDER, BUSINESS_UNIT) used by the
-             OUTER APPLY rewrite of the callboard query.
+             Index names follow each table's existing convention; definitions mirror the
+             <database-object> entries added to the corresponding *.hbm.xml files.
 */
 
 set serveroutput on;
@@ -39,7 +39,7 @@ BEGIN
 
       -- SerialCounts: COUNT(DISTINCT SERIALNUM) per WORK_ORDER + BUSINESS_UNIT
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_G_SERIAL_ASSIGN_WO_BU_SN ON G_SERIAL_ASSIGN (WORK_ORDER, BUSINESS_UNIT, SERIALNUM)';
+        Execute Immediate 'CREATE INDEX GSERIALASSIGN007 ON G_SERIAL_ASSIGN (WORK_ORDER, BUSINESS_UNIT, SERIALNUM)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
@@ -47,7 +47,7 @@ BEGIN
 
       -- OpenNcCounts: SUM(CASE NC_STATUS ...) per WORK_ORDER + BUSINESS_UNIT
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_NONCONFORM_WO_BU_STATUS ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, NC_STATUS)';
+        Execute Immediate 'CREATE INDEX NONCONFORM017 ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, NC_STATUS)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
@@ -56,16 +56,16 @@ BEGIN
       -- SNTransCurr: latest row per WORK_ORDER + BUSINESS_UNIT (ORDER BY OPDATETIME DESC).
       -- Trailing columns cover the selected fields (Oracle has no INCLUDE) so the top-1 is index-only.
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_SN_TRANS_CURR_WO_BU_OPDT ON SN_TRANS_CURR (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, LAST_OPERATION, STEP_ORDER, STEP_ORDER_SUB, NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION)';
+        Execute Immediate 'CREATE INDEX SN_TRANS_CURR007 ON SN_TRANS_CURR (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, LAST_OPERATION, STEP_ORDER, STEP_ORDER_SUB, NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
       END;
 
       -- SNTransHist: latest row per WORK_ORDER + BUSINESS_UNIT (ORDER BY OPDATETIME DESC).
-      -- Trailing NEXT_OPERATION covers the lookup (Oracle equivalent of Monte's INCLUDE suggestion).
+      -- Trailing NEXT_OPERATION covers the lookup (Oracle equivalent of the SQL Server INCLUDE).
       BEGIN
-        Execute Immediate 'CREATE INDEX IX_SN_TRANS_HIST_LATEST_OP ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, NEXT_OPERATION)';
+        Execute Immediate 'CREATE INDEX SNTRANSHIST012 ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, NEXT_OPERATION)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
@@ -74,7 +74,7 @@ BEGIN
       -- Operation-step (WO Route / callboard) correlated aggregations -----------------
       -- IpCompletedQty: SUM over IP_RECORD per operation step
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_IP_RECORD_WO_BU_OP_STEP ON IP_RECORD (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
+        Execute Immediate 'CREATE INDEX IP_RECORD008 ON IP_RECORD (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
@@ -82,7 +82,7 @@ BEGIN
 
       -- PrevFailedCount: COUNT over SN_TRANS_HIST per operation step (column is OPERATION)
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_SN_TRANS_HIST_WO_BU_OP_STEP ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPERATION, STEP_ORDER, STEP_ORDER_SUB)';
+        Execute Immediate 'CREATE INDEX SNTRANSHIST013 ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPERATION, STEP_ORDER, STEP_ORDER_SUB)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
@@ -90,7 +90,7 @@ BEGIN
 
       -- NonconformCounts / OpenNcCountsStep: aggregates over NONCONFORM per operation step
       BEGIN
-        Execute Immediate 'CREATE INDEX IDX_NONCONFORM_WO_BU_OP_STEP ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
+        Execute Immediate 'CREATE INDEX NONCONFORM018 ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;

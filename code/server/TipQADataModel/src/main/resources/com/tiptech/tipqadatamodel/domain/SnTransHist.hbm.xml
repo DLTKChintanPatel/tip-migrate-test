@@ -467,7 +467,15 @@
        Oracle and SQL Server. -->
   <database-object>
     <create>
-      CREATE INDEX "IX_SN_TRANS_HIST_LATEST_OP" ON "SN_TRANS_HIST" ("WORK_ORDER", "BUSINESS_UNIT", "OPDATETIME" DESC, "NEXT_OPERATION")
+      CREATE INDEX "SNTRANSHIST012" ON "SN_TRANS_HIST" ("WORK_ORDER", "BUSINESS_UNIT", "OPDATETIME" DESC, "NEXT_OPERATION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: operation-step PrevFailedCount lookup (correlated OUTER APPLY). -->
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST013" ON "SN_TRANS_HIST" ("WORK_ORDER", "BUSINESS_UNIT", "OPERATION", "STEP_ORDER", "STEP_ORDER_SUB")
     </create>
     <drop></drop>
   </database-object>
