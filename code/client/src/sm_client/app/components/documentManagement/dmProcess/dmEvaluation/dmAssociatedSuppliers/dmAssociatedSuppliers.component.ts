@@ -24,6 +24,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { DxTextBoxModule } from 'devextreme-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'dm-associated-suppliers',
@@ -122,6 +123,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this._gridData.set([]);
         this._selectedRelation.set({});
         this.gridContainer = "dmAssociatedSuppliers";
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_SUPPLIERS_GRID_GENERIC_NAME;
         this._selectedRelationIndex.set(0);
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);

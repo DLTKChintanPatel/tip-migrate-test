@@ -138,6 +138,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
         this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_PART_NUMBERS_GRID_GENERIC_NAME;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this._gridConfig.set(this.getGridConfig());

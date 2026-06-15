@@ -26,6 +26,7 @@ import { GDmCustomerRelRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { GDmCustomerRel } from 'src/sm_client/app/common/dataservice/domain/gDmCustomerRel.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { DxTextBoxModule } from 'devextreme-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'dm-associated-customers',
@@ -121,6 +122,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this._gridData.set([]);
         this._selectedRelation.set({});
         this.gridContainer = "dmAssociatedCustomers";
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_CUSTOMERS_GRID_GENERIC_NAME;
         this._selectedRelationIndex.set(0);
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);

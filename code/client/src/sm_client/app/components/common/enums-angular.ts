@@ -2713,6 +2713,10 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
 
   //DM > Evaluation
   DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER = "supplierPartNumberGridContainer",
+  DM_EVALUATION_ASSOCIATED_CHILD_DOC_GRID_GENERIC_NAME = "dmAssociatedChildDocumentGridGenericName",
+  DM_EVALUATION_ASSOCIATED_SUPPLIERS_GRID_GENERIC_NAME = "dmAssociatedSuppliersGridGenericName",
+  DM_EVALUATION_ASSOCIATED_PART_NUMBERS_GRID_GENERIC_NAME = "dmAssociatedPartNumbersGridGenericName",
+  DM_EVALUATION_ASSOCIATED_CUSTOMERS_GRID_GENERIC_NAME = "dmAssociatedCustomersGridGenericName",
 
   // Popup Audit Trail Grid
   POPUP_AUDIT_TRAIL_GRID_CONTAINER = "popupAuditTrailGridContainer",

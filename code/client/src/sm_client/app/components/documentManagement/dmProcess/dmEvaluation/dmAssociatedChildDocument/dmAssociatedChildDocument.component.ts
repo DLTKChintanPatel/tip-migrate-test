@@ -28,6 +28,7 @@ import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { DxTextBoxModule } from 'devextreme-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
@@ -135,6 +136,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this._gridData.set([]);
         this._selectedRelation.set({});
         this.gridContainer = "dmAssociatedChildDocument";
+        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_CHILD_DOC_GRID_GENERIC_NAME;
         this._selectedRelationIndex.set(0);
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);
