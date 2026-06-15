@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
@@ -340,6 +342,9 @@ public class InspectionService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -2014,6 +2019,17 @@ public class InspectionService {
         gHostTrans.setQtyMrb(ipRecordQtyMrb);
         gHostTrans.setQtyRejected(ipRecordQtyRejected);
         gHostTrans.setQtyScrap(ipRecordQtyScrap);
+        //Check for REASON_CD_SCRAP, REJ_RSN_CD triggered when the scrap qty > 0 when outbound agent runs.
+        //For IP: In G_HOST_TRANS table Reason code REASON_CD_SCRAP, REJ_RSN_CD will only be updated if the warehouse is filled in for IP
+        if (!isNullorEmpty(inspectionResponseDTO.getWarehouse())) {
+            List<String> buList = businessUnitService.getBusinessUnitList(inspectionResponseDTO.getBusinessUnit());
+            List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, inspectionResponseDTO.getWarehouse(), null, null, null, null);
+            if (!warehouses.isEmpty()) {
+                GWarehouse warehouse = warehouses.get(0);
+                gHostTrans.setReasonCdReject(warehouse.getReasonCdReject() == null ? null : warehouse.getReasonCdReject().toUpperCase());
+                gHostTrans.setReasonCdScrap(warehouse.getReasonCdScrap() == null ? null : warehouse.getReasonCdScrap().toUpperCase());
+            }
+        }
         gHostTrans.setInspId( ipsn );
         gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
         if ( "C".equals( inspectionResponseDTO.getInspStatus() ) ) {
