@@ -1118,6 +1118,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                             e.row.data.initialContainerQty = value;
                         }
                     };
+                } else if (e.dataField == 'container') {
+                    e.editorOptions.inputAttr = { 'style': 'text-transform: uppercase' };
+                    e.editorOptions.onValueChanged = (args) => {
+                        e.row.data.container = args.value ? args.value.toUpperCase() : '';
+                    };
                 }
             }
         };
