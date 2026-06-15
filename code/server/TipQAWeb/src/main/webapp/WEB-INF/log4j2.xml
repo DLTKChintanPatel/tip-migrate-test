@@ -442,7 +442,7 @@
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.UtilDAO" level="DEBUG">
+        <Logger name="com.tiptech.tipqadatamodel.dao.UtilDAO" level="ERROR">
             <AppenderRef ref="MdRollingFile"/>
         </Logger>
 
@@ -1972,7 +1972,7 @@
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
-        <Logger name="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" level="DEBUG">
+        <Logger name="com.tiptech.tipqadatamodel.dao.ShopFloorDAO" level="ERROR">
             <AppenderRef ref="SfeRollingFile"/>
         </Logger>
 
