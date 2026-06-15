@@ -870,19 +870,36 @@ class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
         }
 
         @Test
-        @DisplayName("data CTE is unchanged — still includes all aggregation CTEs and joins")
-        void dataCteUnchanged() {
+        @DisplayName("data CTE computes aggregations via correlated OUTER APPLY, not whole-table CTEs (Bug 2676970)")
+        void dataCteUsesOuterApplyAggregation() {
             QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
 
             String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCte(
                     req, qOptions, null, "tester", "BU001").getQueryString();
 
-            assertThat(sql).contains("SerialCounts AS");
-            assertThat(sql).contains("SNTransCurr AS");
-            assertThat(sql).contains("SNTransHist AS");
-            assertThat(sql).contains("LEFT JOIN SerialCounts sc");
-            assertThat(sql).contains("LEFT JOIN SNTransCurr SN_TRANS_CURR");
-            assertThat(sql).contains("LEFT JOIN SNTransHist SN_TRANS_HIST");
+            // The old whole-table aggregation CTEs and their LEFT JOINs are gone.
+            assertThat(sql).doesNotContain("SerialCounts AS");
+            assertThat(sql).doesNotContain("SNTransCurr AS");
+            assertThat(sql).doesNotContain("SNTransHist AS");
+            assertThat(sql).doesNotContain("LEFT JOIN SerialCounts");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransCurr");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransHist");
+            assertThat(sql).doesNotContain("LEFT JOIN OpenNcCounts");
+
+            // Aggregations are now correlated OUTER APPLY inline views keyed on WORK_ORDER + BUSINESS_UNIT.
+            assertThat(sql).contains("OUTER APPLY");
+            assertThat(sql).contains("COUNT(DISTINCT sa.SERIALNUM) AS WO_SERIAL_COUNT");
+            assertThat(sql).contains("sa.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER");
+            assertThat(sql).contains(") sc");
+            assertThat(sql).contains(") onc");
+            assertThat(sql).contains(") SN_TRANS_CURR");
+            assertThat(sql).contains(") SN_TRANS_HIST");
+
+            // SELECT list (and therefore the positional DTO mapping) is unchanged.
+            assertThat(sql).contains("sc.WO_SERIAL_COUNT");
+            assertThat(sql).contains("onc.OPEN_COUNT as OPEN_NC_COUNT");
+            assertThat(sql).contains("SN_TRANS_CURR.NEXT_WORK_CENTER");
+            assertThat(sql).contains("SN_TRANS_HIST.NEXT_OPERATION");
         }
 
         @Test
