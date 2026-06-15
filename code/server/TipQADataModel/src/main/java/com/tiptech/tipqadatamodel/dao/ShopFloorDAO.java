@@ -239,20 +239,12 @@ public class ShopFloorDAO extends BaseDAO {
         // Aggregation CTEs (OpenNcCounts, SerialCounts, SNTransCurr, SNTransHist) only feed
         // SELECT-list columns or the offline NC filter; they're dropped from the count CTE.
         // The caller falls back to baseCte when those columns are filtered on.
-        if (!forCountQuery) {
-            sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
-            sb.append(addSerialTransactionQuery(false));
-            // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
-            // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). buList is already bound via
-            // getSfePaginationQueryParametersSetter; downstream joins are restricted to the same BUs so
-            // the filter doesn't change the final result set.
-            sb.append(",SerialCounts AS (\n");
-            sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
-            sb.append(" FROM G_SERIAL_ASSIGN \n");
-            sb.append(" WHERE BUSINESS_UNIT IN ( :buList ) \n");
-            sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
-            sb.append(")\n");
-        }
+        // Bug 2676970: the four work-order aggregations (SerialCounts, OpenNcCounts, SNTransCurr,
+        // SNTransHist) are no longer pre-built as whole-table GROUP BY / ROW_NUMBER CTEs here. They are
+        // attached to the base query as correlated OUTER APPLY inline views (see
+        // appendSfeWorkOrderAggregationApply) so the aggregation work scales to the driving work-order
+        // rows (a page, or the matching set) instead of the entire table. The lean count CTE
+        // (forCountQuery) never carried these aggregations.
 
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
         // Pre-aggregate to WO level to avoid row duplication in baseSfeWoListCte.
@@ -302,9 +294,11 @@ public class ShopFloorDAO extends BaseDAO {
 
         sb.append("FROM G_WORK_ORDERS \n");
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, !forCountQuery);
+        // includeAggregationJoins=false: the old SerialCounts / SN_TRANS_* LEFT JOINs are replaced by
+        // the correlated OUTER APPLY block below (data path only). The count CTE never carried them.
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, false);
         if (!forCountQuery) {
-            sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null)); // Add NC counts join
+            appendSfeWorkOrderAggregationApply(sb); // Bug 2676970: per-page correlated aggregation
         }
 
         // Rewrite any saved-query criteria that reference G_WORK_ORDER_OPERATION_STEPS columns
@@ -486,6 +480,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" FROM SFE_WORK_ORDER_GROUPS swg ").append(lockString);
         sb.append(" INNER JOIN G_WORK_ORDER_OPERATION_STEPS wos ").append(lockString);
         sb.append("   ON wos.STEP_SN = swg.SNSN\n");
+        // Bug 2676970: scope to the user's business units (this CTE was previously unscoped).
+        sb.append(" WHERE wos.BUSINESS_UNIT IN ( :buList )\n");
         sb.append(" GROUP BY wos.WORK_ORDER, wos.BUSINESS_UNIT\n");
         sb.append(")\n");
         return sb.toString();
@@ -905,17 +901,10 @@ public class ShopFloorDAO extends BaseDAO {
         String baseCteName = "baseSfeWoRouteCte";
         StringBuilder sb = new StringBuilder(11000);
         workOrderDao.addWoOpStepItemsSubQueries(sb, getNolockString());
-        sb.append(addSerialTransactionQuery(false));
-        // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
-        // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). buList is already bound via
-        // getSfePaginationQueryParametersSetter; downstream joins are restricted to the same BUs so
-        // the filter doesn't change the final result set.
-        sb.append(",SerialCounts AS (\n");
-        sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
-        sb.append(" FROM G_SERIAL_ASSIGN \n");
-        sb.append(" WHERE BUSINESS_UNIT IN ( :buList ) \n");
-        sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
-        sb.append(")\n");
+        // Bug 2676970: SerialCounts (G_SERIAL_ASSIGN) and SNTransCurr/SNTransHist (the ROW_NUMBER window
+        // CTEs from addSerialTransactionQuery) are no longer whole-table CTEs here — they are attached as
+        // correlated OUTER APPLY lookups (appendSerialCountApply / appendSnTransApply) after the joins
+        // below, computed per displayed row instead of over the whole table.
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
         // Pre-aggregate to WO level to avoid row duplication in baseSfeWoRouteCte.
         boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
@@ -993,7 +982,14 @@ public class ShopFloorDAO extends BaseDAO {
 
         workOrderDao.addWoOpStepItemsSubQueriesJoin(sb);
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
+        // includeAggregationJoins=false: SerialCounts / SN_TRANS_* are attached as OUTER APPLY below
+        // instead of as whole-table CTE joins.
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, false);
+
+        // Bug 2676970: per-page correlated SerialCount + latest-row SN_TRANS lookups (NOT the WO-level
+        // open-NC count — path 2 uses its own operation-step onc from addWoOpStepItemsSubQueriesJoin).
+        appendSerialCountApply(sb);
+        appendSnTransApply(sb);
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
@@ -1228,6 +1224,11 @@ public class ShopFloorDAO extends BaseDAO {
             QueryRequestDTO req) {
 
         return query -> {
+            // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
+            if (logger.isDebugEnabled()) {
+                logger.debug("SFE PARAMS buList={} loginId={} customerId={} rStatus={} isFromDashboard={} approvalGroup={}",
+                        businessUnitList, loginId, customer, req.getrStatus(), req.getIsFromDashboard(), req.getApprovalGroup());
+            }
             query.setParameter("businessUnit", businessUnitList.get(0));
             query.setParameterList("buList", businessUnitList);
             query.setParameter("loginId", loginId);
@@ -1291,16 +1292,10 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        // Bug 2676970: scope this aggregation to the user's BU list so Oracle doesn't sort/group
-        // every row in G_SERIAL_ASSIGN on Qarbon (heavy-data env). Downstream joins restrict to the
-        // same BUs so the filter does not change the result set.
-        sb.append(" SerialCounts AS (\n");
-        sb.append( " SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n" );
-        sb.append( " FROM G_SERIAL_ASSIGN \n" );
-        sb.append( " WHERE BUSINESS_UNIT IN ( :buList ) \n" );
-        sb.append( " GROUP BY WORK_ORDER, BUSINESS_UNIT \n" );
-        sb.append(")\n");
-        sb.append("," + baseCteName + " AS (\n");
+        // Bug 2676970: SerialCounts is attached as a correlated OUTER APPLY (appendSerialCountApply)
+        // among the joins below, instead of a whole-table GROUP BY CTE over G_SERIAL_ASSIGN. This is
+        // now the first (only) CTE, so it carries no leading comma.
+        sb.append(baseCteName + " AS (\n");
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
         sb.append( "SFE_PRIORITY.PRIORITY, \n" );
         sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
@@ -1369,7 +1364,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        appendSerialCountApply(sb); // Bug 2676970: correlated SerialCount lookup (was a whole-table CTE join)
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -5383,6 +5378,119 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return sql.toString();
+    }
+
+    /**
+     * Bug 2676970: appends the four work-order aggregations as correlated OUTER APPLY inline views
+     * instead of whole-table GROUP BY / ROW_NUMBER CTEs. Each APPLY is correlated on
+     * (WORK_ORDER, BUSINESS_UNIT) so it is evaluated for the driving G_WORK_ORDERS rows and, backed by
+     * the covering indexes added in o260612a / m260612a, resolves to an index range scan / top-1 seek
+     * rather than scanning G_SERIAL_ASSIGN / NONCONFORM / SN_TRANS_CURR / SN_TRANS_HIST in full.
+     *
+     * <p>Aliases (sc, onc, SN_TRANS_CURR, SN_TRANS_HIST) and exposed column names are kept identical to
+     * the previous CTE joins, so the positional DTO mapping in {@link #mapWorkOrderRowsToDtos} is
+     * unchanged. Each APPLY returns 0 or 1 row (scalar aggregate guarded by HAVING COUNT(*) &gt; 0; or
+     * top-1 by OPDATETIME), so it preserves both the LEFT-JOIN cardinality and the old NULL-when-no-rows
+     * semantics. OUTER APPLY is supported on Oracle 12c+ and SQL Server; only the top-1 syntax differs.
+     *
+     * <p>NOTE (Bug 2676970 research): verify with DBMS_XPLAN on heavy data that Oracle keeps these as
+     * lateral lookups. {@code /*+ NO_MERGE *}{@code /} is applied to discourage the optimizer from
+     * decorrelating them back into whole-table hash joins; PUSH_PRED may additionally be needed.
+     */
+    private void appendSfeWorkOrderAggregationApply(StringBuilder sb) {
+        // Path 1 (WO list) needs all four: serial count, open-NC count, and the two latest-row lookups.
+        appendSerialCountApply(sb);
+        appendOpenNcCountApply(sb);
+        appendSnTransApply(sb);
+    }
+
+    /**
+     * Bug 2676970: correlated SerialCounts lookup (sc.WO_SERIAL_COUNT) over G_SERIAL_ASSIGN, keyed on
+     * G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT). Shared by paths 1, 2 and 3. HAVING COUNT(*) > 0
+     * reproduces the old LEFT JOIN-to-GROUP BY NULL-when-no-rows behaviour.
+     */
+    private void appendSerialCountApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("COUNT(DISTINCT sa.SERIALNUM) AS WO_SERIAL_COUNT \n");
+        sb.append("   FROM G_SERIAL_ASSIGN sa").append(lock).append("\n");
+        sb.append("   WHERE sa.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sb.append("     AND sa.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) sc \n");
+    }
+
+    /**
+     * Bug 2676970: correlated work-order-level OpenNcCounts lookup (onc.OPEN_COUNT, selected as
+     * OPEN_NC_COUNT) over NONCONFORM, keyed on G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT). Used by path 1
+     * only — path 2 has its own operation-step {@code onc} (OpenNcCountsStep), so it must NOT also emit
+     * this WO-level one (the alias would collide).
+     */
+    private void appendOpenNcCountApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint)
+          .append("SUM(CASE WHEN nc.NC_STATUS <> 'CLS' AND nc.NC_STATUS <> 'VD' THEN 1 ELSE 0 END) AS OPEN_COUNT \n");
+        sb.append("   FROM NONCONFORM nc").append(lock).append("\n");
+        sb.append("   WHERE nc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sb.append("     AND nc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) onc \n");
+    }
+
+    /**
+     * Bug 2676970: correlated latest-row lookups SN_TRANS_CURR (multiple columns) and SN_TRANS_HIST
+     * (NEXT_OPERATION) per work order, ORDER BY OPDATETIME DESC top-1, keyed on G_WORK_ORDERS. Shared by
+     * paths 1 and 2. Replaces the whole-table ROW_NUMBER() window CTEs from addSerialTransactionQuery.
+     */
+    private void appendSnTransApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+
+        // SNTransCurr -> latest SN_TRANS_CURR row per work order (ORDER BY OPDATETIME DESC, top 1).
+        sb.append(" OUTER APPLY ( \n");
+        if (mssql) {
+            sb.append("   SELECT TOP 1 stc.LAST_OPERATION, stc.STEP_ORDER, stc.STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_OPERATION_STEP_ORDER, stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_WORK_CENTER, stc.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_CURR stc").append(lock).append("\n");
+            sb.append("   WHERE stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY stc.OPDATETIME DESC \n");
+        } else {
+            sb.append("   SELECT ").append(hint).append("stc.LAST_OPERATION, stc.STEP_ORDER, stc.STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_OPERATION_STEP_ORDER, stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_WORK_CENTER, stc.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_CURR stc \n");
+            sb.append("   WHERE stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY stc.OPDATETIME DESC \n");
+            sb.append("   FETCH FIRST 1 ROW ONLY \n");
+        }
+        sb.append(" ) SN_TRANS_CURR \n");
+
+        // SNTransHist -> latest SN_TRANS_HIST row per work order (NEXT_OPERATION).
+        sb.append(" OUTER APPLY ( \n");
+        if (mssql) {
+            sb.append("   SELECT TOP 1 sth.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_HIST sth").append(lock).append("\n");
+            sb.append("   WHERE sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY sth.OPDATETIME DESC \n");
+        } else {
+            sb.append("   SELECT ").append(hint).append("sth.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_HIST sth \n");
+            sb.append("   WHERE sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY sth.OPDATETIME DESC \n");
+            sb.append("   FETCH FIRST 1 ROW ONLY \n");
+        }
+        sb.append(" ) SN_TRANS_HIST \n");
     }
 
     public List<SFEToolUsage> getSFEToolUSageListForRecord(SFEToolUsageDTO req) throws Exception{
