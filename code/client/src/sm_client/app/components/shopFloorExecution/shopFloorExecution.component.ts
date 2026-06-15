@@ -5506,8 +5506,23 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.includeTimeCharges.set(window.localStorage.getItem('includeTimeCharges') == "true");
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
+        this.domain.travelerReportSelectedSteps = [];
         this.loadOperationsList();
         this.domain.travelerReportGridConfig = this.getTravelerReportGridConfig();
+        // Once the modal is fully shown, force a clean selection state on the reused grid instance
+        // (the Bootstrap modal is hidden, not destroyed, so selection from a previous open lingers)
+        // and recalc layout (the grid is built while the modal is hidden, against a zero-size
+        // container). Doing this after 'shown.bs.modal' guarantees the popup always opens with a
+        // clean, correctly-rendered, selectable grid.
+        ($('#travelerReportModal') as any).off('shown.bs.modal.travelerReport')
+            .one('shown.bs.modal.travelerReport', () => {
+                const grid = this.traverReportDataGrid()?.getGridInstance();
+                if (grid) {
+                    grid.clearSelection();
+                    grid.option('selectionFilter', null);
+                    grid.updateDimensions();
+                }
+            });
         showModal('#travelerReportModal');
     }
 
@@ -5566,8 +5581,21 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.travelerReportSelectedSteps = e.selectedRowsData;
         };
         travelerReportGridConfig.selection = {
-            "mode": 'multiple'
+            "mode": 'multiple',
+            // Use 'page' (key-based) selection instead of the inherited default 'allPages'. In
+            // 'allPages' mode DevExtreme tracks bulk/Select-All selection via a deferred
+            // selectionFilter; once that filter is inverted by a deselect, subsequent checkbox
+            // clicks operate against the stuck filter and stop registering - this is the exact
+            // "select, deselect, then select again does nothing" symptom. 'page' uses
+            // selectedRowKeys, so every toggle is independent and reliable. The grid has no paging,
+            // so a single page holds all rows and Select All still selects everything.
+            "selectAllMode": 'page',
+            "showCheckBoxesMode": 'always'
         };
+        // Stable, serializable row key (same key the main operations grid uses). Without it
+        // DevExtreme keys rows by object identity, which cannot reconcile selection reliably across
+        // re-renders / modal reopen.
+        travelerReportGridConfig.keyExpr = 'stepSn';
         travelerReportGridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "operationStatus") {
                 if ((e.data.openNcCount == 0) && (e.data.closedNcCount > 0)) {
@@ -5587,11 +5615,21 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridContainer,
             this.domain.sfeOperationsGenericName, this.traverReportDataGrid().getGridInstance());
-        travelerReportGridConfig.stateStoring = this.domain.traverReportGridHelper.initGridStateStoring();
+        // Do NOT enable stateStoring here. This popup's GridHelper shares the persisted-layout key
+        // (SFE_OPERATIONS_LIST_GENERIC_NAME) with the main SFE operations grid. With a real keyExpr
+        // (stepSn), persisting/clearing this grid's selection would write into that shared key and
+        // corrupt the main grid's remembered selection/columns. The popup is transient and has no
+        // save-config toolbar, so it does not need persisted layout.
         return travelerReportGridConfig;
     }
 
     cancelTravelerReport(): void {
+        this.domain.travelerReportSelectedSteps = [];
+        const grid = this.traverReportDataGrid()?.getGridInstance();
+        if (grid) {
+            grid.clearSelection();
+            grid.option('selectionFilter', null);
+        }
         hideModal('#travelerReportModal');
     }
 
