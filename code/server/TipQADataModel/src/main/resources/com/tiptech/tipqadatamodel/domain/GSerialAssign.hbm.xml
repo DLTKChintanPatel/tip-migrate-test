@@ -203,6 +203,14 @@
     <drop></drop>
   </database-object>
 
+  <!-- Bug 2676970: SerialCounts lookup per work order (correlated OUTER APPLY). -->
+  <database-object>
+    <create>
+      CREATE INDEX "GSERIALASSIGN007" ON "G_SERIAL_ASSIGN" ("WORK_ORDER", "BUSINESS_UNIT", "SERIALNUM")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
 
