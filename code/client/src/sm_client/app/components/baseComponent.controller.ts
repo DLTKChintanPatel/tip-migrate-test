@@ -87,6 +87,10 @@ class BaseComponentController {
     workOrderStatusListWithEmptyString: any;
     appDomain: AppDomain;
     recordLockIsProcessing: boolean;
+    // Tracks whether this controller/component is currently mounted. Used to suppress
+    // WebSocket record-lock notifications (and stale re-subscribes on reconnect) after
+    // the component has been destroyed - prevents cross-module lock popups.
+    isActive: boolean = true;
 
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, protected router: Router) {
         USER.set(this, this.angularDataService.getUser());
@@ -193,11 +197,13 @@ class BaseComponentController {
     }
 
     onInit(): void {
+        this.isActive = true;
         this.initModal();
         this.addLogoutEventListener();
     }
 
     onDestroy(): void {
+        this.isActive = false;
         this.deregisterAllEvents();
     }
 

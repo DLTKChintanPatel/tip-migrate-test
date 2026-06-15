@@ -49,6 +49,12 @@ export class NotificationService implements OnDestroy {
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
+            // Prune subscriptions whose owning scope has been destroyed (isActive === false)
+            // so we don't re-arm stale topics on reconnect and leak notifications such as
+            // an RI record-lock popup surfacing while the user is on another module.
+            this.TopicSubscibers = this.TopicSubscibers.filter(
+                sub => !(sub.scope && sub.scope.isActive === false)
+            );
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
                 this.topicSubscribe(this.TopicSubscibers[i].topic,

@@ -392,8 +392,30 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     ngOnDestroy(): void {
-    super.onDestroy();
+        this.cleanupRecordLockSubscriptions();
+        super.onDestroy();
+    }
 
+    /**
+     * Removes every record-lock WebSocket subscription belonging to the RI module when the
+     * RI screen is torn down. Without this the "RI<risn><BU>" topic lingers after navigating
+     * away (e.g. to the SFE dashboard), the global NotificationService re-arms it on reconnect,
+     * and a lock event from another user pops an RI record-lock dialog over SFE (task 2630672).
+     *
+     * The subscriptions are registered by the RI tab controllers (List, Identification,
+     * Criteria, Result) via subscribeRecordLockUpdate(), so each entry's scope is the owning
+     * tab - NOT this shell component. We therefore unsubscribe each entry using its OWN stored
+     * scope (the NotificationService matches subscriptions by scope.name); passing `this` would
+     * match nothing and leave the topic live. The RI domain owns this list exclusively, so it
+     * is safe to clear it entirely.
+     */
+    private cleanupRecordLockSubscriptions(): void {
+        if (!this.notificationService) { return; }
+        const subscribers = this.domain?.topicSubscribers ?? [];
+        for (let i = subscribers.length - 1; i >= 0; i--) {
+            this.notificationService.unsubscribe(subscribers[i].topic, subscribers[i].scope);
+            subscribers.splice(i, 1);
+        }
     }
 
     getDeltekAgentOptionInfo() {

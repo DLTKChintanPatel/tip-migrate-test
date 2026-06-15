@@ -861,7 +861,18 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         });
     }
 
-    onNotificationArrived(data) {
+    onNotificationArrived(data, topic?) {
+        // Defensive scope check: only act on lock events that belong to the RI record
+        // currently in context. If this controller has been destroyed (user navigated
+        // away, e.g. to the SFE dashboard) or the event is for a different/no record,
+        // ignore it so we never raise an RI lock popup outside the RI module.
+        if (this.isActive === false) { return; }
+        if (topic) {
+            const currentRisn = this.domain.currentSelectedRI?.risn;
+            const expectedTopic = currentRisn ? "RI" + currentRisn + this.userData.businessUnit : null;
+            if (!expectedTopic || topic !== expectedTopic) { return; }
+        }
+
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
