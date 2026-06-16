@@ -462,6 +462,24 @@
     <drop></drop>
   </database-object>
 
+  <!-- Bug 2676970: covering index for the latest SN_TRANS_HIST row per work order (OUTER APPLY top-1).
+       NEXT_OPERATION is a trailing key column (not SQL Server INCLUDE) so this DDL is valid on both
+       Oracle and SQL Server. -->
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST012" ON "SN_TRANS_HIST" ("WORK_ORDER", "BUSINESS_UNIT", "OPDATETIME" DESC, "NEXT_OPERATION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: operation-step PrevFailedCount lookup (correlated OUTER APPLY). -->
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST013" ON "SN_TRANS_HIST" ("WORK_ORDER", "BUSINESS_UNIT", "OPERATION", "STEP_ORDER", "STEP_ORDER_SUB")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
