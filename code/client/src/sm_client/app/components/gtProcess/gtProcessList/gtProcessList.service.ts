@@ -113,6 +113,12 @@ export class GtProcessListService {
             },
             {
                 "alignment": "center",
+                "dataField": 'calibrationCost',
+                "dataType":  'number',
+                "caption":   lang['CALIBRATION_COST']
+            },
+            {
+                "alignment": "center",
                 "dataField": 'ncsn',
                 "caption":   lang['NCNUMBER']
             },

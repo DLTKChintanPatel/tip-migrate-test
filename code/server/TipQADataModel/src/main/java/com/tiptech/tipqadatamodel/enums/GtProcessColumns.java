@@ -30,6 +30,7 @@ public enum GtProcessColumns {
     uncertainty(Map.of("dbName", "GT_MASTER", "columnName1", "UNCERTAINTY", "dataType", "string")),
     receivedDate(Map.of("dbName", "GT_MASTER", "columnName1", "RECEIVED_DATE", "dataType", "date")),
     purchaseCost(Map.of("dbName", "GT_MASTER", "columnName1", "PURCHASE_COST", "dataType", "number")),
+    calibrationCost(Map.of("dbName", "GT_MASTER", "columnName1", "CALIBRATION_COST", "dataType", "number")),
     purchaseDate(Map.of("dbName", "GT_MASTER", "columnName1", "PURCHASE_DATE", "dataType", "date", "skipDateConversion", "true")),
     rStatus(Map.of("dbName", "GT_MASTER", "columnName1", "R_STATUS", "dataType", "string")),
     whoCreated(Map.of("dbName", "GT_MASTER", "columnName1", "WHO_CREATED", "dataType", "string")),
