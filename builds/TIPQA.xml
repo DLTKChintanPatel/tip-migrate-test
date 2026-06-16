@@ -591,6 +591,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </propertiesFileGet>
+        <setInstallerVariable>
+            <name>delaEnabled</name>
+            <value>1</value>
+            <ruleList>
+                <isTrue>
+                    <value>${previousDelaEnabled}</value>
+                </isTrue>
+            </ruleList>
+        </setInstallerVariable>
         <showQuestion>
             <default>yes</default>
             <text>Do you want to install the DELA AI Assistant feature?
