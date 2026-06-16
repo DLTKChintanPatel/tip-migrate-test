@@ -1242,6 +1242,18 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     recordEdited(): void {
+        // Bug 2677044: do not mark the record dirty when the field-level handler
+        // (e.g. locationCodeOrFactoryCodeChanged via ngBlurEvent) fires without a
+        // real value change — the prior behavior treated focus-then-blur on a
+        // free-text selection field as an edit, so just copying a value popped
+        // the "You have not saved your data yet" prompt on tab change. Compare
+        // the live dmRecord against the persisted copyDmData snapshot and only
+        // mark dirty + acquire the record lock when something actually changed.
+        const current = this.domain.dmData();
+        const saved = this.domain.copyDmData();
+        if (current?.dmRecord && saved?.dmRecord && lodash.isEqual(current.dmRecord, saved.dmRecord)) {
+            return;
+        }
         this.domain.saveDataDisable.set(false);
         //Lock the record
         const dmsn = this.domain.dmData().dmRecord.dmsn;
