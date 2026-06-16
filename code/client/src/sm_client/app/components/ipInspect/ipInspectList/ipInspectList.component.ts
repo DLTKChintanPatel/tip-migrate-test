@@ -414,6 +414,20 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
             this.domain.ipSelectRow.set(null);
             this.domain.currentIpRecordIndex = 0;
+        } else if (this.domain.locus() === 'SFE') {
+            // Bug 2641094: IpInspectDomain is a root singleton, so ipSelectRow / inspectDetails persist
+            // across SFE operation (Step Order) switches. After switching to another operation the list is
+            // reloaded for the new step; if the previously selected inspection is not part of that list,
+            // clear the stale selection so the "Inspection Seq #" header and the Result tab reset to blank
+            // instead of showing the prior operation's inspection. (In non-SFE the query is server-paginated,
+            // so currentIpGridResults is only one page and a valid selection may live on another page.)
+            const selectedIpsn = this.domain.ipSelectRow()?.ipsn;
+            if (!isNullOrUndefined(selectedIpsn)
+                && !this.domain.currentIpGridResults.some(record => record.ipsn == selectedIpsn)) {
+                this.domain.ipSelectRow.set(null);
+                this.domain.currentIpRecordIndex = 0;
+                this.domain.inspectDetails.set({ "ipRec": {} });
+            }
         }
     }
 
