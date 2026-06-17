@@ -375,7 +375,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 timestamp: new Date().toISOString()
             });
             if (rows.length > 0) {
-                this.requirePassFailValidation(rows).then(() => {
+                // Only prompt Pass/Fail-vs-sample-size for criteria where pass/fail has been entered;
+                // a freshly-initiated record saved with no entries must not show the popup.
+                const rowsToValidate = rows.filter(r => ((r.passQty ?? 0) + (r.failQty ?? 0)) > 0);
+                this.requirePassFailValidation(rowsToValidate).then(() => {
                     this.lotQtyValidation(rows).then(() => {
                         this.saveMultiRow( rows, true)
                         .then((isSaved) => {
@@ -1249,7 +1252,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         }
                     }
                     this.handlingSelection = true;
-                    this.requirePassFailValidation(rows).then(() => {
+                    // Only prompt Pass/Fail-vs-sample-size for criteria where pass/fail has been entered.
+                    const rowsToValidate = rows.filter(r => ((r.passQty ?? 0) + (r.failQty ?? 0)) > 0);
+                    this.requirePassFailValidation(rowsToValidate).then(() => {
                         return this.lotQtyValidation(rows);
                     }).then(() => {
                         this.saveMultiRow(rows, true).then(isSaved => {
