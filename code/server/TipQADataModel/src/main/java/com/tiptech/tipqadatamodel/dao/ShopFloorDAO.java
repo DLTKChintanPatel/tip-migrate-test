@@ -608,13 +608,22 @@ public class ShopFloorDAO extends BaseDAO {
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
         sql.append(" LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
-        sql.append("    WHERE gwoos2.STEP_SN IN \n");
+        // Bug 2676970: scope the outer derived table to the user's business units so it does not scan
+        // G_WORK_ORDER_OPERATION_STEPS across all BUs. The downstream join restricts to the same BUs,
+        // so this does not change the result set.
+        sql.append("    WHERE gwoos2.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("    AND gwoos2.STEP_SN IN \n");
         sql.append("     ( SELECT MAX(gwoos3.STEP_SN) \n");
         sql.append("       FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 " + getNolockString() + "\n");
         sql.append("       INNER JOIN G_WORK_ORDERS gwo ON gwoos3.WORK_ORDER = gwo.WORK_ORDER AND gwoos3.BUSINESS_UNIT = gwo.BUSINESS_UNIT ");
         sql.append("       WHERE  ");
         sql.append("       gwoos3.AUDIT_TRAIL_REVISION <= gwo.AUDIT_TRAIL_REVISION\n");
         sql.append("       AND gwoos3.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
+        // Bug 2676970: scope the whole-table MAX(STEP_SN)-per-group to the user's business units.
+        // Previously unscoped -> grouped the entire table across every BU on each callboard load.
+        sql.append("       AND gwoos3.BUSINESS_UNIT IN (:buList) \n");
+        // Bug 2676970: scope the work order table (G_WORK_ORDERS) side to the user's business units too.
+        sql.append("       AND gwo.BUSINESS_UNIT IN (:buList) \n");
         sql.append("       GROUP BY gwoos3.GROUP_ID, gwoos3.BUSINESS_UNIT) \n");
         sql.append(" ) gwoos ON \n");
         sql.append(" gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
@@ -1003,6 +1012,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append("     G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("     AND G_WORK_ORDER_OPERATION_STEPS_1.AUDIT_TRAIL_REVISION <= G_WORK_ORDERS_1.AUDIT_TRAIL_REVISION\n");
         sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:buList)\n");
+        // Bug 2676970: scope the work order table (G_WORK_ORDERS) side to the user's business units too.
+        sb.append("            AND G_WORK_ORDERS_1.BUSINESS_UNIT IN (:buList)\n");
         sb.append("            GROUP BY GROUP_ID) \n");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:buList)) \n");
         if ("T".equals(req.getShowGroupOp())) {
@@ -1224,11 +1235,6 @@ public class ShopFloorDAO extends BaseDAO {
             QueryRequestDTO req) {
 
         return query -> {
-            // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-            if (logger.isDebugEnabled()) {
-                logger.debug("SFE PARAMS buList={} loginId={} customerId={} rStatus={} isFromDashboard={} approvalGroup={}",
-                        businessUnitList, loginId, customer, req.getrStatus(), req.getIsFromDashboard(), req.getApprovalGroup());
-            }
             query.setParameter("businessUnit", businessUnitList.get(0));
             query.setParameterList("buList", businessUnitList);
             query.setParameter("loginId", loginId);
