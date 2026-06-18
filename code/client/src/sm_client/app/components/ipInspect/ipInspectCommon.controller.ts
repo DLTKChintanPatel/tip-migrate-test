@@ -107,6 +107,8 @@ export class IpInspectCommonController extends BaseComponentController {
     readonly displayIPInspectList = signal<boolean>(false);
     readonly displayNCList = signal<boolean>(false);
     savingNewIpRecord: boolean;
+    // Guards against duplicate IP creation from rapid/double submission of the create (OK) button.
+    isCreatingIpRecord: boolean = false;
     lookUpCreateElementById: any;
     readonly ncGridConfig = signal<TipGridConfig<any>>(null);
     readonly ipInspectGridConfig = signal<TipGridConfig<any>>(null);
@@ -1732,6 +1734,11 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (this.domain.ipDto.ipRec.typeCode) {
                     this.angularDataService.addMRUEntry('ipTypeMRU', this.domain.ipDto.ipRec.typeCode);
                 }
+                if (this.isCreatingIpRecord) {
+                    // A create request is already in flight; ignore duplicate submission (double-click / rapid re-click).
+                    return;
+                }
+                this.isCreatingIpRecord = true;
                 this.createIpRecord( this.domain.ipDto ).then( data =>{
                     if ( data.message ) {
                         if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
@@ -1834,6 +1841,9 @@ export class IpInspectCommonController extends BaseComponentController {
                             });
                         }
                     }
+                } ).finally( () => {
+                    // Re-enable submission once the create request settles (success, warning, or error).
+                    this.isCreatingIpRecord = false;
                 } );
             } else {
                 this.doSkipLot();

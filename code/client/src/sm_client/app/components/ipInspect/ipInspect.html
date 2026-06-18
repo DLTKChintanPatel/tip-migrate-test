@@ -187,7 +187,7 @@
                         <button id='ipInspectButton18' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (mousedown)="createIpCancel($event)">{{lang().CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button id='ipInspectButton19' class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="!newRec().lotQty || preventIpCreationForHoldItemMaster">{{lang().OK}}</button>
+                        <button id='ipInspectButton19' class="btn btn-md btn-sm btn-primary" (click)="checkSaveRecord()" [disabled]="isCreatingIpRecord || !newRec().lotQty || preventIpCreationForHoldItemMaster">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
