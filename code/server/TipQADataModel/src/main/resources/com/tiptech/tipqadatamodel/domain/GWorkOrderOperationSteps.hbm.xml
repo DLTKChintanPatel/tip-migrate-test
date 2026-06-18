@@ -265,6 +265,22 @@
     </create>
     <drop></drop>
   </database-object>
+
+  <!-- Bug 2676970: latest-approved-step lookup (MAX(STEP_SN) per GROUP_ID/BUSINESS_UNIT) - callboard bottleneck. -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS7" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "PLAN_APPROVAL_STATUS", "GROUP_ID", "STEP_SN", "WORK_ORDER", "AUDIT_TRAIL_REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: MinStepSN lookup (MIN(STEP_SN) per operation step). -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS8" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER", "STEP_SN")
+    </create>
+    <drop></drop>
+  </database-object>
   
   <database-object>
     <create>

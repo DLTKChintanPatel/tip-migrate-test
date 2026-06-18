@@ -5,12 +5,12 @@
        date: 06/12/2026
    versions: 10.20
       issue: 2676970
-       desc: SFE Work Order Inspection Callboard performance. Covering indexes that let the
-             per-work-order aggregation lookups (SerialCounts, OpenNcCounts) and the
-             latest-row-per-work-order lookups (SN_TRANS_CURR / SN_TRANS_HIST) be driven by
-             index range scans / top-1 seeks instead of full-table GROUP BY / window scans.
-             Index names follow each table's existing convention; definitions mirror the
-             <database-object> entries added to the corresponding *.hbm.xml files.
+       desc: SFE Work Order Inspection Callboard performance. Indexes that target the measured
+             bottleneck on the callboard "operations / Show Routing Steps" path:
+             the latest-approved-step and MinStepSN GROUP BY aggregations over the large
+             G_WORK_ORDER_OPERATION_STEPS table, plus the supporting G_WORK_ORDERS join and the
+             latest-row SN_TRANS_CURR / SN_TRANS_HIST top-1 lookups. Index names follow each
+             table's existing convention and mirror the *.hbm.xml <database-object> entries.
 */
 
 set serveroutput on;
@@ -37,24 +37,31 @@ BEGIN
       --			Put all SQL statements here
       -- ----------------------------------------------------------------------
 
-      -- SerialCounts: COUNT(DISTINCT SERIALNUM) per WORK_ORDER + BUSINESS_UNIT
+      -- BOTTLENECK: latest-approved-step lookup (MAX(STEP_SN) per GROUP_ID/BUSINESS_UNIT)
       BEGIN
-        Execute Immediate 'CREATE INDEX GSERIALASSIGN007 ON G_SERIAL_ASSIGN (WORK_ORDER, BUSINESS_UNIT, SERIALNUM)';
+        Execute Immediate 'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS7 ON G_WORK_ORDER_OPERATION_STEPS (BUSINESS_UNIT, PLAN_APPROVAL_STATUS, GROUP_ID, STEP_SN, WORK_ORDER, AUDIT_TRAIL_REVISION)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
       END;
 
-      -- OpenNcCounts: SUM(CASE NC_STATUS ...) per WORK_ORDER + BUSINESS_UNIT
+      -- BOTTLENECK: MinStepSN lookup (MIN(STEP_SN) per operation step)
       BEGIN
-        Execute Immediate 'CREATE INDEX NONCONFORM017 ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, NC_STATUS)';
+        Execute Immediate 'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS8 ON G_WORK_ORDER_OPERATION_STEPS (BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, WORK_ORDER, STEP_SN)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
       END;
 
-      -- SNTransCurr: latest row per WORK_ORDER + BUSINESS_UNIT (ORDER BY OPDATETIME DESC).
-      -- Trailing columns cover the selected fields (Oracle has no INCLUDE) so the top-1 is index-only.
+      -- Work order join + AUDIT_TRAIL_REVISION comparison used by the latest-step subqueries
+      BEGIN
+        Execute Immediate 'CREATE INDEX G_WORK_ORDERS008 ON G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT, AUDIT_TRAIL_REVISION)';
+      EXCEPTION
+        WHEN object_exists THEN NULL;
+        WHEN index_set_exist THEN NULL;
+      END;
+
+      -- SNTransCurr: latest row per WORK_ORDER + BUSINESS_UNIT (OUTER APPLY top-1 over SN_TRANS_CURR)
       BEGIN
         Execute Immediate 'CREATE INDEX SN_TRANS_CURR007 ON SN_TRANS_CURR (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, LAST_OPERATION, STEP_ORDER, STEP_ORDER_SUB, NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION)';
       EXCEPTION
@@ -62,35 +69,9 @@ BEGIN
         WHEN index_set_exist THEN NULL;
       END;
 
-      -- SNTransHist: latest row per WORK_ORDER + BUSINESS_UNIT (ORDER BY OPDATETIME DESC).
-      -- Trailing NEXT_OPERATION covers the lookup (Oracle equivalent of the SQL Server INCLUDE).
+      -- SNTransHist: latest row per WORK_ORDER + BUSINESS_UNIT (OUTER APPLY top-1 over SN_TRANS_HIST)
       BEGIN
         Execute Immediate 'CREATE INDEX SNTRANSHIST012 ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPDATETIME DESC, NEXT_OPERATION)';
-      EXCEPTION
-        WHEN object_exists THEN NULL;
-        WHEN index_set_exist THEN NULL;
-      END;
-
-      -- Operation-step (WO Route / callboard) correlated aggregations -----------------
-      -- IpCompletedQty: SUM over IP_RECORD per operation step
-      BEGIN
-        Execute Immediate 'CREATE INDEX IP_RECORD008 ON IP_RECORD (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
-      EXCEPTION
-        WHEN object_exists THEN NULL;
-        WHEN index_set_exist THEN NULL;
-      END;
-
-      -- PrevFailedCount: COUNT over SN_TRANS_HIST per operation step (column is OPERATION)
-      BEGIN
-        Execute Immediate 'CREATE INDEX SNTRANSHIST013 ON SN_TRANS_HIST (WORK_ORDER, BUSINESS_UNIT, OPERATION, STEP_ORDER, STEP_ORDER_SUB)';
-      EXCEPTION
-        WHEN object_exists THEN NULL;
-        WHEN index_set_exist THEN NULL;
-      END;
-
-      -- NonconformCounts / OpenNcCountsStep: aggregates over NONCONFORM per operation step
-      BEGIN
-        Execute Immediate 'CREATE INDEX NONCONFORM018 ON NONCONFORM (WORK_ORDER, BUSINESS_UNIT, OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB)';
       EXCEPTION
         WHEN object_exists THEN NULL;
         WHEN index_set_exist THEN NULL;
