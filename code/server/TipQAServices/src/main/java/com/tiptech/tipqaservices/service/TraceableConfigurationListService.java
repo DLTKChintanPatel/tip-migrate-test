@@ -4981,7 +4981,9 @@ public class TraceableConfigurationListService {
             if (request.isGenerateRI() && (isTraceabilityAvailable  || !isNullorEmpty(receiverNumber))) {
                 List<RiRecord> riList = itemDAO.getRiRecordsForTraceeableConfigurationReport(receiverNumber, partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                 for (RiRecord ri : riList) {
-                    String filePath =  printableItem.getRight() + File.separator + ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
+                    String fileName = ri.getPartNumber() + "_" + "RI" + "_" + ri.getReceiverNum();
+                    fileName = reportService.removeSpecialCharacters(fileName);
+                    String filePath =  printableItem.getRight() + File.separator + fileName;
                     if(riReportMap.containsKey(ri.getRisn())) {
                         ReportResponseDTO reportResponse = riReportMap.get(ri.getRisn());
                         List<AttachmentRequestDTO> attachmentRequestList = riAttachmentMap.get(ri.getRisn());
@@ -5018,7 +5020,9 @@ public class TraceableConfigurationListService {
             if (request.isGenerateIP() && isTraceabilityAvailable) {
                 List<Long> ipList = itemDAO.getIp(partNumber, serialNumber, lotCode, heatCode, dateCode, businessUnit);
                 for (Long ipsn : ipList) {
-                    String filePath = printableItem.getRight()  + File.separator + partNumber + "_" + "IP" + "_" + ipsn;
+                    String fileName = partNumber + "_" + "IP" + "_" + ipsn;
+                    fileName = reportService.removeSpecialCharacters(fileName);
+                    String filePath = printableItem.getRight()  + File.separator + fileName;
                     if (ipReportMap.containsKey(ipsn)) {
                         ReportResponseDTO reportResponse = ipReportMap.get(ipsn);
                         List<AttachmentRequestDTO> attachmentRequestList = ipAttachmentMap.get(ipsn);
