@@ -238,6 +238,9 @@ class SupplierMasterDAOTest extends BaseDAOTest {
             assertThat(result.getQueryString()).contains("FROM G_VENDOR G_VENDOR");
             assertThat(result.getQueryString()).contains("LEFT JOIN G_VENDOR_SITES");
             assertThat(result.getQueryString()).contains("LEFT JOIN SR_VENDOR_RATE");
+            // When the BU is not managed by site code, the site join must collapse to a single
+            // representative site so a supplier is not duplicated once per active site.
+            assertThat(result.getQueryString()).contains("SELECT MIN(GVS_REP.G_VENDOR_SITES_PK)");
         }
 
         @Test
@@ -259,6 +262,9 @@ class SupplierMasterDAOTest extends BaseDAOTest {
             assertThat(result.getQueryString()).contains("ENTID_LD_DO_DAAC");
             assertThat(result.getQueryString()).contains("ENTID_UN_DUNS");
             assertThat(result.getQueryString()).contains("SITE_CODE");
+            // When the BU IS managed by site code, one row per site is intended, so the
+            // representative-site collapse must NOT be applied.
+            assertThat(result.getQueryString()).doesNotContain("SELECT MIN(GVS_REP.G_VENDOR_SITES_PK)");
         }
     }
 

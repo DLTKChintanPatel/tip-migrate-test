@@ -210,6 +210,16 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
+        if (!siteCodeActivated) {
+            // When the Business Unit is NOT managed by site code, no site column is shown in the
+            // grid, yet this join still fans the result to one row per active site. That makes a
+            // single supplier appear on multiple identical-looking rows (and inflates the paginated
+            // record count). Collapse to one representative site per supplier so the grid shows one
+            // row per supplier. Same correlated-subquery style as the SR_VENDOR_RATE / SR_STAT joins.
+            sql.append("    AND G_VENDOR_SITES.G_VENDOR_SITES_PK = (SELECT MIN(GVS_REP.G_VENDOR_SITES_PK) FROM G_VENDOR_SITES GVS_REP \n");
+            sql.append("        WHERE GVS_REP.V_NUMBER = G_VENDOR.V_NUMBER AND GVS_REP.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT \n");
+            sql.append("        AND GVS_REP.R_STATUS = 'A' AND GVS_REP.SITE_CODE <> 'N/A') \n");
+        }
 
         sql.append(" LEFT JOIN SR_VENDOR_RATE").append(getNolockString());
         sql.append(" ON SR_VENDOR_RATE.v_number = G_VENDOR.V_NUMBER  \n");
