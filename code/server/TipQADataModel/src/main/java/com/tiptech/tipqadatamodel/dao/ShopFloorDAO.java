@@ -607,24 +607,11 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        // Bug 2676970 (per-page): correlate the latest-approved-step lookup to the current work order
-        // instead of grouping the whole business unit. Previously this was a non-correlated derived
-        // table whose inner query ran MAX(STEP_SN) GROUP BY GROUP_ID, BUSINESS_UNIT over every approved
-        // step in the BU on each callboard load — measured at ~5m36s (whole DB) and still ~2m22s over
-        // ~15.1M rows for a large BU (Qarbon MVF) even after BU-scoping. As a correlated OUTER APPLY
-        // keyed on G_WORK_ORDERS.WORK_ORDER it is evaluated per driving work order and served by index
-        // G_WORK_ORDER_OPERATION_STEPS7 (BUSINESS_UNIT, PLAN_APPROVAL_STATUS, GROUP_ID, STEP_SN, ...).
-        // The inner MAX is still computed across the work order's full GROUP_ID (groups can span work
-        // orders), and a row matches iff its STEP_SN is the max of its own group — identical to the
-        // previous "STEP_SN IN (set of per-group maxima)" filter — so the selected latest-approved
-        // step rows (and therefore the result cardinality) are unchanged. Alias gwoos and its columns
-        // are preserved for the downstream G_WORK_ORDER_CALL_BOARD / ACTION_ITEM joins and conditions.
-        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
-        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
-        sql.append(" OUTER APPLY (SELECT " + hint + "gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
-        sql.append("    WHERE gwoos2.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append("    AND gwoos2.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sql.append("    AND gwoos2.R_STATUS = 'A' \n");
+        sql.append(" LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
+        // Bug 2676970: scope the outer derived table to the user's business units so it does not scan
+        // G_WORK_ORDER_OPERATION_STEPS across all BUs. The downstream join restricts to the same BUs,
+        // so this does not change the result set.
+        sql.append("    WHERE gwoos2.BUSINESS_UNIT IN (:buList) \n");
         sql.append("    AND gwoos2.STEP_SN IN \n");
         sql.append("     ( SELECT MAX(gwoos3.STEP_SN) \n");
         sql.append("       FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 " + getNolockString() + "\n");
@@ -632,12 +619,16 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("       WHERE  ");
         sql.append("       gwoos3.AUDIT_TRAIL_REVISION <= gwo.AUDIT_TRAIL_REVISION\n");
         sql.append("       AND gwoos3.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
-        // Correlate the per-group MAX to the current work order's group (and BU). GROUP_ID can span
-        // work orders, so the MAX still sees the whole group; only the candidate work order is fixed.
-        sql.append("       AND gwoos3.GROUP_ID = gwoos2.GROUP_ID \n");
-        sql.append("       AND gwoos3.BUSINESS_UNIT = gwoos2.BUSINESS_UNIT \n");
+        // Bug 2676970: scope the whole-table MAX(STEP_SN)-per-group to the user's business units.
+        // Previously unscoped -> grouped the entire table across every BU on each callboard load.
+        sql.append("       AND gwoos3.BUSINESS_UNIT IN (:buList) \n");
+        // Bug 2676970: scope the work order table (G_WORK_ORDERS) side to the user's business units too.
+        sql.append("       AND gwo.BUSINESS_UNIT IN (:buList) \n");
         sql.append("       GROUP BY gwoos3.GROUP_ID, gwoos3.BUSINESS_UNIT) \n");
-        sql.append(" ) gwoos \n");
+        sql.append(" ) gwoos ON \n");
+        sql.append(" gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append(" AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append(" AND gwoos.R_STATUS = 'A' \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {

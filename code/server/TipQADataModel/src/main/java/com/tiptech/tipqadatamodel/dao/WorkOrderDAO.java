@@ -4930,11 +4930,25 @@ public class WorkOrderDAO extends BaseDAO {
         // OpenNcCountsStep (NONCONFORM) are no longer whole-table GROUP BY CTEs. They are attached as
         // correlated OUTER APPLY inline views in addWoOpStepItemsSubQueriesJoin (correlated on the
         // operation-step keys), so they are computed only for the operation-step rows on the page
-        // instead of scanning those large tables in full.
-        // Bug 2676970 (per-page): MinStepSN was also a whole-BU GROUP BY CTE — measured at ~6m39s over
-        // ~15.1M rows on a large business unit (Qarbon MVF). It is now a correlated OUTER APPLY in
-        // addWoOpStepItemsSubQueriesJoin (one MIN(STEP_SN) per displayed operation-step key), so only
-        // BatchRecords remains a CTE here (small table, BU-scoped, chained on MIN_SN).
+        // instead of scanning those large tables in full. MinStepSN and BatchRecords remain CTEs
+        // (smaller tables, chained on MIN_SN) and are now scoped to the user's business units.
+        sb.append("MinStepSN AS (\n" +
+                "    SELECT \n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT,\n" +
+                "        MIN(STEP_SN) as MIN_SN\n" +
+                "    FROM G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n" +
+                "    WHERE BUSINESS_UNIT IN ( :buList )\n" +
+                "    GROUP BY \n" +
+                "        OPERATION_CODE,\n" +
+                "        STEP_ORDER,\n" +
+                "        STEP_ORDER_SUB,\n" +
+                "        WORK_ORDER,\n" +
+                "        BUSINESS_UNIT\n" +
+                "),\n");
         sb.append("BatchRecords AS (\n" +
                 "    SELECT \n" +
                 "        SNSN,\n" +
@@ -4953,27 +4967,16 @@ public class WorkOrderDAO extends BaseDAO {
         String lock = mssql ? " WITH (NOLOCK) " : "";
         String hint = mssql ? "" : "/*+ NO_MERGE */ ";
 
-        // Bug 2676970 (per-page): MinStepSN is a correlated OUTER APPLY keyed on the operation-step
-        // (OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, WORK_ORDER, BUSINESS_UNIT) instead of a
-        // whole-BU GROUP BY CTE. Because those five columns are exactly the previous CTE's GROUP BY /
-        // join key, MIN(STEP_SN) is identical for every displayed row — but it is now evaluated only
-        // for the rows on the page and served by index G_WORK_ORDER_OPERATION_STEPS8, rather than
-        // grouping every operation step in the business unit (~15.1M rows / ~6m39s on Qarbon MVF).
-        // HAVING COUNT(*) > 0 reproduces the LEFT JOIN-to-GROUP BY NULL-when-no-rows result; alias and
-        // exposed column (msn.MIN_SN) are unchanged so positional DTO mapping is preserved.
-        sb.append(" OUTER APPLY (\n" +
-                "   SELECT " + hint + "MIN(msn_b.STEP_SN) AS MIN_SN\n" +
-                "   FROM G_WORK_ORDER_OPERATION_STEPS msn_b" + lock + "\n" +
-                "   WHERE msn_b.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-                "     AND msn_b.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "     AND msn_b.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-                "     AND msn_b.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "     AND msn_b.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-                "   HAVING COUNT(*) > 0\n" +
-                " ) msn\n");
+        // MinStepSN + BatchRecords stay as CTE joins (chained on MIN_SN).
+        sb.append("LEFT JOIN MinStepSN msn ON\n" +
+                "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "    AND msn.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                "    AND msn.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "    AND msn.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
         sb.append("LEFT JOIN BatchRecords br ON\n" +
-                "    br.SNSN = msn.MIN_SN\n" +
-                "    AND br.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+                "    msn.MIN_SN = br.SNSN\n" +
+                "    AND msn.BUSINESS_UNIT IN (:buList)\n");
 
         // Bug 2676970: the heavy operation-step aggregations are correlated OUTER APPLY inline views
         // (one evaluation per operation-step row) instead of whole-table GROUP BY CTEs. Aliases
