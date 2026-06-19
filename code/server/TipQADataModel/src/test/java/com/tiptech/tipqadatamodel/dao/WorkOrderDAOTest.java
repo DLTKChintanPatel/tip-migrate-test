@@ -491,6 +491,38 @@ class WorkOrderDAOTest extends BaseDAOTest {
             // Assert
             verify(session).createNativeQuery(anyString());
         }
+
+        @Test
+        @DisplayName("Bug 2643516: should apply WORK_CENTER filter only when a work center is provided")
+        void shouldApplyWorkCenterFilterWhenProvided() {
+            // Arrange
+            when(nativeQuery.list()).thenReturn(Arrays.asList());
+
+            // Act
+            workOrderDAO.getWorkOrderTravelerDetailRepor("WO123", "TEST_BU", null, "WC001", 1L,
+                Arrays.asList("TEST_BU"));
+
+            // Assert - a non-empty work center must add the GWOPS.WORK_CENTER predicate
+            verify(session).createNativeQuery(argThat(sql ->
+                sql.toString().contains("GWOPS.WORK_CENTER")));
+        }
+
+        @Test
+        @DisplayName("Bug 2643516: should NOT filter the traveler report by WORK_CENTER when work center is null")
+        void shouldNotApplyWorkCenterFilterWhenNull() {
+            // Arrange - the Work Order Traveler Report is work-order-level. WorkOrderService passes a null
+            // work center so the report is never scoped to a single operation step's work center (which used
+            // to collapse the result to zero rows -> "No Routing exists for this Work Order").
+            when(nativeQuery.list()).thenReturn(Arrays.asList());
+
+            // Act
+            workOrderDAO.getWorkOrderTravelerDetailRepor("WO123", "TEST_BU", null, null, 1L,
+                Arrays.asList("TEST_BU"));
+
+            // Assert - no WORK_CENTER predicate, so all of the work order's latest steps are returned
+            verify(session).createNativeQuery(argThat(sql ->
+                !sql.toString().contains("GWOPS.WORK_CENTER")));
+        }
     }
 
     @Nested
