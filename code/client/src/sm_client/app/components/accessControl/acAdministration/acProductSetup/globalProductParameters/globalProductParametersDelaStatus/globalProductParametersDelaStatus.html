@@ -20,9 +20,11 @@
         <div *ngIf="activeSubTab === 'setup'">
             <GPP-aiagent
                 [indexingEnabled]="indexingEnabled"
+                [schedulerEnabled]="schedulerEnabled"
                 [isRunOnce]="isRunOnce"
                 [screenIsViewOnly]="screenIsViewOnly"
                 (onToggleBatchStatus)="toggleBatchStatus()"
+                (onToggleScheduler)="toggleScheduler()"
                 (onTriggerRunOnce)="triggerRunOnce()">
             </GPP-aiagent>
         </div>

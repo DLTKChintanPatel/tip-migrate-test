@@ -737,18 +737,6 @@ public class PaginationUtilDAO extends BaseDAO {
 
         appendSortClause(sql, params, sortOptions, queryAlias);
 
-        // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-        if (logger.isDebugEnabled()) {
-            logger.debug("\n===== PAGINATION SQL START (baseCte={}) =====\n{}\n===== PAGINATION SQL END =====",
-                    params.getBaseCte() != null ? params.getBaseCte().getCteName() : "?", sql.toString());
-            logger.debug("PARAMS skipRows={} takeRows={}", skipRows, takeRows);
-            logger.debug("PARAMS filter={}", filterParams);
-            if (qOptions != null) {
-                logger.debug("PARAMS lists={}", qOptions.getLists());
-                logger.debug("PARAMS dates={}", qOptions.getDates());
-            }
-        }
-
         if (!Boolean.TRUE.equals(params.getExportingData())) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
                 // SQL Server: use named parameters for OFFSET/FETCH
@@ -851,11 +839,6 @@ public class PaginationUtilDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder countSql = new StringBuilder(countWithSql).append(" SELECT COUNT(*) FROM ").append(countFinalCteName);
-        // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-        if (logger.isDebugEnabled()) {
-            logger.debug("\n===== SPLIT COUNT SQL START (cte={}, leanCountCte={}) =====\n{}\n===== SPLIT COUNT SQL END =====",
-                    perfCte, leanCountCte, countSql);
-        }
         NativeQuery<Object> countQuery = session.createNativeQuery(countSql.toString(), Object.class);
         bindCommonParameters(countQuery, qOptions, filterParams, params);
         long countStart = System.currentTimeMillis();
@@ -899,12 +882,6 @@ public class PaginationUtilDAO extends BaseDAO {
                     dataSql.append("FETCH NEXT ").append(takeRows).append(" ROWS ONLY ");
                 }
             }
-        }
-
-        // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-        if (logger.isDebugEnabled()) {
-            logger.debug("\n===== SPLIT DATA SQL START (cte={}, skip={}, take={}) =====\n{}\n===== SPLIT DATA SQL END =====",
-                    perfCte, skipRows, takeRows, dataSql);
         }
 
         NativeQuery<Object[]> dataQuery = session.createNativeQuery(dataSql.toString(), Object[].class);
@@ -998,12 +975,6 @@ public class PaginationUtilDAO extends BaseDAO {
             }
         }
 
-        // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-        if (logger.isDebugEnabled()) {
-            logger.debug("\n===== DEFERRED PK-PAGE SQL START (cte={}) =====\n{}\n===== DEFERRED PK-PAGE SQL END =====",
-                    perfCte, pageSql);
-        }
-
         // Single-column SELECT — Hibernate 6 returns the raw column value (e.g. BigDecimal),
         // not an Object[] wrapper. Type the query as Object to avoid ClassCastException.
         NativeQuery<Object> pageQuery = session.createNativeQuery(pageSql.toString(), Object.class);
@@ -1041,12 +1012,6 @@ public class PaginationUtilDAO extends BaseDAO {
         dataSql.append(" FROM ").append(dataFinalCteName).append(" ").append(queryAlias).append("\n");
         // Re-apply the page ordering — an IN (...) restriction does not preserve row order.
         dataSql.append(" ORDER BY ").append(queryAlias).append(".dynamicKey ").append(dir).append("\n");
-
-        // TEMP DIAGNOSTIC - Bug 2676970/2668457 - REMOVE AFTER SQL CAPTURE
-        if (logger.isDebugEnabled()) {
-            logger.debug("\n===== DEFERRED DATA SQL START (cte={}, pagedPks={}) =====\n{}\n===== DEFERRED DATA SQL END =====",
-                    perfCte, pagedPks.size(), dataSql);
-        }
 
         NativeQuery<Object[]> dataQuery = session.createNativeQuery(dataSql.toString(), Object[].class);
         bindCommonParameters(dataQuery, qOptions, filterParams, params);

@@ -378,6 +378,15 @@
         <drop></drop>
     </database-object>
 
+  <!-- Bug 2676970: supports the SFE callboard "latest approved step" joins to G_WORK_ORDERS
+       (join on WORK_ORDER + BUSINESS_UNIT plus the AUDIT_TRAIL_REVISION comparison). -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDERS008" ON "G_WORK_ORDERS" ("WORK_ORDER", "BUSINESS_UNIT", "AUDIT_TRAIL_REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
