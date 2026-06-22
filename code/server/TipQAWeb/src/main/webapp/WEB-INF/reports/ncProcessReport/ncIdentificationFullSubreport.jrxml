@@ -83,7 +83,7 @@
 	<field name="popupId" class="java.lang.Long"/>
 	<field name="ncDeviceHistoryPopupList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="445" splitType="Immediate">
+		<band height="445" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="65" y="0" width="490" height="30" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70">
@@ -673,7 +673,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Manufaturing Part Number]]></text>
+				<text><![CDATA[Manufacturing Part Number]]></text>
 			</staticText>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="225" width="120" height="20" uuid="e84cb96b-06a0-4f8f-bd15-d51914aa1f16">
@@ -754,7 +754,7 @@
 				<textFieldExpression><![CDATA[$F{ncPnDesc}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="320" splitType="Immediate">
+		<band height="320" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="140" width="120" height="20" uuid="fee8b477-280c-4fc3-ae7e-470b423709f5">
