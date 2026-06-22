@@ -53,6 +53,25 @@ BEGIN
         WHEN index_set_exist THEN NULL;
       END;
 
+      -- PAGE-THEN-DECORATE: lets the callboard query SEEK only the work orders on the call board
+      -- (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN (call board WOs)) instead of scanning/aggregating the
+      -- whole business unit. This is the index that turns the ~155s callboard base query into ~0.4s.
+      BEGIN
+        Execute Immediate 'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS9 ON G_WORK_ORDER_OPERATION_STEPS (BUSINESS_UNIT, WORK_ORDER, R_STATUS, STEP_SN, GROUP_ID)';
+      EXCEPTION
+        WHEN object_exists THEN NULL;
+        WHEN index_set_exist THEN NULL;
+      END;
+
+      -- PAGE-THEN-DECORATE (witness dashboard): seek the witness-pending ('S') work orders instead of scanning
+      -- the whole BU, for the SFE witness call board path.
+      BEGIN
+        Execute Immediate 'CREATE INDEX G_WORK_ORDER_OPERATION_STEPS10 ON G_WORK_ORDER_OPERATION_STEPS (BUSINESS_UNIT, OPERATION_STATUS, OPERATION_CODE, OPCODE_REVISION, WORK_ORDER)';
+      EXCEPTION
+        WHEN object_exists THEN NULL;
+        WHEN index_set_exist THEN NULL;
+      END;
+
       -- Work order join + AUDIT_TRAIL_REVISION comparison used by the latest-step subqueries
       BEGIN
         Execute Immediate 'CREATE INDEX G_WORK_ORDERS008 ON G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT, AUDIT_TRAIL_REVISION)';
