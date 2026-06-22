@@ -2904,10 +2904,14 @@ public class InterfaceToTipQaDataService {
         return false;
     }
 
-    private String getLogOfSuppressionWORecord(String statusOfWoInTip) {
-        return "WIP".equals(statusOfWoInTip) ? "Work Order cannot be Completed as it's in a WIP status in TIPQA. " +
-                "Update is Suppressed via Interface setup parameters, please review with your administrator." : "Work Order cannot be updated as it's in a Completed status in TIPQA. " +
-                "Update is Suppressed via Interface setup parameters, please review with your administrator.";
+    private String getLogOfSuppressionWORecord(String statusOfWoInTip, String workOrderNumber) {
+        // Bug 2239488: include the Work Order Number in the suppression log so support
+        // can grep G_AGENT_LOG by WO instead of inferring context from neighbouring rows.
+        return "WIP".equals(statusOfWoInTip)
+                ? "Work Order " + workOrderNumber + " cannot be Completed as it's in a WIP status in TIPQA. " +
+                  "Update is Suppressed via Interface setup parameters, please review with your administrator."
+                : "Work Order " + workOrderNumber + " cannot be updated as it's in a Completed status in TIPQA. " +
+                  "Update is Suppressed via Interface setup parameters, please review with your administrator.";
     }
 
     public Boolean processAgentWorkOrder(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
@@ -2951,7 +2955,14 @@ public class InterfaceToTipQaDataService {
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if(!newRecord && skipProcessOfWipOrCmpWO(stgWorkOrder.getWorkOrderStatus(), workOrder.getWorkOrderStatus(), businessUnitObject)) {
-                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus()), logs);
+                    // Bug 2239488: register the WO for the routing sub-agent before continuing. The
+                    // "Suppress Host Order updates" parameters are intended to block NON-ROUTING field
+                    // updates only (qty, dates, etc.). Routing updates from the host must still flow
+                    // through so a Work Order Change event can be generated for the Completed order.
+                    // Previously the early-continue skipped workOrderUpdateList.add() below, causing
+                    // processSubAgentWoOrderRouting to treat the WO as not-updating and skip routing too.
+                    workOrderUpdateList.add(workOrder.getWorkOrder());
+                    agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus(), stgWorkOrder.getWorkOrder()), logs);
                     stgWorkOrder.setrStatus("C");
                     stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
                     continue;

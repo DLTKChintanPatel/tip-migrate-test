@@ -31,6 +31,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("InterfaceToTipQaDataService - Work Order Suppression Integration Tests")
 class InterfaceToTipQaDataServiceWorkOrderSuppressionIntegrationTest extends BaseServiceTest {
 
+    /** Bug 2239488: fixture WO# passed to the 2-arg getLogOfSuppressionWORecord. Any non-empty string works. */
+    private static final String TEST_WO_NUMBER = "WO-TEST-001";
+
     @InjectMocks
     private InterfaceToTipQaDataService interfaceToTipQaDataService;
 
@@ -99,7 +102,7 @@ class InterfaceToTipQaDataServiceWorkOrderSuppressionIntegrationTest extends Bas
             
             // Assert
             assertThat(logMessage)
-                .contains("Work Order cannot be Completed")
+                .contains("Work Order " + TEST_WO_NUMBER + " cannot be Completed")
                 .contains("WIP status in TIPQA")
                 .contains("Update is Suppressed via Interface setup parameters");
         }
@@ -169,7 +172,7 @@ class InterfaceToTipQaDataServiceWorkOrderSuppressionIntegrationTest extends Bas
             
             // Assert
             assertThat(logMessage)
-                .contains("Work Order cannot be updated")
+                .contains("Work Order " + TEST_WO_NUMBER + " cannot be updated")
                 .contains("Completed status in TIPQA")
                 .contains("Update is Suppressed via Interface setup parameters");
         }
@@ -354,12 +357,14 @@ class InterfaceToTipQaDataServiceWorkOrderSuppressionIntegrationTest extends Bas
     }
 
     /**
-     * Helper method to invoke private getLogOfSuppressionWORecord method using reflection
+     * Helper method to invoke private getLogOfSuppressionWORecord method using reflection.
+     * Bug 2239488: the production signature now requires a Work Order Number; this helper
+     * passes a fixed test WO so the existing contains-style assertions keep passing.
      */
     private String invokeGetLogOfSuppressionWORecord(String statusOfWoInTip) throws Exception {
         Method method = InterfaceToTipQaDataService.class.getDeclaredMethod(
-            "getLogOfSuppressionWORecord", String.class);
+            "getLogOfSuppressionWORecord", String.class, String.class);
         method.setAccessible(true);
-        return (String) method.invoke(interfaceToTipQaDataService, statusOfWoInTip);
+        return (String) method.invoke(interfaceToTipQaDataService, statusOfWoInTip, TEST_WO_NUMBER);
     }
 }
