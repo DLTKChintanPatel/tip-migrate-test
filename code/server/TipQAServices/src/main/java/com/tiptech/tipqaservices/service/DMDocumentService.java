@@ -1368,6 +1368,19 @@ public class DMDocumentService {
 //            }
             saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
             saveDocument.setWhoModified(userInfo.getLoginId());
+            // When "Verified No Update Needed" is checked and the document is saved (not re-released),
+            // the periodic review has effectively been completed, so the Date Periodic Review Due must
+            // roll forward by the DM Type frequency. Only the release flow (documentProcessToNextStatus)
+            // previously recalculated docReviewDate, so a plain Save left the date stale. Guard on the
+            // F/null -> T transition so repeated saves don't keep pushing the date out.
+            boolean wasVerified = dmDocument != null && "T".equals(dmDocument.getIsVerified());
+            boolean newlyVerified = "T".equals(saveDocument.getIsVerified()) && !wasVerified;
+            if (newlyVerified && shouldUpdateDocumentReviewDate(dmType, saveDocument)) {
+                Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
+                saveDocument.setDocReviewDate(revDate);
+                saveDocument.setNextEscDate(
+                        setDmEscDate("REL", saveDocument.getDmTypeCode(), req.getBusinessUnit(), revDate));
+            }
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
             saveOrUpdateDmDocumentToKeyword(req);
                 
