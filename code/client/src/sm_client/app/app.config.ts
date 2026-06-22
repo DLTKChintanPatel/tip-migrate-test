@@ -31,8 +31,9 @@ import { GtNotificationTemplateModule } from './components/gageAndTool/common/gt
 import { DxLoadPanelModule } from 'devextreme-angular';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
+import { FeatureFlagService } from './common/featureFlag/featureFlag.service';
 
-export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService) {
+export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService, featureFlagService: FeatureFlagService) {
   return () => {
     restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
     restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
@@ -105,7 +106,9 @@ export function initializeApp(restService: RestService, angularDataService: Angu
             window.localStorage.removeItem('whoApproved');
             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
         }
-        return userService.validateUser(data);
+        // Load the feature-flag snapshot once, after the user/session is validated.
+        // loadAll() never rejects, so it cannot block bootstrap.
+        return Promise.resolve(userService.validateUser(data)).then(() => featureFlagService.loadAll());
     });
   }
 }
@@ -166,7 +169,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,
-      deps: [RestService, AngularDataService, UserService],
+      deps: [RestService, AngularDataService, UserService, FeatureFlagService],
       multi: true,
     },
     
