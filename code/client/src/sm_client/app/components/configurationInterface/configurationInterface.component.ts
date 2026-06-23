@@ -48,9 +48,12 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     }
 
     filterOriginalGridData(interfaceType: string) {
-        return this.domain.originalGridData.filter(item => {
-            return item.interfaceType.includes(interfaceType)
-        });
+        // Bug 2193780: sort by the *displayed* text (via getAgentText) so renamed
+        // agentTypes (e.g. 'Contract' -> Project) appear in alphabetical position
+        // of the user-visible label, not of the internal code.
+        return this.domain.originalGridData
+            .filter(item => item.interfaceType.includes(interfaceType))
+            .sort((a, b) => this.getAgentText(a).localeCompare(this.getAgentText(b)));
     }
 
     cleanup(eventType, transitionInfo?) {
