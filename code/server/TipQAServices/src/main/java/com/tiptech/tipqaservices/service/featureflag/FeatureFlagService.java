@@ -23,7 +23,6 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Thin wrapper over SST's Feature Flag Service.
@@ -69,14 +68,14 @@ public class FeatureFlagService {
     private String cachedToken;
     private Instant tokenExpiresAt = Instant.EPOCH;
 
-    // Cached snapshot of all flags for this deployment. null = not yet loaded.
-    // Swapped atomically on refresh; readers never see a partially-built map.
-    private final AtomicReference<Map<String, Object>> snapshot = new AtomicReference<>(null);
+    // Cached snapshot of all flags for this deployment (SST mode). null = not yet loaded.
+    // volatile makes that write visible to reader threads. null = not yet loaded.
+    private volatile Map<String, Object> snapshot;
 
     // On-prem (local) mode: flag values read from featureflag.properties on the classpath
     // instead of SST. Active when featureflag.uri is blank. Loaded lazily, once.
     private static final String LOCAL_FLAGS_RESOURCE = "/featureflag.properties";
-    private volatile Properties localFlags;
+    private Properties localFlags;
 
     /**
      * Evaluates a boolean flag.
@@ -88,23 +87,14 @@ public class FeatureFlagService {
         if (localMode()) {
             return parseBoolean(localFlags().getProperty(flagKey), defaultValue);
         }
-        Boolean cached = cachedBoolean(flagKey);
+        // SST mode: serve from the snapshot; on a miss (not yet loaded, or key absent) fall
+        // back to a live single-flag evaluation.
+        Map<String, Object> snap = snapshot;
+        Boolean cached = (snap == null) ? null : toBoolean(snap.get(flagKey));
         if (cached != null) {
             return cached;
         }
-        // Snapshot miss → live single-flag evaluation (also covers the warm-up window).
-        String body = evaluate("boolean-variation", flagKey);
-        if (body == null) {
-            return defaultValue;
-        }
-        String trimmed = body.trim();
-        if ("true".equalsIgnoreCase(trimmed)) {
-            return true;
-        }
-        if ("false".equalsIgnoreCase(trimmed)) {
-            return false;
-        }
-        return defaultValue;
+        return parseBoolean(evaluate(flagKey), defaultValue);
     }
 
     /**
@@ -120,47 +110,17 @@ public class FeatureFlagService {
             }
             return result;
         }
-        Map<String, Object> s = snapshot.get();
+        Map<String, Object> s = snapshot;
         return s != null ? new HashMap<>(s) : new HashMap<>();
     }
 
-    /**
-     * Reads a boolean from the cached snapshot. Returns {@code null} on a miss (snapshot
-     * not loaded, key absent, or value not boolean-like) so the caller can fall back to a
-     * live evaluation.
-     */
-    private Boolean cachedBoolean(String flagKey) {
-        Map<String, Object> s = snapshot.get();
-        if (s == null) {
-            return null;
-        }
-        Object v = s.get(flagKey);
-        if (v instanceof Boolean) {
-            return (Boolean) v;
-        }
-        if (v != null) {
-            String str = String.valueOf(v).trim();
-            if ("true".equalsIgnoreCase(str)) {
-                return Boolean.TRUE;
-            }
-            if ("false".equalsIgnoreCase(str)) {
-                return Boolean.FALSE;
-            }
-        }
-        return null;
-    }
-
-    /** Warm the snapshot once on application startup (SST mode only). */
+    /** Warm the snapshot (SST mode) or the local flag cache (on-prem) on application startup. */
     @EventListener(ContextRefreshedEvent.class)
     public void warmUpSnapshot() {
         if (localMode()) {
-            // On-prem: no SST. Load the local flag file now so it's ready (and logged) at startup.
-            localFlags();
-            logger.info("Feature flags in LOCAL mode (featureflag.uri blank) — reading {}, SST disabled",
-                    LOCAL_FLAGS_RESOURCE);
+            localFlags(); // on-prem: pre-load the local flag file
             return;
         }
-        logger.info("Warming feature flag snapshot on startup...");
         refreshSnapshot();
     }
 
@@ -175,49 +135,34 @@ public class FeatureFlagService {
         if (localMode()) {
             return; // On-prem: flags come from featureflag.properties, never from SST.
         }
+        String body = sstGet("/flag-evaluation/variations/all", "snapshot fetch");
+        if (body == null) {
+            return; // non-200 or failure already logged — keep last-good snapshot
+        }
         try {
-            String token = getAccessToken();
-            String url = baseUri + "/flag-evaluation/variations/all";
-
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .timeout(Duration.ofSeconds(timeoutSeconds))
-                    .header("tenant-id", tenantId)
-                    .header("application-id", applicationId)
-                    .header("Authorization", "Bearer " + token)
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response =
-                    httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-            if (response.statusCode() == 200) {
-                Map<String, Object> fresh = objectMapper.readValue(
-                        response.body(), new TypeReference<Map<String, Object>>() {});
-                snapshot.set(fresh);
-                logger.info("Feature flag snapshot refreshed ({} flags)", fresh.size());
-            } else {
-                logger.warn("Feature flag snapshot fetch returned HTTP {} — keeping last-good snapshot",
-                        response.statusCode());
-            }
+            Map<String, Object> fresh = objectMapper.readValue(
+                    body, new TypeReference<Map<String, Object>>() {});
+            snapshot = fresh;
         } catch (Exception e) {
-            logger.warn("Feature flag snapshot refresh failed ({}) — keeping last-good snapshot",
+            logger.warn("Feature flag snapshot parse failed ({}) — keeping last-good snapshot",
                     e.getMessage());
         }
     }
 
+    /** Live single-flag boolean evaluation via SST. Returns the raw body on success, else {@code null}. */
+    private String evaluate(String flagKey) {
+        return sstGet("/flag-evaluation/boolean-variation?flag_key=" + enc(flagKey), "'" + flagKey + "' eval");
+    }
+
     /**
-     * Performs the flag-evaluation HTTP GET. Returns the raw response body on
-     * HTTP 200, or {@code null} on any failure (never throws).
+     * Builds an authorized GET against the SST base URI and returns the response body on HTTP 200,
+     * or {@code null} on a non-200 or any failure (never throws). {@code context} labels log messages.
      */
-    private String evaluate(String variation, String flagKey) {
+    private String sstGet(String pathAndQuery, String context) {
         try {
             String token = getAccessToken();
-            String url = baseUri + "/flag-evaluation/" + variation
-                    + "?flag_key=" + enc(flagKey);
-
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
+                    .uri(URI.create(baseUri + pathAndQuery))
                     .timeout(Duration.ofSeconds(timeoutSeconds))
                     .header("tenant-id", tenantId)
                     .header("application-id", applicationId)
@@ -231,12 +176,12 @@ public class FeatureFlagService {
             if (response.statusCode() == 200) {
                 return response.body();
             }
-            logger.warn("Feature flag '{}' eval returned HTTP {} — using default",
-                    flagKey, response.statusCode());
+            logger.warn("Feature flag {} returned HTTP {} — using default/last-good",
+                    context, response.statusCode());
             return null;
         } catch (Exception e) {
-            logger.warn("Feature flag '{}' eval failed ({}) — using default",
-                    flagKey, e.getMessage());
+            logger.warn("Feature flag {} failed ({}) — using default/last-good",
+                    context, e.getMessage());
             return null;
         }
     }
@@ -278,7 +223,6 @@ public class FeatureFlagService {
         long expiresIn = json.path("expires_in").asLong(300);
         // Refresh 30s early so a token never expires mid-evaluation.
         tokenExpiresAt = Instant.now().plusSeconds(Math.max(expiresIn - 30, 1));
-        logger.info("Feature flag access token refreshed (expiresIn={}s)", expiresIn);
         return cachedToken;
     }
 
@@ -295,47 +239,55 @@ public class FeatureFlagService {
     }
 
     /**
-     * Lazily loads {@code featureflag.properties} from the classpath, once. Never throws — a
-     * missing or unreadable file yields an empty set, so every flag falls back to its default.
+     * Returns the local flags, loading {@code featureflag.properties} on first use and caching it
+     * for the JVM's lifetime. {@code synchronized} so concurrent callers load at most once and
+     * always see a fully-loaded result.
      */
-    private Properties localFlags() {
-        Properties p = localFlags;
-        if (p == null) {
-            synchronized (this) {
-                p = localFlags;
-                if (p == null) {
-                    p = new Properties();
-                    try (InputStream in = getClass().getResourceAsStream(LOCAL_FLAGS_RESOURCE)) {
-                        if (in != null) {
-                            p.load(in);
-                            logger.info("Loaded {} local feature flag(s) from {}", p.size(), LOCAL_FLAGS_RESOURCE);
-                        } else {
-                            logger.info("{} not found on classpath — local feature flags fall back to caller defaults",
-                                    LOCAL_FLAGS_RESOURCE);
-                        }
-                    } catch (Exception e) {
-                        logger.warn("Failed to load {} ({}) — local feature flags fall back to caller defaults",
-                                LOCAL_FLAGS_RESOURCE, e.getMessage());
-                    }
-                    localFlags = p;
-                }
+    private synchronized Properties localFlags() {
+        if (localFlags == null) {
+            localFlags = loadLocalFlags();
+        }
+        return localFlags;
+    }
+
+    /** Reads {@code featureflag.properties} from the classpath. Never throws — failures yield an empty set. */
+    private Properties loadLocalFlags() {
+        Properties p = new Properties();
+        try (InputStream in = getClass().getResourceAsStream(LOCAL_FLAGS_RESOURCE)) {
+            if (in != null) {
+                p.load(in);
             }
+        } catch (Exception e) {
+            logger.warn("Failed to load {} ({}) — local feature flags fall back to caller defaults",
+                    LOCAL_FLAGS_RESOURCE, e.getMessage());
         }
         return p;
     }
 
     /** Parses a {@code true}/{@code false} string (case-insensitive); any other value yields the default. */
-    private boolean parseBoolean(String value, boolean defaultValue) {
+    private static boolean parseBoolean(String value, boolean defaultValue) {
+        Boolean b = toBoolean(value);
+        return b != null ? b : defaultValue;
+    }
+
+    /**
+     * Coerces a snapshot/response value to {@code Boolean}, or {@code null} if it isn't a
+     * recognizable {@code true}/{@code false} — letting callers treat null as "no value".
+     */
+    private static Boolean toBoolean(Object value) {
+        if (value instanceof Boolean) {
+            return (Boolean) value;
+        }
         if (value == null) {
-            return defaultValue;
+            return null;
         }
-        String trimmed = value.trim();
-        if ("true".equalsIgnoreCase(trimmed)) {
-            return true;
+        String s = String.valueOf(value).trim();
+        if ("true".equalsIgnoreCase(s)) {
+            return Boolean.TRUE;
         }
-        if ("false".equalsIgnoreCase(trimmed)) {
-            return false;
+        if ("false".equalsIgnoreCase(s)) {
+            return Boolean.FALSE;
         }
-        return defaultValue;
+        return null;
     }
 }
