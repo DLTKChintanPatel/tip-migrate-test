@@ -25,17 +25,15 @@ import java.util.Map;
 import java.util.Properties;
 
 /**
- * Thin wrapper over SST's Feature Flag Service.
  *
- * Deployment modes (auto-detected from {@code featureflag.uri}):
- * <ul>
- *   <li><b>Cloud / SST mode</b> — {@code featureflag.uri} is set: flags are read from SST as
- *       described below (token + cached snapshot + live fallback).</li>
- *   <li><b>On-prem / local mode</b> — {@code featureflag.uri} is blank: SST is never contacted.
- *       Flag values are read from {@code featureflag.properties} on the classpath
- *       ({@code WEB-INF/classes}); a flag absent from that file falls back to the caller's
- *       default. No token, no HTTP, no scheduled refresh.</li>
- * </ul>
+ *  Deployment modes (auto-detected from {@code featureflag.uri}):
+ *  - Cloud / SST mode — {@code featureflag.uri} is set: flags are read from SST as
+ *  described below (token + cached snapshot + live fallback).
+ *  - On-prem / local mode — {@code featureflag.uri} is blank: SST is never contacted.
+ *  Flag values are read from {@code featureflag.properties} on the classpath
+ *  ({@code WEB-INF/classes}); a flag absent from that file falls back to the caller's
+ *  default. No token, no HTTP, no scheduled refresh.
+ *
  *
  * Caching (SST mode): all flags for this deployment are fetched once via
  * {@code /flag-evaluation/variations/all} into an in-memory snapshot, refreshed on a
@@ -62,6 +60,7 @@ public class FeatureFlagService {
     @Value("${featureflag.tenant.id:}")           private String tenantId;
     @Value("${featureflag.application.id:tipqa}") private String applicationId;
     @Value("${featureflag.timeout.seconds:5}")    private int timeoutSeconds;
+    @Value("${featureflag.local.nocache:false}")  private boolean localNoCache;
 
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -244,6 +243,9 @@ public class FeatureFlagService {
      * always see a fully-loaded result.
      */
     private synchronized Properties localFlags() {
+        if (localNoCache) {
+            return loadLocalFlags(); // dev mode: re-read so edits apply without a restart
+        }
         if (localFlags == null) {
             localFlags = loadLocalFlags();
         }
