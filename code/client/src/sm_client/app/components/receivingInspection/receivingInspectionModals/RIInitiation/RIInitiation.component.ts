@@ -421,6 +421,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     // Update the transact list with server response
                     this.domain.modifiedRiIdentRec.transactList = res.transactList;
                     this.domain.initiationRecordsSavedLocally = false;
+                    // BUGFIX (Bug 2671218): the lot/trace rows were just persisted to the
+                    // server but the riIdentRec cache snapshot still reflects the pre-initiation
+                    // state. Invalidate it so the Results tab (and Modify Key Data) re-fetch the
+                    // fresh record that now contains the persisted RI_TRANSACT lot rows.
+                    this.domain.riIdentRecCacheInvalidated = true;
 
                     resolve();
                 }).catch((error) => {

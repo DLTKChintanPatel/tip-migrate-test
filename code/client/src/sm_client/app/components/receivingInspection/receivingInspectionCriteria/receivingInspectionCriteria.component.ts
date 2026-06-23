@@ -1073,9 +1073,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     e.cancel = true;
                                 }
                                 e.row.data.attribute = args.value;
-                                if (args.value != args.previousValue) {
-                                    this.dataModified();
-                                }
+                                // BUGFIX (Bug 2671218): flag the record dirty on every PASS/FAIL commit,
+                                // matching the sibling "measure" handler above. Previously this was gated on
+                                // args.value != args.previousValue, so calculatePassFailQty() could silently
+                                // recompute passQty/failQty without enabling Save until a later row click.
+                                this.dataModified();
                                 this.calculatePassFailQty(e.row.data);
                             }
 

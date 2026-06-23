@@ -274,6 +274,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     private processLoadedData(data: any) {
         data.riRecord.dateInsp = dateToFrmtDateDetailedWithoutAmPm(data.riRecord.dateInsp);
+        // BUGFIX (Bug 2671218): During an active, unsaved initiation the working copy
+        // (modifiedRiIdentRec) holds the just-entered lot codes (transactList) and the
+        // in-progress 'S' status. Capture them so the clone below does not clobber them
+        // with the stale identification snapshot, which reverted status S->W and dropped
+        // the lot traceability on Criteria->Results navigation.
+        const initiationInProgress = this.domain.isInitiationStarted || this.domain.isPendingInitialization;
+        const preservedTransactList = initiationInProgress
+            ? lodash.cloneDeep(this.domain.modifiedRiIdentRec?.transactList)
+            : null;
+        const preservedInspStatus = this.domain.modifiedRiIdentRec?.riRecord?.inspStatus;
         this.domain.riIdentRec = data;
         if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
             this.domain.riIdentRec.calculatedShelfLifeExpirationDate = dateToFrmtDateDetailedWithoutAmPm(this.domain.riIdentRec.calculatedShelfLifeExpirationDate);
@@ -281,6 +291,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.domain.modifiedRiIdentRec = lodash.cloneDeep(data) ?? {};
         if (!this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord = {};
+        }
+        // Restore the in-progress initiation state that the clone above overwrote.
+        if (initiationInProgress && preservedTransactList && preservedTransactList.length > 0) {
+            this.domain.modifiedRiIdentRec.transactList = preservedTransactList;
+            if (preservedInspStatus === 'S') {
+                this.domain.modifiedRiIdentRec.riRecord.inspStatus = 'S';
+            }
         }
         this.prevInspectorsAttachGrp = this.domain.modifiedRiIdentRec.riRecord.attachmentGrp;
         if ((this.domain.modifiedRiIdentRec.isSerialized == 'T' ||

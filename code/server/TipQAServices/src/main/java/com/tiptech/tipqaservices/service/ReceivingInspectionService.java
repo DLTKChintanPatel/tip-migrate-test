@@ -6764,6 +6764,35 @@ public class ReceivingInspectionService {
         if(req.isCompleteInspection()) {
 
             Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false, false);
+
+            // BUGFIX (Bug 2671218): enforce part traceability (lot/serial/date/heat code) on completion.
+            // validateRiResult does not check trace presence, which allowed a lot-controlled inspection to
+            // complete with no RI_TRANSACT lot rows. Mirror the existing trace-control pattern used when
+            // saving the transact list: honor riSetup.invokeTraceControl - 'N' = off, 'M' = acceptable
+            // warning, otherwise a hard validation that blocks completion.
+            if(!"N".equals(riSetup.getInvokeTraceControl())
+                    && !"O".equals(riRecord.getIitype())
+                    && (req.getUserAcceptedAllWarnings() == null || !req.getUserAcceptedAllWarnings())) {
+                GItemMaster tracePart = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
+                if(!isNull(tracePart)) {
+                    String traceFkey = validateByPartTrace(req.getTransactList(),
+                            getTraceabilityInformation(req.getBusinessUnit(), riRecord.getWarehouse(), riRecord.getPartNumber(), tracePart),
+                            riRecord.getLotQty(), "S".equals(riRecord.getInspOrigin()),
+                            "T".equals(riRecord.getIsSerialized()), "T".equals(riRecord.getIsLotControlled()));
+                    if(traceFkey.length() > 0) {
+                        ResultAndMessage traceResult = new ResultAndMessage();
+                        traceResult.setIsSuccessful(false);
+                        if("M".equals(riSetup.getInvokeTraceControl())) {
+                            traceResult.setMessage("TRACE_MISSING_WARN");
+                            addThisFailure(fails, traceResult, ValidationType.Lookup, traceFkey, req.getUserAcceptedWarnings());
+                        } else {
+                            traceResult.setMessage("TRACEABLE_REQUIRED");
+                            addThisFailure(fails, traceResult, ValidationType.Validation, traceFkey, req.getUserAcceptedWarnings());
+                        }
+                    }
+                }
+            }
+
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
