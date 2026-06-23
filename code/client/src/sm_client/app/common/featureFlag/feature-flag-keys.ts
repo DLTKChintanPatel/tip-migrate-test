@@ -9,7 +9,7 @@
  * Naming: com.deltek.tip.<ModuleName>.<TFSID>
  */
 export const FeatureFlagKeys = {
-
-  DELA_ASSISTANT_ICON: 'com.deltek.tip.sample.123456',
+  //example
+  NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
 } as const;

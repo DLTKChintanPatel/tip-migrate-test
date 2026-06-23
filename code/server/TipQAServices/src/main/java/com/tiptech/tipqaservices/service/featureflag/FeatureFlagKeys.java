@@ -8,7 +8,7 @@ public final class FeatureFlagKeys {
 
     private FeatureFlagKeys() {
     }
-
+    //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
 
 }
