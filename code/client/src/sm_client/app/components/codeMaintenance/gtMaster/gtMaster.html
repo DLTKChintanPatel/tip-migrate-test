@@ -214,20 +214,6 @@
                             </div>
                         </fieldset>
                     </div>
-                    <div class="col-sm-6">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="pull-right">
-                                    <label>
-                                        {{lang().SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input id='gtMaster3' type="checkbox" [ngModel]="processReport().showSqlQueryOnReport" (ngModelChange)="updateProcessReportShowSqlQuery($event)"
-                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c26160b5789fc0d87642a902ec929d3862a1b5926ba09f7175c72a27eb778e00:2')"
-                                            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

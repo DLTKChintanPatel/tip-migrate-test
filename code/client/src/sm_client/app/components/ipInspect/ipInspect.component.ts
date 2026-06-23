@@ -2119,8 +2119,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             includeInspectionCriteria: false,
             includeDetailedManagementResult: false,
             includeGraphicImageOnHeader: false,
-            includeToolNumberList: false,
-            showSqlQueryOnReport: false
+            includeToolNumberList: false
         }));
     }
 
@@ -2153,8 +2152,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             'includePopUpInformation':         false,
             'printRelatedAttachments':         false,
             'includeGraphicImageOnHeader':     true,
-            'includeToolNumberList':           true,
-            'showSqlQueryOnReport':            false
+            'includeToolNumberList':           true
         });
         showModal(this.processReportModal()?.nativeElement);
     }
@@ -2220,7 +2218,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             'printAttachment':       this.processReport().printRelatedAttachments,
             'includeGraphicImage':   this.processReport().includeGraphicImageOnHeader,
             'includeToolNumberList': this.processReport().includeToolNumberList,
-            'showSqlQuery':          this.processReport().showSqlQueryOnReport,
             'ipsnList':              ipsnList
         };
         return params;

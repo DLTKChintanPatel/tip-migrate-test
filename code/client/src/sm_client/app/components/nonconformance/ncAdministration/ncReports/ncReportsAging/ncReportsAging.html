@@ -185,12 +185,6 @@
                                 (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:15')" />
                                 <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
-                            <div class="col-md-6">
-                                <input id='ncReportsAging14' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '0b1824512fbd01f55434d4410fae0ed13293284104641dd52cff9da24061546f:16')" 
-                                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                            </div>
                         </div>
                     </div>
                 </div>

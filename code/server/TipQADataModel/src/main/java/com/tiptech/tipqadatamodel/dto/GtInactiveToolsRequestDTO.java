@@ -17,7 +17,6 @@ public class GtInactiveToolsRequestDTO extends BaseRequestDTO {
     private String gtype;
     private String stockRoom;
     private String activeStatus;
-    private boolean showQuery;
     private boolean isReportTypePDF;
 
     public Date getDateCreatedFrom() {
@@ -60,13 +59,6 @@ public class GtInactiveToolsRequestDTO extends BaseRequestDTO {
         this.activeStatus = activeStatus;
     }
 
-    public boolean isShowQuery() {
-        return showQuery;
-    }
-
-    public void setShowQuery(boolean showQuery) {
-        this.showQuery = showQuery;
-    }
     public boolean isIsReportTypePDF() { return isReportTypePDF; }
     public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 }

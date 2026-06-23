@@ -5002,7 +5002,6 @@ public class TraceableConfigurationListService {
                         riReportRequest.setIncludeToolNumbersList(false);
                         riReportRequest.setPrintRelatedAttachments(false);
                         riReportRequest.setIncludePurchasingDetail(true);
-                        riReportRequest.setShowSqlQueryOnReport(true);
                         riReportRequest.setIncludeDetailedMeasurement(false);
                         riReportRequest.setRisnList(risnList);
                         riReportRequest.setReportOption("selectedCurRi");

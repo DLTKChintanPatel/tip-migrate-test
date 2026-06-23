@@ -61,7 +61,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
     customer: string;
     assignedTo: string;
     department: string;
-    showSql: boolean;
     showChNumberRead: boolean;
     domain: ChReportsDomain;
 
@@ -244,7 +243,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         this.customer = "";
         this.assignedTo = "";
         this.department = "";
-        this.showSql = false;
         this.status = [];
     }
 
@@ -308,7 +306,6 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
             "dateTo": this.toDate ? dateToFrmtDate(this.toDate) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,
-            "showSql": this.showSql,
 
         };
      

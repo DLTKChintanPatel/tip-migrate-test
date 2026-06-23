@@ -119,7 +119,6 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
         params.ncPn = this.record.partNumber ? this.record.partNumber : "";
         params.processCode = this.record.processCode ? this.record.processCode : "";
-        params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
@@ -130,7 +129,6 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.record.locationCode = null;
         this.record.partNumber = null;
         this.record.processCode = null;
-        this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
     }
 

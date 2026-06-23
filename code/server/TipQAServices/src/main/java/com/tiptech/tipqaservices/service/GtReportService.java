@@ -315,17 +315,11 @@ public class GtReportService {
         if(req.getTransaction().equals("E")){
             
             if(req.getGroupBy()){
-                assetHistoryResponseDTO = gtReportsDAO.assetHistoryResultByEmployee(req, businessUnitList);             
+                assetHistoryResponseDTO = gtReportsDAO.assetHistoryResultByEmployee(req, businessUnitList);
             } else{
                 assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupByEmployee(req, businessUnitList);
             }
-            if(req.getShowSqlQuery()){
-                StringBuilder sql = new StringBuilder(2048);
-                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeSql(req));
-                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeConditions(req, businessUnitList));
-                query = sql.toString();
-            }                      
-        } else if(req.getTransaction().equals("S")){           
+        } else if(req.getTransaction().equals("S")){
             assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupBySupplier(req, businessUnitList); 
             query = assetHistoryResponseGroupDTO.getQuery();
             
@@ -347,11 +341,7 @@ public class GtReportService {
         parameters.put("reportHeader", "Asset History");
         parameters.put("relationData", relationDataSource);
         parameters.put("dateRange", dateRange);
-        if(req.getShowSqlQuery()){
-            parameters.put("query", query);
-        } else{
-            parameters.put("query", null);
-        }       
+        parameters.put("query", null);
         if("E".equals(req.getTransaction())){
             parameters.put("groupBy", "By Employee");
             if(req.getGroupBy()){
@@ -690,11 +680,7 @@ public class GtReportService {
         parameters.put("reportHeader", "Inactive Assets");
         parameters.put("dateRange", dateRange);
         parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
-        if(req.isShowQuery()) {
-            String sqlString = gtReportsDAO.getGtInactiveToolsQueryString(req);
-            parameters.put("query", sqlString);
-        }   
-        
+
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
@@ -805,13 +791,8 @@ public class GtReportService {
         parameters.put("total", Long.valueOf(totalCount));
         parameters.put("groupByName", gtReportsDAO.findGroupByNameForCalibrationHistory(
                 request.getGroupBy() != null ? request.getGroupBy() : ""));
-        if("T".equals(request.getShowSql())) {
-            parameters.put("sqlString", gtReportsDAO.getCalibrationHistoryReportSql(request));
-            parameters.put("hasSqlString", true);            
-        }else{
-             parameters.put("hasSqlString", false); 
-        }
-        
+        parameters.put("hasSqlString", false);
+
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
@@ -854,10 +835,6 @@ public class GtReportService {
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportOption", "Gage and Asset");
         parameters.put("relationData", relationDataSource);
-        if (request.getShowSqlQuery()) {
-            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByEmployeeSql(request.getToolNum(), request.getLoginId(),
-                    request.getGtype(), "O", request.getBusinessUnit()).toString());
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
@@ -885,10 +862,6 @@ public class GtReportService {
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("reportOption", "Gage and Asset");
         parameters.put("relationData", relationDataSource);
-        if (request.getShowSqlQuery()) {
-            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByTransferSql(request.getToolNum(), request.getLoginId(),
-                    request.getGtype(), "O", request.getBusinessUnit()).toString());
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
@@ -1021,11 +994,7 @@ public class GtReportService {
 
         parameters.put("showSqlQuery", Boolean.FALSE);
         parameters.put("sqlQuery", "");
-        if(request.isShowSqlQueryOnReport()) {
-            parameters.put("showSqlQuery", Boolean.TRUE);
-            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport());
-        }
-        
+
         //Property Record
         List<GtMaster> propertyRecordList = new ArrayList<>();
         propertyRecordList.add(gtMaster);
@@ -1151,7 +1120,7 @@ public class GtReportService {
         parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
         parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
         parameters.put("includeMeasurement", request.isIncludeDetailedMeasurement());
-        parameters.put("sqlString", request.isShowSqlQueryOnReport()? gtProcessDAO.getGtProcessReportSql(true, !isNull(request.getGtsn())) : null );
+        parameters.put("sqlString", null);
         parameters.put("showGraphicHeader", request.isIncludeImageOnHeader());
         parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
         parameters.put("gtProcessResult", gtProcCalibResultData);
@@ -1244,10 +1213,6 @@ public class GtReportService {
         List<GtRRReportTableChartDTO> oneEmptyRecord = new ArrayList<>();
         oneEmptyRecord.add(new GtRRReportTableChartDTO());
         parameters.put("OneEmptyRecord", oneEmptyRecord);
-        if(request.isShowSqlQueryOnReport()) {
-            parameters.put("showSqlQuery", Boolean.TRUE);
-            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtRRAnalysis());
-        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager
@@ -1426,12 +1391,7 @@ public class GtReportService {
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
 
-        if (request.isShowSqlQueryOnReport()) {
-            parameters.put("sqlQuery", GtReportsDAO.getSqlQueryStringForAllGtProcessListReport());
-        }
-        else {
-            parameters.put("sqlQuery", null);
-        }
+        parameters.put("sqlQuery", null);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -1539,14 +1499,9 @@ public class GtReportService {
         }
         parameters.put("transaction", transaction);
         parameters.put("reportOption", "Gage And Asset");
-        if("T".equals(request.getShowQuery())) {
-            parameters.put("sqlString",sqlString);
-            parameters.put("hasSqlString", true);            
-        }else{
-             parameters.put("sqlString", "");
-             parameters.put("hasSqlString", false); 
-        }
-        
+        parameters.put("sqlString", "");
+        parameters.put("hasSqlString", false);
+
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());

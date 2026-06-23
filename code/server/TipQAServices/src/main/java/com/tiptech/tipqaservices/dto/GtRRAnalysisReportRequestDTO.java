@@ -5,7 +5,6 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class GtRRAnalysisReportRequestDTO extends BaseRequestDTO{
     private long gtrrsn;
-    private boolean showSqlQueryOnReport;
 
     public long getGtrrsn() {
         return gtrrsn;
@@ -15,12 +14,4 @@ public class GtRRAnalysisReportRequestDTO extends BaseRequestDTO{
         this.gtrrsn = gtrrsn;
     }
 
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
-    }
-    
 }

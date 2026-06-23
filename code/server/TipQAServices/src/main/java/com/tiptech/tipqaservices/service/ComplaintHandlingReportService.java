@@ -581,19 +581,12 @@ public class ComplaintHandlingReportService {
         params.put("reportTime", sdfLong.format(new Date()));
 
         StringBuilder sb = null;
-        if (req.isShowSql()) {
-            sb = new StringBuilder(512);
-        }
 
         List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(),
                 req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
-        if (sb != null) {
-            params.put("reportSql", sb.toString());
-        } else {
-            params.put("reportSql", "");
-        }
+        params.put("reportSql", "");
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
@@ -610,9 +603,6 @@ public class ComplaintHandlingReportService {
         params.put("reportTime", sdfLong.format(new Date()));
 
         StringBuilder sb = null;
-        if (req.isShowSql()) {
-            sb = new StringBuilder(512);
-        }
 
         ChTypeRequestDTO treq = new ChTypeRequestDTO();
         treq.setBusinessUnit(req.getBusinessUnit());
@@ -631,11 +621,7 @@ public class ComplaintHandlingReportService {
         }
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
-        if (sb != null) {
-            params.put("reportSql", sb.toString());
-        } else {
-            params.put("reportSql", "");
-        }
+        params.put("reportSql", "");
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
@@ -653,9 +639,6 @@ public class ComplaintHandlingReportService {
         params.put("reportTime", sdfLong.format(dateUtils.convertToBuTimeZone(dateUtils.getCurrentUTCDate(), buTimeZone)));
 
         StringBuilder sb = null;
-        if (req.isShowSql()) {
-            sb = new StringBuilder(512);
-        }
 
         ChTypeRequestDTO treq = new ChTypeRequestDTO();
         treq.setBusinessUnit(req.getBusinessUnit());
@@ -674,11 +657,7 @@ public class ComplaintHandlingReportService {
         }
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
-        if (sb != null) {
-            params.put("reportSql", sb.toString());
-        } else {
-            params.put("reportSql", "");
-        }
+        params.put("reportSql", "");
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
@@ -1625,7 +1604,7 @@ public class ComplaintHandlingReportService {
         params.put("columnHeader2", columnHeaderValues.get("columnHeader2"));
         params.put("columnHeader3", columnHeaderValues.getOrDefault("columnHeader3", null));
         params.put("sqlQuery", sql);
-        params.put("showSql", request.isShowSql());
+        params.put("showSql", Boolean.FALSE);
         params.put("chParetoGroupDataSource", chParetoGroupDataSource);
 
         long start = System.currentTimeMillis();

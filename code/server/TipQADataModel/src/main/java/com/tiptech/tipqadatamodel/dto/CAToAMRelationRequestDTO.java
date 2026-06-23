@@ -18,7 +18,6 @@ public class CAToAMRelationRequestDTO {
     private String caNumber;
     private String caLocation;
     private String caPartNumber;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private Map<String, Set<String>> supplierSiteCodeMap;
 
@@ -59,14 +58,6 @@ public class CAToAMRelationRequestDTO {
 
     public void setCaPartNumber(String caPartNumber) {
         this.caPartNumber = caPartNumber;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public Map<String, Set<String>> getSupplierSiteCodeMap() {

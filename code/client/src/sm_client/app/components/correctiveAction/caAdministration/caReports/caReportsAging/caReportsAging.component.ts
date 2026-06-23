@@ -327,7 +327,6 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
             "caStatuses":           this.record.caStatus,
             "groupBy":              this.record.groupBy,
             "showInactiveCaTypes":      this.record.includeInactive,
-            "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
             "exportType":           this.domain.reportType,
             "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
@@ -359,7 +358,6 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         this.record.dateOfActionFrom = fromDate;
         this.record.groupBy = "caDeptResp";
         this.record.includeInactive = false;
-        this.record.showSqlQueryOnReport = false;
         this.domain.reportType = "PDF";
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
@@ -591,7 +589,6 @@ interface QueryValues{
     caSupPn?: string;
     caPriority?: string;
     groupBy?: string;
-    showSqlQueryOnReport?: boolean;
     caLn?: number;
     partStdCost?: number;
 }

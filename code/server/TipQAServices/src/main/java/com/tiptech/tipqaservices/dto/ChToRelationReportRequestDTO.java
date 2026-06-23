@@ -6,7 +6,6 @@ public class ChToRelationReportRequestDTO {
     private String chnumber;
     private String businessUnit;
     private String location;
-    private boolean showSql;
 
     public ChToRelationReportRequestDTO() {
     }
@@ -36,11 +35,4 @@ public class ChToRelationReportRequestDTO {
         this.location = location;
     }
 
-    public boolean isShowSql() {
-        return showSql;
-    }
-
-    public void setShowSql(boolean showSql) {
-        this.showSql = showSql;
-    }
 }

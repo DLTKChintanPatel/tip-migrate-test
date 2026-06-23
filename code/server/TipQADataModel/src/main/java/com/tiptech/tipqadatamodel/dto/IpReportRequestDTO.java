@@ -13,7 +13,6 @@ public class IpReportRequestDTO {
     private boolean printAttachment;
     private boolean includeGraphicImage;
     private boolean includeToolNumberList;
-    private boolean showSqlQuery;
     private long ipsn;
     private List<Long> ipsnList;
 
@@ -79,14 +78,6 @@ public class IpReportRequestDTO {
 
     public void setIncludeGraphicImage(boolean includeGraphicImage) {
         this.includeGraphicImage = includeGraphicImage;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isIncludeToolNumberList() {

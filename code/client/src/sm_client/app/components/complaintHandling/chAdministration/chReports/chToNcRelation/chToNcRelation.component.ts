@@ -31,7 +31,6 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     chToNcRelationService: ChToNcRelationService;
     chNumberMRUValues: string[];
     location: string;
-    showSql: boolean;
     domain: ChReportsDomain;
     findFormLoaded: {
         location: boolean,
@@ -70,7 +69,6 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     setupReport() {
         this.domain.chNumber = "";
         this.location = "";
-        this.showSql = false;
     }
 
     triggerReport() {
@@ -87,8 +85,7 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
         let params : ChToRelationReportRequestDTO = {
             "chnumber": this.domain.chNumber,
             "businessUnit": this.userData.businessUnit,
-            "location": this.location,
-            "showSql": this.showSql
+            "location": this.location
         };
         
         this.downloadFile.downloadFileFromServer({name: 'ch/getNcRelationReport', method: 'PUT', fields: params});

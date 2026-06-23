@@ -12,7 +12,6 @@ export interface ReceivingInspectionRecordRequestDTO extends BaseDTO {
     includeImageOnHeader?: boolean;
     printRelatedAttachments?: boolean;
     printBarcodeForEachSN?: boolean;
-    showSqlQueryOnReport?: boolean;
     printOnlyCriteria?: boolean;
     risnList?: number[];
 }

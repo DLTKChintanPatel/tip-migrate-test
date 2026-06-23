@@ -47,7 +47,6 @@ public class CaHistoryReportRequestDTO {
     private Date dateCreatedTo;
     private List<String> caStatus;
     private List<String> caTypes;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private Map<String, Set<String>> supplierSiteCodeMap;
 
@@ -217,14 +216,6 @@ public class CaHistoryReportRequestDTO {
 
     public void setCaTypes(List<String> caTypes) {
         this.caTypes = caTypes;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isIsReportTypePDF() {

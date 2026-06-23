@@ -293,7 +293,6 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
             "reportOption":        this.record.reportOption,
             "groupBy":             this.record.groupBy,
             "includeInactive":     this.record.includeInactive,
-            "showSqlQuery":        this.record.showSqlQuery,
             "businessUnit":        this.userData.businessUnit,
             "isReportTypePDF":     this.domain.reportType.value == "PDF" ? true : false,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
@@ -327,7 +326,6 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         this.record.reportOption = null;
         this.hasSetNcStatus = false;
         this.record.includeInactive = null;
-        this.record.showSqlQuery = null;
         this.setupReport();
         this.setNcStatus();
     }
@@ -340,7 +338,6 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         this.record.groupBy = "department";
         this.record.reportOption = "R";
         this.record.includeInactive = false;
-        this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;

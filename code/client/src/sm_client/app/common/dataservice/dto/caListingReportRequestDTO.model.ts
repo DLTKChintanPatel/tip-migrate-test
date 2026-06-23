@@ -22,6 +22,5 @@ export interface CaListingReportRequestDTO extends BaseRequestDTO {
     caProgramcode?: string;
     workCenter?: string;
     showInactiveCaTypes?: boolean;
-    showSqlQueryOnReport?: boolean;
     exportType?: string;
 }

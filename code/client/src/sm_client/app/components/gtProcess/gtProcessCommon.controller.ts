@@ -623,7 +623,6 @@ export class GtProcessCommonController extends BaseComponentController {
             'includeInspectionCriteria':              true,
             'includeImageOnHeader':                   true,
             'printRelatedAttachments':                false,
-            'showSqlQueryOnReport':                   false,
             'printResGrpBoxBeforeInspectionCriteria': false,
             'calType':                                this.domain.processChoice,
             'previewCriteria':                        true,
@@ -1085,7 +1084,6 @@ export class GtProcessCommonController extends BaseComponentController {
             'includeInspectionCriteria':              true,
             'includeImageOnHeader':                   true,
             'printRelatedAttachments':                false,
-            'showSqlQueryOnReport':                   false,
             'printResGrpBoxBeforeInspectionCriteria': false,
             'calType':                                this.domain.currentProcessChoice
         });

@@ -9,6 +9,5 @@ export interface GtOverdueAssetsReportRequestDTO extends BaseRequestDTO {
     stockRoomLocation?: string;
     stockRoom?: string;
     transactionBy?: string;
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
 }

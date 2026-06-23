@@ -13,7 +13,6 @@ package com.tiptech.tipqadatamodel.dto;
 public class WorkOrderSpecificRouterRequestDTO {
     private String businessUnit;
     private String workOrder;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     
     public String getBusinessUnit() {
@@ -30,14 +29,6 @@ public class WorkOrderSpecificRouterRequestDTO {
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isIsReportTypePDF() {

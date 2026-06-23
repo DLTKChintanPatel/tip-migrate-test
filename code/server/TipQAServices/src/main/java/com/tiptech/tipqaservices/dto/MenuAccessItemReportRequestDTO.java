@@ -8,7 +8,6 @@ import java.util.List;
 
 public class MenuAccessItemReportRequestDTO extends MenuItemAccessRequestDTO {
     private List<AcMenuItemDTO> menuItemAccessList;
-    private boolean showSqlQuery;
 
     public List<AcMenuItemDTO> getMenuItemAccessList() {
         return menuItemAccessList;
@@ -16,13 +15,5 @@ public class MenuAccessItemReportRequestDTO extends MenuItemAccessRequestDTO {
 
     public void setMenuItemAccessList(List<AcMenuItemDTO> menuItemAccessList) {
         this.menuItemAccessList = menuItemAccessList;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 }

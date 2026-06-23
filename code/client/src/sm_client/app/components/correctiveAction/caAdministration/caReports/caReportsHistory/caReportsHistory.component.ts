@@ -315,7 +315,6 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
             "caStatus":             this.record.caStatus,
             "groupBy":              this.record.groupBy,
-            "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
             "isReportTypePDF":      this.domain.reportType == "EXCEL" ? false : true,
             "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
@@ -333,7 +332,6 @@ export class CaReportsHistory extends CaReportsCommonController implements OnIni
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
         this.record.groupBy = "caPn";
-        this.record.showSqlQuery = false;
         this.record.includeInactive = false;
         this.domain.reportType = 'PDF';
         this.caStatusList = [
@@ -567,7 +565,6 @@ interface QueryValues {
     caPartStandardCost?: number;
     caPriority?: string;
     reportOption?: string;
-    showSqlQuery?: boolean;
     caLn?: number;
     caSupplierPartNumber?: string;
     caPnCost?: number;

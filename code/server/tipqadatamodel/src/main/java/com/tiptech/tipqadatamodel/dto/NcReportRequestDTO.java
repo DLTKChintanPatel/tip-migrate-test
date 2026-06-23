@@ -13,7 +13,6 @@ public class NcReportRequestDTO {
     private String reportOption;
     private boolean includePopUpInformation;
     private boolean printRelatedAttachments;
-    private boolean showSqlQueryOnReport;
     private boolean useEmail;
     private boolean headerImage;
     private boolean showSubassy;
@@ -58,10 +57,6 @@ public class NcReportRequestDTO {
 
     public void setPrintRelatedAttachments(boolean printRelatedAttachments) {
         this.printRelatedAttachments = printRelatedAttachments;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
     }
 
     public void setUseEmail(boolean useEmail) {
@@ -118,10 +113,6 @@ public class NcReportRequestDTO {
 
     public boolean isPrintRelatedAttachments() {
         return printRelatedAttachments;
-    }
-
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
     }
 
     public boolean isUseEmail() {

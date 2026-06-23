@@ -83,7 +83,6 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
             "caNumber":     "",
             "caLocation":   "",
             "caPartNumber": "",
-            "showSqlQuery": false,
         };
         this.domain.reportType = 'PDF';
     }
@@ -94,7 +93,6 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
             "caNumber": this.record.caNumber,
             "caLocation": this.record.caLocation,
             "caPartNumber": this.record.caPartNumber,
-            "showSqlQuery": this.record.showSqlQuery,
             "isReportTypePDF": this.domain.reportType == "PDF",
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
@@ -151,5 +149,4 @@ interface QueryValues {
     caNumber?: string;
     caLocation?: string;
     caPartNumber?: string,
-    showSqlQuery?: boolean;
 }

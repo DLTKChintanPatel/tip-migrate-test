@@ -1831,7 +1831,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             'includeImageOnHeader':       true,
             'printRelatedAttachments':    false,
             'printBarcodeForEachSN':      false,
-            'showSqlQueryOnReport':       false,
             'printOnlyCriteria':          false
         };
         this.setPrintOnlyCriteriaState();

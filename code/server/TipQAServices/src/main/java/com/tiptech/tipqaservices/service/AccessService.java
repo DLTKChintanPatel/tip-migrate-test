@@ -589,12 +589,7 @@ public class AccessService {
         parameters.put("securityGroupDesc", isNull(securityGroup) ? "" : securityGroup.getSecurityDesc());
         parameters.put("moduleType", request.getModuleType());
         parameters.put("menuItemAccessList", request.getMenuItemAccessList());
-        String sqlQuery = "";
-        if (request.isShowSqlQuery()) {
-            sqlQuery = replaceParametersInMenuItemAccessQuery(securityDAO.getMenuItemAccessListSqlQuery(request.getModuleType(), false).toString(),
-                    request.getSecurityGroup(), request.getBusinessUnit(), request.getModuleType(), request.getAcGtsn());
-        }
-        parameters.put("sqlQuery", sqlQuery);
+        parameters.put("sqlQuery", "");
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());

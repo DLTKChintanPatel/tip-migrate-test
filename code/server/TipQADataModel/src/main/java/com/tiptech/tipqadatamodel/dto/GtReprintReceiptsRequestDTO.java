@@ -7,7 +7,6 @@ public class GtReprintReceiptsRequestDTO extends BaseRequestDTO {
     private String gtype;
     private String transaction;
     private String reportOption;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
 
     public String getGtype() {
@@ -50,9 +49,6 @@ public class GtReprintReceiptsRequestDTO extends BaseRequestDTO {
         this.reportOption = reportOption;
     }
 
-    public boolean getShowSqlQuery() { return showSqlQuery; }
-
-    public void setShowSqlQuery(boolean showSqlQuery) { this.showSqlQuery = showSqlQuery; }
     public boolean isIsReportTypePDF() { return isReportTypePDF; }
     public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF; }
 }

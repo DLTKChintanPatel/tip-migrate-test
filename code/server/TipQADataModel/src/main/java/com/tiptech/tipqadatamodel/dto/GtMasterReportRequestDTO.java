@@ -6,7 +6,6 @@ import java.util.List;
 public class GtMasterReportRequestDTO extends BaseRequestDTO {
     private String toolNum;
     private String reportOption;
-    private boolean showSqlQueryOnReport;
     private List<String> toolNumList;
 
     public String getReportOption() {
@@ -15,14 +14,6 @@ public class GtMasterReportRequestDTO extends BaseRequestDTO {
 
     public void setReportOption(String reportOption) {
         this.reportOption = reportOption;
-    }
-
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
     }
 
     public String getToolNum() {

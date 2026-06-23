@@ -8595,7 +8595,6 @@ public class InterfaceToTipQaDataService {
         newSecurityGrp.setViewOnlySecurityGroup("T");
         newSecurityGrp.setAllowFreeformToUser("F");
         newSecurityGrp.setDenyAppAccess("F");
-        newSecurityGrp.setAllowShowSqlForReport("F");
 
         return newSecurityGrp;
     }

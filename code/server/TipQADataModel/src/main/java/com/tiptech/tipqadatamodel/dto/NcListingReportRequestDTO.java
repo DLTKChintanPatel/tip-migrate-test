@@ -40,7 +40,6 @@ public class NcListingReportRequestDTO {
     private Date dateCreatedTo;
     private List<String> ncStatus;
     private List<String> ncTypes;
-    private boolean showSqlQuery;
     private boolean withInactiveTypes;
     private boolean withLineAndDesc;
     private boolean isReportTypePDF;
@@ -236,14 +235,6 @@ public class NcListingReportRequestDTO {
 
     public void setNcTypes(List<String> ncTypes) {
         this.ncTypes = ncTypes;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isWithInactiveTypes() {

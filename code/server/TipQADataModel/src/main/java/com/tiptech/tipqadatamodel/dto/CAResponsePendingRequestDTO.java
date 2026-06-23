@@ -23,7 +23,6 @@ public class CAResponsePendingRequestDTO {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateCreatedTo;
-    private boolean showSqlQuery;
     @JsonProperty("isIsReportTypePDF")
     private boolean isIsReportTypePDF;
     private  boolean reportOptionResponse;
@@ -75,14 +74,6 @@ public class CAResponsePendingRequestDTO {
 
     public void setDateCreatedTo(Date dateCreatedTo) {
         this.dateCreatedTo = dateCreatedTo;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isIsReportTypePDF() {

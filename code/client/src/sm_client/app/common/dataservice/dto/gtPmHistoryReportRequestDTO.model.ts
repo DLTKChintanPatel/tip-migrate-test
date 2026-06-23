@@ -13,6 +13,5 @@ export interface GtPmHistoryReportRequestDTO extends BaseRequestDTO {
     stockRoom?: string;
     groupBy?: string;
     pmTypes?: string[];
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
 }

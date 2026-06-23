@@ -87,7 +87,6 @@ class ProcessReportType implements NcReportRequestDTO {
     reportOption?: string;
     useEmail?: boolean;
     printRelatedAttachments?: boolean;
-    showSqlQueryOnReport?: boolean;
     includePopUpInformation?: boolean;
     headerImage?: boolean;
     showSubassy?: boolean;
@@ -173,7 +172,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	reportTypeDisable: boolean = false;
 	processReport: ProcessReportType;
     ncProcessReport: NcProcessReport;
-    showSqlDisable: boolean;
     doExtendChecks: boolean;
     isWorkflowManaged: boolean;
     documentReversalAskComments: boolean;
@@ -474,11 +472,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.processReport && this.processReport.useEmail) {
             this.printRelAttachDisable = true;
             this.processReport.printRelatedAttachments = false;
-            this.showSqlDisable = true;
-            this.processReport.showSqlQueryOnReport = false;
         } else {
             this.printRelAttachDisable = this.reportTypeList.length > 0 ? false : this.printRelAttachDisable;
-            this.showSqlDisable = false;
         }
     }
 
@@ -487,7 +482,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             'reportOption':            'selectedCurNc',
             'includePopUpInformation': false,
             'printRelatedAttachments': false,
-            'showSqlQueryOnReport':    false,
             'useEmail':                false,
             'headerImage':             true,
             'showSubassy':             true,

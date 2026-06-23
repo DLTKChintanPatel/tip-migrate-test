@@ -171,13 +171,6 @@
                     </fieldset>
                 </div>
             </div>
-            <div class = "row">
-                <div class="col-md-12">
-                    <input id='gtCalibrationHistory15' type="checkbox" [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" [(ngModel)]="record.showSqlQuery"
-                        (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'da688cda6606e478d7459c3707d88d641037d50ca28e2e0dc0a474a17468445d:16')" />
-                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                </div>
-            </div>
         </div>
     </div>
 </div>

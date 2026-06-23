@@ -258,12 +258,6 @@
                     </div>
                 </div>
             </fieldset>
-            <div class="row">
-                <div class="col-md-12">
-                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                    <input id='gtAssetsCurrentlyInUse15' type="checkbox" [(ngModel)]="record.showQuery" (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:20')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                </div>
-            </div>
         </div>
     </div>
 </div>

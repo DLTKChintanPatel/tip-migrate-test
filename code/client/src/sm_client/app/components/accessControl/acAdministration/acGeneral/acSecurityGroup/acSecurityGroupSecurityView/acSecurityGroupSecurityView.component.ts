@@ -116,7 +116,6 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
             "allowDenyApqType":            "D",
             "allowDenyCmType":             "D",
             "denyAppAccess":               "F",
-            "allowShowSqlForReport":       "F",
             "allowDenyRskType":            "D"
         };
     }

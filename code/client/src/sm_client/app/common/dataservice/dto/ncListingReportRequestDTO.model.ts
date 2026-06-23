@@ -25,7 +25,6 @@ export interface NcListingReportRequestDTO extends BaseInterface{
     dateCreatedTo?: Date;
     ncStatus?: string[];
     ncTypes?: string[];
-    showSqlQuery?: boolean;
     withInactiveTypes?: boolean;
     withLineAndDesc?: boolean;
     isReportTypePDF?: boolean;

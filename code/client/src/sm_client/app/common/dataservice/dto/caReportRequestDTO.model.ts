@@ -6,7 +6,6 @@ export interface CaReportRequestDTO {
     reportOption?: string;
     includePopUpInformation?: boolean;
     printRelatedAttachments?: boolean;
-    showSqlQueryOnReport?: boolean;
     useEmail?: boolean;
     headerImage?: boolean;
     showSubassy?: boolean;

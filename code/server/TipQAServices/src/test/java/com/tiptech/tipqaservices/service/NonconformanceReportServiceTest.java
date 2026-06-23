@@ -613,7 +613,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setNcsnList(Arrays.asList(123L, 456L, 789L));
         request.setBusinessUnit("TEST_BU");
         request.setReportOption("listOfAllNc");
-        request.setShowSqlQueryOnReport(false);
 
         // Act & Assert
         try {
@@ -750,33 +749,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setBusinessUnit("TEST_BU");
         request.setReportOption("standard");
         request.setHeaderImage(false); // Disable header image
-
-        // Act & Assert
-        try {
-            ReportResponseDTO result = nonconformanceReportService.generateNcReportFromUI(request);
-            assertNotNull(result);
-        } catch (Exception e) {
-            boolean isJasperError = e.getMessage().contains("jasper") || 
-                                  e.getMessage().contains("JRException") ||
-                                  e.getMessage().contains("Error loading object from file") ||
-                                  e.getMessage().contains("cannot be cast to") ||
-                                  e.getMessage().contains("Cannot invoke") ||
-                                  e.getMessage().contains("NullPointer") ||
-                                  (e.getCause() != null && e.getCause().toString().contains("EOFException"));
-            assertTrue(isJasperError, "Expected JasperReports related error, but got: " + e.getMessage());
-        }
-    }
-
-    @Test
-    @DisplayName("Should handle NC with SQL query display enabled")
-    void testFillJasperReportFromUI_WithSqlQueryEnabled_ShouldIncludeSqlQuery() throws Exception {
-        // Arrange
-        NcReportRequestDTO request = new NcReportRequestDTO();
-        request.setNcsn(123L);
-        request.setNcsnList(Arrays.asList(123L));
-        request.setBusinessUnit("TEST_BU");
-        request.setReportOption("standard");
-        request.setShowSqlQueryOnReport(true); // Enable SQL query display
 
         // Act & Assert
         try {
@@ -948,11 +920,10 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         // Arrange
         List<Long> ncsnList = Arrays.asList(12345L, 67890L);
         String businessUnit = "TEST_BU";
-        boolean showSqlQuery = true;
 
         // Act & Assert
         try {
-            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, ncsnList, businessUnit, showSqlQuery);
+            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, ncsnList, businessUnit);
             assertNotNull(result);
         } catch (Exception e) {
             boolean isExpectedError = e.getMessage().contains("jasper") || 
@@ -980,53 +951,15 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
     }
 
     @Test
-    @DisplayName("Should handle fillJasperReportForAllNc with showSqlQuery=false branch")
-    void testFillJasperReportForAllNc_WithShowSqlQueryFalse_ShouldNotIncludeSql() throws Exception {
-        // Arrange
-        List<Long> ncsnList = Arrays.asList(12345L, 67890L);
-        String businessUnit = "TEST_BU";
-        boolean showSqlQuery = false; // Test false branch
-
-        // Act & Assert
-        try {
-            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, ncsnList, businessUnit, showSqlQuery);
-            assertNotNull(result);
-        } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
-                                    e.getMessage().contains("JRException") ||
-                                    e.getMessage().contains("Error loading object from file") ||
-                                    e.getMessage().contains("cannot be cast to") ||
-                                    e.getMessage().contains("Cannot invoke") ||
-                                    e.getMessage().contains("NullPointer") ||
-                                    e.getMessage().contains("Index -1 out of bounds") ||
-                                    e.getMessage().contains("IndexOutOfBoundsException") ||
-                                    (e.getCause() != null && e.getCause().toString().contains("EOFException"));
-            assertTrue(isExpectedError, "Expected JasperReports related error, but got: " + e.getMessage());
-        }
-
-        // Verify business logic was executed but getAllNcListQuery should NOT be called
-        verify(businessUnitService).getChildrenOrParentBusinessUnits(session, businessUnit);
-        verify(nonconformanceDAO).getNonconformance(session, ncsnList, Arrays.asList("TEST_BU", "PARENT_BU"));
-        verify(timeZoneConvertService).convertTimeZoneForNonConforms(any());
-        // Note: getAllNcListQuery should NOT be called when showSqlQuery=false
-        try {
-            verify(reportService).exportToPdf(any(JasperPrint.class), any(ReportResponseDTO.class), eq("NC_Process_Report_For_All_NC.pdf"));
-        } catch (AssertionError e) {
-            // exportToPdf may not be reached if JasperReports processing fails first
-        }
-    }
-
-    @Test
     @DisplayName("Should handle fillJasperReportForAllNc with empty NCSN list")
     void testFillJasperReportForAllNc_WithEmptyNcsnList_ShouldHandleGracefully() throws Exception {
         // Arrange
         List<Long> emptyNcsnList = Collections.emptyList();
         String businessUnit = "TEST_BU";
-        boolean showSqlQuery = true;
 
         // Act & Assert
         try {
-            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, emptyNcsnList, businessUnit, showSqlQuery);
+            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, emptyNcsnList, businessUnit);
             assertNotNull(result);
         } catch (Exception e) {
             boolean isExpectedError = e.getMessage().contains("jasper") || 
@@ -1056,7 +989,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         // Arrange
         List<Long> ncsnList = Arrays.asList(12345L);
         String businessUnit = null; // Null business unit
-        boolean showSqlQuery = false;
 
         // Mock business unit service to handle null
         lenient().when(businessUnitService.getChildrenOrParentBusinessUnits(null))
@@ -1064,7 +996,7 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Act & Assert
         try {
-            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, ncsnList, businessUnit, showSqlQuery);
+            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, ncsnList, businessUnit);
             assertNotNull(result);
         } catch (Exception e) {
             boolean isExpectedError = e.getMessage().contains("jasper") || 
@@ -1093,11 +1025,10 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         for (long i = 1; i <= 100; i++) {
             largeNcsnList.add(i);
         }
-        boolean showSqlQuery = false;
 
         // Act & Assert
         try {
-            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, largeNcsnList, businessUnit, showSqlQuery);
+            ReportResponseDTO result = nonconformanceReportService.fillJasperReportForAllNc(session, largeNcsnList, businessUnit);
             assertNotNull(result);
         } catch (Exception e) {
             boolean isExpectedError = e.getMessage().contains("jasper") || 
@@ -1331,7 +1262,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("department");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("aging.jasper").toString();
 
@@ -1383,7 +1313,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy(groupBy);
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("aging.jasper").toString();
 
@@ -1421,7 +1350,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("department");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(false);
         request.setIsReportTypePDF(false); // Test Excel export path
         String compiledReportFilePath = tempDir.resolve("aging.jasper").toString();
 
@@ -1727,7 +1655,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
     void testFillWorkOrderSpecificRouterReport_WithValidRequest_ShouldGenerateReport() throws Exception {
         // Arrange
         WorkOrderSpecificRouterRequestDTO request = new WorkOrderSpecificRouterRequestDTO();
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("router.jasper").toString();
 
@@ -1739,15 +1666,12 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         routerData.add(routerDto);
         lenient().when(nonconformanceDAO.workOrderSpecificRouterList(any()))
                 .thenReturn(routerData);
-        lenient().when(nonconformanceDAO.getWorkOrderSpecificRouterListSql(any()))
-                .thenReturn("SELECT * FROM ROUTER_VIEW");
-
         // Act & Assert
         try {
             ReportResponseDTO result = nonconformanceReportService.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
             assertNotNull(result);
         } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
+            boolean isExpectedError = e.getMessage().contains("jasper") ||
                                     e.getMessage().contains("JRException") ||
                                     e.getMessage().contains("Error loading object from file") ||
                                     e.getMessage().contains("cannot be cast to") ||
@@ -1761,7 +1685,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed
         verify(nonconformanceDAO).workOrderSpecificRouterList(request);
-        verify(nonconformanceDAO).getWorkOrderSpecificRouterListSql(request);
         try {
             verify(reportService).exportToPdf(any(JasperPrint.class), any(ReportResponseDTO.class), eq("Work_Order_Specific_Router.pdf"));
         } catch (AssertionError e) {
@@ -1774,7 +1697,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
     void testFillWorkOrderSpecificRouterReport_WithExcelRequest_ShouldCallExportToExcel() throws Exception {
         // Arrange
         WorkOrderSpecificRouterRequestDTO request = new WorkOrderSpecificRouterRequestDTO();
-        request.setShowSqlQuery(false);
         request.setIsReportTypePDF(false); // Test Excel export path
         String compiledReportFilePath = tempDir.resolve("router.jasper").toString();
 
@@ -1786,15 +1708,12 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         routerData.add(routerDto);
         lenient().when(nonconformanceDAO.workOrderSpecificRouterList(any()))
                 .thenReturn(routerData);
-        lenient().when(nonconformanceDAO.getWorkOrderSpecificRouterListSql(any()))
-                .thenReturn("SELECT * FROM ROUTER_VIEW");
-
         // Act & Assert
         try {
             ReportResponseDTO result = nonconformanceReportService.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
             assertNotNull(result);
         } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
+            boolean isExpectedError = e.getMessage().contains("jasper") ||
                                     e.getMessage().contains("JRException") ||
                                     e.getMessage().contains("Error loading object from file") ||
                                     e.getMessage().contains("cannot be cast to") ||
@@ -1808,7 +1727,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed
         verify(nonconformanceDAO).workOrderSpecificRouterList(request);
-        verify(nonconformanceDAO).getWorkOrderSpecificRouterListSql(request);
         try {
             verify(reportService).exportToExcel(any(JasperPrint.class), any(ReportResponseDTO.class), eq("Work_Order_Specific_Router.pdf"));
         } catch (AssertionError e) {
@@ -1816,40 +1734,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         }
     }
 
-    @Test
-    @DisplayName("Should generate work order router report with showSqlQuery=false")
-    void testFillWorkOrderSpecificRouterReport_WithShowSqlQueryFalse_ShouldNotIncludeSql() throws Exception {
-        // Arrange
-        WorkOrderSpecificRouterRequestDTO request = new WorkOrderSpecificRouterRequestDTO();
-        request.setIsReportTypePDF(true);
-        request.setShowSqlQuery(false); // Test false branch
-        String compiledReportFilePath = tempDir.resolve("router.jasper").toString();
-
-        // Act & Assert
-        try {
-            ReportResponseDTO result = nonconformanceReportService.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
-            assertNotNull(result);
-        } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
-                                    e.getMessage().contains("JRException") ||
-                                    e.getMessage().contains("Error loading object from file") ||
-                                    e.getMessage().contains("cannot be cast to") ||
-                                    e.getMessage().contains("Cannot invoke") ||
-                                    e.getMessage().contains("NullPointer") ||
-                                    e.getMessage().contains("Index -1 out of bounds") ||
-                                    e.getMessage().contains("IndexOutOfBoundsException") ||
-                                    (e.getCause() != null && e.getCause().toString().contains("EOFException"));
-            assertTrue(isExpectedError, "Expected JasperReports related error, but got: " + e.getMessage());
-        }
-
-        // Verify business logic was executed
-        try {
-            // Verify PDF export method is called
-            verify(reportService).exportToPdf(any(JasperPrint.class), any(ReportResponseDTO.class), eq("Work_Order_Specific_Router.pdf"));
-        } catch (AssertionError e) {
-            // exportToPdf may not be reached if JasperReports processing fails first
-        }
-    }
 
     @Test
     @DisplayName("Should handle work order router report with empty data")
@@ -1857,7 +1741,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         // Arrange
         WorkOrderSpecificRouterRequestDTO request = new WorkOrderSpecificRouterRequestDTO();
         request.setIsReportTypePDF(true);
-        request.setShowSqlQuery(true);
         String compiledReportFilePath = tempDir.resolve("router.jasper").toString();
 
         // Mock empty router data
@@ -2318,16 +2201,12 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setBusinessUnit("TEST_BU");
         request.setNcNumber("NC123");
         request.setNcLocation("LOC1");
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("ncToChRelation.jasper").toString();
 
         List<NcToChRelationDTO> mockData = Arrays.asList(new NcToChRelationDTO());
         when(nonconformanceDAO.ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false)))
                 .thenReturn(mockData);
-        when(nonconformanceDAO.getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false)))
-                .thenReturn("SELECT * FROM TEST");
-
         // Act & Assert
         try {
             ReportResponseDTO result = nonconformanceReportService.fillNcToChRelationReport(compiledReportFilePath, request);
@@ -2347,8 +2226,7 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed
         verify(nonconformanceDAO).ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false));
-        verify(nonconformanceDAO).getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false));
-        
+
         // Verify export method was called
         try {
             verify(reportService).exportToPdf(any(JasperPrint.class), any(ReportResponseDTO.class), eq("NC to CH Relation.pdf"));
@@ -2365,22 +2243,19 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setBusinessUnit("TEST_BU");
         request.setNcNumber("NC456");
         request.setNcLocation("LOC2");
-        request.setShowSqlQuery(false);
         request.setIsReportTypePDF(false); // Excel export
         String compiledReportFilePath = tempDir.resolve("ncToChRelation.jasper").toString();
 
         List<NcToChRelationDTO> mockData = Arrays.asList(new NcToChRelationDTO());
         when(nonconformanceDAO.ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false)))
                 .thenReturn(mockData);
-        when(nonconformanceDAO.getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false)))
-                .thenReturn("SELECT * FROM TEST");
 
         // Act & Assert
         try {
             ReportResponseDTO result = nonconformanceReportService.fillNcToChRelationReport(compiledReportFilePath, request);
             assertNotNull(result);
         } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
+            boolean isExpectedError = e.getMessage().contains("jasper") ||
                                     e.getMessage().contains("JRException") ||
                                     e.getMessage().contains("Error loading object from file") ||
                                     e.getMessage().contains("cannot be cast to") ||
@@ -2416,8 +2291,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         List<NcToChRelationDTO> mockData = Arrays.asList(new NcToChRelationDTO());
         when(nonconformanceDAO.ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(true)))
                 .thenReturn(mockData);
-        when(nonconformanceDAO.getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(true)))
-                .thenReturn("SELECT * FROM TEST");
 
         // Act & Assert
         try {
@@ -2438,7 +2311,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed with correct activeBySiteCode flag
         verify(nonconformanceDAO).ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(true));
-        verify(nonconformanceDAO).getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(true));
         
         // Verify export method was called
         try {
@@ -2462,15 +2334,13 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         List<NcToChRelationDTO> mockData = Arrays.asList(new NcToChRelationDTO());
         when(nonconformanceDAO.ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false)))
                 .thenReturn(mockData);
-        when(nonconformanceDAO.getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false)))
-                .thenReturn("SELECT * FROM TEST");
 
         // Act & Assert
         try {
             ReportResponseDTO result = nonconformanceReportService.fillNcToChRelationReport(compiledReportFilePath, request);
             assertNotNull(result);
         } catch (Exception e) {
-            boolean isExpectedError = e.getMessage().contains("jasper") || 
+            boolean isExpectedError = e.getMessage().contains("jasper") ||
                                     e.getMessage().contains("JRException") ||
                                     e.getMessage().contains("Error loading object from file") ||
                                     e.getMessage().contains("cannot be cast to") ||
@@ -2484,7 +2354,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed with default activeBySiteCode flag (false)
         verify(nonconformanceDAO).ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false));
-        verify(nonconformanceDAO).getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false));
         
         // Verify export method was called
         try {
@@ -2531,8 +2400,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         // Mock empty data
         when(nonconformanceDAO.ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false)))
                 .thenReturn(new ArrayList<>());
-        when(nonconformanceDAO.getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false)))
-                .thenReturn("SELECT * FROM TEST WHERE 1=0");
 
         // Act & Assert
         try {
@@ -2553,8 +2420,7 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
 
         // Verify business logic was executed
         verify(nonconformanceDAO).ncToChRelationList(any(NCToCHRelationRequestDTO.class), eq(false));
-        verify(nonconformanceDAO).getNcToChRelationListSql(any(NCToCHRelationRequestDTO.class), eq(false));
-        
+
         // Verify export method was called
         try {
             verify(reportService).exportToPdf(any(JasperPrint.class), any(ReportResponseDTO.class), eq("NC to CH Relation.pdf"));
@@ -2574,7 +2440,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("partNumber");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("ncListing.jasper").toString();
         
@@ -2631,7 +2496,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("supplier");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(false);
         request.setIsReportTypePDF(false); // Excel export
         String compiledReportFilePath = tempDir.resolve("ncListing.jasper").toString();
 
@@ -2837,7 +2701,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("partNumber");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("ncHistory.jasper").toString();
         
@@ -2894,7 +2757,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setGroupBy("supplier");
         request.setDateCreatedFrom(testDate);
         request.setDateCreatedTo(testDate);
-        request.setShowSqlQuery(false);
         request.setIsReportTypePDF(false); // Excel export
         String compiledReportFilePath = tempDir.resolve("ncHistory.jasper").toString();
 
@@ -3206,7 +3068,6 @@ class NonconformanceReportServiceTest extends BaseServiceTest {
         request.setBusinessUnit("TEST_BU");
         request.setNcNumber("NC123");
         request.setNcLocation("LOC1");
-        request.setShowSqlQuery(true);
         request.setIsReportTypePDF(true);
         String compiledReportFilePath = tempDir.resolve("ncToChRelation.jasper").toString();
         

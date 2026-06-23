@@ -270,14 +270,6 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="col-md-12">
-                                <input id='caReportsListing18' type="checkbox" [(ngModel)]="record.showSqlQueryOnReport"
-                                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:20')" 
-                                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
                                 <input id='caReportsListing19' type="checkbox" [(ngModel)]="record.includeInactive" (change)="includeInactiveChanged()"
                                 (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', 'dbb0932f08098d9d133a213cf09b7cf6febbbc0c256e5649dfb8c6c39123bb3d:21')" />
                                 <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>

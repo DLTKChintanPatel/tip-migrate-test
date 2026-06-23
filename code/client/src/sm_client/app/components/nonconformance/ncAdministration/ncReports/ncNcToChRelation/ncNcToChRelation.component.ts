@@ -96,7 +96,6 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         params.businessUnit = this.userData.businessUnit;
         params.ncNumber = this.record.ncNumber ? this.record.ncNumber : "";
         params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
-        params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
@@ -105,7 +104,6 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     resetFields() {
         this.record.ncNumber = null;
         this.record.locationCode = null;
-        this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
     }
 

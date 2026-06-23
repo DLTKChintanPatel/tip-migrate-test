@@ -60,11 +60,6 @@
                 <comment>If value is is T (True), user will have only read only access.</comment>
             </column>
         </property>
-        <property name="allowShowSqlForReport" type="string">
-            <column length="1" name="ALLOW_SHOW_SQL_FOR_REPORT" not-null="true" default="'F'">
-                <comment>If value is 'T', then user will be allowed enable 'Show Sql' for reports</comment>
-            </column>
-        </property>
     </class>
 
   <database-object>

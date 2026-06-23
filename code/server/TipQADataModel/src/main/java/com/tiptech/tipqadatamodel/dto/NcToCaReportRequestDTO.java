@@ -15,7 +15,6 @@ public class NcToCaReportRequestDTO extends BaseRequestDTO{
     private String ncLocation;
     private String ncPn;
     private String processCode;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
 
     public boolean isIsReportTypePDF() {
@@ -58,11 +57,4 @@ public class NcToCaReportRequestDTO extends BaseRequestDTO{
         this.processCode = processCode;
     }
 
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
 }

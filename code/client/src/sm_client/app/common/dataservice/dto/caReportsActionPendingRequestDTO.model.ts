@@ -19,7 +19,6 @@ export interface CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     customerNumber?: string;
     workCenter?: string;
     reportOption?: string;
-    showSqlQuery?: string;
     includeInactive?: string;
     businessUnit?: string;
     caLn?: number;

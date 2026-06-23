@@ -55,7 +55,6 @@ public class AcSecurityGroup extends DomainBase {
     private String allowDenyCmType;
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
-    private String allowShowSqlForReport;
 
     public AcSecurityGroup() {
     }
@@ -449,14 +448,6 @@ public class AcSecurityGroup extends DomainBase {
 
     public void setViewOnlySecurityGroup(String viewOnlySecurityGroup) {
         this.viewOnlySecurityGroup = viewOnlySecurityGroup;
-    }
-
-    public String getAllowShowSqlForReport() {
-        return allowShowSqlForReport;
-    }
-
-    public void setAllowShowSqlForReport(String allowShowSqlForReport) {
-        this.allowShowSqlForReport = allowShowSqlForReport;
     }
 
     public String getRecordBusinessUnitKey() {

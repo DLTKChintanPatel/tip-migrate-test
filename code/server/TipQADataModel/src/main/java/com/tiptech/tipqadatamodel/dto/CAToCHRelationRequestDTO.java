@@ -9,7 +9,6 @@ public class CAToCHRelationRequestDTO {
     private String businessUnit;
     private String caNumber;
     private String caLocation;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private Map<String, Set<String>> supplierSiteCodeMap;
 
@@ -35,14 +34,6 @@ public class CAToCHRelationRequestDTO {
 
     public void setCaLocation(String caLocation) {
         this.caLocation = caLocation;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean getIsReportTypePDF() {

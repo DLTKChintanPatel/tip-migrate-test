@@ -1956,13 +1956,10 @@ public class GtReportsDAO {
             }
         }
         query.setParameter("currentDate", currentDate);
-        if(request.isShowSqlQuery()){
-            parameters.put("sqlString", sql);
-        }
-        
+
         return query;
     }
-    
+
     public List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> getGtOverdueAssetCollectionForEmployeeTransaction(NativeQuery query){
         List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         List<Object[]> queryResult = query.list();
@@ -2128,13 +2125,10 @@ public class GtReportsDAO {
             }
         }
         query.setParameter("currentDate", currentDate);
-        if(request.isShowSqlQuery()){
-            parameters.put("sqlString", sql);
-        }
-        
+
         return query;
     }
-    
+
     public List<GtOverdueAssetsSupplierTransactionReportPrintDTO> getGtOverdueAssetCollectionForSupplierTransaction(NativeQuery query){
         List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
         List<Object[]> queryResult = query.list();
@@ -2621,20 +2615,14 @@ public class GtReportsDAO {
     public GtPmHistoryGroupByDateResponseDTO getGtPmHistoryWithDateGroupByList(GtPmHistoryReportRequestDTO request, Map parameters) throws SQLException{
         GtPmHistoryGroupByDateResponseDTO response = null;
         String querySQL = getGtPmHistorySQL(request, getPmHistoryGroupBy(request.getGroupBy()));
-        if(request.isShowSqlQuery()){
-            parameters.put("sqlString", "Query:\n" + querySQL);
-        }
         NativeQuery query = getGtPmHistoryQuery(request, querySQL);
         response = getGtPmHistoryWithDateGroupByList(query, request.getGroupBy());
         return response;
     }
-    
+
     public GtPmHistoryNotGroupByDateResponseDTO getGtPmHistoryWithoutDateGroupByList(GtPmHistoryReportRequestDTO request, Map parameters) throws SQLException{
         GtPmHistoryNotGroupByDateResponseDTO response = null;
         String querySQL = getGtPmHistorySQL(request, getPmHistoryGroupBy(request.getGroupBy()));
-        if(request.isShowSqlQuery()){
-            parameters.put("sqlString", "Query:\n" + querySQL);
-        }
         NativeQuery query = getGtPmHistoryQuery(request, querySQL);
         response = getGtPmHistoryNotWithDateGroupByList(query, request.getGroupBy());
         return response;

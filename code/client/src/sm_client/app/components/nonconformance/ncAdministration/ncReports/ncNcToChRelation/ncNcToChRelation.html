@@ -31,14 +31,6 @@
             </div>
         </div>
     </div>
-    <div class="row">
-            <div class="col-md-12">
-                <input id='ncNcToChRelation3' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '2c0bb48cab3484cd8ee17d3cc41bd8686f872b30759d72dd7f8d2e2e1490686b:2')" 
-                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-            </div>
-        </div>
 </div>
 
 <!-- <tip-download-file [lang]="lang()"></tip-download-file> -->

@@ -100,7 +100,7 @@ public class IpInspectionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         if ("listOfAllIp".equals(request.getReportOption())) {
             response = fillJasperReportForAllIp(request.getIpsnList(), request.getBusinessUnit(),
-                    request.isShowSqlQuery(), request.isIncludeGraphicImage());
+                    request.isIncludeGraphicImage());
         } else {
             String webAppContextPath = context.getRealPath("");
             String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
@@ -173,7 +173,7 @@ public class IpInspectionReportService {
         return response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllIp(List<Long> ipSnList, String businessUnit, boolean isShowSqlString,
+    public ReportResponseDTO fillJasperReportForAllIp(List<Long> ipSnList, String businessUnit,
                                                       boolean showGraphicHeader) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         List<String> buList = new ArrayList<>();
@@ -183,8 +183,7 @@ public class IpInspectionReportService {
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);
-        String sqlString = isShowSqlString ? inspectionDAO.getAllIpRecordSql() : null;
-        parameters.put("sqlString", sqlString);
+        parameters.put("sqlString", null);
         byte imageHeader[] = userInfo.getReportHeaderImage();
         if (imageHeader != null) {
             InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
@@ -214,7 +213,7 @@ public class IpInspectionReportService {
         parameters.put("includeCriteria", request.isIncludeCriteria());
         parameters.put("measurementDetailsWithCriteria", request.isMeasurementInCriteria());
         parameters.put("includeMeasurement", request.isIncludeMeasurement());
-        parameters.put("sqlString", request.isShowSqlQuery() ? inspectionDAO.getIpInspectionReportSql() : null);
+        parameters.put("sqlString", null);
         parameters.put("showGraphicHeader", request.isIncludeGraphicImage() ? "T" : "F");
         parameters.put("includeToolNumer", request.isIncludeToolNumberList());
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);

@@ -160,24 +160,6 @@
                 <h5 class="modal-title text-center">{{lang().GAGE_R_R_ANALYSIS_REPORT}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-6">
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="pull-right">
-                                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input id='gageRR13' type="checkbox"
-                                            [(ngModel)]="processReport.showSqlQueryOnReport"
-                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:12')" 
-                                            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                        </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
             <div class="modal-footer">
                 <button id='gageRRButton3' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>

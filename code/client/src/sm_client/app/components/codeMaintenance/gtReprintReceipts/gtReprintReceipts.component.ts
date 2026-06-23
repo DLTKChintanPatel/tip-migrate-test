@@ -77,7 +77,6 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
             this.record.gtype = this.userData.gtData.gtype;
             this.record.transaction = "E";
             this.record.reportOption = "G";
-            this.record.showSqlQuery = false;
             this.record.loginId = "";
             this.record.toolNum = "";
         }
@@ -133,7 +132,6 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
             "gtype":        this.record.gtype,
             "transaction":  this.record.transaction,
             "reportOption": this.record.reportOption,
-            "showSqlQuery": this.record.showSqlQuery,
             "businessUnit": this.userData.businessUnit,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
@@ -162,7 +160,6 @@ interface QueryValues{
     gtype?: string;
     transaction?: string;
     reportOption?: string;
-    showSqlQuery?: boolean;
     loginId?: string;
     toolNum?: string;
 }

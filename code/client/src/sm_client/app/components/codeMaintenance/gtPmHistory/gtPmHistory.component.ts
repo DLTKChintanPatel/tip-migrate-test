@@ -212,7 +212,6 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
             "stockRoom":           this.record.stockRoom  || "",
             "pmTypes":             pmTypes,
             "groupBy":             this.record.groupBy,
-            "showSqlQuery":        this.record.showSqlQuery,
             "businessUnit":        this.userData.businessUnit,
             "isReportTypePDF":     this.reportType.value == "EXCEL" ? false : true
         };
@@ -355,7 +354,6 @@ interface QueryValues {
     locationCode?: string;
     maintenanceDateFrom?: Date;
     maintenanceDateTo?: Date;
-    showSqlQuery?: boolean;
     stockRoom?: string;
     stockRoomlocation?: string;
     workCenter?: string;

@@ -40,6 +40,5 @@ export interface AcSecurityGroupDTO  {
      allowDenyRskType?: string;
      denyAppAccess?: string;
      viewOnlySecurityGroup?: string;
-     allowShowSqlForReport?: string;
      allowDenyCmType?: string;
 }

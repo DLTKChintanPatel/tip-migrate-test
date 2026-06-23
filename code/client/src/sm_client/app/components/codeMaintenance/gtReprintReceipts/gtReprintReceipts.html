@@ -47,17 +47,6 @@
                     <span (click)="openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <input id='gtReprintReceipts5' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '2af44c6623f5c316afdba29aa7d55b70dcceeb9ff75ddc14e1e73b0a2dc85bfa:4')" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                            <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </div>

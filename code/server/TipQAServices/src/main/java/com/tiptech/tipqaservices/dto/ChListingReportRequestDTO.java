@@ -26,7 +26,6 @@ public class ChListingReportRequestDTO {
     private Date dateTo;
     private String businessUnit;
     private List<String> statusList;
-    private boolean showSql;
 
     public ChListingReportRequestDTO() {
     }
@@ -119,11 +118,4 @@ public class ChListingReportRequestDTO {
         this.statusList = statusList;
     }
 
-    public boolean isShowSql() {
-        return showSql;
-    }
-
-    public void setShowSql(boolean showSql) {
-        this.showSql = showSql;
-    }
 }

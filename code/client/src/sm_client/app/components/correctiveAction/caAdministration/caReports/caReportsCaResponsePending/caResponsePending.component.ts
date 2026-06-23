@@ -304,7 +304,6 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         params.caType = this.record.caType;
         params.caStatus = this.record.caStatus;
         params.isIsReportTypePDF = this.domain.reportType == "PDF";
-        params.showSqlQuery = this.record.showSqlQuery;
         params.reportOptionResponse = this.record.reportOptionResponse == "T";
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         params.correct = {
@@ -547,7 +546,6 @@ interface QueryValues{
     caFactoryCode?: string;
     workCenter?: string;
     caStatus?: string[];
-    showSqlQuery?: boolean;
     reportOptionResponse?: string;
     caDeptResp?: string;
     caRecNum?: string;

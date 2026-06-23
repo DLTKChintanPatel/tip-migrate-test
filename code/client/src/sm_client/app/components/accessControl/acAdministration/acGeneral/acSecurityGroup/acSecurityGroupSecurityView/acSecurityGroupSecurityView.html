@@ -120,15 +120,6 @@
                             <label>{{lang().DO_NOT_ALLOW_APP_ACCESS}}</label>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <input id='acSecurityGroupSecurityView17' type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F"  (ngModelChange)="domain.recordIsEdited()"  [(ngModel)]="domain.currentSelectedRecord.allowShowSqlForReport" (focus)="helpModalListener(lang().ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS,'Allow_Users_to_Enable_the_Show_SQL_for_Reports', 'd7d445ee48e5ba22dfd61263ec3d9a717eac2508797f00279d6393124a019c84:17')"/>
-                            <label attr.title="{{lang().ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS}}">{{lang().ALLOW_USERS_TO_ENABLE_THE_SHOW_SQL_FOR_REPORTS}}</label>
-                        </div>
-                        <div class="col-md-12">
-                            <label class="bold-red" attr.title="{{lang().CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS}}">{{lang().CAUTION_ENABLING_SHOW_SQL_CAN_EXPOSE_THE_BACKGROUND_TABLES_TO_USERS}}</label>
-                        </div>
-                    </div>
                 </fieldset>
             </div>
         </div>

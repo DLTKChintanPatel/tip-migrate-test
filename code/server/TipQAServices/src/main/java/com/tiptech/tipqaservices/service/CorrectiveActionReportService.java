@@ -2054,9 +2054,6 @@ public class CorrectiveActionReportService {
         parameters.put("reportHeader", "CA Aging");
         parameters.put("advisoryNote", "Note: Average Days Delay is Calculated Based on an 8 hr Day");
         parameters.put("caAgingGroupDataSource", caAgingGroupDataSource);
-        if (request.isShowSqlQueryOnReport()) {
-            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request, userInfo.isActivateSupplierBySiteCode()));
-        }
 
         long start = System.currentTimeMillis();
 
@@ -2154,10 +2151,6 @@ public class CorrectiveActionReportService {
         if (!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
         }
-        if (request.isShowSqlQueryOnReport()) {
-            String queryString = correctiveActionDAO.getCaListingSql(request, userInfo.isActivateSupplierBySiteCode());
-            parameters.put("query", queryString);
-        }
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
@@ -2212,9 +2205,6 @@ public class CorrectiveActionReportService {
         String sqlString = correctiveActionDAO.getCaToChRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to CH Relation");
-        if (request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
                 caToChRelationDataSource);
@@ -2251,9 +2241,6 @@ public class CorrectiveActionReportService {
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to NC Relation");
-        if (request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
@@ -2297,9 +2284,6 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         } else if ("caSupplier".equals(request.getGroupBy())) {
             parameters.put("groupByName", "Supplier");
         }
-        if (request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
@@ -2323,9 +2307,6 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to AM Relation");
-        if (request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
                 ncDailyActivityDataSource);
@@ -2381,11 +2362,6 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
         parameters.put("reportHeader",
                 "CA " + (request.isReportOptionResponse() ? "" : "Overdue ") + "Response Pending");
-        if (request.isShowSqlQuery()) {
-            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request, activeBySiteCode);
-            sqlString += "\n";
-            parameters.put("sqlString", sqlString);
-        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
@@ -2470,9 +2446,6 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             parameters.put("reportHeader", "Corrective Actions Pending");
         }
         parameters.put("dateRange", dateRange);
-        if ("T".equals(request.getShowSqlQuery())) {
-            parameters.put("sqlString", sqlString);
-        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,

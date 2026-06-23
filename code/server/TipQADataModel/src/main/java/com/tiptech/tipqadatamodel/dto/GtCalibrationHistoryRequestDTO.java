@@ -28,7 +28,6 @@ public class GtCalibrationHistoryRequestDTO extends BaseRequestDTO{
     private String gtype;
     private String stockRoom;
     private String groupBy;
-    private String showSql;
     private boolean isReportTypePDF;
     public Date getDateCreatedFrom() {
         return dateCreatedFrom;
@@ -118,13 +117,6 @@ public class GtCalibrationHistoryRequestDTO extends BaseRequestDTO{
         this.groupBy = groupBy;
     }
 
-    public String getShowSql() {
-        return showSql;
-    }
-
-    public void setShowSql(String showSql) {
-        this.showSql = showSql;
-    }
     public boolean isIsReportTypePDF() { return isReportTypePDF; }
     public void setIsReportTypePDF(boolean isReportTypePDF) { this.isReportTypePDF = isReportTypePDF; }
 }

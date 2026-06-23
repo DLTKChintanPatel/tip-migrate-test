@@ -18,7 +18,6 @@ public class GtPmHistoryReportRequestDTO extends BaseRequestDTO{
     private String stockRoom;
     private String groupBy;
     private List<String> pmTypes;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
 
     public Date getMaintenanceDateFrom() {
@@ -125,13 +124,6 @@ public class GtPmHistoryReportRequestDTO extends BaseRequestDTO{
         this.pmTypes = pmTypes;
     }
 
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
     public boolean isIsReportTypePDF() { return isReportTypePDF; }
     public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 }

@@ -12,7 +12,6 @@ public class NCToCHRelationRequestDTO {
     private String businessUnit;
     private String ncNumber;
     private String ncLocation;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private Map<String, Set<String>> supplierSiteCodeMap;
 
@@ -47,14 +46,6 @@ public class NCToCHRelationRequestDTO {
 
     public void setNcLocation(String ncLocation) {
         this.ncLocation = ncLocation;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public Map<String, Set<String>> getSupplierSiteCodeMap() {

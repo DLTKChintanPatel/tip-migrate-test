@@ -23,7 +23,6 @@ export interface CaHistoryReportRequestDTO {
     dateCreatedTo?: string;
     caStatus?: string[];
     caTypes?: string[];
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
     supplierSiteCodeMap?: { [key: string]: string[] };
 }

@@ -199,7 +199,6 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
             "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
             "groupBy":         this.record.groupBy,
             "businessUnit":    this.userData.businessUnit,
-            "showSql":         this.record.showSqlQuery ? "T" : "F",
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -369,7 +368,6 @@ interface QueryValues {
     gtStatusCode?: string;
     workCenter?: string;
     locationCode?: string;
-    showSqlQuery?: string;
     supplier?: string;
     project?: string;
     contract?: string;

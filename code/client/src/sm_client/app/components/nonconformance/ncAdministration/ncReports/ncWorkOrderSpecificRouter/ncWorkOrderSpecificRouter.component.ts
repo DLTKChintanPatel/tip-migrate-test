@@ -97,7 +97,6 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
         let params : WorkOrderSpecificRouterRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";
-        params.showSqlQuery = this.record.showSqlQuery;
 
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         return params;
@@ -105,7 +104,6 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
 
     resetFields() {
         this.record.workOrder = null;
-        this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': this.getVariMessage("PDF_FILE") };
     }
 

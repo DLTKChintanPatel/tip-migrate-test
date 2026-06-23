@@ -23,13 +23,6 @@
                         <input id='caReportsToChRelation1' type="text" maxlength="10" class="form-control" [(ngModel)]="record.caNumber" capitalize="true"
                             name="none" autocomplete="off" (focus)="helpModalListener(lang().CA_NUMBER, 'CA_Number', '9d6d1a29595aefe72c6f9fc99dc9a09ea58fa2fb8e6957395dd090d85d29cf3a:0')" >
                     </div>
-                    <div class="col-md-6" style="padding-top: 10px;">
-                        <br>
-                        <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input id='caReportsToChRelation2' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                        (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9d6d1a29595aefe72c6f9fc99dc9a09ea58fa2fb8e6957395dd090d85d29cf3a:1')" 
-                        [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">

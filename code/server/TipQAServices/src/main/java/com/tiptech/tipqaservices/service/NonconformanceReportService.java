@@ -324,7 +324,7 @@ public class NonconformanceReportService {
         Session session = sessionFactory.getCurrentSession();
 
         if ("listOfAllNc".equals(request.getReportOption())) {
-            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
+            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit());
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
@@ -417,7 +417,7 @@ public class NonconformanceReportService {
         return response;
     }
     
-    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit, boolean showSqlQuery) throws Exception {
+    public ReportResponseDTO fillJasperReportForAllNc(Session session, List<Long> ncsnList, String businessUnit) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
         /* Fetching All NC Records */
         List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(session, ncsnList, businessUnitList);
@@ -429,11 +429,7 @@ public class NonconformanceReportService {
         /* Map to hold Jasper report Parameters */
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
-        String sqlString = "";
-        if(showSqlQuery) {
-            sqlString = nonconformanceDAO.getAllNcListQuery();
-        }
-        parameters.put("sqlString", sqlString);
+        parameters.put("sqlString", "");
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -756,12 +752,7 @@ public class NonconformanceReportService {
         } else {
             parameters.put("footerText", null);
         }
-        if (request.isShowSqlQueryOnReport()) {
-            parameters.put("sqlQuery", getSqlQueryForNcProcessReportFromUI(session, request.getNcsn(), request.getBusinessUnit()));
-        }
-        else {
-            parameters.put("sqlQuery", null);
-        }
+        parameters.put("sqlQuery", null);
         parameters.put("isNcOnHold", isNcOnHold);
         if (isNcOnHold) {
             String ncHeldDate = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss aa").format(ncHoldRel.getDateModified());
@@ -2293,12 +2284,7 @@ public class NonconformanceReportService {
         parameters.put("groupByName", groupMap.get("groupHeader"));
         parameters.put("reportHeader", "NC Aging");
         parameters.put("ncAgingGroupDataSource", ncAgingGroupDataSource);
-        if(request.isShowSqlQuery()) {
-            parameters.put("sqlString", nonconformanceDAO.getNcAgingSql(request, businessUnits, groupMap, activeBySiteCode));
-            parameters.put("hasSqlString", true);            
-        }else{
-             parameters.put("hasSqlString", false); 
-        }
+        parameters.put("hasSqlString", false);
         
         long start = System.currentTimeMillis();
 
@@ -2396,12 +2382,8 @@ public class NonconformanceReportService {
         List<NcToChRelationDTO> ncToChRelationDto = nonconformanceDAO.ncToChRelationList(request, activeBySiteCode);
         
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncToChRelationDto);
-        String sqlString = nonconformanceDAO.getNcToChRelationListSql(request, activeBySiteCode);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC to CH Relation");
-        if(request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
@@ -2417,7 +2399,6 @@ public class NonconformanceReportService {
         
         List<WorkOrderSpecificRouterDTO> workOrderSpecificRouterDto = nonconformanceDAO.workOrderSpecificRouterList(request);
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(workOrderSpecificRouterDto);
-        String sqlString = nonconformanceDAO.getWorkOrderSpecificRouterListSql(request);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Work Order Specific Router");
         parameters.put("stepRelation","Operation Step Relation");
@@ -2429,9 +2410,6 @@ public class NonconformanceReportService {
         parameters.put("operationCode","Operation Code");
         parameters.put("operationDesc","Operation Description");
         parameters.put("query","Query");
-        if(request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
@@ -3009,45 +2987,6 @@ public class NonconformanceReportService {
         
     }
     
-    private String getSqlQueryForNcProcessReportFromUI(Session session, long ncsn, String businessUnit) {
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, businessUnit);
-        String sqlQuery = "Query\n\nSELECT C.*, D.LASTNAME AS MODIFIED_LAST, D.FIRSTNAME AS MODIFIED_FIRST, E.LASTNAME AS\n" +
-            "INSPECT_LAST, E.FIRSTNAME AS INSPECT_FIRST, GIM.PART_DESC, GIM.PART_DESC2,\n" +
-            "GIM.UNIT_OF_MEASURE, PROG.PROGRAM_DESC, GVEN.V_NAME,GIM.PART_STD_COST as\n" +
-            "GIM_PART_STD_COST, GWO.PART_STD_COST, RI.PURCH_PRICE, GPC.PART_CRITICALITY_DESC,\n" +
-            "GTM.TOOL_NUM_DESC FROM\n" +
-            "NONCONFORM C LEFT JOIN AC_IDS D ON (C.WHO_MODIFIED=D.LOGINID)\n" +
-            "LEFT JOIN G_ITEM_MASTER GIM ON (C.NC_PN=GIM.PART_NUMBER)\n" +
-            "AND (GIM.BUSINESS_UNIT IN :businessUnitList)\n" +
-            "LEFT JOIN G_PROGRAM_CODE PROG ON (C.NC_PROGRAMCODE=PROG.PROGRAM_CODE)\n" +
-            "AND (PROG.BUSINESS_UNIT IN :businessUnitList)\n" +
-            "LEFT JOIN AC_IDS E ON (C.NC_INSPECTOR=E.LOGINID)\n" +
-            "LEFT JOIN G_VENDOR GVEN ON (C.NC_SUPPLIER=GVEN.V_NUMBER)\n" +
-            "AND (GVEN.BUSINESS_UNIT IN :businessUnitList)\n" +
-            "LEFT JOIN G_WORK_ORDERS GWO ON (C.WORK_ORDER=GWO.WORK_ORDER)\n" +
-            "AND (GWO.BUSINESS_UNIT IN :businessUnitList)\n" +
-            "LEFT JOIN G_PART_CRITICALITY GPC ON (C.NC_PART_CRITICALITY=GPC.PART_CRITICALITY_CODE)\n" +
-            "AND (GPC.BUSINESS_UNIT IN :businessUnitList)\n" +
-            "LEFT JOIN RI_RECORD RI ON (C.NC_REC_NUM=RI.RECEIVER_NUM)\n" +
-            "AND (C.BUSINESS_UNIT=RI.BUSINESS_UNIT)\n" +
-            "LEFT JOIN GT_MASTER GTM ON (C.NC_TOOL_NUM=GTM.TOOL_NUM)\n" +
-            "AND (C.BUSINESS_UNIT=GTM.BUSINESS_UNIT)\n" +
-            "WHERE (C.Business_Unit = ':businessUnit')\n" +
-            "AND (\n" +
-            "(C.NCSN in (:ncsn))\n" +
-            ")\n" +
-            "order by C.NCSN";
-            if(!businessUnitList.isEmpty()){
-                sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + String.join("' ,'", businessUnitList) + "')");
-            } else {
-                sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + businessUnit + "')");
-            }
-            sqlQuery = sqlQuery.replaceAll(":businessUnit", businessUnit);
-            sqlQuery = sqlQuery.replaceAll(":ncsn", Long.toString(ncsn));
-        return sqlQuery;
-    }
-
-    
     public ReportResponseDTO generateNcListingReport(NcListingReportRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -3079,10 +3018,7 @@ public class NonconformanceReportService {
         parameters.put("groupBy", request.getGroupBy());
         parameters.put("dateRange", dateRange);
         parameters.put("groupByName", groupMap.get("columnHeader2"));
-        if(request.isShowSqlQuery()){
-            parameters.put("sqlString",sqlString);
-        }
-        
+
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncListingSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
@@ -3191,13 +3127,9 @@ public class NonconformanceReportService {
             parameters.put("groupByName", "NC Type"); 
         } 
         else if ("factoryCode".equals(request.getGroupBy())) {
-            parameters.put("groupByName", "Factory Code"); 
-        } 
-        
-        if(request.isShowSqlQuery()) {
-            parameters.put("sqlString", sqlString);
-        }   
-        
+            parameters.put("groupByName", "Factory Code");
+        }
+
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));

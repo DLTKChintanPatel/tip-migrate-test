@@ -5,6 +5,5 @@ export interface NcToCaReportRequestDTO extends BaseRequestDTO,BaseInterface {
     ncLocation?: string;
     ncPn?: string;
     processCode?: string;
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
 }

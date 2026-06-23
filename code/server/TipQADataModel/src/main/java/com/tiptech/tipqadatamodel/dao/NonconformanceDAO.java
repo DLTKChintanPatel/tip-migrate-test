@@ -5607,8 +5607,8 @@ public class NonconformanceDAO extends BaseDAO {
         NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
         ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
         ncToCaRelationDataCollection.setQuery(sb.append("ORDER BY ncn.NCSN ASC").toString());
-        ncToCaRelationDataCollection.setShowQuery(request.isShowSqlQuery());
-        
+        ncToCaRelationDataCollection.setShowQuery(false);
+
         dataSource.add(ncToCaRelationDataCollection);
     }
     

@@ -422,19 +422,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <div class="pull-right">
-                                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
-                                        <input id='gtProcess18' type="checkbox"
-                                            [ngModel]="processReport().showSqlQueryOnReport"
-                                            (ngModelChange)="updateProcessReportProperty('showSqlQueryOnReport', $event)"
-                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f3e1cf74587efb786c7cd04fd0814ff60870b55468c049602447c34175855a40:16')"
-                                            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                        </label>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

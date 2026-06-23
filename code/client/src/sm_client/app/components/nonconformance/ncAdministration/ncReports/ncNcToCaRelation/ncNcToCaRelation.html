@@ -42,14 +42,6 @@
             <span (click)="openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
-    <div class="row">
-            <div class="col-md-12">
-                <input id='ncNcToCaRelation5' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f0c1eb73e46e846438ff320f09da884038cbe78b6b35d3cb2afd3d2657951c05:4')" 
-                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-            </div>
-        </div>
 </div>
 
 <!-- <tip-download-file [lang]="lang()"></tip-download-file> -->

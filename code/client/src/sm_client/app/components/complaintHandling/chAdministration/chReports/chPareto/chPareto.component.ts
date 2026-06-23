@@ -59,7 +59,6 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     customer: string;
     assignedTo: string;
     department: string;
-    showSql: boolean;
     showChNumberRead: boolean;
     reportOption: string;
     domain: ChReportsDomain;
@@ -241,7 +240,6 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         this.customer = "";
         this.assignedTo = "";
         this.department = "";
-        this.showSql = false;
         this.status = [];
         this.reportOption = 'report';
     }
@@ -308,7 +306,6 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
             "dateTo": this.toDate ? dateToFrmtDate(this.toDate.getTime()) : null ,
             "businessUnit": this.userData.businessUnit,
             "statusList": this.status,
-            "showSql": this.showSql,
             "reportOption": this.reportOption
 
         };

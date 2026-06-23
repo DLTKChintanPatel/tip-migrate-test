@@ -5,6 +5,5 @@ export interface GtReprintReceiptsRequestDTO extends BaseRequestDTO {
     gtype?: string;
     transaction?: string;
     reportOption?: string;
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
 }

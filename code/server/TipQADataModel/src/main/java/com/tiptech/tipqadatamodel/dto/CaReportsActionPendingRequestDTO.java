@@ -34,7 +34,6 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
     private String customerNumber;
     private String workCenter;
     private String reportOption;
-    private String showSqlQuery;
     private String includeInactive;
     private String businessUnit;
     private Long caLn;
@@ -224,14 +223,6 @@ public class CaReportsActionPendingRequestDTO extends BaseRequestDTO {
 
     public void setReportOption(String reportOption) {
         this.reportOption = reportOption;
-    }
-
-    public String getShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(String showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public String getIncludeInactive() {

@@ -182,14 +182,6 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <input id='ncReportsListing13' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                    (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '10e4def1bf525bb0adba59e7e435b9531ba2b9739159f3c9c463b3d6b6572048:15')"
-                    [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
                     <input id='ncReportsListing14' [disabled]='false' type="checkbox" [(ngModel)]="record.includeInactiveTypes" (ngModelChange)="includeInactiveChanged()"
                     (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '10e4def1bf525bb0adba59e7e435b9531ba2b9739159f3c9c463b3d6b6572048:16')" />
                     <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>

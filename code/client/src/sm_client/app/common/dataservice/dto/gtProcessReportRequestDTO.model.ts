@@ -8,7 +8,6 @@ export interface GtProcessReportRequestDTO extends BaseRequestDTO {
     includeInspectionCriteria?: boolean;
     includeImageOnHeader?: boolean;
     printRelatedAttachments?: boolean;
-    showSqlQueryOnReport?: boolean;
     printResGrpBoxBeforeInspectionCriteria?: boolean;
     toolNumList?: string[];
     calType?: string;

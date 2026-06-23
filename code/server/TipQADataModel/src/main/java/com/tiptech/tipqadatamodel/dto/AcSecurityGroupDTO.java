@@ -57,7 +57,6 @@ public class AcSecurityGroupDTO implements Serializable {
     private String allowDenyRskType;
     private String denyAppAccess;
     private String viewOnlySecurityGroup;
-    private String allowShowSqlForReport;
     private String allowDenyCmType;
 
     public AcSecurityGroupDTO() {
@@ -374,13 +373,7 @@ public class AcSecurityGroupDTO implements Serializable {
         this.viewOnlySecurityGroup = viewOnlySecurityGroup;
     }
 
-    public String getAllowShowSqlForReport() {
-        return allowShowSqlForReport;
-    }
 
-    public void setAllowShowSqlForReport(String allowShowSqlForReport) {
-        this.allowShowSqlForReport = allowShowSqlForReport;
-    }
 
     public String getAllowDenyCmType() {
         return allowDenyCmType;

@@ -32,7 +32,6 @@ import { TipNavigationBarComponent } from 'src/sm_client/app/components/tipBasic
 
 type ProcessReportOption = {
     reportOption?: string;
-    showSqlQueryOnReport?: boolean;
 }
 
 @Component({
@@ -489,8 +488,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     openReportModal(): void {
         this.processReport.set({
-            'reportOption':         'currentRecord',
-            'showSqlQueryOnReport': false
+            'reportOption':         'currentRecord'
         });
         showModal('#GtMasterReportModal');
     }
@@ -562,9 +560,5 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     updateProcessReportOption(value: string): void {
         this.processReport.update(p => ({...p, reportOption: value}));
-    }
-
-    updateProcessReportShowSqlQuery(value: boolean): void {
-        this.processReport.update(p => ({...p, showSqlQueryOnReport: value}));
     }
 }

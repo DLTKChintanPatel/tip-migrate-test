@@ -88,7 +88,6 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
             "caNumber":     "",
             "caLocation":   "",
             "caPartNumber": "",
-            "showSqlQuery": false,
         };
         this.domain.reportType =  "PDF";
     }
@@ -96,7 +95,6 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         this.record.caNumber = "";
         this.record.caLocation = "";
         this.record.caPartNumber = "";
-        this.record.showSqlQuery = false;
         this.domain.reportType = "PDF";
     }
     chooseDownloadReportType() {
@@ -117,7 +115,6 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
         params.caNumber = this.record.caNumber;
         params.caLocation = this.record.caLocation;
         params.caPartNumber = this.record.caPartNumber;
-        params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType == "PDF";
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
@@ -157,5 +154,4 @@ interface QueryValues{
     caNumber?: string;
     caLocation?: string;
     caPartNumber?: string;
-    showSqlQuery?: boolean;
 }

@@ -39,7 +39,6 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     private String stockRoom;
     private String transaction;
     private String groupByFactoryCode;
-    private String showQuery;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date shipperDocFrom;
@@ -184,14 +183,6 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
         this.groupByFactoryCode = groupByFactoryCode;
     }
 
-    public String getShowQuery() {
-        return showQuery;
-    }
-
-    public void setShowQuery(String showQuery) {
-        this.showQuery = showQuery;
-    }
-    
     public Date getShipperDocFrom() {
         return shipperDocFrom;
     }

@@ -263,7 +263,6 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
         this.record.locationCode = "";
         this.record.stockRoom = "";
         this.record.description = "";
-        this.record.showSqlQuery = false;
     }
 
     triggerReport() {
@@ -336,7 +335,6 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             "groupBy":         this.record.groupBy,
             "businessUnit":    this.userData.businessUnit,
             "description":     this.record.description,
-            "showSqlQuery":    this.record.showSqlQuery,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -594,7 +592,6 @@ interface QueryValues {
     locationCode?: string;
     project?: string;
     shipperNumber?: string;
-    showSqlQuery?: boolean;
     siteCode?: string;
     stockRoom?: string;
     supplier?: string;

@@ -105,13 +105,6 @@
                         </div>
                    </div>
             </fieldset>
-            <div class="row">
-                <div class="col-md-6 col-md-12">
-                    <input id='gtOverdueAssets5' [disabled] = "screenIsViewOnly || userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'" type="checkbox" [(ngModel)]="record.showSqlQuery"
-                    (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'ba8748cfcab6fcddc140bd86ae084cdb9431b3a4e68a6562a56e1cf7a45b6132:6')"/>
-                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                </div>
-            </div>
         </div>
         <div class="col-md-4 col-sm-12">
             <div class="row">

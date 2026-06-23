@@ -277,7 +277,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
             "groupBy":             this.record.groupBy,
             "businessUnit":        this.userData.businessUnit,
             "ncLn":                this.record.ncLn ? this.record.ncLn : "",
-            "showSqlQuery":        this.record.showSqlQuery === true ? true : false,
             "withInactiveTypes":   this.record.includeInactiveTypes === true ? true : false,
             "withLineAndDesc":     this.record.includeLineNumber === true ? true : false,
             "isReportTypePDF":     this.domain.reportType.value == "PDF" ? true : false,
@@ -325,7 +324,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         this.record.groupBy = null;
         this.record.showBlank = null;
         this.hasSetNcStatus = false;
-        this.record.showSqlQuery = false;
         this.record.includeLineNumber = false;
         this.setupReport(null);
         this.setNcStatus();

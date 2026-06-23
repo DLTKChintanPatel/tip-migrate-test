@@ -190,12 +190,6 @@
                                 (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:15')" />
                                 <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
-                            <div class="col-md-6">
-                                <input id='ncReportsHistory14' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'bc078cef6c2a921fae92a58cae27b35b33cbf3422ab06adcbb3e73bb7211731b:16')" 
-                                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                            </div>
                         </div>
                     </div>
                 </div>

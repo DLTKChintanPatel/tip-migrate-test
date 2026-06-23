@@ -24,7 +24,6 @@ public class ReceivingInspectionRecordRequestDTO  extends BaseDTO{
      private boolean includeImageOnHeader;
      private boolean printRelatedAttachments;
      private boolean printBarcodeForEachSN;
-     private boolean showSqlQueryOnReport;
      private boolean printOnlyCriteria;
      private List<Long> risnList;
      
@@ -125,14 +124,6 @@ public class ReceivingInspectionRecordRequestDTO  extends BaseDTO{
 
     public void setPrintBarcodeForEachSN(boolean printBarcodeForEachSN) {
         this.printBarcodeForEachSN = printBarcodeForEachSN;
-    }
-
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
     }
 
     public List<Long> getRisnList() {

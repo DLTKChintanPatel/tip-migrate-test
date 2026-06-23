@@ -6,7 +6,6 @@ export interface AmReportRequestDTO {
     reportOption?: string;
     includePopUpInformation?: boolean;
     printRelatedAttachments?: boolean;
-    showSqlQueryOnReport?: boolean;
     headerImage?: boolean;
     showSubassy?: boolean;
     includeSerials?: boolean;

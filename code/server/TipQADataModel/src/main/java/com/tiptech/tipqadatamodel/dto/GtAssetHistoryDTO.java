@@ -35,7 +35,6 @@ public class GtAssetHistoryDTO {
     private String project;
     private String businessUnit;
     private String description;
-    private Boolean showSqlQuery;
     private Date toAddedDate;
     private boolean isReportTypePDF;
 
@@ -223,14 +222,6 @@ public class GtAssetHistoryDTO {
     public void setDescription(String description) {
         this.description = description;
     }   
-
-    public Boolean getShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(Boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
 
     public boolean isIsReportTypePDF() { return isReportTypePDF; }
 

@@ -47,8 +47,7 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
     private String caProgramcode;
     private String workCenter;
     
-    private boolean showInactiveCaTypes;    
-    private boolean showSqlQueryOnReport;
+    private boolean showInactiveCaTypes;
     private String exportType;
 
     public String getExportType() {
@@ -57,14 +56,6 @@ public class CaListingReportRequestDTO extends BaseRequestDTO{
 
     public void setExportType(String exportType) {
         this.exportType = exportType;
-    }
-
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
     }
 
     public List<String> getCaTypes() {

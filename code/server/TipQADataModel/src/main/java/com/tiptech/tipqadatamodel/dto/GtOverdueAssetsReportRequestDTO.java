@@ -14,7 +14,6 @@ public class GtOverdueAssetsReportRequestDTO extends BaseRequestDTO{
     private String stockRoomLocation;
     private String stockRoom;
     private String transactionBy;
-    private boolean showSqlQuery;
     @JsonProperty
     private boolean isReportTypePDF;
 
@@ -90,11 +89,6 @@ public class GtOverdueAssetsReportRequestDTO extends BaseRequestDTO{
         this.transactionBy = transactionBy;
     }
 
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) { this.showSqlQuery = showSqlQuery; }
     public boolean isIsReportTypePdf() { return isReportTypePDF;}
     public void setReportTypePDF(boolean reportTypePDF) { isReportTypePDF = reportTypePDF; }
 

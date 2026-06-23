@@ -314,7 +314,6 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
             "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
             "caStatuses":           this.record.caStatus,
-            "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
             "exportType":           this.domain.reportType,
             "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap,
@@ -332,7 +331,6 @@ export class CaReportsListing extends CaReportsCommonController implements OnIni
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.record.showSqlQueryOnReport = false;
         this.record.includeInactive = false;
         this.domain.reportType = 'PDF';
         this.caStatusList = [
@@ -566,7 +564,6 @@ interface QueryValues {
     caPartStandardCost?: number;
     caPriority?: string;
     reportOption?: string;
-    showSqlQueryOnReport?: boolean;
     caLn?: number;
     caSupplierPartNumber?: string;
     caPnCost?: number;

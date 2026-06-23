@@ -27,14 +27,6 @@
                     class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            <input id='ncWorkOrderSpecificRouter2' type="checkbox" [(ngModel)]="record.showSqlQuery"
-            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:1')"
-            [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-            <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-        </div>
-    </div>
 </div>
 
 <!-- <tip-download-file [lang]="lang()"></tip-download-file> -->

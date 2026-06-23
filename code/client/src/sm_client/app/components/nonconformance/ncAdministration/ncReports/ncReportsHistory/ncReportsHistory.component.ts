@@ -297,7 +297,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
             "groupBy":              this.record.groupBy,
             "includeInactiveTypes": this.record.includeInactive,
             "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true,
-            "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
             "supplierSiteCodeMap":  this.userData.supplierSiteCodeMap
         };
@@ -329,7 +328,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.record.groupBy = null;
         this.hasSetNcStatus = false;
         this.record.includeInactive = null;
-        this.record.showSqlQuery = null;
         this.setupReport();
         this.setNcStatus();
     }
@@ -341,7 +339,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.record.dateCreatedFrom = fromDate;
         this.record.groupBy = "partNumber";
         this.record.includeInactive = false;
-        this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;

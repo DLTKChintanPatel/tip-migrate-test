@@ -154,7 +154,6 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
             "stockRoomLocation": this.record.stockRoomlocation ? this.record.stockRoomlocation : "",
             "stockRoom":         this.record.stockRoom ? this.record.stockRoom : "",
             "transactionBy":     this.record.transactionBy,
-            "showSqlQuery":      this.record.showSqlQuery,
             "businessUnit":      this.userData.businessUnit,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
@@ -270,6 +269,5 @@ interface QueryValues {
     locationCode?: string;
     employee?: string;
     stockRoomlocation?: string;
-    showSqlQuery?: boolean;
     siteCode?: string;
 }

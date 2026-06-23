@@ -49,7 +49,6 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
     
     private String groupBy;
     private boolean showInactiveCaTypes;
-    private boolean showSqlQueryOnReport;
     private String exportType;
 
     public String getExportType() {
@@ -58,14 +57,6 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
 
     public void setExportType(String exportType) {
         this.exportType = exportType;
-    }
-
-    public boolean isShowSqlQueryOnReport() {
-        return showSqlQueryOnReport;
-    }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
-        this.showSqlQueryOnReport = showSqlQueryOnReport;
     }
 
     public List<String> getCaTypes() {

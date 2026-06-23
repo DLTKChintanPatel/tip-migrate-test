@@ -849,14 +849,6 @@
                                                     [disabled]="processReport().reportOption == 'listOfAllIp'"/>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="pull-right">
-                                                <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                                <input id='ipInspect20' type="checkbox" [ngModel]="processReport().showSqlQueryOnReport" (ngModelChange)="updateProcessReportField('showSqlQueryOnReport', $event)" name="showSqlQueryOnReport"
-                                                (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'c906f767d000d01ae00ff6f164434b69e4fbb71176dd47a17e374b5d8611b727:28')"
-                                                [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
                             </div>

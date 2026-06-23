@@ -331,12 +331,6 @@
                     (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types', '011d912ed4060cfdc3c55cb89d4ec20b7ad18734572ec2d36db88cd2844bd6a3:22')" />
                     <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>
                 </div>
-                <div class="col-md-3">
-                    <input id='caResponsePending21' type="checkbox" [(ngModel)]="record.showSqlQuery"
-                    (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '011d912ed4060cfdc3c55cb89d4ec20b7ad18734572ec2d36db88cd2844bd6a3:23')" 
-                    [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
-                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-                </div>
                 <div class="col-md-5">
                     Report Status = 'WCA'
                 </div>

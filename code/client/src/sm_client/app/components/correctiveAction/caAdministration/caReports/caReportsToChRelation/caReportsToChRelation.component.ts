@@ -73,8 +73,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     clearReport() {
         this.record = {
             "caNumber":     "",
-            "caLocation":   "",
-            "showSqlQuery": false
+            "caLocation":   ""
         };
         this.domain.reportType = "PDF";
     }
@@ -93,7 +92,6 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
         params.businessUnit = this.userData.businessUnit;
         params.caNumber = this.record.caNumber ? this.record.caNumber : "";
         params.caLocation = this.record.caLocation ? this.record.caLocation : "";
-        params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType == "PDF" ? true : false;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         return params;
@@ -118,5 +116,4 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
 interface QueryValues{
     caNumber?: string;
     caLocation?: string;
-    showSqlQuery?: boolean;
 }

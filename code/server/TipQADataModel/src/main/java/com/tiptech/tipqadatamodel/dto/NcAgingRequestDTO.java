@@ -44,7 +44,6 @@ public class NcAgingRequestDTO extends BaseRequestDTO{
     private String groupBy;
     
     private String includeInactive;
-    private boolean showSqlQuery ;
     private boolean isReportTypePDF;
 
     public List<String> getNcType() {
@@ -247,14 +246,6 @@ public class NcAgingRequestDTO extends BaseRequestDTO{
         this.includeInactive = includeInactive;
     }
 
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
-    }
-    
     public boolean isIsReportTypePDF() {
         return isReportTypePDF;
     }

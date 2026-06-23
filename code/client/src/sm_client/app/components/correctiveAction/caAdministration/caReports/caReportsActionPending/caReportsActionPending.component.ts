@@ -339,7 +339,6 @@ export class CaReportsActionPending extends CaReportsCommonController implements
             "workCenter":          this.record.workCenter != undefined ? this.record.workCenter : "",
             "caStatus":            status,
             "reportOption":        this.record.reportOption,
-            "showSqlQuery":        this.record.showSqlQuery,
             "includeInactive":     this.record.includeInactive,
             "businessUnit":        this.userData.businessUnit,
             "isReportTypePDF":     this.domain.reportType == "EXCEL" ? false : true,
@@ -374,7 +373,6 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.record.workCenter = null;
         this.record.reportOption = null;
         this.record.includeInactive = null;
-        this.record.showSqlQuery = null;
         this.setupReport();
     }
 
@@ -386,7 +384,6 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         this.record.dateCreatedFrom = fromDate;
         this.record.reportOption = "A";
         this.record.includeInactive = "F";
-        this.record.showSqlQuery = "F";
         this.record.caStatus = [
             { "value": 'WFL', "text": '{{vm.lang().WFL_MULTI_SELECT}}' }
         ];
@@ -596,7 +593,6 @@ interface QueryValues{
     caPartStandardCost?: number;
     caPriority?: string;
     reportOption?: string;
-    showSqlQuery?: string;
     caLn?: number;
 }
 

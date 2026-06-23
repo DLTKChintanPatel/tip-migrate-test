@@ -2244,7 +2244,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("showMeasurement", (Boolean) request.isIncludeDetailedMeasurement() && request.getMeasurements().equals("printWithCriteria"));
         parameters.put("showMeasurementList", (Boolean) request.isIncludeDetailedMeasurement() && request.getMeasurements().equals("printAsCompletelist"));
         parameters.put("showPurchDetails", (Boolean) request.isIncludePurchasingDetail());
-        parameters.put("showSqlQuery", (Boolean) request.isShowSqlQueryOnReport());
+        parameters.put("showSqlQuery", Boolean.FALSE);
         parameters.put("showGraphicHeader", (Boolean) request.isIncludeImageOnHeader());
         parameters.put("printBarcode", (Boolean) request.isPrintBarcodeForEachSN());
        // parameters.put("attachmentsDataData", attachmentsDataSource);
@@ -2604,12 +2604,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
 
-        if (request.isShowSqlQueryOnReport()) {
-            parameters.put("sqlQuery", getSqlQueryForAllRiProcessReportFromUI(request.getRisnList(), businessUnitList));
-        }
-        else {
-            parameters.put("sqlQuery", null);
-        }
+        parameters.put("sqlQuery", null);
 
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
@@ -2620,26 +2615,6 @@ public class ReceivingInspectionCodeMaintenanceService {
          reportService.exportToPdf(jasperPrint, response, "RI Process Report For All RI.pdf");
 
         return response;
-    }
-
-    private String getSqlQueryForAllRiProcessReportFromUI(List<Long> risn, List<String> businessUnitList) {
-        List<String> updatedRisn = risn.stream().map(intNumber -> Long.toString(intNumber)).collect(Collectors.toList());
-
-        String sqlQuery = "Query\n\nSELECT * FROM RI_RECORD\n" +
-                "WHERE (\n" +
-                "(RISN in :risnList\n" +
-                "AND BUSINESS_UNIT in :businessUnitList\n" +
-                "))\n" +
-                "order by RISN";
-        if(!updatedRisn.isEmpty()){
-            sqlQuery = sqlQuery.replaceAll(":risnList", "('" + String.join("' ,'", updatedRisn) + "')");
-        }
-
-        if(!businessUnitList.isEmpty()){
-            sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + String.join("' ,'", businessUnitList) + "')");
-        }
-
-        return sqlQuery;
     }
 
     /**

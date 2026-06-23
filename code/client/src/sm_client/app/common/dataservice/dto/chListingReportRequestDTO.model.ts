@@ -11,6 +11,5 @@ export interface ChListingReportRequestDTO {
     dateTo?: string;
     businessUnit?: string;
     statusList?: string[];
-    showSql?: boolean;
     reportOption?: string;
 }

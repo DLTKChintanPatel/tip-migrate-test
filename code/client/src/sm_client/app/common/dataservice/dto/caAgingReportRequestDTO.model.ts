@@ -23,6 +23,5 @@ export interface CaAgingReportRequestDTO extends BaseRequestDTO {
     workCenter?: string;
     groupBy?: string;
     showInactiveCaTypes?: boolean;
-    showSqlQueryOnReport?: boolean;
     exportType?: string;
 }

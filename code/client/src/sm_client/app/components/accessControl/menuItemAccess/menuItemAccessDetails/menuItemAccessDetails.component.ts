@@ -87,7 +87,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     accessTypes: {[key: string]: string}[];
     accessTypeOptions: BasicDropdownElement[];
     viewonlysecgrp: boolean;
-    showSqlQueryOnReport: boolean;
     currentRecordIndex: number;
     menuItemAccessListGridConfig: TipGridConfig<ExtendedAcMenuItemDTO>;
     unChangedMenuItemAccessData: ExtendedAcMenuItemDTO[];
@@ -895,7 +894,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
 
     downloadReportClicked() {
-        this.showSqlQueryOnReport = false;
         showModal(this.MenuItemAccessReportModal.nativeElement);
     }
 
@@ -906,7 +904,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
         let params = {
             "menuItemAccessList": menuItemAccessListForReport,
-            "showSqlQuery":       this.showSqlQueryOnReport,
             "businessUnit":       this.userData.businessUnit,
             "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
             "moduleType":         this.domain.currentSelectedModule,

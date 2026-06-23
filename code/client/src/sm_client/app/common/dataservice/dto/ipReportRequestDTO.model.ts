@@ -8,7 +8,6 @@ export interface IpReportRequestDTO {
     printAttachment?: boolean;
     includeGraphicImage?: boolean;
     includeToolNumberList?: boolean;
-    showSqlQuery?: boolean;
     ipsn?: number;
     ipsnList?: number[];
 }

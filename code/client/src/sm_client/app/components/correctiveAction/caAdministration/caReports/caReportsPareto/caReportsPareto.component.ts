@@ -615,7 +615,6 @@ interface QueryValues {
     caPartStandardCost?: number;
     caPriority?: string;
     reportOption?: string;
-    showSqlQuery?: boolean;
     caLn?: number;
     caSupplierPartNumber?: string;
     caPnCost?: number;

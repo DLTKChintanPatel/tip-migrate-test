@@ -40,7 +40,6 @@ public class NcHistoryReportRequestDTO {
     private Date dateCreatedTo;
     private List<String> ncStatus;
     private List<String> ncTypes;
-    private boolean showSqlQuery;
     private boolean isReportTypePDF;
     private boolean includeInactiveTypes;
     Map<String, Set<String>> supplierSiteCodeMap;
@@ -235,14 +234,6 @@ public class NcHistoryReportRequestDTO {
 
     public void setNcTypes(List<String> ncTypes) {
         this.ncTypes = ncTypes;
-    }
-
-    public boolean isShowSqlQuery() {
-        return showSqlQuery;
-    }
-
-    public void setShowSqlQuery(boolean showSqlQuery) {
-        this.showSqlQuery = showSqlQuery;
     }
 
     public boolean isIsReportTypePDF() {

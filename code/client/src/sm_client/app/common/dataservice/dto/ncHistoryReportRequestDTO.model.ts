@@ -25,7 +25,6 @@ export interface NcHistoryReportRequestDTO extends BaseInterface{
     dateCreatedTo?: Date;
     ncStatus?: string[];
     ncTypes?: string[];
-    showSqlQuery?: boolean;
     isReportTypePDF?: boolean;
     includeInactiveTypes?: boolean;
     supplierSiteCodeMap?: { [key: string]: string[] };

@@ -10,7 +10,6 @@ public class AmReportRequestDTO {
     private String reportOption;
     private boolean includePopUpInformation;
     private boolean printRelatedAttachments;
-    private boolean showSqlQueryOnReport;
     private boolean headerImage;
     private boolean includeSerials;
     private boolean includeNonSerials;
@@ -46,10 +45,6 @@ public class AmReportRequestDTO {
     public boolean isPrintRelatedAttachments() { return printRelatedAttachments; }
 
     public void setPrintRelatedAttachments(boolean printRelatedAttachments) { this.printRelatedAttachments = printRelatedAttachments; }
-
-    public boolean isShowSqlQueryOnReport() { return showSqlQueryOnReport; }
-
-    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) { this.showSqlQueryOnReport = showSqlQueryOnReport; }
 
     public boolean isHeaderImage() { return headerImage; }
 

@@ -186,12 +186,6 @@
                 <button id='chParetoButton4' type="button" class="btn btn-primary" (click)="clearStati()" attr.title={{lang().CLEAR}} ><div class="fixed-length" style="width: 80px;">{{lang().CLEAR}}</div></button>
             </div>
         </div>
-        <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
-            <div class="col-md-12 pull-right">
-                <input id='chPareto16' [(ngModel)]="showSql" (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query')" type="checkbox" name="group-type" [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'">
-                <label class="wrap-lablel" attr.title={{lang().SHOW_SQL_QUERY_ON_REPORT}}>{{lang().SHOW_SQL_QUERY_ON_REPORT}}</label>
-            </div>
-        </div>
     </div>
 </div>
 
