@@ -229,6 +229,18 @@ export class NonconformanceFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
+                dataField: 'ncPnCost',
+                dataType:  'number',
+                caption:   this.lang()?.NC_PN_COST,
+            },
+            {
+                alignment: 'center',
+                dataField: 'partExtendedCost',
+                dataType:  'number',
+                caption:   this.lang()?.PART_EXTENDED_COST,
+            },
+            {
+                alignment: 'center',
                 dataField: 'productGroup',
                 caption:   this.lang()?.PRODUCT_GROUP,
             },
