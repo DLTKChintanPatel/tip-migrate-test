@@ -264,6 +264,12 @@ public class RiskManagementService extends BaseDAO {
         String cond = projectAccess.createProjectSQL("RSK_RECORD.RSK_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        if ("A".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND RSK_RECORD.RSK_STATUS NOT IN ('CLS', 'VD') ");
+        } else if ("I".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND RSK_RECORD.RSK_STATUS IN ('CLS', 'VD') ");
+        }
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> rskTypesToView = allowDenyMap.get("RSKTypesView");
         List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");

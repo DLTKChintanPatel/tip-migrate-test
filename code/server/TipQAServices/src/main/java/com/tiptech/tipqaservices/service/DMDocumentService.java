@@ -3075,7 +3075,11 @@ public class DMDocumentService {
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             qOptions.getCriteria().add(programCodeAllowDenySql);
         }
-        if("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
+        if ("A".equals(req.getrStatus())) {
+            qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ('OBS', 'VD') ");
+        } else if ("I".equals(req.getrStatus())) {
+            qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS IN ('OBS', 'VD') ");
+        } else if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
         }
 

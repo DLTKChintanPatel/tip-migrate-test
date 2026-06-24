@@ -50,6 +50,7 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
     dmData = signal<ExtendedDmData>({});
     copyDmData = signal<ExtendedDmData>({});
     userData: UserData;
+    addCol: any;
     userHasViewAccessDmType: boolean;
     obsoleteDis = signal<boolean>(false);
     supplierRestrictionObj: SupplierRestrictionObj;

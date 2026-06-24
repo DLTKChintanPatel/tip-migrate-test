@@ -61,13 +61,23 @@ export class RskListComponent extends RiskManagementCommonController implements 
         public notificationService: NotificationService, router: Router, public riskManagementService: RiskManagementService) {
         super('rskList', domain, tipSharedService, notificationService, riskManagementService, router);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
-        this.addCol = {
-            "showTaskPlanningDetail": {
+
+        if (!this.domain.addCol) {
+            this.domain.addCol = {
+                "showTaskPlanningDetail": {
                     "display": true,
                     "label":   'SHOW_TASK_PLANNING_DETAIL',
                     "val":     this.domain.showTaskPlanningDetail
+                },
+                "activeNullOption": {
+                    "display": false,
+                    "label":   'ACTIVE',
+                    "val":     null
                 }
             };
+        }
+        this.addCol = this.domain.addCol;
+
         this.queryArg = {
             "queryType":    'RSK',
             "accessName":   '',

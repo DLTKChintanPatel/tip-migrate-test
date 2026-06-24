@@ -91,6 +91,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     readonly isRecordRefreshing = signal<boolean>(false);
 
     // Non-reactive properties (keep as-is)
+    addCol: any;
     query: ApqProcessQueryParams;
     qfQuery: ApqProcessQueryParams;
     currentTab: string;

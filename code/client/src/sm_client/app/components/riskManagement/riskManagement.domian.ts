@@ -64,6 +64,7 @@ export type RskProcessHeaderInfo = {
     })
 export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any> implements DomainInterface {
     userData: any;
+    addCol: any;
     currentGridResults: RskListResultDTO[];
     originalRskGridData: RskListResultDTO[];
     selectedRskListRow: RskListResultDTO;

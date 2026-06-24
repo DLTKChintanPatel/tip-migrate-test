@@ -71,6 +71,7 @@ export interface ExtendedFmeRecord extends Omit<FmeRecord, FmeDateTypeKeys>, Fme
 })
 export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffectsDomainEventType, any> implements DomainInterface {
     userData: any;
+    addCol: any;
     currentGridResults: FmeListResultDTO[];
     originalFmeGridData: FmeListResultDTO[];
     selectedFmeListRow: FmeListResultDTO;

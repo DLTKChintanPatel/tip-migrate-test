@@ -254,6 +254,12 @@ public class FailureModeEffectsService extends BaseDAO {
         String cond = projectAccess.createProjectSQL("FME_RECORD.FME_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        if ("A".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS NOT IN ('CLS', 'VD') ");
+        } else if ("I".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS IN ('CLS', 'VD') ");
+        }
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> fmeTypesToView = allowDenyMap.get("FMETypesView");
         List<String> fmeTypesToEdit = allowDenyMap.get("FMETypesEdit");

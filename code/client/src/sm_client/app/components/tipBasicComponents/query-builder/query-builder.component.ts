@@ -464,6 +464,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (this.queryBuilderConfig && this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["active"]) {
             this.queryBuilderConfig.addCol["active"].val = true;
         }
+        // Hide Active checkbox when clearing quick find
+        if (this.queryBuilderConfig && this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol["activeNullOption"]) {
+            this.queryBuilderConfig.addCol["activeNullOption"].display = false;
+        }
         if (this.clearQuery) {
             $log.info("clear called");
             //emiting clearQuery event so that domain property qfQuery and other necessary properties can be cleared.
@@ -1461,6 +1465,29 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         $log.info("onOperationChange.opId = " + opId);
         if (opId) {
             this.updateOperationFieldOnChange(opId, id, preventClearingDataSource);
+            // Show/hide Active checkbox based on whether operation supports criteria values AND criteria value is not empty
+            this.updateActiveCheckboxVisibility(id);
+        }
+    }
+
+    updateActiveCheckboxVisibility(operationElementId: number): void {
+        let opElement: TipQaUiElement = this.lookUpUIElementById.get(operationElementId);
+        let opId: string = opElement.dataSource[opElement.bindValue];
+        let op: QueryOperationType = this.getOpById(opId);
+
+        if (this.queryBuilderConfig?.addCol?.activeNullOption && op) {
+            // Show Active checkbox only if operation supports criteria values
+            // This matches how other modules display criteria values
+            this.queryBuilderConfig.addCol.activeNullOption.display = op.valueAllowed == "T";
+        }
+    }
+
+    checkAndUpdateActiveCheckboxFromQuickFind(): void {
+        // Check quick find criteria fields and update Active checkbox visibility
+        // Quick find uses fixed IDs: -3 (field), -2 (operation), -1 (criteria value)
+        let opElement: TipQaUiElement = this.lookUpUIElementById.get(-2);
+        if (opElement) {
+            this.updateActiveCheckboxVisibility(-2);
         }
     }
 

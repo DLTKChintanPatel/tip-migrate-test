@@ -259,6 +259,12 @@ public class AdvProductQualityService extends BaseDAO {
         String cond = projectAccess.createProjectSQL("APQ_RECORD.APQ_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
+        if ("A".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS NOT IN ('CLS', 'VD') ");
+        } else if ("I".equals(request.getrStatus())) {
+            qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS IN ('CLS', 'VD') ");
+        }
+
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> apqTypesToView = allowDenyMap.get("APQTypesView");
         List<String> apqTypesToEdit = allowDenyMap.get("APQTypesEdit");

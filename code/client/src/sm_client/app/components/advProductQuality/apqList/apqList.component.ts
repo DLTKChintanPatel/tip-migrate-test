@@ -78,13 +78,20 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
         // TODO: Fix hlog usage - $log.info("autoload: ", this.autoload);
 
-        this.addCol = {
-            "showTaskPlanningDetail": {
+        if (!this.domain.addCol) {
+            this.domain.addCol = {};
+            this.domain.addCol.showTaskPlanningDetail = {
                 "display": true,
                 "label":   'SHOW_TASK_PLANNING_DETAIL',
-                "val":     this.domain.showTaskPlanningDetail  // Signal - call as val() to read
-            }
-        };
+                "val":     this.domain.showTaskPlanningDetail
+            };
+            this.domain.addCol.activeNullOption = {
+                "display": false,
+                "label":   'ACTIVE',
+                "val":     null
+            };
+        }
+        this.addCol = this.domain.addCol;
 
         this.queryArg = {
             "queryType":    'APQ',

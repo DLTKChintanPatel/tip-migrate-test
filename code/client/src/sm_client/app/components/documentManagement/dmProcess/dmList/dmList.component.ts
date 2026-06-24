@@ -93,11 +93,22 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         }
         this.autoload.set((this.domain.dmResults().length > 0 || this.passedQuery) ? false : true);
 
+        if (!this.domain.addCol) {
+            this.domain.addCol = {
+                "activeNullOption": {
+                    "display": false,
+                    "label":   'ACTIVE',
+                    "val":     null
+                }
+            };
+        }
+
         this.queryArg.set({
             "queryType":    'DM',
             "accessName":   '',
             "useDefault":   true,
             "autoLoad":     this.autoload(),
+            "addCol":       this.domain.addCol
         });
 
         this.dmListGridData.set(this.domain.dmResults());
