@@ -604,14 +604,38 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
+        // work orders that are actually on the call board for this approval group, up front. This is
+        // logically implied by the INNER JOIN to G_WORK_ORDER_CALL_BOARD below (a row only survives if its
+        // work order is on the call board), so it does NOT change the result set — but it lets the optimizer
+        // SEEK the ~page-worth of work orders via index G_WORK_ORDER_OPERATION_STEPS9 instead of scanning and
+        // aggregating the whole business unit. On a 15M-row BU this took the base query from ~155s to ~0.4s.
+        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 		SELECT gwocb_f.WORK_ORDER FROM G_WORK_ORDER_CALL_BOARD gwocb_f " + getNolockString() + "\n");
+        sql.append(" 		WHERE gwocb_f.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 		AND gwocb_f.APPROVAL_GROUP IN (:approvalGroup) \n");
+        sql.append(" 		AND gwocb_f.R_STATUS = 'A' ) \n");
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append(" LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
-        // Bug 2676970: scope the outer derived table to the user's business units so it does not scan
-        // G_WORK_ORDER_OPERATION_STEPS across all BUs. The downstream join restricts to the same BUs,
-        // so this does not change the result set.
-        sql.append("    WHERE gwoos2.BUSINESS_UNIT IN (:buList) \n");
+        // Bug 2676970 (per-page): correlate the latest-approved-step lookup to the current work order
+        // instead of grouping the whole business unit. Previously this was a non-correlated derived
+        // table whose inner query ran MAX(STEP_SN) GROUP BY GROUP_ID, BUSINESS_UNIT over every approved
+        // step in the BU on each callboard load — measured at ~5m36s (whole DB) and still ~2m22s over
+        // ~15.1M rows for a large BU (Qarbon MVF) even after BU-scoping. As a correlated OUTER APPLY
+        // keyed on G_WORK_ORDERS.WORK_ORDER it is evaluated per driving work order and served by index
+        // G_WORK_ORDER_OPERATION_STEPS7 (BUSINESS_UNIT, PLAN_APPROVAL_STATUS, GROUP_ID, STEP_SN, ...).
+        // The inner MAX is still computed across the work order's full GROUP_ID (groups can span work
+        // orders), and a row matches iff its STEP_SN is the max of its own group — identical to the
+        // previous "STEP_SN IN (set of per-group maxima)" filter — so the selected latest-approved
+        // step rows (and therefore the result cardinality) are unchanged. Alias gwoos and its columns
+        // are preserved for the downstream G_WORK_ORDER_CALL_BOARD / ACTION_ITEM joins and conditions.
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sql.append(" OUTER APPLY (SELECT " + hint + "gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append("    WHERE gwoos2.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append("    AND gwoos2.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("    AND gwoos2.R_STATUS = 'A' \n");
         sql.append("    AND gwoos2.STEP_SN IN \n");
         sql.append("     ( SELECT MAX(gwoos3.STEP_SN) \n");
         sql.append("       FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 " + getNolockString() + "\n");
@@ -619,16 +643,12 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("       WHERE  ");
         sql.append("       gwoos3.AUDIT_TRAIL_REVISION <= gwo.AUDIT_TRAIL_REVISION\n");
         sql.append("       AND gwoos3.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
-        // Bug 2676970: scope the whole-table MAX(STEP_SN)-per-group to the user's business units.
-        // Previously unscoped -> grouped the entire table across every BU on each callboard load.
-        sql.append("       AND gwoos3.BUSINESS_UNIT IN (:buList) \n");
-        // Bug 2676970: scope the work order table (G_WORK_ORDERS) side to the user's business units too.
-        sql.append("       AND gwo.BUSINESS_UNIT IN (:buList) \n");
+        // Correlate the per-group MAX to the current work order's group (and BU). GROUP_ID can span
+        // work orders, so the MAX still sees the whole group; only the candidate work order is fixed.
+        sql.append("       AND gwoos3.GROUP_ID = gwoos2.GROUP_ID \n");
+        sql.append("       AND gwoos3.BUSINESS_UNIT = gwoos2.BUSINESS_UNIT \n");
         sql.append("       GROUP BY gwoos3.GROUP_ID, gwoos3.BUSINESS_UNIT) \n");
-        sql.append(" ) gwoos ON \n");
-        sql.append(" gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append(" AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sql.append(" AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" ) gwoos \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
@@ -667,11 +687,23 @@ public class ShopFloorDAO extends BaseDAO {
          sb.append("AND ai.ACTION_ITEM_NUMBER is NOT NULL \n");
          sb.append("AND ai.STATUS <> 'CLS'\n");
          sb.append("AND ai.R_STATUS = 'A' \n");
+         String assignedTo = isActionItemQueryForApprovalGroup ? ":approvalGroup" : ":loginId";
          if (isActionItemQueryForApprovalGroup) {
              sb.append("AND ai.ASSIGNED_TO = :approvalGroup \n");
          } else {
              sb.append("AND ai.ASSIGNED_TO = :loginId \n");
          }
+         // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
+         // work orders that actually have a matching open action item, up front. This is logically implied by
+         // the "ai.ACTION_ITEM_NUMBER IS NOT NULL" + open/assigned conditions above (the LEFT JOIN to ACTION_ITEM
+         // only survives for those work orders), so it does NOT change the result set — but it lets the optimizer
+         // SEEK that small set of work orders (index G_WORK_ORDER_OPERATION_STEPS9) instead of scanning and
+         // aggregating the whole business unit, the same way the inspection call board is fixed.
+         sb.append("AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+         sb.append("    SELECT ai_f.WORK_ORDER FROM ACTION_ITEM ai_f " + getNolockString() + "\n");
+         sb.append("    WHERE ai_f.BUSINESS_UNIT IN (:buList) \n");
+         sb.append("    AND ai_f.R_STATUS = 'A' AND ai_f.STATUS <> 'CLS' \n");
+         sb.append("    AND ai_f.ASSIGNED_TO = " + assignedTo + " ) \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
@@ -714,6 +746,20 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
         sql.append(" 	AND (G_WORK_ORDERS.ORDER_QTY > c.SUM_QUANTITY \n");
         sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
+        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table, up front,
+        // to work orders that have a witness-pending ('S') step whose operation actually REQUIRES witness for
+        // this approval group. Witness selectivity is driven by the operation's witness config (G_OPERATION_EXT
+        // APPROVAL_GROUP / REQ_SFE_WITNESS) — NOT by 'S' status alone (many work orders have 'S' steps). Every
+        // displayed work order's latest-approved step (gwoos) is such a step (the goe + 'S' conditions above),
+        // so this is a proven SUPERSET — it does NOT change the result set, but it lets the optimizer seek the
+        // small witness-required set instead of scanning/aggregating the whole business unit. The goe join here
+        // mirrors the main query's goe join (OPERATION_CODE + BUSINESS_UNIT + REVISION=OPCODE_REVISION).
+        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 		SELECT wos_w.WORK_ORDER FROM G_WORK_ORDER_OPERATION_STEPS wos_w " + getNolockString() + "\n");
+        sql.append(" 		INNER JOIN G_OPERATION_EXT goe_w " + getNolockString() + " ON goe_w.OPERATION_CODE = wos_w.OPERATION_CODE \n");
+        sql.append(" 			AND goe_w.BUSINESS_UNIT IN (:buList) AND goe_w.REVISION = wos_w.OPCODE_REVISION \n");
+        sql.append(" 		WHERE wos_w.BUSINESS_UNIT IN (:buList) AND wos_w.OPERATION_STATUS = 'S' AND wos_w.R_STATUS = 'A' \n");
+        sql.append(" 		AND goe_w.REQ_SFE_WITNESS <> 'N' AND goe_w.APPROVAL_GROUP = :approvalGroup ) \n");
     }
 
 
