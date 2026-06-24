@@ -1339,6 +1339,16 @@ public class DMDocumentService {
         } else {
             PropertyHelper.copyProperties(req, saveDocument);
             saveDocument.setRevision(dmDocument !=null ? (dmDocument.getRevision()+1) : req.getRevision());
+            //Bug 2601712: When a released document is edited in place (e.g. Identifier change on the
+            //Evaluation tab), the request does not carry the supersession flags, so copyProperties
+            //would clear them. Preserve the values persisted at release time so the locked DM Type
+            //"Revision Supersedes Previous Revisions" setting continues to be respected and the
+            //Released Document tab keeps showing the correct Supersedes Previous / Document
+            //Superseded state.
+            if (dmDocument != null && "REL".equals(dmDocument.getDmStatus())) {
+                saveDocument.setRevSupersedesPreRev(dmDocument.getRevSupersedesPreRev());
+                saveDocument.setDocSuperseded(dmDocument.getDocSuperseded());
+            }
             if(req.isEvalMtsnEdited()){
                 saveDocument.setEvalMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getEvalStringMtsn(),
                         dmDocument.getEvalMtsn()));

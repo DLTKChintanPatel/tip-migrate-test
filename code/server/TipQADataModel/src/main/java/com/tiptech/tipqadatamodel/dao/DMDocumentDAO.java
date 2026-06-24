@@ -1497,6 +1497,10 @@ public class DMDocumentDAO extends BaseDAO {
                 DmDocumentHist record = new DmDocumentHist(element);
                 histList.add(record);
             }
+
+            //Bug 2629470: mark prior released revisions as superseded when the latest released
+            //revision supersedes previous revisions (honoring the DM Type setting).
+            applySupersededFlagToReleasedRevisions(histList);
         }
 
         return histList;
@@ -1648,35 +1652,52 @@ public class DMDocumentDAO extends BaseDAO {
                 histList.add(record);
             }
 
-            //Update the DM_RELEASED table if we want to supersedes the prior
-            for (int i = 1; i < histList.size(); i++) {
-                if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
-                    DmDocumentHist hist = histList.get(i);
-                    if ("F".equals(histList.get(i).getDocSuperseded())) {
-                        hist.setDocSuperseded("T");
-                    }
-                    DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                    if (released != null && "F".equals(released.getDocSuperseded())) {
-                        released.setDocSuperseded("T");
-                    }
-                }
-            }
+            applySupersededFlagToReleasedRevisions(histList);
+        }
 
-            //One we update the data then set correct flag in DmDocumentHist response dto
-            for (int i = 0; i < histList.size(); i++) {
+        return histList;
+    }
+
+    /**
+     * Bug 2629470: Marks prior released revisions as superseded when the latest released revision
+     * supersedes previous revisions (honoring the DM Type "Revision Supersedes Previous Revisions"
+     * setting), and reflects the persisted superseded flag back onto the returned history records
+     * for display. Updates DM_DOCUMENT_HIST (in-memory, for the response DTO) and DM_RELEASED
+     * (persisted via the session-managed entity returned by getDmReleased).
+     *
+     * histList must be ordered with the most recently released revision first (index 0).
+     */
+    private void applySupersededFlagToReleasedRevisions ( List<DmDocumentHist> histList ) {
+        if (histList == null || histList.isEmpty()) {
+            return;
+        }
+
+        //Update the DM_RELEASED table if we want to supersedes the prior
+        for (int i = 1; i < histList.size(); i++) {
+            if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
                 DmDocumentHist hist = histList.get(i);
-                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                if (released != null && "T".equals(released.getDocSuperseded())) {
+                if ("F".equals(histList.get(i).getDocSuperseded())) {
                     hist.setDocSuperseded("T");
                 }
-
-                if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
-                    hist.setFilename(released.getFilename());
+                DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+                if (released != null && "F".equals(released.getDocSuperseded())) {
+                    released.setDocSuperseded("T");
                 }
             }
         }
-        
-        return histList;
+
+        //One we update the data then set correct flag in DmDocumentHist response dto
+        for (int i = 0; i < histList.size(); i++) {
+            DmDocumentHist hist = histList.get(i);
+            DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+            if (released != null && "T".equals(released.getDocSuperseded())) {
+                hist.setDocSuperseded("T");
+            }
+
+            if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
+                hist.setFilename(released.getFilename());
+            }
+        }
     }
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
