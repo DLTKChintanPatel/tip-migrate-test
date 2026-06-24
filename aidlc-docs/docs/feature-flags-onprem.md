@@ -50,6 +50,20 @@ com.deltek.tip.nc.2577001=true
 com.deltek.tip.sample.123456=false
 ```
 
+### Two files — who edits which
+
+| File | Edited by | Holds |
+|---|---|---|
+| `featureflag.properties` | **Developers** — local testing | dev/test values |
+| `featureflag.properties.prod` | **Release owner** — what ships to customers | production values |
+
+At build time the build **copies `.prod` over `featureflag.properties`**, so customers always get the
+release owner's production values. Keep the **same flag keys in both files** (only the values differ).
+
+> Developers: only commit dev values to `featureflag.properties`; the release owner owns `.prod`.
+> If you run the full build locally it overwrites `featureflag.properties` with the prod values —
+> don't commit that (`git checkout` it).
+
 Why `WEB-INF/classes` and not `WEB-INF/`: it's a **classpath resource**, and the code loads it via
 `getResourceAsStream("/featureflag.properties")`. Maven puts `src/main/resources` content onto the
 classpath (`WEB-INF/classes`), which is exactly where the classpath root is.
@@ -81,7 +95,7 @@ export const FeatureFlagKeys = {
 ```java
 @Autowired private FeatureFlagService featureFlagService;
 ...
-if (featureFlagService.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN, false)) {
+if (featureFlagService.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN)) {
     // new behavior
 } else {
     // existing behavior
@@ -93,23 +107,17 @@ Inject the cached `FeatureFlagService` and read synchronously (loaded once at bo
 ```ts
 constructor(private flags: FeatureFlagService) {}
 ...
-this.showNewThing = this.flags.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN, false);
+this.showNewThing = this.flags.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN);
 ```
 ```html
 <div *ngIf="showNewThing"> … new UI … </div>
 ```
 
-### 4. Choose the default deliberately
-The default is what runs when the flag is **absent from the file** — which, on-prem, is the common
-case. So the default **is** the shipped behavior for any site that never edits the file.
-- New feature → default **`false`** (off until enabled).
-- Hiding/altering an existing element → default **`true`** (stays as-is until disabled).
-
-### 5. Set the value
+### 4. Set the value
 Add the line to `featureflag.properties` (see [Changing a flag value](#changing-a-flag-value-at-runtime)).
 A flag you never add to the file just keeps its code default — which is fine.
 
-### 6. Retire the flag
+### 5. Retire the flag
 Remove the `if/else` / `isEnabled` calls, delete the constant from **both** `FeatureFlagKeys.java`
 and `feature-flag-keys.ts`, remove the line from `featureflag.properties`, then redeploy.
 
