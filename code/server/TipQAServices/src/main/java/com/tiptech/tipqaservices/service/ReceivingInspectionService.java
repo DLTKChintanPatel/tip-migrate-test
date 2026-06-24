@@ -2754,6 +2754,13 @@ public class ReceivingInspectionService {
                         critRec.setClassification(dto.getClassification());
                         critRec.setReferenceLocation(dto.getReferenceLocation());
                         critRec.setDefectLocation(dto.getDefectLocation());
+                        // Bug 2686480: carry the +/-/+- tolerance VALUES into the Initiate/Preview
+                        // criteria grid. Only toleranceType was being copied, leaving the
+                        // Tolerance -, Tolerance +, and Tolerance -/+ columns blank for both
+                        // Specific and Common criteria. Mirrors addCritToInspection() below.
+                        critRec.setPositiveTolerance(dto.getPositiveTolerance());
+                        critRec.setNegativeTolerance(dto.getNegativeTolerance());
+                        critRec.setBilateralTolerance(dto.getBilateralTolerance());
                         recList.add(critRec);
                     }
                 }

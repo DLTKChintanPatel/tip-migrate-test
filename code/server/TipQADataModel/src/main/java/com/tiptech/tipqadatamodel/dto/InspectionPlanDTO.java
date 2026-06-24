@@ -195,11 +195,13 @@ public class InspectionPlanDTO extends BaseDTO {
                 if(!isNull(item[52])) {
                     this.negativeTolerance = (BigDecimal)item[52];
                 }
+                // Bug 2686480: SQL select order is NEGATIVE, BILATERAL, POSITIVE
+                // (item[52],[53],[54]) - map each column to its matching field.
                 if(!isNull(item[53])) {
-                    this.positiveTolerance = (BigDecimal)item[53];
+                    this.bilateralTolerance = (BigDecimal)item[53];
                 }
                 if(!isNull(item[54])) {
-                    this.bilateralTolerance = (BigDecimal)item[54];
+                    this.positiveTolerance = (BigDecimal)item[54];
                 }
             }
         } else {
@@ -216,11 +218,13 @@ public class InspectionPlanDTO extends BaseDTO {
                 if(!isNull(item[45])) {
                     this.negativeTolerance = (BigDecimal)item[45];
                 }
+                // Bug 2686480: SQL select order is NEGATIVE, BILATERAL, POSITIVE
+                // (item[45],[46],[47]) - map each column to its matching field.
                 if(!isNull(item[46])) {
-                    this.positiveTolerance = (BigDecimal)item[46];
+                    this.bilateralTolerance = (BigDecimal)item[46];
                 }
                 if(!isNull(item[47])) {
-                    this.bilateralTolerance = (BigDecimal)item[47];
+                    this.positiveTolerance = (BigDecimal)item[47];
                 }
             }
         }
