@@ -288,10 +288,18 @@ public class IpInspectionReportService {
                 ipCriteriaRecord.setInstAttachmentList(attachmentFileNamesForInstructions);
 
                 // Criteria Instructions
+                // Note: getIPInspectDetail() loads criteria with isFromReport=false, so the rich-text
+                // *Content lists (instructionsContent/resultContent) are not populated for non-blank criteria.
+                // Build them here from the memo MTSNs, mirroring the lot-level result handling above
+                // (reportService.getPrintableMemoTextDtoFromMtsn), so comments render in the printout.
                 if ("X".equalsIgnoreCase(ipCriteria.getCritType())) {
                     ipCriteriaRecord.setInstructionsContent(ipCriteria.getBlankInstructionsContent());
                 } else {
-                    ipCriteriaRecord.setInstructionsContent(ipCriteria.getInstructionsContent());
+                    Long instructionsMtsn = ipCriteria.getInstructionsMTSN();
+                    if (instructionsMtsn != null && instructionsMtsn > 0) {
+                        ipCriteriaRecord.setInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                                "IP", ipRecord.getBusinessUnit(), instructionsMtsn));
+                    }
                 }
 
                 // Result Remarks
@@ -299,7 +307,11 @@ public class IpInspectionReportService {
                         new AttachmentRequestDTO("IP", "A", ipCriteria.getResultAttachmentGrp(), ipRecord.getBusinessUnit()),
                         request.isPrintAttachment());
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
-                ipCriteriaRecord.setResultContent(ipCriteria.getResultContent());
+                Long resultMtsn = ipCriteria.getResultMtsn();
+                if (resultMtsn != null && resultMtsn > 0) {
+                    ipCriteriaRecord.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                            "IP", ipRecord.getBusinessUnit(), resultMtsn));
+                }
                 if ("A".equals(ipCriteria.getMeasurementType())) {
                     ipCriteriaRecord.setResult(ipCriteria.getAttribute());
                 } else if ("V".equals(ipCriteria.getMeasurementType())) {
