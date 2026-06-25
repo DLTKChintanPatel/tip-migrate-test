@@ -76,10 +76,13 @@ public class FeatureFlagService {
     private static final String LOCAL_FLAGS_RESOURCE = "/featureflag.properties";
     private Properties localFlags;
 
-    /**
-     * Evaluates a boolean flag.
-     */
-    public boolean isEnabled(String flagKey, boolean defaultValue) {
+    // Evaluates a boolean flag — the single entry point callers should use.
+    public boolean isEnabled(String flagKey) {
+        return isEnabled(flagKey, false);
+    }
+
+    // Internal implementation. Callers always go through (default-false) and never choose their own fallback.
+    private boolean isEnabled(String flagKey, boolean defaultValue) {
         if (flagKey == null || flagKey.isBlank()) {
             return defaultValue;
         }
