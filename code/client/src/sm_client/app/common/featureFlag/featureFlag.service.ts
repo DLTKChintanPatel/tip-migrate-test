@@ -32,9 +32,11 @@ export class FeatureFlagService {
         });
     }
 
-    /** Synchronous flag read. Returns defaultValue when the flag isn't in the snapshot. */
-    isEnabled(flagKey: string, defaultValue: boolean = false): boolean {
-        return this.flags.has(flagKey) ? this.flags.get(flagKey)! : defaultValue;
+    /**
+     * Synchronous flag read — the single entry point callers should use.
+     */
+    isEnabled(flagKey: string): boolean {
+        return this.flags.get(flagKey) ?? false;
     }
 
     private toBoolean(value: any): boolean {
