@@ -71,7 +71,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 
     manageScreenAccess(): void {
         this.isScreenReadOnly.set(false);
-        this.domain.saveDataDisable.set(this.domain.modifiedCritRecord ? false : true);
+        this.domain.saveDataDisable.set(!this.domain.recordModified());
         const selectedRow = this.domain.selectedListRow();
         if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !selectedRow || (selectedRow && selectedRow.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly.set(true);

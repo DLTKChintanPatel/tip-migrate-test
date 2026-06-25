@@ -1,7 +1,7 @@
 'use strict';
 
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
@@ -65,6 +65,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     treeViewListGridContainer: string = "treeViewListGridContainer";
     isUnauthorizedDmViewer: boolean = false;
     dmViewerGridConfigString: string;
+    previewTreeVisible = signal<boolean>(false);
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -263,6 +264,14 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
                     this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
                     this.showChartView = 'T';
+                    // Destroy any previous tree-list instance so the next one initializes inside a visible modal.
+                    this.previewTreeVisible.set(false);
+                    // Create the tree-list only after the modal has finished its show transition so DxTreeList
+                    // computes its layout against a visible parent. Using a signal triggers CD even outside
+                    // Angular zone, which is needed because jQuery event callbacks run outside zone.
+                    $('#viewDocumentFamily').one('shown.bs.modal', () => {
+                        this.previewTreeVisible.set(true);
+                    });
                     showModal('#viewDocumentFamily');
                 }
             });

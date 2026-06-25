@@ -1056,11 +1056,9 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     handleFailedValidation(message: string, warningLangValue: string): void {
         let failedValueString: string = message.split("=")[1];
-        let errorMessage: string = "";
-        errorMessage = warningLangValue;
+        let errorMessage: string = warningLangValue;
         errorMessage = errorMessage.replace("%1%", failedValueString);
-        this.warningMessage = this.getVariMessage(errorMessage);
-        showModal('#gtCalibResultsWarningModal');
+        this.messageDialogBoxService.show(this.getVariMessage(errorMessage), MESSAGE_DIALOG_BOX.OK);
     }
 
     warningYesNoClickYes(): void {
@@ -1424,8 +1422,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             };
             this.gtProcessCaliResultsService.saveUpdateDeleteCalibStdTools(params).subscribe(data =>{
                 if (data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=") && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    showModal("#gtCalibResultsWarningModal");
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.message.includes("STD_TOOL_INVALID_FAILED=")) {
                     this.handleFailedValidation(data.message, this.getVariMessage('FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM'));
                 } else if (data.message && data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
@@ -1441,8 +1438,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         if (this.stdToolNumGridData()) {
             for (let i = 0; i < this.stdToolNumGridData().length;i++) {
                 if (!this.stdToolNumGridData()[i].toolNum) {
-                    this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
-                    showModal("#gtCalibResultsWarningModal");
+                    this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI'), MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
             }

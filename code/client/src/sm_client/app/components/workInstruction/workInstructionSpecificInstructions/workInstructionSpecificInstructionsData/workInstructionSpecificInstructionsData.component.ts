@@ -1102,8 +1102,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
             this.acquireSpecInstLockIfNeeded();
 
-            this.domain.recordEdited.set(true);
             this.domain.workInstructions.update(wi => {
+                wi.recordEdited = true;
                 wi.textEdited = true;
                 return wi;
             });

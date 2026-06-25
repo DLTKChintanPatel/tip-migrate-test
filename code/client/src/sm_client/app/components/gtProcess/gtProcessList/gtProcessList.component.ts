@@ -183,9 +183,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             if (currentRecord.gtsn > 0) {
                 this.subscribeRecordLockUpdate(currentRecord);
             } else if (currentRecord.toolNum) {
-                this.domain.lockedByOther.set(false);
-                this.domain.wasRecordLockbyOther = false;
-                this.domain.recordLockStatusMessage = "";
+                // W record — preserve any lock state already received via WebSocket notification.
+                // Only clear stale state when no active lock is known; re-subscribe in both cases.
+                if (!this.domain.lockedByOther()) {
+                    this.domain.wasRecordLockbyOther = false;
+                    this.domain.recordLockStatusMessage = "";
+                }
                 this.subscribeRecordLockUpdate(currentRecord);
             }
         }

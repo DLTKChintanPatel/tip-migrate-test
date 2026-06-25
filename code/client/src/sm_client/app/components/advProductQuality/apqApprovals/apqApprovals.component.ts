@@ -52,7 +52,9 @@ interface ApqApprovalData extends ApqData{
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -424,9 +426,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     setApqRecordAndHeader(apqRecord) {
-        this.domain.apqData().apqRecord = apqRecord;
+        this.domain.setApqRecord(apqRecord);
         this.updateSelectedListRow(apqRecord);
-        this.setApqDataInScreen(this.domain.apqData());
+        this.setApqDataInScreen(this.domain.getApqData());
         this.apqRecord.set(apqRecord);
     }
 

@@ -106,7 +106,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     readonly caTypeToCaProcessReportList = signal<CaTypeRptTypeRel[]>(null);
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    supplierRestrictionObj: any;
+    supplierRestrictionObj: any = { supplierRestricted: false, hasMultipleSupplier: false };
     readonly isStateFromCaUIConfig = signal<boolean>(false);
     memoMap: Map<any, any>;
     amIdentificationParams: any;

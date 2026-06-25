@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -44,8 +44,9 @@ export class FmeEscalationQuery extends BaseComponentController {
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
-        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService,
+        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private readonly cdr: ChangeDetectorRef) {
         super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService, router);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
@@ -82,6 +83,7 @@ export class FmeEscalationQuery extends BaseComponentController {
                             fmeType.fullDesc = fmeType.type;
                         }
                     });
+                    this.cdr.markForCheck();
                 }
             });
     }

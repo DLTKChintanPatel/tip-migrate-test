@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -120,6 +120,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     currentNumber: number;
     isFirstLoad = signal<boolean>(false);
     screenPerm = signal<boolean>(false);
+    canEditThisStatus = signal<boolean>(false);
+    canEditWithoutReverse = signal<boolean>(false);
     traceGridData = signal<NcSerialClosure[]>([]);
     assignGridData = signal<NcSerialClosure[]>([]);
     ncLineItemOrig: NcLineItem = {};
@@ -483,6 +485,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
 	drilldownRevisedBy(): void {
@@ -1092,6 +1095,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             if (this.domain.isNcUpdating()) {
                 this.saveData().then(() => {
                     this.ncLineItem = this.getNCLineCls(index);
+                    this.currentLetterScope.currentNumber = index;
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                     this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -1099,9 +1103,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     this.checkIfTaskPlanExist();
                     this.updateViews();
                     this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                    this.refreshDataSource.update(v => v + 1);
                 });
             } else {
                 this.ncLineItem = this.getNCLineCls(index);
+                this.currentLetterScope.currentNumber = index;
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
                 this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
@@ -1109,6 +1115,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.checkIfTaskPlanExist();
                 this.updateViews();
                 this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
+                this.refreshDataSource.update(v => v + 1);
             }
         }
     }
@@ -1156,12 +1163,22 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncLineItem.lineQty = this.getLineQtyFromNcLineD(this.ncLineItem.letterAndLine);
         this.ncLineItemOrig = jQuery.extend(true, {}, this.ncLineItem);
         // this.formatDate();
-        this.clsAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.ncDescAttachmentSettings.attachmentGrp = this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter);
         return this.loadMemoTextForLetter().then(() => {
+            this.applyAttachmentSettingsToElements();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
+    }
+
+    applyAttachmentSettingsToElements(): void {
+        this.clsAttachSettings = { ...this.clsAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp };
+        const clsEl = this.lookUpUIElementById?.get("clsCommentsText");
+        if (clsEl) clsEl.attachmentSettings = this.clsAttachSettings;
+
+        this.ncDescAttachmentSettings = { ...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter) };
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
     }
 
     updateMemosTextForLetter(): void {
@@ -1216,9 +1233,83 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
     }
 
+    determineCanEditThisStatus(): void {
+        super.setHeaderInfo(this.ncRecord);
+        if (this.isFromNcUIConfig()) {
+            this.setScreenViewOnly();
+            return;
+        }
+        let userCanEdit = (this.domain.userHasEditAccess() && this.ncRecord && this.ncRecord.ncStatus
+                            && !this.ncData.recordAlreadyLocked && this.screenPerm() && this.domain.relatedNcTypeAllowsEdit());
+        this.canEditWithoutReverse.set(false);
+        this.canEditThisStatus.set(false);
+        if (userCanEdit) {
+            this.canEditThisStatus.set(this.ncRecord.ncStatus === 'WCL');
+            if (!this.canEditThisStatus()) {
+                switch (this.ncRecord.ncStatus) {
+                    case 'VD':
+                        this.canEditWithoutReverse.set(false);
+                        break;
+                    case 'CLS':
+                        this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRevCls === 'T');
+                        break;
+                    default:
+                        this.canEditWithoutReverse.set(this.ncPwAdmin.alwEditWoRev === 'T');
+                }
+            }
+        }
+        if (!userCanEdit || !this.canEditThisStatus()
+                || (this.userData.restrictSupplier && this.domain.readOnlyForSupplierRestrictedUser())
+                || this.domain.isNCOnHold()) {
+            this.setScreenViewOnly();
+        } else {
+            this.setIsStatusViewOnly(false);
+        }
+    }
+
+    /**
+     * Applies the "Edit without Reversing" logic to data segments based on:
+     * - NC status
+     * - Element's canEditWithoutReversing toggle
+     * - Module-level permissions
+     *
+     * Note: Closure tab normal editable status is WCL only.
+     */
+    applyDataSegmentEditLogic(): void {
+        if (this.isFromNcUIConfig()) {
+            return;
+        }
+        if (this.domain.isNcCreating() && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+            return;
+        }
+        if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
+            return;
+        }
+        const allowedStatuses = ['WCL'];
+        const allViews = [
+            this.generalView(),
+            this.standardView(),
+            this.NCDrawerView(),
+            this.popupView()
+        ];
+        allViews.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                        if (element.attachmentSettings) {
+                            element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     setScreenViewOnly(isStatusCanBeEdited?): void {
         this.setIsStatusViewOnly(!isStatusCanBeEdited);
         this.clsAttachSettings.isViewOnly = true;
+        this.standardClosureAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isScreenViewOnly.set(true);
@@ -1280,37 +1371,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.NCDrawerView(), this.popupView() ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.applyAttachmentSettingsToElements();
                 if (isNullOrEmpty(this.ncData.nclinesD) && !this.isFromNcUIConfig()) {
                     this.setScreenViewOnly();
                     this.isFirstLoad.set(true);
                 }
-                super.setHeaderInfo(this.ncRecord);
-                if (this.isFromNcUIConfig()) {
-                    this.setScreenViewOnly();
-                } else if (!this.userData.restrictSupplier) {
-                    if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess() || !this.screenPerm() ||
-                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || !this.domain.relatedNcTypeAllowsEdit()) {
-                            this.setScreenViewOnly();
-                        }
-                    } else {
-                        this.setScreenViewOnly();
-                    }
-                } else if (this.userData.restrictSupplier) {
-                    if (this.ncRecord && this.ncRecord.ncStatus) {
-                        if (!this.domain.userHasEditAccess() || !this.screenPerm() ||
-                                !(this.ncRecord.ncStatus == 'WCL' || (this.ncRecord.ncStatus == 'CLS' && this.domain.getPwAdmin().alwEditWoRevCls == 'T')) ||
-                                this.ncData.recordAlreadyLocked == true || this.domain.readOnlyForSupplierRestrictedUser() || !this.domain.relatedNcTypeAllowsEdit()) {
-                            this.setScreenViewOnly();
-                        }
-                    } else {
-                        this.setScreenViewOnly();
-                    }
-                } else {
-                    this.setScreenViewOnly();
-                }
-
+                this.determineCanEditThisStatus();
                 if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly();
                 }
@@ -1335,6 +1401,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
                 if (this.isFromNcUIConfig() != true) {
                     this.enableDisableFields();
+                    this.applyDataSegmentEditLogic();
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 }
                 if (this.getIsStatusViewOnly() && (this.domain.isNCOnHold())) {
@@ -1346,6 +1413,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // this.updateViews();
                 this.drawAsterisks();
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }

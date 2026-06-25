@@ -1056,6 +1056,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
+        this.standardClosureAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
         // ✨ Trigger refresh to notify tip-qa-ui components of read-only state changes

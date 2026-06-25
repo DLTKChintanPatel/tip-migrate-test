@@ -350,6 +350,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                                 message = message.replace("%1%", "Inactive");
                             }
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if (data.message === "CANNOT_SAVE_PROPRIETARY_RESTRICTED_PART_NO_ACCESS") {
+                            // Bug 2690710: show translated message for proprietary-restricted save block
+                            this.showMessageBox(this.lang()[data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.showWarningMessage(data.message)
                         }
@@ -955,11 +958,15 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/itemmaster/itemmasterlist' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/itemmaster/itemmasterquery'){
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        if (currentState == '/app/itemmaster/itemmasterquery') {
             return true;
-        }else{
-            return false;
         }
+        if (currentState == '/app/itemmaster/itemmasterlist') {
+            // Show nav bar on list tab for View Only users.
+            return this.domain.accessType == 'E';
+        }
+        return false;
     }
 
     navigationClicked(data): void {
@@ -970,9 +977,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         if (data.index > -1) {
             this.domain.setCurrentRecordIndex(data.index);
             this.setRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('itemmasterlist')) {
-                this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
-            }
+            this.domain.dispatchEvent("RECORD_CHANGED_OR_SAVED_OR_CANCELED");
         }
     }
 

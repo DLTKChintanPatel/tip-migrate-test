@@ -1,6 +1,6 @@
 import lodash from 'lodash';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditListService } from "./auditList.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -33,6 +33,7 @@ import { LoadResultObject } from 'devextreme/common/data';
     selector: 'audit-list',
     templateUrl: './auditList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -46,25 +47,25 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     qyeryButton: boolean;
     firstLoad: boolean;
     autoload: boolean;
-    queryArg: QueryBuilderConfig;
+    queryArg = signal<QueryBuilderConfig>(null);
     mapSource: DataSource;
     loadPivotGrid: boolean;
     pivotGridContainer: string;
     pivotGridGenericName: string;
-    pivotGridConfig: TipPivotGridConfig;
-    pivotDataSource: PivotGridDataSource;
+    pivotGridConfig = signal<TipPivotGridConfig>({});
+    pivotDataSource = signal<PivotGridDataSource>(null);
     pivotGridHelper: TipPivotGridHelper;
-    customStore: CustomStore;
+    customStore = signal<CustomStore>(null);
 
-    @ViewChild(GridComponent) auditListGridComponent: GridComponent;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    auditListGridComponent = viewChild(GridComponent);
+    pivotGridComponent = viewChild(TipPivotGridComponent);
     lastSelectedRow: any;
     firstQuery: boolean = true;
     listQueryInitiated: boolean;
     clickTimer: any;
     lastRowCLickedId: number;
     optionsApplied: boolean;
-    auditListGridConfig: TipGridConfig<AuditListResultDTO>;
+    auditListGridConfig = signal<TipGridConfig<AuditListResultDTO>>(null);
 
     constructor(private auditListService: AuditListService,
             public auditProcessService: AuditProcessService,
@@ -77,7 +78,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_CONTAINER;
         this.auditListGenericName = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_LIST_GRID_GENERIC_NAME;
-        this.pivotGridConfig = {};
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.qyeryButton = false;
         this.firstLoad = true;
@@ -87,13 +87,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         this.autoload = (this.domain.getAuditList().length > 0 || this.passedQuery) ? false : true;
        //this.autoload =  false;
-        this.queryArg = {
+        this.queryArg.set({
             "queryType":    'AM',
             "accessName":   '',
             "useDefault":   true,
             "autoLoad":     this.autoload,
             "addCol":       this.domain.addCol
-        };
+        });
 
         this.domain.isAuditReadOnly.set(true);
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
@@ -131,7 +131,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     ngAfterViewInit(): void {
-        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
+        this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent().getGridInstance());
 
         if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -143,7 +143,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
 
         this.activate();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
         this.setupGrid();
 
         if (this.domain.getListGridCurrentPageResults().length > this.domain.currentAuditRecordIndex()) {
@@ -153,7 +153,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     setupGrid(): void{
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.auditListGridComponent);
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.auditListGridComponent());
 			this.loadAuditList();
 		} else if (this.domain.isRecordRefreshing()) {
             this.refreshData();
@@ -164,14 +164,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.loadAuditList(this.passedQuery);
             this.passedQuery = null;
         } else if (!isNullOrEmpty(this.domain.lastQuery)) {
-            this.queryArg.autoLoad = false;
+            this.queryArg.update(q => ({...q, autoLoad: false}));
             this.loadAuditList(this.domain.lastQuery);
         }
     }
 
 	setPwAdminAndLoadGridConfig(): void {
 		this.setPwadmin().then((data) => {
-			this.auditListGridConfig = this.listGridConfig();
+			this.auditListGridConfig.set(this.listGridConfig());
 		});
 	}
 
@@ -205,7 +205,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     listGridConfig() {
        // super.activate();
-        let gridConfig = this.auditListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        let gridConfig = this.auditListGridComponent().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.auditListService.getAuditListGridColumns(this.lang());
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             gridConfig.export = {
@@ -259,7 +259,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent,  (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(),  (() => this.openPivotGrid())));
 
         return gridConfig;
 
@@ -288,9 +288,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
         this.domain.lastQuery = params;
 
-        if (this.auditListGridComponent && this.auditListGridComponent.getGridInstance() && !listNullOrEmpty(this.auditListGridComponent.getGridInstance().getCombinedFilter())) {
-            let loadoption = {filter: this.auditListGridComponent.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.auditListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+        if (this.auditListGridComponent() && this.auditListGridComponent().getGridInstance() && !listNullOrEmpty(this.auditListGridComponent().getGridInstance().getCombinedFilter())) {
+            let loadoption = {filter: this.auditListGridComponent().getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.auditListGridComponent().extractValidLoadOptionsAsPlainObject(loadoption);
         }
 
         if (params) {
@@ -302,7 +302,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.customStore = this.auditListGridComponent.setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params));
+		this.customStore.set(this.auditListGridComponent().setupCustomStoreForQuery("amsn", params, (params) => this.performListQuery(params)));
 	}
 
     performListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
@@ -333,7 +333,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     refreshData() {
         if ( this.domain.lastQuery ) {
-            this.queryArg.autoLoad = false;
+            this.queryArg.update(q => ({...q, autoLoad: false}));
             this.loadAuditList(this.domain.lastQuery);
         }
     }
@@ -343,12 +343,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     setPivotGridConfig() {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        const config = TipPivotGridComponent.defaultPivotGridConfig();
+        config.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        this.pivotGridConfig.set(config);
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.auditListGridComponent.getGridInstance();
+        let dataGrid = this.auditListGridComponent().getGridInstance();
         let columns = this.auditListService.getAuditListGridColumns(this.lang());
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
@@ -362,12 +363,12 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         const params: QueryBuilderQueryType = {...this.domain.lastQuery, isAllDataRequired: true, requireTotalCount: false};
 
 		this.performListQuery(params, true).then((data) => {
-			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+			this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns()));
 		});
     }
 
     clearSortAndFilter() {
-        let dataGrid = this.auditListGridComponent.getGridInstance();
+        let dataGrid = this.auditListGridComponent().getGridInstance();
         if (dataGrid) {
             dataGrid.clearSorting();
             dataGrid.clearFilter();
@@ -375,7 +376,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     getAuditListGridInstance(){
-        return this.auditListGridComponent.getGridInstance();
+        return this.auditListGridComponent().getGridInstance();
     }
 
     checkRecordLockStatusForRefreshingList(lockSn: number) {
@@ -424,7 +425,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
-            "dataSource": this.customStore,
+            "dataSource": this.customStore(),
             "gridContainer": this.gridContainer,
             "gridHelper": this.auditListGridHelper,
             "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
@@ -439,7 +440,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
-        let dataGrid = this.auditListGridComponent.getGridInstance();
+        let dataGrid = this.auditListGridComponent().getGridInstance();
 		const allSelectedRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
             if (allSelectedRows && allSelectedRows.length > 1) {

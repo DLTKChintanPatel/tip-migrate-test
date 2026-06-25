@@ -157,6 +157,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 			this.dmReleaseGridConfig.set(this.getDmReleaseGridConfig());
 		}
 		this.loadData();
+		this.auditTrailComponent.loadComponent();
 	}
 
     setScreenViewOnly(): void {
@@ -315,7 +316,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan'], { recordIsViewOnly: this.domain.screenViewOnly() });
     }
 
     process(): void {
@@ -474,7 +475,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     approvalGroupClickOk(newResp: string) {
         if (newResp) {
             this.notificationEdited.set(true);
-            this.gridKey.update(g => { g.approvalGroup = newResp; return g; });
+            this.notificationSelectedData().approvalGroup = newResp;
+            let dataGrid = this.dataGrid().getGridInstance();
+            dataGrid.repaintRows([this.notificationSelectedIndex()]);
         }
     }
 

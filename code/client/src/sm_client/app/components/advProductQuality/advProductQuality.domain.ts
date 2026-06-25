@@ -154,7 +154,9 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     }
 
     setApqData ( result: ApqData ): void {
-        this.apqData.set(result);
+        // Always emit a fresh reference so OnPush consumers re-render even when
+        // a caller hands back the same object returned from apqData().
+        this.apqData.set(result ? { ...result } : result);
     }
 
     getApqData (): ApqData {

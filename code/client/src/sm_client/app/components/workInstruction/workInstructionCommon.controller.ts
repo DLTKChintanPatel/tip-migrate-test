@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
@@ -8,12 +9,14 @@ import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
 import { workInstructionService } from './workInstruction.service';
 import { NotificationService } from "../../common/notification/notification.service";
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
+    refreshDataSource = signal<number>(0);
     pnData: GItemMaster;
     pnQueryRouteCode: string;
     private currentSubscribedWorkOrder: string; // Track current WebSocket subscription for cleanup
@@ -164,6 +167,11 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         });
     }
 
+    protected showWorkInstructionWarning(message: string): void {
+        this.warningMessage = message;
+        showModal('#generalWorkInstructionWarningModal');
+    }
+
     getSpecificInstructionList(selectedOpStep: WoOpStepResultTextDTO): void {
         this.clearSpecificInstructionDomain();
         if (isNullOrEmpty(selectedOpStep?.operationCode) || isNullOrEmpty(selectedOpStep.stepOrder) || isNullOrEmpty(selectedOpStep.stepOrderSub)) {
@@ -191,8 +199,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
             .subscribe( data => {
                 if ( data?.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
                     this.domain.workInstructions.update(wi => {
                         wi.specificInstructionList = data?.specInstructionList;
@@ -312,8 +319,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        showModal( '#generalWorkInstructionWarningModal' );
+                        this.showWorkInstructionWarning(data.message);
                         reject(false);
                     } else {
                         this.domain.workInstructions.update(wi => {
@@ -338,8 +344,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
             .subscribe( data => {
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    showModal( '#generalWorkInstructionWarningModal' );
+                    this.showWorkInstructionWarning(data.message);
                 } else {
                     this.domain.workInstructions.update(wi => {
                         wi.specificInstructionList = data.specInstructionList;
@@ -365,8 +370,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {
                     if ( data.message ) {
-                        this.warningMessage = data.message;
-                        showModal( '#generalWorkInstructionWarningModal' );
+                        this.showWorkInstructionWarning(data.message);
                         reject();
                     } else {
                         this.domain.workInstructions.update(wi => {
@@ -415,19 +419,21 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.update(settings => {
-            settings.attachmentGrp = attachGrp ? attachGrp : 0;
-            return settings;
-        });
+        // Return a new object reference so child input signals re-evaluate.
+        this.domain.changeCommentsAttachSettings.update(settings => ({
+            ...settings,
+            attachmentGrp: attachGrp ? attachGrp : 0
+        }));
     }
 
     updateChangeCommentsViewOnlyState() {
         if(this.domain.changeCommentsAttachSettings()) {
             const isDisabled = this.domain.screenIsViewOnly() || this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW";
-            this.domain.changeCommentsAttachSettings.update(settings => {
-                settings.isViewOnly = isDisabled;
-                return settings;
-            });
+            // Return a new object reference so child input signals re-evaluate.
+            this.domain.changeCommentsAttachSettings.update(settings => ({
+                ...settings,
+                isViewOnly: isDisabled
+            }));
         }
     }
 
@@ -624,13 +630,15 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       this.domain.screenIsViewOnly() ||
       !workOrder ||
       disabled ||
-      (this.domain.wiLockState.pendingSaveCount === 0 && this.hasWorkOrderLock())) {return;}
+          (this.domain.wiLockState.pendingSaveCount === 0 && this.hasWorkOrderLock())) {
+          return;
+      }
 
       if (this.domain.wiLockState.pendingSaveCount === 0) {
 
           this.lockWorkInstruction(workOrder).then(
               lockStatus => {
-                  if (lockStatus && lockStatus.lockedBy === this.userData.loginId) {
+                  if (lockStatus && lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') {
                       if (onPrepare) {onPrepare();}
                       if (!dirtyFlagGetter()) {
                           this.domain.wiLockState.pendingSaveCount++;
@@ -652,14 +660,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
   }
 
   releaseLockAndMarkClean(
-      sectionName: string,
+      _sectionName: string,
       dirtyFlagGetter: () => boolean,
       dirtyFlagSetter: (value: boolean) => void,
       onCleanup?: () => void
   ): void {
       if (dirtyFlagGetter() && this.domain.wiLockState.pendingSaveCount > 0) {
           this.domain.wiLockState.pendingSaveCount--;
-        if (this.domain.wiLockState.pendingSaveCount === 0) {
+          if (this.domain.wiLockState.pendingSaveCount === 0) {
               this.unlockAndResetState();
           }
       }
@@ -706,10 +714,23 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
   }
 
 
+    convertDatesForServer(elem: any): any {
+        let newElem = lodash.cloneDeep(elem);
+        if (newElem.adddate) { newElem.adddate = dateToFrmtDate(newElem.adddate); }
+        if (newElem.jobdate) { newElem.jobdate = dateToFrmtDate(newElem.jobdate); }
+        if (newElem.schCompleteDate) { newElem.schCompleteDate = dateToFrmtDate(newElem.schCompleteDate); }
+        if (newElem.configEffDate) { newElem.configEffDate = dateToFrmtDate(newElem.configEffDate); }
+        if (newElem.dateModifiedRouting) { newElem.dateModifiedRouting = dateToFrmtDate(newElem.dateModifiedRouting); }
+        if (newElem.hostLastImportDate) { newElem.hostLastImportDate = dateToFrmtDate(newElem.hostLastImportDate); }
+        return newElem;
+    }
+
   unlockAndResetState(workOrder?: string, cleanup?: boolean): void {
       let woToUnlock = workOrder || this.domain.workInstructions().selectedWo?.workOrder;
 
-      if (!woToUnlock || woToUnlock == '' || this.domain.wiLockState.lockedWorkOrder == '') {return;}
+      if (!woToUnlock || woToUnlock == '' || this.domain.wiLockState.lockedWorkOrder == '') {
+          return;
+      }
 
           this.domain.wiLockState.pendingSaveCount = 0;
 

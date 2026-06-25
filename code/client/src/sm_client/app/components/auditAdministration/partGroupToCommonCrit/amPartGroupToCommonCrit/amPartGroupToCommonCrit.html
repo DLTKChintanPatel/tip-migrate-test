@@ -13,7 +13,7 @@
                             (click)="addPartGroupCommonCrit()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
-                        <button id='amPartGroupToCommonCritButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != currentSelectedRecord?.businessUnit)"
+                        <button id='amPartGroupToCommonCritButton3' *ngIf="amPartGroupToCommonCritListGridData.length > 0" class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!domain.currentSelectedRecord || relationDataEdited  || domain.isViewOnly()) || (userData.businessUnit != currentSelectedRecord?.businessUnit)"
                             (click)="openDeleteConfirmationModal()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>

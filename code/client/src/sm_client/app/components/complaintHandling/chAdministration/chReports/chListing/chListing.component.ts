@@ -20,6 +20,9 @@ import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model
 import { ChReportsService } from "../chReports.service";
 import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { CustomerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module';
+import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -30,8 +33,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDownloadFileComponent,
         TipDateFieldModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        DepartmentFindFormModule
+    ],
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 

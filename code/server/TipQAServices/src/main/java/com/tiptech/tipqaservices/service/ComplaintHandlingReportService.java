@@ -425,20 +425,28 @@ public class ComplaintHandlingReportService {
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
         if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
-            params.put("closing", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), let.getBusinessUnit(), let.getClosingMtsn()));
+            MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
+            MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
+            params.put("closing", StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getMemoHtml())));
         } else {
             params.put("closing", null);
         }
-        if ("T".equals(let.getShowIntroduction()) && let.getIntroductionMtsn() > 0) {
-            params.put("introduction", reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), let.getBusinessUnit(), let.getIntroductionMtsn()));
+        if ("T".equals(let.getShowIntroduction()) && !isNull(let.getIntroductionMtsn()) && let.getIntroductionMtsn() > 0) {
+            MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getIntroductionMtsn());
+            MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
+            params.put("introduction", StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getMemoHtml())));
         } else {
             params.put("introduction", null);
         }
         if (StringUtils.isNotEmpty(req.getRequestedBy()) && "T".equals(let.getShowSignature())) {
             if (req.isShowName()) {
                 AcIds user = accessControlDAO.getLoginId(req.getRequestedBy());
-                String name = StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname());
-                params.put("signature", name);
+                if (user != null) {
+                    String name = StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname());
+                    params.put("signature", name);
+                } else {
+                    params.put("signature", req.getRequestedBy());
+                }
             } else {
                 params.put("signature", req.getRequestedBy());
             }
@@ -447,6 +455,11 @@ public class ComplaintHandlingReportService {
         }
 
         ChIdentification chIdent = complaintHandlingDAO.getChRecord(req.getChnumber(), req.getBusinessUnit());
+        if (chIdent == null) {
+            chIdent = new ChIdentification();
+            chIdent.setChnumber(req.getChnumber());
+            chIdent.setBusinessUnit(req.getBusinessUnit());
+        }
         params.put("chnumber", chIdent.getChnumber());
         params.put("reportedByName", chIdent.getReportedByName());
         params.put("institution", chIdent.getInstitution());
@@ -482,7 +495,9 @@ public class ComplaintHandlingReportService {
         for (ChProduct chProd : prodList) {
             ChLetterReportDetailDTO detail = new ChLetterReportDetailDTO();
             if (chProd.getProductMtsn() > 0) {
-                detail.setProductComments(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), chProd.getBusinessUnit(), chProd.getProductMtsn()));
+                MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chProd.getProductMtsn());
+                MemoResponseDTO dto = memoService.getMemoText(mreq, chProd.getBusinessUnit());
+                detail.setProductComments(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getMemoHtml())));
             }
             detail.setChLetter(chProd.getChLetter());
             detail.setPartNumber(chProd.getPartNumber());
@@ -490,7 +505,9 @@ public class ComplaintHandlingReportService {
             ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(),
                     chProd.getChLetter());
             if ("T".equals(let.getShowInvestigationSummary()) && eval != null && eval.getEvaluationMtsn() > 0) {
-                detail.setInvestigationSummary(reportService.getPrintableMemoTextDtoFromMtsn(EnumTypes.MODULE_NAME.CH.name(), eval.getBusinessUnit(), eval.getEvaluationMtsn()));
+                MemoRequestDTO mreq = new MemoRequestDTO("CH", null, eval.getEvaluationMtsn());
+                MemoResponseDTO dto = memoService.getMemoText(mreq, eval.getBusinessUnit());
+                detail.setInvestigationSummary(StringHelper.replaceUnsupportedHtmlTagsInJasper(StringHelper.filterHtmlAddBodyHtml(dto.getMemoHtml())));
             }
             List<ChSerialProduct> serProdList = complaintHandlingDAO.getChSerialProductList(chProd.getChsn(), chProd.getChLetter(), chProd.getBusinessUnit());
             List<String> serNums = serProdList.stream().map(item -> (item.getSn())).collect(Collectors.toList());

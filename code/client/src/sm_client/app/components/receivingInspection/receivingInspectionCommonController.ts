@@ -289,16 +289,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 }
             }
         }
-        elementToView.dataSource = this.domain.customElementData;
+        elementToView.dataSource = this.domain.customElementData();
         elementToView.ngChangeEvent = this.valueChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.domain.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.domain.customElementData.update(d => ({...d, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
         } else {
-            this.domain.customElementData[elementToView.bindValue] = null;
+            this.domain.customElementData.update(d => ({...d, [elementToView.bindValue]: null}));
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -348,7 +348,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             "screenName":   this.name
         };
         // this.customDataCaptureView = [];
-        this.domain.customElementData = {};
+        this.domain.customElementData.set({});
         if (params.moduleFk && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.receivingInspectionService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
@@ -435,27 +435,24 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            this.domain.customElementData[elementIdList[i]] = '';
+                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-
-                            this.domain.customElementData[elementIdList[i]] = "";
+                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
                             if (this.domain.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.domain.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
                         case 'number':
-                            this.domain.customElementData[elementIdList[i]] = "";
+                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
                             break;
                         case 'date':
                         case 'datetime':
-                            this.domain.customElementData[elementIdList[i]] = "";
+                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: ''}));
                             break;
                         case 'timeControlled':
-                            this.domain.customElementData[elementIdList[i]] = "";
-                            this.domain.customElementData[elementIdList[i].elementId + 'ev2'] = "";
-                            this.domain.customElementData[elementIdList[i].elementId + 'ev3'] = "";
+                            this.domain.customElementData.update(d => ({...d, [elementIdList[i]]: '', [elementIdList[i].elementId + 'ev2']: '', [elementIdList[i].elementId + 'ev3']: ''}));
                             break;
                         default:
                             break;
@@ -477,7 +474,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             case 'dropdown':
                             case 'radiogroup':
                             case 'receiverInterface':
-                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -489,13 +486,13 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                         "mtsn":         dataFromDb[i].textMtsn
                                     };
                                     this.receivingInspectionService.getMemoText(params).subscribe(data => {
-                                        let previousMemoText = this.domain.customElementData[ dataFromDb[i].elementId ];
-                                        this.domain.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(this.domain.customElementData[ dataFromDb[i].elementId ]);
+                                        const previousMemoText = this.domain.customElementData()[dataFromDb[i].elementId];
+                                        this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: data.text}));
+                                        this.domain.lookUpUIElementById.get(key).memoTextOriginal = isFromOtherModule ? lodash.cloneDeep(previousMemoText) : lodash.cloneDeep(data.text);
                                         this.domain.lookUpUIElementById.get(key).textMtsn = dataFromDb[i].textMtsn;
                                     });
                                 } else {
-                                    this.domain.customElementData[ dataFromDb[i].elementId ] = "";
+                                    this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: ''}));
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     if (isFromOtherModule) {
@@ -509,17 +506,19 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                 }
                                 break;
                             case 'number':
-                                this.domain.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
                                 break;
                             case 'date':
                             case 'datetime':
                             case 'datetimewithstamp':
-                                this.domain.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                this.domain.customElementData.update(d => ({...d, [dataFromDb[i].elementId]: frmtDateToDate(dataFromDb[i].dateValue)}));
                                 break;
                             case 'timeControlled':
-                                this.domain.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.domain.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.domain.customElementData.update(d => ({...d,
+                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
+                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate(dataFromDb[i].startTime, true),
+                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate(dataFromDb[i].endTime, true)
+                                }));
                                 break;
                             default:
                                 break;
@@ -574,18 +573,20 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     /**Create custom element data dto for save request*/
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
-        if ( this.domain.customElementData ) {
-            for ( let key in this.domain.customElementData ) {
-                if ( key.includes('ev2') && !this.domain.customElementData[key.replace('ev2', '')]) {
-                    let newKey = key.replace('ev2', '');
-                    this.domain.customElementData[newKey] = "";
+        let customElementData = this.domain.customElementData();
+        if ( customElementData ) {
+            for ( let key in customElementData ) {
+                if ( key.includes('ev2') && !customElementData[key.replace('ev2', '')]) {
+                    const newKey = key.replace('ev2', '');
+                    this.domain.customElementData.update(d => ({...d, [newKey]: ''}));
                 }
-                if ( key.includes('ev3') && !this.domain.customElementData[key.replace('ev3', '')]) {
-                    let newKey = key.replace('ev3', '');
-                    this.domain.customElementData[newKey] = "";
+                if ( key.includes('ev3') && !customElementData[key.replace('ev3', '')]) {
+                    const newKey = key.replace('ev3', '');
+                    this.domain.customElementData.update(d => ({...d, [newKey]: ''}));
                 }
             }
-            for ( let key in this.domain.customElementData ) {
+            customElementData = this.domain.customElementData();
+            for ( let key in customElementData ) {
                 const parsedKey = parseInt(key);
                 if (!key.includes('ev2') && !key.includes('ev3') && this.domain.lookUpUIElementById.get(parsedKey)) {
                     let data: any = {};
@@ -596,14 +597,14 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         case 'dropdown':
                         case 'radiogroup':
                         case 'receiverInterface':
-                            data.textValue = this.domain.customElementData[key];
+                            data.textValue = customElementData[key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.domain.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (customElementData[key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.domain.customElementData[key];
+                            data.memoText = customElementData[key];
                             if (data.memoText != this.domain.lookUpUIElementById.get(parsedKey).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             } else {
@@ -614,17 +615,17 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.domain.customElementData[key] );
+                            data.numberValue = Number( customElementData[key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.domain.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( this.domain.customElementData[key], true ) : null;
+                            data.dateValue = customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm( customElementData[key], true ) : null;
                             break;
                         case 'timeControlled':
-                            data.startTime = this.domain.customElementData[key + 'ev2']? frmtDateToDate( this.domain.customElementData[key + 'ev2'], true ) : null;
-                            data.endTime = this.domain.customElementData[key + 'ev3']? frmtDateToDate( this.domain.customElementData[key + 'ev3'], true ) : null;
-                            data.elapsedTime = this.domain.customElementData[key]? frmtDateToDate( this.domain.customElementData[key], true ) : null;
+                            data.startTime = customElementData[key + 'ev2'] ? frmtDateToDate( customElementData[key + 'ev2'], true ) : null;
+                            data.endTime = customElementData[key + 'ev3'] ? frmtDateToDate( customElementData[key + 'ev3'], true ) : null;
+                            data.elapsedTime = customElementData[key] ? frmtDateToDate( customElementData[key], true ) : null;
                             break;
                         default:
                             break;

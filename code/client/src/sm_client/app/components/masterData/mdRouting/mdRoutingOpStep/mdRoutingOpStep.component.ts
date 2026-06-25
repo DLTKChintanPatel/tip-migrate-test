@@ -123,9 +123,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         let self = this;
 
         if (self.domain.routingData) {
+            //inactive routings (rstatus='I', REACTIVATE mode) are read-only too.
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
-                                            self.domain.routingData.routeCode.planNumber &&
-                                            self.domain.routingData.routeCode.planNumber > 0) || false;
+                ((self.domain.routingData.routeCode.planNumber &&
+                    self.domain.routingData.routeCode.planNumber > 0) ||
+                    self.domain.routingData.routeCode.rstatus === 'I')) || false;
         } else {
             self.domain.isRouteReadOnly = true;
         }
@@ -150,9 +152,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
+            //inactive routings (rstatus='I', REACTIVATE mode) are read-only too.
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
-                self.domain.routingData.routeCode.planNumber &&
-                self.domain.routingData.routeCode.planNumber > 0) || false;
+                ((self.domain.routingData.routeCode.planNumber &&
+                    self.domain.routingData.routeCode.planNumber > 0) ||
+                    self.domain.routingData.routeCode.rstatus === 'I')) || false;
             if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
             } else {
@@ -376,7 +380,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "planRevision":           0,
                 "operator":               "",
                 // TFS-2093935-JMW-0013.03: Date effectiveness fields
-                "startDate":              null,         // Start Date is optional (not required)
+                "startDate":              new Date(),   // TFS-2093935-JMW-0013.03: Default to current system date
                 "endDate":                null,         // Optional field
                 // TFS-2093935-JMW-0005.22: Mark new row as 'Add' (only for Host Managed)
                 "transtat":               isHostManaged ? 'A' : null
@@ -1075,15 +1079,14 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             } else {
               //  e.cancel = true;
             }
-            if (self.userData.consolidatedSecurityGroup.allowModifyAltOperation != 'T') {
-                e.component.columnOption("altOperation", "allowEditing", false);
-                e.component.columnOption("reworkType", "allowEditing", false);
-                e.component.columnOption("priorityOverrideType", "allowEditing", false);
-            } else {
-                e.component.columnOption("altOperation", "allowEditing", true);
-                e.component.columnOption("reworkType", "allowEditing", true);
-                e.component.columnOption("priorityOverrideType", "allowEditing", true);
-            }
+            //per-click toggle ignored the read-only state; gate it on
+            // isRouteReadOnly / screenIsViewOnly so these columns stay read-only in REACTIVATE mode.
+            let allowAltOperEdit = self.userData.consolidatedSecurityGroup.allowModifyAltOperation == 'T'
+                && !self.domain.isRouteReadOnly
+                && !self.domain.screenIsViewOnly;
+            e.component.columnOption("altOperation", "allowEditing", allowAltOperEdit);
+            e.component.columnOption("reworkType", "allowEditing", allowAltOperEdit);
+            e.component.columnOption("priorityOverrideType", "allowEditing", allowAltOperEdit);
         };
 
         gridConfig.onEditingStart = ( e ) => {

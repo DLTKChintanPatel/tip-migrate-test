@@ -312,9 +312,15 @@ public class GtMasterDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ,"toolNum", toolNum));
         conditions.add(new QueryCondition(ConditionType.EQ,"RStatus", "A"));
-        logger.log(Level.INFO, "01. About to check GTMaster uniqueness");
-        GtMaster gtMaster = querySingle(session, GtMaster.class, conditions);
-        logger.log(Level.INFO, "02. Finished checking GTMaster uniqueness :\n"+gtMaster);
+        // Some data sets contain more than one active GT_MASTER row for the same
+        // (businessUnit, toolNum). Return the latest revision instead of failing with a
+        // "did not return a unique result" error, which would roll back the entire Asset
+        // Inventory apply and leave the inventory date unset. (Bug 2714832)
+        List<OrderCondition> orders = new ArrayList<>();
+        orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "toolNumRev"));
+        List<GtMaster> gtMasters = queryList(GtMaster.class, conditions, orders, session, 1);
+        GtMaster gtMaster = (gtMasters == null || gtMasters.isEmpty()) ? null : gtMasters.get(0);
+        logger.log(Level.INFO, "02. Finished fetching latest-revision GTMaster :\n"+gtMaster);
         return gtMaster;
     }
 
@@ -339,6 +345,22 @@ public class GtMasterDAO extends BaseDAO {
     public void saveOrUpdateGtMaster(GtMaster gtMaster, boolean isNewRecord) {
         Session session = sessionFactory.getCurrentSession();
         saveOrUpdateGtMaster(session, gtMaster, isNewRecord);
+    }
+
+    public boolean toolNumExists(String businessUnit, String toolNum) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT COUNT(*) FROM GT_MASTER ");
+        sql.append("WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append("AND TOOL_NUM = :toolNum ");
+        sql.append("AND R_STATUS = 'A'");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("toolNum", toolNum);
+
+        Number count = (Number) query.getSingleResult();
+        return count.longValue() > 0;
     }
     
     public boolean massUpdateGtMaster(GTMasterMassUpdateRequestDTO request, String revisedBy) throws Exception {

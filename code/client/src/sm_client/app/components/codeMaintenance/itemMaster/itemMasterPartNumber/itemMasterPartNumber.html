@@ -135,7 +135,10 @@
                         <div *ngFor="let element of fleetManagementView()"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <!-- Bug 2677959: refreshDataSource bumps a tick after every updateIntervalControlEnabled
+                                 so this (OnPush) tip-qa-ui re-evaluates [disabled]="element.isReadOnly" / mtbf / add /
+                                 delete bindings even when the trigger is a sibling (e.g. Trace by Serial Number). -->
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="intervalControlRefreshTick()"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>

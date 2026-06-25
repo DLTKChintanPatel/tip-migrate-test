@@ -91,7 +91,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
                 this.domain.clearGridRelatedInfo();
                 // this.domain.headerFlagsReset();
                 this.domain.originalGridData = response.gInspSkillLevel;
-                this.domain.currentGridResults = lodash.cloneDeep(response.gInspSkillLevel);
+                this.domain.currentGridResults = response.gInspSkillLevel.slice();
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
                 this.queryComponent.navToTab(TM_SKILL_LEVEL_TABS.LIST);

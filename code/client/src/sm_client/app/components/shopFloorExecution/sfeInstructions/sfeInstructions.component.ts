@@ -40,7 +40,6 @@ import { createRecordLockSubscriptionTopic } from "src/sm_client/app/utils/recor
 import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model";
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipZoomZoomImageComponent } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -91,7 +90,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     fillElementsCounter: number;
     stepQty = signal<number>(0);
 
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
     instructionAttachmentComponent = viewChild<TipAttachmentBarComponent>('instructionAttachment');
     instructionImageComponent = viewChild<TipZoomZoomImageComponent>(TipZoomZoomImageComponent);
     dataSegmentSupOverrideDataGrid = viewChild<GridComponent>('dataSegmentSupOverrideGrid');
@@ -304,16 +302,18 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         $("#instructionsMemo").css("height", 200);
         let maxHeight = window.innerHeight / 1.35;
         // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
-        this.instructionAttachSettings.attachmentGrp = 0;
-        this.instructionAttachSettings.attachmentGrpList = [0];
+        this.instructionAttachSettings = {...this.instructionAttachSettings, attachmentGrp: 0, attachmentGrpList: [0]};
 
         if (this.instructionData.instructionData.length > 0) {
             if (this.currentIndex == -1) {
                 this.memoText = this.instructionData.instructionConcatenated.memoText;
                 this.instructionImage.set(this.instructionData.instructionConcatenated.visableAttatchment);
-                this.instructionAttachSettings.attachmentGrp = 0;
-                this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
-                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
+                this.instructionAttachSettings = {
+                    ...this.instructionAttachSettings,
+                    attachmentGrp: 0,
+                    businessUnit: this.userData.businessUnit,
+                    attachmentGrpList: this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments)
+                };
                 //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
@@ -336,9 +336,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
-                    this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
-                    this.instructionAttachSettings.attachmentGrp = 0;
-                    this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
+                    this.instructionAttachSettings = {
+                        ...this.instructionAttachSettings,
+                        attachmentGrpList: this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments),
+                        attachmentGrp: 0,
+                        businessUnit: thisInstruction.attachmentGrpBusinessUnit
+                    };
                     $("#panelTest").css("height", maxHeight);
                     $("#ShopFloorSplitter").css("height", maxHeight);
                 }
@@ -1120,6 +1123,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 batchRecordsDTO.isNewBatch = this.domain.isNewBatch;
                 this.domain.currentSelectedBatch().snsn = minStepSn;
                 batchRecordsDTO.batchReocord = this.domain.currentSelectedBatch();
+                // Bug 2641233: capture the batch actually being saved now; currentSelectedBatch() may change before the async callback runs.
+                const savedBatchNumber = batchRecordsDTO.batchReocord?.batchNumber;
                 if (this.domain.isTimeLapseElementInStep)  {
                     batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
                     batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
@@ -1155,6 +1160,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.customCalcNeedToBeSaved = false;
                         this.domain.isBatchRecordEdited.set(false);
                         this.domain.isNewBatch = false;
+                        this.markBatchForListHighlight(savedBatchNumber); // Bug 2641233
                         this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                         this.domain.batchInfoFetchedAfterSaving = false;
                         this.getSavedElementsInstData();
@@ -1663,6 +1669,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         TipAttachmentBarComponent.cancelAttachmentBars(this.getCustomElementAttachmentComponents( this.customDataCaptureInstView())).then(() => {
             this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk).then(data => {
                 this.domain.customElementsUpdated.set(false);
+                // Bug 2659676: discard unsaved batch on cancel; guarded on isNewBatch to avoid a 2nd getBatchInfo via BATCH_RECORD_CANCELED
+                if (this.domain.isNewBatch) {
+                    this.getBatchInfo(null);
+                }
                 this.setSpecificInstructions();
                 this.getSavedElementsInstData();
             });
@@ -1804,7 +1814,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     machineDataPromptClickOk(element): void {
         hideModal("#sfeInstructionMachineModal");
         if (element.elementType == 'customDataCalculation') {
-            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual;
+            this.customDataCalcGridData.get(element.id)[element.selectedRowIndex].measure = this.machineVariableActual();
             element.dataGrid.getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula(element.id);
             });

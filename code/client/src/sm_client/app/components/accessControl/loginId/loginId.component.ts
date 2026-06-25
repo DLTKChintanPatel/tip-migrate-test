@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
+import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 
 @Component({
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,8 +23,9 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
         RouterModule,
         DxCheckBoxModule,
         FormsModule,
-        PersonnelIdFindFormComponent
-    ],    
+        PersonnelIdFindFormComponent,
+        TipNavigationBarComponent
+    ],
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 

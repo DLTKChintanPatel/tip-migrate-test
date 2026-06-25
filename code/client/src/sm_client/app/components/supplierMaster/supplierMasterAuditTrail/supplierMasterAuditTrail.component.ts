@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild , input} from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild , input, signal} from '@angular/core';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -99,8 +99,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     lowerListGridData: lowerListDTO[];
     currentSelectedUpperRow: upperListDTO;
     currentSelectedLowerRow: lowerListDTO;
-    attachmentSettings: TipAttachmentSettings;
-    memoText: string;
+    attachmentSettings = signal<TipAttachmentSettings>({} as TipAttachmentSettings);
+    memoText = signal<string>('');
     userData: any;
     tabs: Tab[];
     currentActiveTab: Tab;
@@ -303,6 +303,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.supplierRevision != this.currentSelectedUpperRow.supplierRevision) {
                 this.currentSelectedUpperRow = e.data;
+                this.clearMemoAndAttachment();
                 this.loadDataForLowerGrid(this.currentActiveTab.name);
             }
         };
@@ -341,8 +342,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     clearMemoAndAttachment(): void {
-        this.memoText = "";
-        this.attachmentSettings = {
+        this.memoText.set("");
+        this.attachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          this.currentActiveTab.moduleTypeForAttachment,
             "canInsertAttachment": false,
@@ -352,7 +353,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "businessUnit":        this.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
     }
 
     loadMemoAndAttachmentForLowerRecord(): void {
@@ -375,17 +376,20 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             this.angularDataService.getMemo(memoRequestDto).pipe(map(response => response.body)).subscribe(data => {
                 setTimeout(() => {
                     if (memoRequestDto.mtsn == this.currentSelectedLowerRow.mtsnForHistory) {
-                        this.memoText = data.text;
+                        this.memoText.set(data.text);
                     }
                 }, 0);
             });
         } else {
-            this.memoText = '';
+            this.memoText.set('');
         }
     }
 
     loadAttachment(): void {
-        this.attachmentSettings.attachmentGrp = this.currentSelectedLowerRow.attachmentGrpForHistory;
+        this.attachmentSettings.set({
+            ...this.attachmentSettings(),
+            attachmentGrp: this.currentSelectedLowerRow.attachmentGrpForHistory
+        });
     }
 
     async getPnCertParams(): Promise<boolean> {

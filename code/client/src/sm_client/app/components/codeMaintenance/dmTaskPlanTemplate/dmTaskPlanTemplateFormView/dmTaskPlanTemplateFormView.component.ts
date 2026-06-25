@@ -205,9 +205,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setMemoAndAttachment() : void {
         this.getMemo();
-        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
-        this.instructionAttachmentSettings.businessUnit = lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit);
-        this.instructionAttachmentSettings.attachmentGrp = lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0);
+        this.instructionAttachmentSettings = {
+            ...this.instructionAttachmentSettings,
+            isViewOnly:    this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
+            businessUnit:  lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
+            attachmentGrp: lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
+        };
     }
 
     getAttachmentSettings() {
@@ -249,7 +252,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     setCommentsElement(memoHtml: string) {
         this.memoLoading = true;
-        this.memoText = memoHtml;
+        this.memoText = memoHtml ?? "";
+        // Force dx-html-editor (Quill) to render the new memo on task selection change.
+        // [(value)] alone does not reliably push the value into Quill's blot tree after
+        // the editor has been mounted, so the previous task's text would otherwise stick.
+        this.instructionHtmlEditorComponent?.instance?.option('value', this.memoText);
         setTimeout(() => {
             this.memoLoading = false;
         }, 100);
@@ -370,7 +377,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     descriptionChanged() {
         this.codeMaintenanceFormViewComponent.valueChanged();
-        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
+        this.instructionAttachmentSettings = {
+            ...this.instructionAttachmentSettings,
+            isViewOnly: this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
+        };
     }
 
     updateTrailingRows(lastSequence: number, trailingSequence: number) {
@@ -520,6 +530,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                         } else {
                             this.updateDmWhereUsedList(data.lowerTemplateList);
                             this.loadData(lodash.get(data, 'lowerTemplateList', []));
+                            this.setMemoAndAttachment();
                             this.updatedDmTaskPlanTemplateRelationGridData = [];
                             this.relationDataEdited = false;
                             this.relationNewRecord = false;
@@ -564,6 +575,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             this.selectedRelation = this.currentDmTaskPlanTemplateRelationGridData.filter((item) => item.templateLLSN == this.selectedRelation.templateLLSN)[0];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
+        this.dataGrid.getGridInstance().refresh();
     }
 
     rowCancelChanges() {
@@ -811,7 +823,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     checkBoxToggled(): void {
         this.codeMaintenanceFormViewComponent.valueChanged();
-        this.instructionAttachmentSettings.isViewOnly = this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited();
+        this.instructionAttachmentSettings = {
+            ...this.instructionAttachmentSettings,
+            isViewOnly: this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
+        };
     }
 
     validationCheck() {

@@ -103,12 +103,12 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         this.riCommodityToCommonCritListGridData = [];
         this.refreshMapSource();
         this.relationDataEdited = false;
-        this.loadCommonCritList();
         this.currentSelectedRecord = {};
         this.record = {};
         this.riCommodityToCommonCritListGridConfig = this.getCommodityToCommonCritGridConfig();
-        this.riCommodityToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riCommodityToCommonCritListGridContainer, 
+        this.riCommodityToCommonCritListGridHelper = new GridHelper(this.angularDataService, this.riCommodityToCommonCritListGridContainer,
                 this.riCommodityToCommonCritListGridGenericName, this.dataGrid.getGridInstance());
+        this.loadCommonCritList();
     }
     
     refreshMapSource() {

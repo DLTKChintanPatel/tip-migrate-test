@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild, input } from "@angular/core";
+import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild, input, OnChanges, SimpleChanges } from "@angular/core";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -36,10 +36,13 @@ import { DxTextAreaModule } from 'devextreme-angular/ui/text-area';
         TipQaUiLabelComponent,
         TipDateFieldComponent,
         TipAttributeDirectivesModule,
-        ValidationSetupComponent
+        ValidationSetupComponent,
+        GridComponent,
+        PersonnelIdFindFormComponent,
+        JobCodeFindFormComponent
     ],})
 
-export class TipPopupUiElements implements AfterViewInit {
+export class TipPopupUiElements implements AfterViewInit, OnChanges {
     @Input() element: TipQaUiElement;
     lang = input<any>();
     name: string;
@@ -73,6 +76,16 @@ export class TipPopupUiElements implements AfterViewInit {
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        // When the popup is reopened with a new CA record, Angular reuses this component
+        // (trackByIndex) and the @Input `element` is replaced — but ngAfterViewInit doesn't
+        // re-run. So the new element's dataGrid stays undefined, breaking the popup-component
+        // CRUD callbacks (saveGridRecord, cancelGridChanges) which check `element.dataGrid`.
+        if (changes['element'] && this.element && this.gridComponent) {
+            this.element.dataGrid = this.gridComponent;
+        }
     }
 
     helpModalListener(name: string, helpPage: string, element: string) : void {

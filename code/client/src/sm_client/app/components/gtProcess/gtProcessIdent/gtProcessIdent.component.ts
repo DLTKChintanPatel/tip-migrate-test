@@ -77,16 +77,9 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             $log.info('GT_PROCESS_CHANGED event received - updating UI');
-            // Data loading is now handled by common controller, just update UI
             if (self.criticalView() && self.criticalView().length > 0) {
-                // Update dataSource references to point to the new gtProcessIdent object
-                self.criticalView().forEach(element => {
-                    element.dataSource = self.domain.gtProcessIdent;
-                });
-                self.commentsView().forEach(element => {
-                    element.dataSource = self.domain.gtProcessIdent;
-                });
-                // Update views with the loaded data
+                self.criticalView.update(views => views.map(el => ({ ...el, dataSource: self.domain.gtProcessIdent })));
+                self.commentsView.update(views => views.map(el => ({ ...el, dataSource: self.domain.gtProcessIdent })));
                 self.updateViews(self);
             }
         } );
@@ -564,11 +557,17 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 });
             }
         } else if (!this.sro() && this.domain.gtSelectRow()?.toolNum) {
-            // For waiting (W) records with no gtsn yet: reset lock state (no existing lock)
-            // and subscribe via toolNum so we receive real-time notifications when another user initiates
-            this.domain.lockedByOther.set(false);
-            this.domain.wasRecordLockbyOther = false;
-            this.domain.recordLockStatusMessage = "";
+            // For waiting (W) records with no gtsn yet: subscribe via toolNum so we receive
+            // real-time notifications when another user initiates this record.
+            if (this.domain.lockedByOther()) {
+                // Another user has already initiated/locked this record — preserve the lock
+                // state and make the Ident tab read-only so Initiate remains disabled.
+                this.setScreenViewOnly();
+            } else {
+                // No active lock — reset any stale state from a previous record.
+                this.domain.wasRecordLockbyOther = false;
+                this.domain.recordLockStatusMessage = "";
+            }
             this.subscribeRecordLockUpdate(this.domain.gtSelectRow());
         }
     }

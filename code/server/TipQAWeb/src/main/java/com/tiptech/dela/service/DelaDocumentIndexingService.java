@@ -189,7 +189,8 @@ public class DelaDocumentIndexingService {
                         i,
                         chunks.get(i),
                         chunks.get(i).length(),
-                        String.valueOf(embeddingRowId)
+                        String.valueOf(embeddingRowId),
+                        metadata != null ? (String) metadata.get("businessUnit") : null
                     );
 
                     indexedChunks++;
@@ -432,6 +433,22 @@ public class DelaDocumentIndexingService {
 
         } catch (Exception e) {
             logger.error("Failed to remove document: {}", dmsn, e);
+        }
+    }
+
+    /**
+     * Remove a specific (DMSN, BU) pair from the DELA index.
+     * Called immediately when a document is voided in TIP (TC-0031 / DEF-015).
+     * Runs asynchronously so the void response is not delayed.
+     */
+    @Async("delaAsyncExecutor")
+    public void removeDocumentForBu(String dmsn, String businessUnit) {
+        try {
+            logger.info("Removing voided document from index: DMSN={} BU={}", dmsn, businessUnit);
+            sqliteRepository.deleteDocumentForBu(dmsn, businessUnit);
+            logger.info("Voided document removed from index: DMSN={} BU={}", dmsn, businessUnit);
+        } catch (Exception e) {
+            logger.error("Failed to remove voided document from index: DMSN={} BU={}", dmsn, businessUnit, e);
         }
     }
 

@@ -6,8 +6,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * DelaVectorSearchService
@@ -35,6 +40,14 @@ public class DelaVectorSearchService {
     // Search configuration
     private int topK = 10;
     private double similarityThreshold = 0.35;
+
+    // PN-shaped token detector for hybrid lookup.
+    // Matches identifiers like "ABC-123", "LJRPNDELA.008", "PN_001", "7400.1" — i.e.
+    // tokens of length >= 4 containing at least one digit and only alphanumerics +
+    // common separators (. _ -). Pure words ("documents", "report", "part") and
+    // short tokens are rejected by the digit requirement + length floor.
+    private static final Pattern PN_TOKEN_PATTERN =
+            Pattern.compile("\\b(?=[A-Za-z0-9._\\-]{4,})(?=[^\\s]*\\d)[A-Za-z0-9][A-Za-z0-9._\\-]{3,}\\b");
 
     // Setters for Spring injection
 
@@ -162,6 +175,27 @@ public class DelaVectorSearchService {
                 result.setSuperseded((String) raw.get("superseded"));   // JMW-0005
                 result.setProgramCode((String) raw.get("programCode")); // JMW-0004
                 searchResults.add(result);
+            }
+
+            // JMW-0002 hybrid PN lookup: vector search ranks short identifier-only
+            // enrichment chunks like "[Associated Part Numbers: ABC-123]" poorly, so
+            // PN literals in the query often miss top-K. Prepend a direct metadata
+            // match on dela_documents.part_numbers so JMW-0002.05 INCLUDE works for
+            // part-number-based prompts the same way it works for content prompts.
+            List<String> pnTokens = extractPnLikeTokens(query);
+            if (!pnTokens.isEmpty() && businessUnit != null && !businessUnit.trim().isEmpty()) {
+                List<SearchResult> pnHits = sqliteRepository.findDocumentsByPartNumber(
+                        pnTokens, businessUnit, topK);
+                if (!pnHits.isEmpty()) {
+                    logger.debug("PN hybrid lookup added {} direct hit(s) for tokens {}", pnHits.size(), pnTokens);
+                    // PN-direct hits go first — they're an authoritative metadata match
+                    // and carry similarity score 1.0, so DMSN dedup below keeps them
+                    // over any vector hit for the same doc.
+                    List<SearchResult> merged = new ArrayList<>(pnHits.size() + searchResults.size());
+                    merged.addAll(pnHits);
+                    merged.addAll(searchResults);
+                    searchResults = merged;
+                }
             }
 
             // JMW-0002 DEF-1: Deduplicate by DMSN keeping highest-score SearchResult per document.
@@ -366,6 +400,30 @@ public class DelaVectorSearchService {
                 finalResults = finalResults.subList(0, topK);
             }
 
+            // Step 8: Keyword fallback — if vector search returned nothing, search chunk_text directly.
+            // Handles queries like "tell me about alcazar" where the term appears only as a passing
+            // mention in a list and its chunk embedding is dominated by unrelated semantics.
+            if (finalResults.isEmpty()) {
+                List<String> keywords = extractKeywords(preprocessed);
+                if (!keywords.isEmpty()) {
+                    logger.info("Vector search returned 0 results for '{}' — attempting keyword fallback with: {}",
+                        query, keywords);
+                    List<Map<String, Object>> kwRaw = sqliteRepository.keywordSearchChunks(keywords, topK, businessUnit);
+                    List<SearchResult> kwResults = new ArrayList<>();
+                    for (Map<String, Object> raw : kwRaw) {
+                        kwResults.add(mapRawToSearchResult(raw));
+                    }
+                    // Deduplicate by DMSN — keep first (highest keyword relevance order)
+                    java.util.Map<String, SearchResult> kwMap = new java.util.LinkedHashMap<>();
+                    for (SearchResult r : kwResults) {
+                        if (!kwMap.containsKey(r.getDmsn())) kwMap.put(r.getDmsn(), r);
+                    }
+                    finalResults = new ArrayList<>(kwMap.values());
+                    if (finalResults.size() > topK) finalResults = finalResults.subList(0, topK);
+                    logger.info("Keyword fallback found {} document(s) for keywords: {}", finalResults.size(), keywords);
+                }
+            }
+
             long totalTime = System.currentTimeMillis() - startTime;
             logger.debug("Enhanced search completed in {}ms: {} unique results (from {} + {})",
                 totalTime, finalResults.size(), results1.size(), results2.size());
@@ -396,6 +454,57 @@ public class DelaVectorSearchService {
         String businessUnit
     ) {
         return searchDocumentsEnhanced(userEmail, query, this.topK, businessUnit);
+    }
+
+    /**
+     * Extract significant keywords from a query for keyword fallback search.
+     * Strips common stop words and returns words >= 3 characters.
+     */
+    private List<String> extractKeywords(String query) {
+        if (query == null || query.trim().isEmpty()) return new ArrayList<>();
+
+        Set<String> stopWords = new HashSet<>(Arrays.asList(
+            "tell", "me", "about", "more", "what", "is", "are", "was", "were",
+            "the", "a", "an", "and", "or", "for", "of", "to", "in", "on", "at",
+            "by", "with", "from", "how", "does", "do", "did", "can", "could",
+            "please", "give", "show", "find", "list", "any", "some", "all",
+            "this", "that", "which", "who", "when", "where", "have", "has", "had",
+            "you", "your", "i", "we", "our", "they", "their", "he", "she", "its",
+            "get", "not", "but", "its", "just", "very", "need", "want"
+        ));
+
+        List<String> keywords = new ArrayList<>();
+        for (String word : query.toLowerCase().replaceAll("[^a-z0-9\\s]", " ").split("\\s+")) {
+            if (word.length() >= 3 && !stopWords.contains(word)) {
+                keywords.add(word);
+            }
+        }
+        return keywords;
+    }
+
+    /**
+     * Map a raw result map (from vectorSearchViaPython or keywordSearchChunks) to a SearchResult DTO.
+     */
+    private SearchResult mapRawToSearchResult(Map<String, Object> raw) {
+        SearchResult result = new SearchResult();
+        result.setChunkId((String) raw.get("chunkId"));
+        result.setDmsn((String) raw.get("dmsn"));
+        result.setDocumentTitle((String) raw.get("documentTitle"));
+        result.setFileName((String) raw.get("fileName"));
+        result.setChunkText((String) raw.get("chunkText"));
+        result.setChunkIndex((Integer) raw.get("chunkIndex"));
+        result.setSimilarityScore((Double) raw.get("similarityScore"));
+        result.setDocumentPath((String) raw.get("documentPath"));
+        result.setBusinessUnit((String) raw.get("businessUnit"));
+        result.setFileType((String) raw.get("fileType"));
+        result.setDmStatus((String) raw.get("dmStatus"));
+        result.setDeptNumber((String) raw.get("deptNumber"));
+        result.setProjectCode((String) raw.get("projectCode"));
+        result.setPartNumbers((String) raw.get("partNumbers"));
+        result.setDmTypeCode((String) raw.get("dmTypeCode"));
+        result.setSuperseded((String) raw.get("superseded"));
+        result.setProgramCode((String) raw.get("programCode"));
+        return result;
     }
 
     /**
@@ -477,5 +586,35 @@ public class DelaVectorSearchService {
             logger.warn("Vector search not available: {}", e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * Extract part-number-shaped tokens from a query for hybrid PN lookup.
+     *
+     * The regex requires: length >= 4, at least one digit (to filter out plain words),
+     * starts with an alphanumeric, and contains only alphanumerics + . _ - separators.
+     * This catches real-world PN shapes (ABC-123, LJRPNDELA.008, PN_001, 7400.1) while
+     * rejecting natural-language words ("documents", "show", "part") that would cause
+     * spurious metadata lookups.
+     *
+     * Returned tokens preserve original case — the PN column in dela_documents stores
+     * them as-entered, so case-sensitive LIKE matches the indexer's normalization.
+     *
+     * @return distinct PN-shaped tokens in order of first appearance; empty list if none
+     */
+    private List<String> extractPnLikeTokens(String query) {
+        List<String> tokens = new ArrayList<>();
+        if (query == null || query.isEmpty()) {
+            return tokens;
+        }
+        Set<String> seen = new HashSet<>();
+        Matcher m = PN_TOKEN_PATTERN.matcher(query);
+        while (m.find()) {
+            String token = m.group();
+            if (seen.add(token)) {
+                tokens.add(token);
+            }
+        }
+        return tokens;
     }
 }

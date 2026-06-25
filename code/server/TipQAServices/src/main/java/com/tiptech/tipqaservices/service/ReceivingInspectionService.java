@@ -2486,8 +2486,10 @@ public class ReceivingInspectionService {
 
         if ( doSave && !"H".equals(receiverResult.getCritType()) ) {
             if (dto.getAttachmentGrp() > 0) {
-                // copy of attachment group adding doc rev if appropriate, the "Ri" needs that casing to work with CriteriaBuilder
-                long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri", dto.getBusinessUnit(), dto.getAttachmentGrp());
+                // Bug 2521530: src BU = the RiCommCrit's owning BU; dest BU = the receiver/inspection's BU.
+                long newAttachGrp = attachmentsDAO.instantiateAttachments(session, "Ri",
+                        receiverResult.getOriginatingBusinessUnit(), receiverResult.getBusinessUnit(),
+                        dto.getAttachmentGrp());
                 receiverResult.setInstAttachmentGrp(newAttachGrp);
             } else {
                 receiverResult.setInstAttachmentGrp(0L);
@@ -5732,6 +5734,13 @@ public class ReceivingInspectionService {
                 }
             }
             for(RiTransactDTO dto : tlist) {
+                // Bug 2718017: do not deactivate traceability rows that are owned by a TCM Inventory Master.
+                // Those rows are created/maintained by the Inventory Master association (they carry an
+                // INVENTORY_ITEM_NUMBER), not by the host/serial set this clean-up manages, so an RI
+                // Initiate/Save must not reap them when they are absent from the saved transact list.
+                if (!isNullorEmpty(dto.getInventoryItemNumber())) {
+                    continue;
+                }
                 RiTransact rt = new RiTransact();
                 copyProperties(dto, rt);
                 rt.setRStatus("I");
@@ -5837,7 +5846,9 @@ public class ReceivingInspectionService {
             
             if (!isNull(rt.getInventoryItemNumber())) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventory(Arrays.asList(rt.getBusinessUnit()), rt.getInventoryItemNumber());
-                if (inventory != null && !inventory.getInitialContainerQty().equals(rt.getQtySn())) {
+                // Compare by value (compareTo), not scale-sensitive BigDecimal.equals(): DB qty is
+                // scale 4 (5.0000) vs scaleless client qtySn (5), which wrongly reset Remaining qty.
+                if (inventory != null && !TipUtils.bigDecimalEqual(inventory.getInitialContainerQty(), rt.getQtySn())) {
                     inventory.setInitialContainerQty(rt.getQtySn());
                     inventory.setRemainingContainerQty(rt.getQtySn());
                     inventory.setReasonForAdjustment("Receiving Inspection Traceability update");

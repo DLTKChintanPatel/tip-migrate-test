@@ -121,6 +121,9 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
 
                 logger.debug("    └─ INSERT: ✓ {} embeddings batch-inserted via Python", embeddingRowIds.size());
 
+                // Delete stale chunks before inserting fresh ones (prevents unbounded growth on re-index)
+                sqliteRepository.deleteChunksForDocument(String.valueOf(doc.getDmsn()), doc.getBusinessUnit());
+
                 // Save chunks with embedding references
                 for (int i = 0; i < doc.getChunks().size(); i++) {
                     String chunkId = UUID.randomUUID().toString();
@@ -130,7 +133,8 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                         i,
                         doc.getChunks().get(i),
                         doc.getChunks().get(i).length(),
-                        String.valueOf(embeddingRowIds.get(i))
+                        String.valueOf(embeddingRowIds.get(i)),
+                        doc.getBusinessUnit()
                     );
 
                     logger.debug("    └─ Saved chunk {} (chunk_id: {})", i, chunkId);

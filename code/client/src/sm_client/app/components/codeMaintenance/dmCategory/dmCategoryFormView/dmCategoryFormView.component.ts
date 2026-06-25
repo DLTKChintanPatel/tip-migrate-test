@@ -367,7 +367,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 } else {
                     this.domain.relationDataEdited = false;
                     this.relationNewRecord = false;
-                    this.loadDmCategoryData();
+                    this.loadDmCategoryData(recordToSave.approvalGroup);
                 }
             });
         }
@@ -480,7 +480,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     isFormViewDetailsEditable() {
-        return !(this.readOnly || this.domain.relationDataEdited || (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit));
+        return !(this.readOnly || this.domain.relationDataEdited || (!this.domain.isNewRecord() && this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit !== this.userData.businessUnit));
     }
 
     setRelationRecord(record: DmCatToAprovals) {
@@ -511,10 +511,17 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         }
     }
 
-    loadDmCategoryData() {
+    loadDmCategoryData(savedApprovalGroup?: string) {
         this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord).then(success => {
             if (success) {
-                this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
+                if (savedApprovalGroup) {
+                    let savedRecord = this.currentDmCategoryApprovalGridData.find(r => r.approvalGroup === savedApprovalGroup);
+                    if (savedRecord) {
+                        this.setRelationRecord(savedRecord);
+                    }
+                }
+                this.dataGrid.getGridInstance().cancelEditData();
+                this.dataGrid.getGridInstance().refresh();
             }
         });
     }

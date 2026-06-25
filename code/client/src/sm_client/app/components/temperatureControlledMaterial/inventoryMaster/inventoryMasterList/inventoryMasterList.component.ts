@@ -663,6 +663,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.updateExpirationDatesForMassUpdateModal();
+            } else {
+                this.refreshGrid();
             }
         });
     }

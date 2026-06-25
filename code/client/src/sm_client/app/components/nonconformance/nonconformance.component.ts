@@ -711,7 +711,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let selectedNcType = [];
         if (this.processReport.reportOption == "selectedCurNc") {
-            selectedNcType.push(this.domain.getNcData().ncType);
+            selectedNcType.push(this.domain.getNcData()?.ncType ?? this.domain.headerInfo()?.ncType);
         } else if (this.processReport.reportOption == "selectedNc") {
             selectedNcType = allSelectedListRows.map(item => item.ncType);
         } else {
@@ -1242,6 +1242,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating.set(false);
+                                // Bug Fix 2650168: This ensures Disposition tab updates its editability state
+                                this.domain.dispatchEvent('NC_RECORD_CHANGED');
                                 const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
@@ -1458,14 +1460,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     splitNcPrompt(): void {
+        this.splitBySerial = false;
+        this.splitByLot = false;
+        this.splitByLetter = false;
+
         let ncData = this.domain.getNcData();
         this.lockNc(ncData.ncsn).then( data => {
             if (this.domain.lockedNcsn == ncData.ncsn) {
-                // starting values
-                this.splitBySerial = false;
-                this.splitByLot = false;
-                this.splitByLetter = false;
-
                 showModal("#splitTypeChoice");
             }
         });
@@ -1573,15 +1574,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             });
         }
 
-        // Filter serials to only include those that:
-        // 1. Are currently allocated to this NC (exist in serialCreate)
-        // 2. Don't have modLinkFrom property (haven't been split away to another NC)
+        // Filter serials to only include those currently allocated to this NC (exist in serialCreate)
         return serials.filter(serial => {
-            // If serial has modLinkFrom, it came from a split and shouldn't be splitable again
-            if (serial.modLinkFrom && serial.modLinkFrom.trim() !== '') {
-                return false;
-            }
-
             // Only show serials that are currently allocated to letters in this NC
             // If transactSn exists in serialCreate, it's allocated and can be split
             if (serial.transactSn && allocatedSerials.has(serial.transactSn)) {
@@ -2196,7 +2190,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // Dispatch UPDATE_OP_STATUS event to refresh operation grid in SFE
             // This ensures the ncFlagCount values are updated after NC operations
             if (this.domain.isShopFloorNc() && this.domain.externalDomain.dispatchEvent) {
-                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+                this.dispatchSfeUpdateOpStatusGuarded();
             }
         }
         let ncRec = this.domain.getNcData();
@@ -2241,7 +2235,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
             // Trigger grid refresh when returning to SFE from NC completion
             if (this.domain.isShopFloorNc() && this.domain.externalDomain && this.domain.externalDomain.dispatchEvent) {
-                this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+                this.dispatchSfeUpdateOpStatusGuarded();
             }
 
             this.navigate([stateToGo], params);
@@ -2274,6 +2268,30 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
+    /**
+     * Bug 2706514 (reopen): the SFE subscriber for UPDATE_OP_STATUS calls startOperationIfNotStarted(),
+     * which uses domain.currentOperationInfo.woOperationStepRecord — i.e., the op step the operator
+     * has currently selected in the SFE grid, NOT the step this NC was created against. If the operator
+     * selected a different Waiting/Available step before clicking Done on the NC, dispatching the event
+     * would silently auto-start that unrelated step (operation_status flipped from 'W' to 'S' server-side
+     * with no actual work performed). Skip the dispatch when the operator has navigated away.
+     *
+     * On the same op step the dispatch is a no-op anyway (current step is now 'C' after closure, which
+     * does not satisfy startOperationIfNotStarted's W/A gate), so this guard only changes behavior in
+     * the broken case.
+     */
+    private dispatchSfeUpdateOpStatusGuarded(): void {
+        const ncSfeOp     = lodash.get(this.domain, 'sfeOperation.woOperationStepRecord');
+        const currentSfeOp = lodash.get(this.domain, 'externalDomain.currentOperationInfo.woOperationStepRecord');
+        const sameStep = !!ncSfeOp && !!currentSfeOp
+            && ncSfeOp.operationCode === currentSfeOp.operationCode
+            && Number(ncSfeOp.stepOrder ?? 0)    === Number(currentSfeOp.stepOrder ?? 0)
+            && Number(ncSfeOp.stepOrderSub ?? 0) === Number(currentSfeOp.stepOrderSub ?? 0);
+        if (sameStep) {
+            this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
+        }
+    }
+
     navigateToParentNc(ncsn: number): void {
         let request: NonconformanceGetRequestDTO = {
             "loginId":        this.userData.loginId,
@@ -2299,6 +2317,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
+                    this.domain.parentncsn = null;
                 }
             });
     }
@@ -3563,7 +3582,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
 	areNavigationButtonsHidden(): boolean {
-		return this.siState == '/app/nonconformance/nclist';
+		return this.tipSharedService.stateInfoService.getCurrentState() == '/app/nonconformance/nclist';
 	}
 
     async loadListForNcReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {

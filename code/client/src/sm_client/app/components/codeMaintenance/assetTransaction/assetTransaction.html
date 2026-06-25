@@ -15,7 +15,6 @@
                 </tip-nav-bar>
                 <!-- <button id='assetTransactionButton5' class="btn" title="New" [disabled]="domain.recordEdited || domain.viewOnly" [hidden]="domain.currentSelectedRecord.status == 'I'"
                     (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button> -->
-                <button id='assetTransactionButton6' class="btn" title="Delete" [disabled]="isDeleteDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='assetTransactionButton7' class="btn" title="Save" [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='assetTransactionButton8' class="btn" title="Cancel" [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button id='assetTransactionButton9' class="btn btn-primary" title="Reactivate" [disabled]="isReactivateDisabled()" [hidden]="domain.currentSelectedRecord.status != 'I'" (click)="reactivateSegment()">
@@ -43,31 +42,5 @@
 
         </ul>
         <router-outlet></router-outlet>
-    </div>
-</div>
-<!-- CM Delete Warning -->
-<div class="modal" id="cmWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='assetTransactionButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
-                <button id='assetTransactionButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal" id="warningMessAssetTransactionFormView" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content">
-            <div class="modal-body">
-                {{warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button id='assetTransactionButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
-            </div>
-        </div>
     </div>
 </div>

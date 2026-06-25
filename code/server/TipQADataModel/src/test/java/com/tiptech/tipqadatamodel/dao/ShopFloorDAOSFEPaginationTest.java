@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -798,5 +799,122 @@ class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
         row[148] = Long.valueOf(1);                  // totalCount
 
         return row;
+    }
+
+    @Nested
+    @DisplayName("Lean Count CTE Tests")
+    class LeanCountCteTests {
+
+        @BeforeEach
+        void clearSerialTransactionMock() {
+            // Real addSerialTransactionQuery() uses ConnectionStats — fine to leave alone.
+            qOptions = new QueryOptionsDTO();
+            qOptions.setCriteria(new ArrayList<>());
+            qOptions.setJoins(new ArrayList<>());
+            qOptions.setLists(new HashMap<>());
+            qOptions.setDates(new HashMap<>());
+            qOptions.setOfflineNonDbFilter(new HashMap<>());
+        }
+
+        @Test
+        @DisplayName("lean count CTE omits SerialCounts, SNTransCurr, SNTransHist, OpenNcCounts")
+        void leanCountCteOmitsAggregationCtes() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCountCte(
+                    req, qOptions, null, "tester", "BU001").getQueryString();
+
+            assertThat(sql).doesNotContain("SerialCounts AS");
+            assertThat(sql).doesNotContain("SNTransCurr AS");
+            assertThat(sql).doesNotContain("SNTransHist AS");
+            assertThat(sql).doesNotContain("LEFT JOIN SerialCounts");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransCurr");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransHist");
+            assertThat(sql).doesNotContain("LEFT JOIN OpenNcCounts");
+            assertThat(sql).doesNotContain("onc.OPEN_COUNT");
+        }
+
+        @Test
+        @DisplayName("lean count CTE keeps dimension joins (G_ITEM_MASTER, G_PROJECT, etc.)")
+        void leanCountCteKeepsDimensionJoins() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCountCte(
+                    req, qOptions, null, "tester", "BU001").getQueryString();
+
+            assertThat(sql).contains("LEFT JOIN SFE_PRIORITY");
+            assertThat(sql).contains("LEFT JOIN G_ITEM_MASTER");
+            assertThat(sql).contains("LEFT JOIN G_ITEM_MASTER_EXT");
+            assertThat(sql).contains("LEFT JOIN G_PROJECT_TASK");
+            assertThat(sql).contains("LEFT JOIN G_PROJECT");
+            assertThat(sql).contains("LEFT JOIN SFE_WORK_ORDER_PRIORITY");
+            assertThat(sql).contains("LEFT JOIN G_MANUFACTURING_PLAN");
+        }
+
+        @Test
+        @DisplayName("lean count CTE uses a minimal SELECT list and the count-specific CTE name")
+        void leanCountCteHasMinimalSelectAndCountCteName() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            CteQueryResponseDTO cte = shopFloorDAO.buildPaginatedSfeWorkOrderCountCte(
+                    req, qOptions, null, "tester", "BU001");
+
+            assertThat(cte.getCteName()).isEqualTo("baseSfeWoListCountCte");
+            assertThat(cte.getQueryString()).contains("baseSfeWoListCountCte AS (");
+            assertThat(cte.getQueryString()).contains("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey");
+            // None of the aggregation-source SELECT columns should appear
+            assertThat(cte.getQueryString()).doesNotContain("sc.WO_SERIAL_COUNT");
+            assertThat(cte.getQueryString()).doesNotContain("SN_TRANS_CURR.NEXT_WORK_CENTER");
+            assertThat(cte.getQueryString()).doesNotContain("SN_TRANS_HIST.NEXT_OPERATION");
+            assertThat(cte.getQueryString()).doesNotContain("onc.OPEN_COUNT as OPEN_NC_COUNT");
+        }
+
+        @Test
+        @DisplayName("data CTE computes aggregations via correlated OUTER APPLY, not whole-table CTEs (Bug 2676970)")
+        void dataCteUsesOuterApplyAggregation() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCte(
+                    req, qOptions, null, "tester", "BU001").getQueryString();
+
+            // The old whole-table aggregation CTEs and their LEFT JOINs are gone.
+            assertThat(sql).doesNotContain("SerialCounts AS");
+            assertThat(sql).doesNotContain("SNTransCurr AS");
+            assertThat(sql).doesNotContain("SNTransHist AS");
+            assertThat(sql).doesNotContain("LEFT JOIN SerialCounts");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransCurr");
+            assertThat(sql).doesNotContain("LEFT JOIN SNTransHist");
+            assertThat(sql).doesNotContain("LEFT JOIN OpenNcCounts");
+
+            // Aggregations are now correlated OUTER APPLY inline views keyed on WORK_ORDER + BUSINESS_UNIT.
+            assertThat(sql).contains("OUTER APPLY");
+            assertThat(sql).contains("COUNT(DISTINCT sa.SERIALNUM) AS WO_SERIAL_COUNT");
+            assertThat(sql).contains("sa.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER");
+            assertThat(sql).contains(") sc");
+            assertThat(sql).contains(") onc");
+            assertThat(sql).contains(") SN_TRANS_CURR");
+            assertThat(sql).contains(") SN_TRANS_HIST");
+
+            // SELECT list (and therefore the positional DTO mapping) is unchanged.
+            assertThat(sql).contains("sc.WO_SERIAL_COUNT");
+            assertThat(sql).contains("onc.OPEN_COUNT as OPEN_NC_COUNT");
+            assertThat(sql).contains("SN_TRANS_CURR.NEXT_WORK_CENTER");
+            assertThat(sql).contains("SN_TRANS_HIST.NEXT_OPERATION");
+        }
+
+        @Test
+        @DisplayName("lean count CTE selects PART_NUMBER (required by export-restriction wrapper)")
+        void leanCountCteSelectsPartNumber() {
+            QueryRequestDTO req = createQueryRequest("F", new HashMap<>(), false, "A");
+
+            String sql = shopFloorDAO.buildPaginatedSfeWorkOrderCountCte(
+                    req, qOptions, null, "tester", "BU001").getQueryString();
+
+            // exportRestrictionConfig("G_WORK_ORDERS", "PART_NUMBER", false) in
+            // getPaginatedSfeWorkOrders means the wrapper does
+            // `LEFT JOIN ItemMasterInfo IMI ON baseRecord.PART_NUMBER = IMI.PART_NUMBER`.
+            // The lean count CTE must expose PART_NUMBER so that reference resolves.
+            assertThat(sql).contains("G_WORK_ORDERS.PART_NUMBER");
+        }
     }
 }

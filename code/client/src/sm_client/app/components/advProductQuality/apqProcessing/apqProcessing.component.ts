@@ -220,7 +220,9 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     initializeUILayout() {
         this.loadUILayout().then(()=> {
-            this.getApqTaskPlanList().then(()=>{
+            // Skip the task-plan fetch in UI Config (no apqsn; it rejects and skipped the setup below, hiding the validation icons).
+            const taskPlanPromise = this.isFromUIConfig ? Promise.resolve() : this.getApqTaskPlanList();
+            taskPlanPromise.then(()=>{
                 this.initUISortingOptions();
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.riskAssessmentView());
@@ -333,6 +335,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        // activateTypeCodeSetup() mutates typeCodeSetup in place; bump refreshDataSource so the OnPush components re-render and show the icons.
+        this.refreshDataSource.update(val => !val);
     }
 
     activateTypeCodeSetup() {
@@ -340,11 +344,13 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     assignTypeCodeChangeEvent() {
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateApqType);
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateApqType.bind(this));
     }
 
     updateApqType() {
         if (this.isWebAdminAndFromUiConfig() && this.apqTypeDomain && !this.apqTypeDomain.isScreenReadOnly) {
+            // Rebuild the lookup map from the current views so we read the just-toggled element (not stale/orphaned objects from a prior rebuild).
+            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.removeFieldsFromAdminDrawerView();
             this.updateCustomElementsValidations();
             this.apqTypeDomain.recordEdited = true;

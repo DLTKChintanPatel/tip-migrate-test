@@ -23,7 +23,8 @@ import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule, 
+        TipNavigationBarComponent
     ]
 })
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {

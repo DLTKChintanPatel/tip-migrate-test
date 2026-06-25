@@ -636,6 +636,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.onSelectionChanged = ( selectedRows ) => {
             this.canCreateConfig.set(this.canCreateConfiguration( selectedRows.selectedRowsData ));
             this.updateUidEnabled();
+            this.refreshDataSource.update(v => v + 1);
         };
         gridConfig.onRowUpdated = (e) => {
             this.setHasChanged();
@@ -760,8 +761,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             };
             this.ipInspectResultService.getMemoText( ipParams ).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data ) {
                         this.currentInspectorRemarks.set(data.text);
@@ -794,14 +795,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
                     if (!objectIsEmpty(data)) {
                         if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.warningMessage.set(this.getVariMessage(data.message));
+                            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if ( data.isLocked && this.domain.lockedByOther) {
                             //Only two fields are editable in screen
                             this.setScreenViewOnly();
                             if (data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                this.warningMessage.set(this.generateRecordLockInfoMessage(data));
+                                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                         } else {
                             this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
@@ -814,6 +815,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
         }
+        this.refreshDataSource.update(v => v + 1);
     }
     assignViewDataSources ( traceableRecord ) {
         this.combinedArrayofAllSection = [];
@@ -832,7 +834,6 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         }
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( this.combinedArrayofAllSection );
-        uiLayoutUtils.setScreenViewOnly( this.combinedArrayofAllSection );
     }
 
     assignViewList () {
@@ -1170,7 +1171,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         });
         this.setupAttachBars( this.inspectorRemarksAttachSettings() );
         this.setupAttachBars( this.traceHistoryAttachSettings() );
-        if(this.traceableRecord) {
+        if(this.traceableRecord()) {
             this.domain.allAttachmentBars = [ this.inspectorRemarksAttach(), this.traceHistoryAttach() ];
         } else {
             this.domain.allAttachmentBars = [ this.inspectorRemarks(), this.traceHistoryAttach() ];
@@ -1207,8 +1208,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         // validate
         if ( this.splitCount() >= selectedQty ) {
             let str = this.lang().TRACEABLE_SPLIT_ERR;
-            this.warningMessage = str.replace( "%1%", selectedQty );
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+            this.warningMessage.set(str.replace( "%1%", selectedQty ));
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                 this.warnClick();
             });
             this.domain.focusId = "splitCount";
@@ -1229,11 +1230,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         newTrans.quantity = this.splitCount();
         newTrans.ipTransactSn = 0;
         delete newTrans.ipTransactPk;
-        // add to list — use signal update to trigger OnPush change detection
-        this.domain.inspectDetails.update( d => ( { ...d, serialList: [ ...( d.serialList || [] ), newTrans ] } ) );
-
+        // mutate serialList in place (preserves shared references), spread outer object to trigger OnPush
+        this.domain.inspectDetails.update( d => {
+             d.serialList.push( newTrans ); 
+             return { ...d }; 
+            } 
+        );
         // update existing record
         exist.quantity = newQty;
+        this.ipInspectResultGridData.set( this.domain.inspectDetails().serialList );
         this.dataModified();
     }
 
@@ -1351,7 +1356,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             // this.checkOpenNc();
                         } else {
                             this.resetToOrig();
-                            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+                            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                                 this.warnClick();
                             });
                         }
@@ -1365,8 +1370,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
         } else {
             this.resetToOrig();
-            this.warningMessage = this.lang().INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
+            this.warningMessage.set(this.lang().INSPECTION_OPEN_QTY_GREATER_THEN_ZERO);
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                 this.warnClick();
             });
         }
@@ -1451,10 +1456,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             if (this.critListMessage && validateToolsEntered) {
                 if (validateToolsEntered == "M") {
-                    this.warningMessage = this.lang().CRITERIA_MINIMUM_TOOLS_WARN;
+                    this.warningMessage.set(this.lang().CRITERIA_MINIMUM_TOOLS_WARN);
                     showModal(this.validateToolsWarnModal()?.nativeElement);
                 } else if (validateToolsEntered == "P") {
-                    this.warningMessage = this.lang().CRITERIA_MINIMUM_TOOLS_PREVENT;
+                    this.warningMessage.set(this.lang().CRITERIA_MINIMUM_TOOLS_PREVENT);
                     showModal(this.validateToolsPreventModal()?.nativeElement);
                 }
                 toolNumberRequiredValid = false;
@@ -1546,18 +1551,18 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     completionValidations (fromCreateNc?) {
         var ok = true;
-        this.warningMessage = "";
+        this.warningMessage.set("");
 
         // inspector remarks are not currently being brought in
         if ( this.inspectionData.ipTypeObj.reqInspectRemarkAttach == "T" && this.inspectorRemarksAttachSettings().attachmentGrp == 0 ) {
             ok = false;
-            this.warningMessage = this.lang().REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
+            this.warningMessage.set(this.lang().REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage());
         }
 
         // Check NRC QTY  this is checked by this.checkOpenNc() method
         if ( !fromCreateNc && this.inspectionData.ipTypeObj.prvntCmpltOnNcr == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
             ok = false;
-            this.warningMessage = this.lang().THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.lang().QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage;
+            this.warningMessage.set(this.lang().THE_IN_PROCESS_INSPECTION_CANNOT_BE_COMPLETED + " " + this.lang().QUANTITY_NONCONFORMING_IS_GREATER_THAN_ZERO + "\n\n" + this.warningMessage());
         }
 
            //Check for missing criteria status
@@ -1569,7 +1574,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if ( criteriaCodes.length > 0 ) {
-                this.warningMessage = this.lang().CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage;
+                this.warningMessage.set(this.lang().CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage());
                 ok = false;
             }
         }
@@ -1586,7 +1591,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if ( criteriaCodes.length > 0 ) {
-                this.warningMessage = this.lang().CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage;
+                this.warningMessage.set(this.lang().CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT.replace( "%1%", criteriaCodes ) + "\n\n" + this.warningMessage());
                 ok = false;
             }
         }
@@ -1595,7 +1600,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( !fromCreateNc ) {
             let failedMeasurementCritCodes = this.measurementsValidation(this.inspectionData.specificCriteriaDTOList);
             if ( failedMeasurementCritCodes.length > 0) {
-                this.warningMessage = this.lang().MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage;
+                this.warningMessage.set(this.lang().MEASUREMENT_REQUIRED.replace("%1%", failedMeasurementCritCodes) + "\n\n" + this.warningMessage());
                 ok = false;
             }
         }
@@ -1605,7 +1610,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let failedCritCodes = this.requirePassFailValidation(this.inspectionData.specificCriteriaDTOList);
             if (failedCritCodes.size > 0) {
                 const failedCodesString = Array.from(failedCritCodes).join(', ');
-                this.warningMessage = this.lang().PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCodesString) + "\n\n" + this.warningMessage;
+                this.warningMessage.set(this.lang().PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", failedCodesString) + "\n\n" + this.warningMessage());
                 ok = false;
             }
         }
@@ -1619,7 +1624,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             }
             if(!isValid) {
-                this.warningMessage = this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                this.warningMessage.set(this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA);
                 ok = false;
             }
         }
@@ -1654,8 +1659,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
             this.ipInspectResultService.getNonconformListByWorkorder( params ).subscribe( data => {
                 if ( data.message ) {
-                    this.warningMessage = this.getVariMessage( data.message );
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage( data.message ));
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.ncList && data.ncList.length > 0) {
                         let openNcList = data.ncList.filter((record) => record.ncStatus != 'CLS');
@@ -1665,7 +1670,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 openNcnumberumberList.push(openNcList[i].ncnumber);
                             }
                             if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
-                                this.warningMessage = this.lang().OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%", openNcnumberumberList );
+                                this.warningMessage.set(this.lang().OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE_NO_SERIAL.replace( "%1%", openNcnumberumberList ));
                                 this.modalContinue = () => {
                                     this.modalContinue = () => null;
                                     this.modalNo = () => null;
@@ -1674,7 +1679,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                 showModal(this.warningMessageYesNo()?.nativeElement);
                             } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                this.warningMessage = this.lang().OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList );
+                                this.warningMessage.set(this.lang().OPEN_NC_EXIST_FOR_INSPECTION_NO_SERIAL.replace( "%1%", openNcnumberumberList ));
                                 showModal(this.ipWarningMessageResult()?.nativeElement);
                                 this.resetTraceableIpQuantitiesAndActionCode();
                             } else {
@@ -1714,8 +1719,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
             this.ipInspectResultService.getNonconformList( params ).subscribe( data => {
                 if ( data.message ) {
-                    this.warningMessage = this.getVariMessage( data.message );
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage( data.message ));
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.ncList && data.ncList.length > 0 ) {
                         let ncsnList = [];
@@ -1737,7 +1742,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         } else {
                             if (ncsnList.length > 0) {
                                 if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
-                                    this.warningMessage = this.lang().OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList ).replace( "%2%", serialList );
+                                    this.warningMessage.set(this.lang().OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList ).replace( "%2%", serialList ));
                                     this.modalContinue = () => {
                                         this.modalContinue = () => null;
                                         this.modalNo = () => null;
@@ -1746,7 +1751,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                     this.modalNo = this.resetTraceableIpQuantitiesAndActionCode;
                                     showModal(this.warningMessageYesNo()?.nativeElement);
                                 } else if (this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
-                                    this.warningMessage = this.lang().OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList );
+                                    this.warningMessage.set(this.lang().OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList ).replace( "%2%", serialList ));
                                     showModal(this.ipWarningMessageResult()?.nativeElement);
                                     this.resetTraceableIpQuantitiesAndActionCode();
                                 } else {
@@ -1759,7 +1764,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     } else {
                         //check for failed criteria without open nc's for nonTraceable because other check wont catch it
                         if (this.inspectionData.ipRec.qtyMrb > 0 && this.inspectionData.ipTypeObj.preventCompleteWoNc == "T") {
-                            this.warningMessage = this.lang().CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT_NONTRACE;
+                            this.warningMessage.set(this.lang().CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT_NONTRACE);
                             showModal(this.ipWarningMessageResult()?.nativeElement);
                         } else {
                             this.inspectionCompletion();
@@ -2070,15 +2075,15 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     faiValidate () {
         if ( this.isSerialized() ||
                 ( this.inspectionData.serialList != null && this.inspectionData.serialList.filter( row => row.serialNum != null).length > 0 ) ) {
-            if ( !this.faiSerialNumber ) {
-                this.warningMessage = this.lang().ENTER_VALID_SERIAL_NUMBER;
+            if ( !this.faiSerialNumber() ) {
+                this.warningMessage.set(this.lang().ENTER_VALID_SERIAL_NUMBER);
                 this.focusId = "faiSerialNumber";
                 showModal(this.ipWarningMessageResult()?.nativeElement);
                 return false;
             }
         }
-        if ( !this.faiPartialReason ) {
-            this.warningMessage = this.lang().PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING;
+        if ( !this.faiPartialReason() ) {
+            this.warningMessage.set(this.lang().PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING);
             this.focusId = "faiPartialReason";
             showModal(this.ipWarningMessageResult()?.nativeElement);
             return false;
@@ -2094,11 +2099,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         return firstValueFrom(this.ipInspectResultService.getLinkedNCCount( params )).then( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(data.message);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if( data.linkedNcCount > 0 ){
-                    this.warningMessage =this.lang().FAI_NC_ASSOCIATION;
+                    this.warningMessage.set(this.lang().FAI_NC_ASSOCIATION);
                     this.focusId = "faiComplete";
                     this.linkedNCExist = true;
                     showModal(this.ipWarningMessageResult()?.nativeElement);
@@ -2197,8 +2202,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let self = this;
         this.clockStatePromise = this.ipInspectResultService.getSfeClockState().subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.getVariMessage(data.message));
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.externalDomain.sfeClockState = data.clock;
             }
@@ -2215,9 +2220,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             isJson = false;
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
-            this.warningMessage = this.getVariMessage( message );
+            this.warningMessage.set(this.getVariMessage( message ));
         } else {
-            this.warningMessage = '';
+            this.warningMessage.set('');
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
@@ -2231,7 +2236,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 str = this.lang()[ekey];
                 errorMsg += ( str.replace( "%1%", key ) + '\n' );
             } );
-            this.warningMessage = errorMsg;
+            this.warningMessage.set(errorMsg);
         }
     }
 
@@ -2241,14 +2246,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else {
             const qtyAcceptedChanged = parseInt(this.quantities().qtyAcceptedChanged.toString());
             if ((this.domain.inspectDetails().ipRec.qtyAccepted + qtyAcceptedChanged) < 0) {
-               this.warningMessage = this.lang().NEW_LESS_THEN_ZERO;
-               this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.warningMessage.set(this.lang().NEW_LESS_THEN_ZERO);
+               this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                this.quantities.update(q => ({...q, qtyAcceptedChanged: 0}));
            } else if ( this.currentSetQuantity() <= this.domain.inspectDetails().ipRec.lotQty ) {
                this.quantities.update(q => ({...q, qtyAcceptedChanged, qtyAcceptedNew: qtyAcceptedChanged + this.domain.inspectDetails().ipRec.qtyAccepted}));
            } else {
-               this.warningMessage = this.lang().NEW_GREATER_THAN_OPEN;
-               this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+               this.warningMessage.set(this.lang().NEW_GREATER_THAN_OPEN);
+               this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                this.quantities.update(q => ({...q, qtyAcceptedChanged: 0}));
            }
         }
@@ -2263,14 +2268,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else {
             const qtyScrapChanged = parseInt(this.quantities().qtyScrapChanged.toString());
             if ((this.domain.inspectDetails().ipRec.qtyScrap + qtyScrapChanged) < 0) {
-                this.warningMessage = this.lang().NEW_LESS_THEN_ZERO;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().NEW_LESS_THEN_ZERO);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.quantities.update(q => ({...q, qtyAcceptedChanged: 0}));
             } else if ( this.currentSetQuantity() <= this.domain.inspectDetails().ipRec.lotQty ) {
                 this.quantities.update(q => ({...q, qtyScrapChanged, qtyScrapNew: qtyScrapChanged + this.domain.inspectDetails().ipRec.qtyScrap}));
             } else {
-                this.warningMessage = this.lang().NEW_GREATER_THAN_OPEN;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().NEW_GREATER_THAN_OPEN);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.quantities.update(q => ({...q, qtyScrapChanged: 0}));
             }
         }
@@ -2285,14 +2290,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else {
             const qtyMrbChanged = parseInt(this.quantities().qtyMrbChanged.toString());
             if ((this.domain.inspectDetails().ipRec.qtyMrb + qtyMrbChanged) < 0) {
-                this.warningMessage = this.lang().NEW_LESS_THEN_ZERO;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().NEW_LESS_THEN_ZERO);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.quantities.update(q => ({...q, qtyAcceptedChanged: 0}));
             } else if ( this.currentSetQuantity() <= this.domain.inspectDetails().ipRec.lotQty ) {
                 this.quantities.update(q => ({...q, qtyMrbChanged, qtyMrbNew: qtyMrbChanged + this.domain.inspectDetails().ipRec.qtyMrb}));
             } else {
-                this.warningMessage = this.lang().NEW_GREATER_THAN_OPEN;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().NEW_GREATER_THAN_OPEN);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.quantities.update(q => ({...q, qtyMrbChanged: 0}));
             }
         }
@@ -2403,7 +2408,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
             this.ipInspectResultService.getTotalNcQtyForLinkedNC( params ).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(data.message);
                     this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.totalNcQtyInLinkedNC = data.totalNcQty;
@@ -2685,7 +2690,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
             // Do not remove flag from this.completionValidations call
             if (!this.completionValidations(true)) {
-                const validationFailures = this.formatValidationFailuresAsList(this.warningMessage);
+                const validationFailures = this.formatValidationFailuresAsList(this.warningMessage());
 
                 // M = Mandatory validation with Yes/No prompt
                 if (warnParam === 'M') {
@@ -2788,8 +2793,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.openIpNcCriteriaSelect( "update", currentRow.ncStatus, currentRow.ncnumber, currentRow.ncsn, this.saveMode );
             }, 250 );
         } else {
-            this.warningMessage = "Cannot add to existing NC.  A Nonconformance record was not selected.";
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage.set("Cannot add to existing NC.  A Nonconformance record was not selected.");
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -3000,7 +3005,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.ipInspectResultService.getNcTypeList( modLinkFrom, typeSrClass )
             .subscribe( data => {
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(data.message);
                     // TODO: Verify warning message
                     showModal(this.ncTypeSelectModal()?.nativeElement);
                 } else {
@@ -3172,8 +3177,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             //Call server using insturctionsListRequest.
             this.ipInspectResultService.getIPInstructionsTextList( insturctionsListRequest ).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage(data.message));
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.createNC( uniqueCriteriaList, data );
                 }
@@ -3504,8 +3509,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 this.createNewNCFromIP( this.ncNumber, this.inspectionData, this.tempNonconformanceListDto, this.selectedNcType );
             }
         } else {
-            this.warningMessage = errorMessage;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage.set(errorMessage);
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -3566,8 +3571,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 if ( data.message == "NO_RECORD_FOUND" ) {
                     this.createTcForNonTraceableIp();
                 } else {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 if ( data.snUpperLevel) {
@@ -3602,7 +3607,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let combinedArrayOfAllSection = [ this.tccTopView(), this.tccMiddleView(), this.tccBottomView() ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
         this.startCreateConfigForNonTraceableIp();
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         showModal(this.sfeSnCreateConfigModal()?.nativeElement);
     }
 
@@ -3620,7 +3625,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.getWorkOrderLotCode();
         this.tccData.ulComments = '';
         this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
                 showModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
@@ -3641,8 +3646,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             };
             return this.ipInspectResultService.getWorkOrder(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.workOrder) {
                         this.tccData.lotCode = data.workOrder.lotCode;
@@ -3699,7 +3704,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let dataGrid = this.ipInspectResultGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.initCreateConfig( selectedRows );
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         showModal(this.sfeSnCreateConfigModal()?.nativeElement);
     }
 
@@ -3757,7 +3762,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         this.getUserPreference().then( () => {
             if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
                 showModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
@@ -3817,8 +3822,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         this.selectBOMPartRevGrid()?.getGridInstance().selectRows(this.snBOMUpperList()[0] as any[], false);
                     }
                 } else {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 this.createTCConfig();
@@ -3883,7 +3888,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
         }
-        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView(), this.tccMiddleView(), this.tccBottomView() );
         hideModal(this.warningMessYesNoUseDefaultOperation()?.nativeElement);
     }
 
@@ -3896,8 +3901,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //     };
         //     this.ipInspectResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
         //         if ( data.message ) {
-        //             this.warningMessage = data.message;
-        //             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        //             this.warningMessage.set(data.message);
+        //             this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
         //         } else {
         //             if ( data.snBOMUpperList.length > 0 ) {
         //                 this.snBOMUpperList = data.snBOMUpperList;
@@ -3918,7 +3923,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if ( !useTraceableBomConfirmed ) {
             if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
                 showModal(this.warningMessYesNoUseTraceableBom()?.nativeElement);
-                this.warningMessage = this.lang().DO_YOU_WANT_TO_USE_BOM;
+                this.warningMessage.set(this.lang().DO_YOU_WANT_TO_USE_BOM);
                 return;
             }
             //  else if (this.snPwadmin.promptUserForBom === 'F') {
@@ -3978,11 +3983,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         showModal(this.validationWarningMessYesNo()?.nativeElement);
                     }
                 } else if ( this.lang()[data.message] ) {
-                    this.warningMessage = this.lang()[data.message];
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[data.message]);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 // angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
@@ -4083,8 +4088,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         return this.ipInspectResultService.getSnSetup().subscribe( data => {
             let message = data.message;
             if ( message ) {
-                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.snSetup = data.snSetup;
             }
@@ -4101,7 +4106,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         return this.ipInspectResultService.getSnPwAdmin( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(data.message);
                     this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.snPwadmin = data.snPwadmin;
@@ -4116,7 +4121,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         } else if ( this.domain.IPAccess !== 'E' ) {
             returnVal = false;
         } else if ( this.domain.locus() === 'SFE' ) {
-            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && this.domain.externalDomain.sfeViewOnly) && !this.domain.ncHoldStatusWorkflow();
+            returnVal = this.domain.sfePwAdmin.shopFloorInspection === 'T' && !(this.domain.externalDomain && (this.domain.externalDomain.sfeViewOnly() ?? false)) && !this.domain.ncHoldStatusWorkflow();
         } else if (this.domain.ncHoldStatusWorkflow()) {
             returnVal = false;
         }
@@ -4182,7 +4187,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (this.domain.inspectDetails().ipRec.inspStatus == 'C') {
             this.actuallyViewSpcPastResults();
         } else {
-            this.warningMessage = this.lang().INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            this.warningMessage.set(this.lang().INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA);
             this.modalContinue = () => {
                 this.modalContinue = () => null;
                 this.modalNo = () => null;
@@ -4233,7 +4238,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.ipInspectResultService.getTraceHistoryList(params).subscribe(result => {
             if (result.message) {
-                this.warningMessage = result.message;
+                this.warningMessage.set(result.message);
                 this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.traceableHistoryListGridData.set(result.ipTraceHistsList);
@@ -4272,7 +4277,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         };
         this.ipInspectResultService.getMemoText(memoParams).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 this.messageDialogBoxService.show(this.warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.traceHistoryMemoText.set(data.text);
@@ -4288,6 +4293,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
+                    this.currentInspectorRemarks.set(quillInstane.root.innerHTML);
                     this.updateInstructionRemarks();
                 }
             });
@@ -4302,6 +4308,17 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     openZoomMemo(id: string) {
+        // Tables pasted from MS Office are stored as raw HTML outside Quill's blot
+        // tree. instance.option('value') only reads blots and misses raw table nodes,
+        // so valueChanged never syncs the table into the signal. Read directly from
+        // quill.root.innerHTML (the true DOM) and update the signal before opening.
+        const editor = this.inspectorRemarksEditor();
+        if (editor?.instance) {
+            const quill = editor.instance.getQuillInstance();
+            if (quill?.root) {
+                this.currentInspectorRemarks.set(quill.root.innerHTML);
+            }
+        }
         let inspectorRemarksElement: ZoomElementDataType = {
             "id":            id,
             "dataSource":    this,

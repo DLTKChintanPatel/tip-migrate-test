@@ -153,7 +153,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
-            this.commentAttachSettings.attachmentGrp =   0;
+            this.commentAttachSettings = { ...this.commentAttachSettings, attachmentGrp: 0 };
             this.commentText.set('');
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
@@ -405,7 +405,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
             e.data.certificationFlag = 'F';
-            if (this.hostOrganizationList.length == 1) {
+            if (this.hostOrganizationList().length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList()[0].name;
             }
         };
@@ -483,8 +483,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         let row: SupplierPartCertificationDTO = this.getSelectedRow();
         if (row) {
             this.updateMemoText(row);
-            this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
-            this.commentAttachSettings.businessUnit = row.businessUnit;
+            this.commentAttachSettings = {
+                ...this.commentAttachSettings,
+                attachmentGrp: row.pnCertAttachmentGrp,
+                businessUnit: row.businessUnit,
+                isViewOnly: this.isSmPartCertiViewOnly()
+            };
         }
     }
 
@@ -502,7 +506,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         } else {
             this.commentText.set('');
         }
-        this.commentAttachSettings.isViewOnly = this.isSmPartCertiViewOnly();
     }
 
     setEditorConfig(): void {
@@ -537,6 +540,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         }
         if (row != null) {
             row.pnCertAttachmentGrp = attachmentGrp;
+            this.commentAttachSettings = { ...this.commentAttachSettings, attachmentGrp };
             this.dataModified();
         }
     }

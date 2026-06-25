@@ -45,7 +45,8 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
     private Date configEffDate;
     private String inventoryItemNumber;
     private long ulsn;
-    
+    private long selectedBomUlsn;
+
     //flags
     private boolean isPnAccepted;
     private boolean isLotCodePnCombAccepted;
@@ -340,5 +341,13 @@ public class StandaloneTcCreateRequestDTO extends BaseRequestDTO {
 
     public void setCreateConfigurationWithLatestBOM(boolean createConfigurationWithLatestBOM) {
         this.createConfigurationWithLatestBOM = createConfigurationWithLatestBOM;
+    }
+
+    public long getSelectedBomUlsn() {
+        return selectedBomUlsn;
+    }
+
+    public void setSelectedBomUlsn(long selectedBomUlsn) {
+        this.selectedBomUlsn = selectedBomUlsn;
     }
 }

@@ -5,7 +5,7 @@
             <div class="pull-right">
                 <button id='woPriorityButton1' class="btn" title="New" [disabled]="isViewOnlyWorkOrder() || recordEdited || !getCurrentSelectedWorkOrder() || isSfePriorityExist()" (click)="addNewSfeWoPriority()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button id='woPriorityButton2' class="btn" title="Delete" [disabled]="isViewOnlyWorkOrder() || recordEdited || !getCurrentSelectedWorkOrder() || !isSfePriorityExist()" (click)="openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='woPriorityButton3' class="btn" title="Save" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || !recordEdited" (click)="saveSfePriorityRecord()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='woPriorityButton3' class="btn" title="Save" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || !recordEdited" (click)="save()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='woPriorityButton4' class="btn" title="Cancel" [disabled]="isViewOnlyWorkOrder() || !getCurrentSelectedWorkOrder() || !recordEdited" (mousedown)="cancelChange()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>

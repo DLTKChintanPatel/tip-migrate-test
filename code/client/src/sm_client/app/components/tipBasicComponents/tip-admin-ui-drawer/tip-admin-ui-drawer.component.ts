@@ -21,6 +21,7 @@ export class TipAdminUiDrawerComponent implements OnInit {
   @Input() isVisible: boolean;
   @Input() connectWith: string;
   @Input() sortableOptions: TipUiSortableOptions;
+  @Input() refreshDataSource: number;
   @Output() onHandleClicked = new EventEmitter<HandleClickedEvent>();
   @Output() elementsArrayChange = new EventEmitter<TipQaUiElement[]>();
 

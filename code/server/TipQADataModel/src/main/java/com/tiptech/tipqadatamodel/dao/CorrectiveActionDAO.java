@@ -1276,6 +1276,26 @@ public class CorrectiveActionDAO extends BaseDAO {
        return caRecords;
     }
 
+    // Bug 2653885 hotfix: duplicate-tolerant variant of getCaRecords. Used by report
+    // generation as a fallback when getCaRecords throws NonUniqueResultException — the
+    // database on ashv2182 has two CORRECT rows for some (BUSINESS_UNIT, CASN) pairs,
+    // which is a data anomaly (CASN should be unique within a BU). Returning the most
+    // recent row by CORRECT_PK lets the report still generate while the customer DBA
+    // cleans up the duplicates. The original strict getCaRecords stays unchanged so other
+    // callers (saves/updates/validations) still fail loudly on the same data shape.
+    public Correct getCaRecordsLatest(Session session, String businessUnit, Long casn) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "casn", casn));
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC, "correctPk"));
+        List<Correct> rows = queryList(Correct.class, conditions, orderConditions);
+        if (rows == null || rows.isEmpty()) {
+            return null;
+        }
+        return rows.get(0);
+    }
+
     public Correct getCaRecordByCaNumber(String businessUnit,String canumber){
        List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));

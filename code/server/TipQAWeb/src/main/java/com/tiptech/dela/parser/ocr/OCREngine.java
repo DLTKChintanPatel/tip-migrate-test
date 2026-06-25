@@ -6,7 +6,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.imageio.ImageIO;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
+import java.awt.image.RescaleOp;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
@@ -138,10 +141,13 @@ public class OCREngine {
                 throw new OCRException("Cannot read image file - unsupported format");
             }
 
+            // Preprocess image for better OCR accuracy on complex/colored backgrounds
+            BufferedImage processedImage = preprocessForOCR(image, fileName);
+
             // CRITICAL: Perform OCR - synchronized to prevent concurrent access
             // Tesseract native library is NOT thread-safe - concurrent calls cause
             // "Invalid memory access" errors in JNA Native.invokeInt()
-            String text = tesseract.doOCR(image);
+            String text = tesseract.doOCR(processedImage);
 
             if (text == null || text.trim().isEmpty()) {
                 logger.warn("Tess4j OCR extracted no text from: {} - falling back to metadata", fileName);
@@ -250,6 +256,60 @@ public class OCREngine {
         } catch (Exception e) {
             logger.error("Failed to extract metadata from {}: {}", fileName, e.getMessage());
             return "Image File: " + fileName + " (metadata extraction failed)";
+        }
+    }
+
+    /**
+     * Preprocess a standalone image before OCR to improve Tesseract accuracy.
+     *
+     * Steps:
+     *   1. Scale up if width < 1800px — Tesseract works best at ~300 DPI equivalent.
+     *      Screen-resolution images (72–96 DPI) produce garbled output without scaling.
+     *   2. Convert to grayscale — removes colored background interference (blue maps,
+     *      branded backgrounds, etc.) that confuses Tesseract's text/background separation.
+     *   3. Boost contrast — spreads pixel intensity so text stands out sharply.
+     *
+     * NOTE: This method is intentionally NOT called from extractText(BufferedImage, String).
+     * That overload is used by ScannedPDFParser which already renders pages at 300 DPI.
+     */
+    private BufferedImage preprocessForOCR(BufferedImage original, String fileName) {
+        try {
+            // Step 1: Scale up if image is too small for reliable OCR
+            BufferedImage scaled = original;
+            final int TARGET_MIN_WIDTH = 1800;
+            if (original.getWidth() < TARGET_MIN_WIDTH) {
+                double scale = (double) TARGET_MIN_WIDTH / original.getWidth();
+                int newWidth  = (int)(original.getWidth()  * scale);
+                int newHeight = (int)(original.getHeight() * scale);
+                BufferedImage scaledImage = new BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_RGB);
+                Graphics2D g = scaledImage.createGraphics();
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                g.setRenderingHint(RenderingHints.KEY_RENDERING,     RenderingHints.VALUE_RENDER_QUALITY);
+                g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,  RenderingHints.VALUE_ANTIALIAS_ON);
+                g.drawImage(original, 0, 0, newWidth, newHeight, null);
+                g.dispose();
+                scaled = scaledImage;
+                logger.debug("  OCR preprocess: scaled {}x{} → {}x{} for {}",
+                    original.getWidth(), original.getHeight(), newWidth, newHeight, fileName);
+            }
+
+            // Step 2: Convert to grayscale
+            BufferedImage grayscale = new BufferedImage(scaled.getWidth(), scaled.getHeight(), BufferedImage.TYPE_BYTE_GRAY);
+            Graphics2D g2 = grayscale.createGraphics();
+            g2.drawImage(scaled, 0, 0, null);
+            g2.dispose();
+
+            // Step 3: Boost contrast — output = pixel * 1.5 - 20
+            // Spreads intensity range so text (dark) separates cleanly from background (light)
+            RescaleOp contrastOp = new RescaleOp(1.5f, -20f, null);
+            contrastOp.filter(grayscale, grayscale);
+
+            logger.debug("  OCR preprocess: grayscale + contrast applied for {}", fileName);
+            return grayscale;
+
+        } catch (Exception e) {
+            logger.warn("OCR preprocessing failed for {}, using original image: {}", fileName, e.getMessage());
+            return original;
         }
     }
 

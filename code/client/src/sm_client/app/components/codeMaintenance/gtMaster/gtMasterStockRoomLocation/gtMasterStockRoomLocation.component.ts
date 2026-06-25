@@ -69,8 +69,11 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     gtLocationList: GtLocationResponseDTO[];
     assetToStockRoomLocationGridHelper: GridHelper;
     tabViewOnly: boolean;
+    private checkboxEditPending: boolean = false;
+    private domainWasEditedBeforeCheckboxChange: boolean = false;
 
     assetToStockRoomLocationGridComponent = viewChild.required<GridComponent>(GridComponent);
+    readonly refreshDataSource = signal<number>(0);
 
     stockRoomLocFindFormRef = viewChild<StockRoomLocFindFormComponent>(StockRoomLocFindFormComponent);
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
@@ -114,6 +117,8 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
+            this.checkboxEditPending = false;
+            this.domainWasEditedBeforeCheckboxChange = false;
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         });
         this.firstLoad = true;
@@ -136,12 +141,28 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     useAssetToStockLocRelCheckBoxClick() {
         if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
-            this.domain.recordIsEdited();
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
+            const originalValue = this.domain.currentSelectedRecord().useAssetStockLocRel;
+            const newValue = this.domain.gtMaster.useAssetStockLocRel;
+            if (newValue !== originalValue) {
+                if (!this.checkboxEditPending) {
+                    this.checkboxEditPending = true;
+                    this.domainWasEditedBeforeCheckboxChange = this.domain.recordEdited();
+                }
+                this.domain.recordIsEdited();
+                this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
+            } else if (this.checkboxEditPending) {
+                this.checkboxEditPending = false;
+                if (!this.domainWasEditedBeforeCheckboxChange) {
+                    this.domain.saveCancel();
+                    this.unlockGtMaster(this.domain.gtMaster.toolNum);
+                }
+            }
         }
     }
 
     loadData() {
+        this.checkboxEditPending = false;
+        this.domainWasEditedBeforeCheckboxChange = false;
         this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         this.getAssetToStockRoomLocationRelList();
     }
@@ -421,14 +442,17 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIriginalGridIndex = this.originalGridData.findIndex(row => row === this.currentStockLocationSelectedRecord);
         this.removeCurrentRowFromGrid();
         this.relationDataEdited = true;
+        this.refreshDataSource.update(v => v + 1);
     }
 
     saveStockRoomLocationRel() {
         let data = [];
         if (this.deletedRow && !isNullOrEmptyZeroAsNotNull(this.deletedIndex) && this.deletedIndex >= 0) {
             data.push(this.deletedRow);
-        } else {
+        } else if (this.currentStockLocationSelectedRecord) {
             data.push(this.currentStockLocationSelectedRecord);
+        } else {
+            return;
         }
         this.saveChangesInDb(data);
     }
@@ -499,6 +523,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.deletedIndex = null;
         this.isMultiSelect = false;
         this.unlockGtMaster(this.domain.gtMaster.toolNum);
+        this.refreshDataSource.update(v => v + 1);
     }
 
     rowCancelChanges() {

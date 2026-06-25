@@ -483,7 +483,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
+        sql.append("        AND ( G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
+        sql.append("          OR G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN ( ");
+        sql.append("            SELECT secToAppr.APPROVAL_GROUP ");
+        sql.append("            FROM AC_ID_SECGRP_REL idToSec ");
+        sql.append("            JOIN G_SEC_TO_APPR_GRP secToAppr ");
+        sql.append("              ON secToAppr.SECURITY_GROUP = idToSec.SECURITY_GROUP ");
+        sql.append("             AND secToAppr.BUSINESS_UNIT  = idToSec.BUSINESS_UNIT ");
+        sql.append("            WHERE idToSec.LOGINID = :respForAppr ");
+        sql.append("              AND idToSec.BUSINESS_UNIT = :businessUnit ");
+        sql.append("          ) ");
+        sql.append("        )");
         sql.append("        AND G_PLAN_APPR.PLAN_APPROVAL_STATUS IS NULL");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);

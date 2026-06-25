@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, ViewChild, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, effect, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -46,6 +46,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'operation-custom-data-capture',
@@ -62,7 +63,8 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
         AssetFamilyFindFormComponent,
         TipQaUiSignalComponent,
         TipUiSortableComponent,
-        DxTextBoxModule
+        DxTextBoxModule,
+        TipTrueFalseValueDirective
     ]
 })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
@@ -143,18 +145,23 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     printLabel = signal<string>("F");
     labelHeader = signal<string>("");
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindFormComponent.componentSetter(element);
-    }
+    assetNumberFindFormSignal = viewChild(AssetNumberFindFormComponent);
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
-        this.assetFamilyFindFormComponent.componentSetter(element);
-    }
+    assetFamilyFindFormSignal = viewChild(AssetFamilyFindFormComponent);
 
     constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         super.activate();
+
+        effect(() => {
+            const element = this.assetNumberFindFormSignal();
+            if (element) this.assetNumberFindFormComponent.componentSetter(element);
+        });
+        effect(() => {
+            const element = this.assetFamilyFindFormSignal();
+            if (element) this.assetFamilyFindFormComponent.componentSetter(element);
+        });
 
         // Initialize all objects to prevent undefined errors (Phase 3.1)
         let self = this;

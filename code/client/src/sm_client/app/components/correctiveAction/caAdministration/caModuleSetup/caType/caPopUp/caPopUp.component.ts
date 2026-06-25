@@ -31,6 +31,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'ca-pop-up',
@@ -45,9 +46,10 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GridComponent,
     Popup5WhyComponent,
     DxHtmlEditorModule,
-    TipPopupComponent
+    TipPopupComponent,
+    TipTrueFalseValueDirective
   ],
-    
+
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeCaPopUpService: CaTypeCaPopUpService;

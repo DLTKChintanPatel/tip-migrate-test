@@ -4273,10 +4273,13 @@ public class DMDocumentService {
     public List<DmDocumentResultDTO> filterVoidDocuments(List<DmDocumentResultDTO> dmRecordsWithPartNumbers){
         List<DmDocumentResultDTO> voidDocumentList =  new ArrayList<>();
         for (DmDocumentResultDTO dmRecordsWithPartNumber : dmRecordsWithPartNumbers) {
-            DmDocumentResultDTO dmDocument = dmDocumentDAO.getDmDocument(dmRecordsWithPartNumber.getDmsn(), dmRecordsWithPartNumber.getBusinessUnit());
-
-            if (dmDocument != null && dmDocument.getDmStatus() != null && dmDocument.getDmStatus().equals("VD")) {
-                voidDocumentList.add(dmDocument);
+            // A document can have multiple revisions in DM_DOCUMENT, so re-fetching it by
+            // (dmsn, businessUnit) alone via getDmDocument() throws NonUniqueResultException
+            // ("Query did not return a unique result") on a blank DM Viewer query that returns
+            // multi-revision documents. The result record already carries its DM_STATUS, so use
+            // it directly to detect voided documents instead of re-querying the database.
+            if ("VD".equals(dmRecordsWithPartNumber.getDmStatus())) {
+                voidDocumentList.add(dmRecordsWithPartNumber);
             }
         }
         return voidDocumentList;

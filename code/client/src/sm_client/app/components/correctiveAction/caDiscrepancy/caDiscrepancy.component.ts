@@ -203,6 +203,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				})
 			);
 
+			this.popupView.update(elements =>
+				elements.map(el => {
+					if (el.isCustomElement) return el;
+					// Only create new object if dataSource actually changed
+					if (el.dataSource === record) return el;
+					return {...el, dataSource: record};
+				})
+			);
+
 			// Sync caLineItem changes back to caDiscrepancyData.calineD array
 			// Use untracked() to prevent infinite loop (though caDiscrepancyData is not a signal)
 			if (record && record.caLetter && this.caDiscrepancyData?.calineD) {
@@ -258,7 +267,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		// Initialize base class properties specific to this component
 		this.caTypeListGridContainer = "caTypeListGridContainer";
 		this.caTypeListConfigGenericName = 'catypelist';
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
@@ -271,7 +280,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.isFromCaUIConfig = true;
+			this.isFromCaUIConfig.set(true);
 			this.domain.clearDomainData();
 
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
@@ -344,7 +353,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"dataSource": this,
 			"bindValue": "standardTextModalValue"
 		};
-		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
+		if (this.isFromCaUIConfig() && this.userData.isWebAdmin) {
 			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CADiscrepancyParentId", false);
 		}
 
@@ -391,7 +400,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"disabled": true
 		};
 		//Disable drag and drop when accessType is 'N' or 'V'
-		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
+		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig() || this.isViewOnlyUIConfig()) {
 			this.sortableOptionsAdminDrawer = {
 				"disabled": true
 			};
@@ -405,7 +414,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	initAttachmentBars(): void {
-		let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
+		let isViewOnly = this.isFromCaUIConfig() || this.isViewOnlyUIConfig();
 		this.discrepancyAttachSettings = {
 			"isViewOnly": isViewOnly,
 			"moduleType": "CA",
@@ -486,12 +495,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
 			const currentCaType = this.caType;
-			currentCaType.categoryValidate = this.lookUpUIElementById().get("caCategory").validationType;
-			currentCaType.defLocValidate = this.lookUpUIElementById().get("defectLocation").validationType;
-			currentCaType.lockCategoryFld = this.lookUpUIElementById().get("caCategory").isLocked ? "T" : "F";
-			currentCaType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation").isLocked ? "T" : "F";
-			currentCaType.lockProcessFld = this.lookUpUIElementById().get("processCode").isLocked ? "T" : "F";
-			currentCaType.processValidate = this.lookUpUIElementById().get("processCode").validationType;
+			currentCaType.categoryValidate = this.lookUpUIElementById().get("caCategory")?.validationType;
+			currentCaType.defLocValidate = this.lookUpUIElementById().get("defectLocation")?.validationType;
+			currentCaType.lockCategoryFld = this.lookUpUIElementById().get("caCategory")?.isLocked ? "T" : "F";
+			currentCaType.lockDefLocFld = this.lookUpUIElementById().get("defectLocation")?.isLocked ? "T" : "F";
+			currentCaType.lockProcessFld = this.lookUpUIElementById().get("processCode")?.isLocked ? "T" : "F";
+			currentCaType.processValidate = this.lookUpUIElementById().get("processCode")?.validationType;
 			this.caType = currentCaType;
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
@@ -499,6 +508,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	setIsStatusViewOnly(disabled, allowProcess: boolean = false): void {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit();
 		this.isStatusViewOnly = disabled;
 		disabled = !allowProcess && disabled;
@@ -606,7 +616,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 				let combinedArrayOfAllSection = [this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
-				if (this.isFromCaUIConfig) {
+				if (this.isFromCaUIConfig()) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
@@ -655,6 +665,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					uiLayoutUtils.disableValidationIcons(this.riskAssessmentView());
 					uiLayoutUtils.disableValidationIcons(this.popupView());
 				}
+				this.refreshDataSource.update(v => v + 1);
 				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
 					this.checkRecordLockStatus(this.caRecord().casn).then(data => {
@@ -693,18 +704,40 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			this.forcedProcessCode();
 			this.formatDate();
 			this.populateCodes();
-			this.discrepancyAttachSettings.attachmentGrp = this.caLineItem().attachmentGrp;
-			this.eraAttachSettings.attachmentGrp = this.caLineItem().eraAttachmentGrp;
-			this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
-			this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem().riskAttachmentGrp;
+			this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.caLineItem().attachmentGrp };
+			this.eraAttachSettings = { ...this.eraAttachSettings, attachmentGrp: this.caLineItem().eraAttachmentGrp };
+			this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem().containAttachmentGrp };
+			this.riskAssessmentAttachSettings = { ...this.riskAssessmentAttachSettings, attachmentGrp: this.caLineItem().riskAttachmentGrp };
+			// BUG FIX [2655310]: The caLineItem effect creates spread copies of element objects in the view
+			// signals. lookUpUIElementById still maps to the original elements (built at layout load time).
+			// Updating via lookUpUIElementById would update the originals, not the spread copies that
+			// tip-qa-ui holds. Search the current view signals instead so the correct element is updated.
+			const allCurrentViews = [
+				...this.generalView(),
+				...this.responseActionView(),
+				...this.containmentActionView(),
+				...this.riskAssessmentView(),
+				...this.adminDrawerView(),
+				...this.popupView()
+			];
+			const descEl = allCurrentViews.find(el => el.id === "descriptionText");
+			if (descEl) descEl.attachmentSettings = this.discrepancyAttachSettings;
+			const eraEl = allCurrentViews.find(el => el.id === "eraText");
+			if (eraEl) eraEl.attachmentSettings = this.eraAttachSettings;
+			const containEl = allCurrentViews.find(el => el.id === "containmentText");
+			if (containEl) containEl.attachmentSettings = this.containmentAttachSettings;
+			const riskEl = allCurrentViews.find(el => el.id === "riskAssessmentText");
+			if (riskEl) riskEl.attachmentSettings = this.riskAssessmentAttachSettings;
 			// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
 			// this.updateUiElementDataSource();
 		this.assingViewDataSources(this.generalView(), this.responseActionView(), this.containmentActionView(), this.riskAssessmentView(), this.adminDrawerView(), this.popupView());
+			this.refreshDataSource.update(v => v + 1);
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 			setTimeout(() => {
 			this.loadMemoTextForLetter(this.caLineItem());
 			}, 100);
 			this.userAcceptedAllWarnings.set(false);
+			this.refreshDataSource.update(v => v + 1);
 		});
 	}
 
@@ -934,7 +967,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveDiscrepancyAttachments.bind(this),
 				"ngChangeEvent": this.updateDiscrepancyText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoForm.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -958,7 +991,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveEraAttachments.bind(this),
 				"ngChangeEvent": this.updateEraText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1029,7 +1062,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveContainmentAttachments.bind(this),
 				"ngChangeEvent": this.updateContainmentText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1122,7 +1155,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"attachmentSaveEvent": this.saveRiskAssessmentAttachments.bind(this),
 				"ngChangeEvent": this.updateRiskAssessmentText.bind(this),
 				"zoomMemoEvent": this.openZoomMemoFormCaDiscripancy.bind(this),
-				"disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+				"disableResize": this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
 				"isLockIconVisible": false,
 				"isRequiredIconVisible": false,
 				"isLookupIconVisible": false,
@@ -1204,7 +1237,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			}
     ]);
 
-		if (this.isFromCaUIConfig && this.caTypeDomain) {
+		if (this.isFromCaUIConfig() && this.caTypeDomain) {
 			[...this.generalView(),
 			...this.responseActionView(),
 			...this.containmentActionView(),
@@ -1442,7 +1475,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			// 	$('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
 			// });
 		}
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			// if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaType416)) {
 			//     if (!super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAfrmCaType416)) {
 			this.lookUpUIElementById().get("eraImplemented").isReadOnly = true;
@@ -1478,7 +1511,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	 * Note: Discrepancy tab logic applies per CA Letter (Line)
 	 */
 	applyDataSegmentEditLogic(): void {
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			return;
 		}
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
@@ -1501,6 +1534,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+						if (element.attachmentSettings) {
+							element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+						}
 					}
 				});
 			}
@@ -1536,7 +1572,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess.set(false);
-		if (this.isFromCaUIConfig == false) {
+		if (this.isFromCaUIConfig() == false) {
 			if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 				if (this.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 					if (this.hasEditAccessForContainmentOnly()) {
@@ -1558,11 +1594,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	setScreenViewOnly(allowProcess?: boolean) {
 		this.setIsStatusViewOnly(true, allowProcess);
-		//this.discrepancyAttachSettings.isViewOnly = true;
-		// this.eraAttachSettings.isViewOnly = true;
-		// this.containmentAttachSettings.isViewOnly = true;
-		// this.riskAssessmentAttachSettings.isViewOnly = true;
-		 this.standardTextAttachSettings.isViewOnly = true;
+		this.discrepancyAttachSettings.isViewOnly = true;
+		this.eraAttachSettings.isViewOnly = true;
+		this.containmentAttachSettings.isViewOnly = true;
+		this.riskAssessmentAttachSettings.isViewOnly = true;
+		this.standardTextAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#descriptionText').attr('contenteditable', false);
 		//     $('#eraText').attr('contenteditable', false);
@@ -3226,18 +3262,17 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			case "stateChange":
 				if (event) {
 					//Need to show warning when user wants to navigate to different screen without creating a CA
-					if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
-						(this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
+					if ((!this.isFromCaUIConfig() && this.caRecord && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+						(this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
 						this.goingToStateWithoutSaving = event.goingToState;
-						this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO)
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
 							}
 						});
 						return false;
-					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
+					} else if (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
 						this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
 						this.caTypeDomain.clearFlags();
 					}

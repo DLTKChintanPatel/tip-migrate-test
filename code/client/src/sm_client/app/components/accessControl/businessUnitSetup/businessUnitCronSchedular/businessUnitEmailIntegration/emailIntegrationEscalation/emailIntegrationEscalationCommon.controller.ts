@@ -62,7 +62,7 @@ export class EmailIntegrationEscalationCommonController extends BusinessUnitEmai
     }
 
     setAgentInfos() {
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.agentInfoListEscalation = lodash.cloneDeep(this.domain.agentData);
         this.TEscalationOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TEscalationOptions.Data']);
         this.OriginalTEscalationOptions = lodash.cloneDeep(this.domain.agentData.agentOptions['TEscalationOptions.Data']);

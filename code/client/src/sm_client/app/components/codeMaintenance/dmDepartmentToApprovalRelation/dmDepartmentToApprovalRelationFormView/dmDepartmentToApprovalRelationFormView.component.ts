@@ -336,6 +336,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             this.domain.currentSelectedRelation.approvalGroup = data[0].approver;
             this.domain.currentSelectedRelation.origBusinessUnit = data[0].businessUnit;
             this.domain.recordEdited = true;
+            this.dataGrid.getGridInstance().refresh();
         }
     }
 

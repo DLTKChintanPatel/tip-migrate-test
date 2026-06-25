@@ -18,6 +18,10 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import { TipUiSortableModule } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module';
+import { TipAdminUiDrawerModule } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module';
+import { TipValidationTypeInfoModule } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailed} from 'src/sm_client/app/utils/dateUtils';
 import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -33,7 +37,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAdminUiDrawerModule,
+        TipValidationTypeInfoModule
     ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {

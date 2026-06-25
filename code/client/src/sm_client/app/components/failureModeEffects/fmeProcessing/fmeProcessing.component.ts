@@ -65,6 +65,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    @ViewChild(FmeTaskPlanComponent) fmeTaskPlanComponent: FmeTaskPlanComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -452,6 +453,11 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     saveData(userAcceptedAllWarnings: boolean = false) {
+        this.fmeTaskPlanComponent?.commitPendingTaskPlanEdits();
+        if (this.fmeTaskPlanComponent?.hasInvalidActionDueDate()) {
+            return;
+        }
+
         let fmeRecordParams: FmeCreateOrUpdateRequestDTO = {
             "fmeRecord":               this.getReadOnlyFmeRecordOnThisScreen() as FmeRecord,
             "isCreating":              this.domain.isFmeCreating,

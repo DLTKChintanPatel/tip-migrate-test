@@ -262,8 +262,11 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     }
 
     prepareDataAndShowEmailSendingModal(data) : void {
-        this.emailAttachmentSettings.attachmentGrp = data.attachmentGrp;
-        this.emailAttachmentSettings.businessUnit = data.businessUnit;
+        this.emailAttachmentSettings = {
+            ...this.emailAttachmentSettings,
+            attachmentGrp: data.attachmentGrp,
+            businessUnit: data.businessUnit,
+        };
         this.prevAttachGrp = data.attachmentGrp;
 
         showModal('#emailSendingModal');
@@ -362,7 +365,10 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     }
 
     saveAttachment(attachmentGrp: number): void  {
-        this.emailAttachmentSettings.attachmentGrp = attachmentGrp;
+        this.emailAttachmentSettings = {
+            ...this.emailAttachmentSettings,
+            attachmentGrp,
+        };
     }
 
     updateDmWhereUsedList(): void {

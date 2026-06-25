@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -25,6 +25,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'apq-escalation-query',
 	templateUrl: './apqEscalationQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         TipDateFieldModule,
         FormsModule,
@@ -39,7 +40,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    apqTypeList: ApqType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -64,26 +64,28 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     }
 
     getAPQTypeList() {
-        let TYPE_DESCRIPTION_SEPARATOR = " - ";
-        let request: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit
-        };
-        this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
-            .subscribe(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.apqTypeList = data.apqTypeList ? data.apqTypeList : [];
-                    this.apqTypeList.forEach(apqType => {
-                        if (!lodash.isNull(apqType.typeDesc)) {
-                            apqType.fullDesc = apqType.type + TYPE_DESCRIPTION_SEPARATOR + apqType.typeDesc;
-                        } else {
-                            apqType.fullDesc = apqType.type;
-                        }
-                    });
-                }
-            });
-
+        if (!this.domain.apqTypeList().length) {
+            let TYPE_DESCRIPTION_SEPARATOR = " - ";
+            let request: BaseRequestDTO = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
+                .subscribe(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        let apqTypeList = data.apqTypeList ? data.apqTypeList : [];
+                        apqTypeList.forEach(apqType => {
+                            if (!lodash.isNull(apqType.typeDesc)) {
+                                apqType.fullDesc = apqType.type + TYPE_DESCRIPTION_SEPARATOR + apqType.typeDesc;
+                            } else {
+                                apqType.fullDesc = apqType.type;
+                            }
+                        });
+                        this.domain.apqTypeList.set(apqTypeList);
+                    }
+                });
+        }
     }
 
     queryData(){

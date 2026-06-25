@@ -338,7 +338,11 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     getAllAttachments() {
-        this.closureAttachSettings.attachmentGrp = this.fmeRecord.closureAttachmentGrp;
+        this.closureAttachSettings = {
+            ...this.closureAttachSettings,
+            attachmentGrp: this.fmeRecord.closureAttachmentGrp
+        };
+        this.updateElementAttachmentSettings("closureComment", this.closureAttachSettings);
     }
 
     saveClosureAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent) {

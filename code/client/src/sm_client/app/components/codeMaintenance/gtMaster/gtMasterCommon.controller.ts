@@ -167,7 +167,9 @@ export class GtMasterCommonController extends BaseComponentController  {
             if (notAllowdedTransaction.indexOf(this.domain.gtMaster.gtStatusCode) >= 0) {
                 this.warningMessage = this.lang().ASSET_TRANSACTION_IS_NOT_ALLOWED_IN_THIS_SCREEN;
                 this.focusId = 'gtStatusCode';
-                showModal('#warningMessGTMasterIdentification');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.doFocus();
+                });
                 return;
             }
         }
@@ -189,6 +191,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                                 if (message == "DUPLICATE_GTMASTER") {
                                     this.focusId = 'toolNum';
                                     this.warningMessage = this.lang().DUPLICATE_GTMASTER;
+                                    this.domain.refreshDataSource.update(v => v + 1);
                                     showModal('#warningMessGTMasterIdentification');
                                 } else {
                                     this.handleValidationErrors(message);
@@ -248,6 +251,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     handleValidationErrors(message, isFromCopyWizard = false) {
         if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
             this.warningMessage = message;
+            this.domain.refreshDataSource.update(v => v + 1);
             showModal('#warningMessGTMasterIdentification');
         } else {
             this.warningMessage = '';
@@ -1153,7 +1157,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
 
     getAssetClassificationList() {
-        if (!this.domain.assetClassificationList()) {
+        if (!this.domain.assetClassificationList().length) {
             let params: GtToolClassRequestDTO = {
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
@@ -1175,7 +1179,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
 
     getAssetStatusList() {
-        if (!this.domain.assetStatusList()) {
+        if (!this.domain.assetStatusList().length) {
             let params: GetAssetStatusListRequestDTO = {
                 "rStatus":       "A",
                 "businessUnit": this.userData.businessUnit
@@ -1193,6 +1197,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                         }
 
                         this.generateListStatusWithRecalDueDate();
+                        this.domain.refreshDataSource.update(v => v + 1);
                     }
                 } );
         } else {
@@ -1230,7 +1235,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     getFedSupplyClassificationList() {
         if (!this.domain.fedSupplyClassificationList) {
             let params: GtFedSupplyClassRequestDTO = {
-                "status":       "A",
+                "rstatus":      "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.gtMasterService.listFederalSupplyClassification( params )

@@ -27,7 +27,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent, 
+        LoginIdFindFormComponent
     ]
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {

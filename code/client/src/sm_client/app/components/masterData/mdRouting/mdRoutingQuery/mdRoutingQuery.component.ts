@@ -52,12 +52,13 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         CapitalizeDirective
     ]
 })
-export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
+export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
     mdRoutingQueryService: MdRoutingQueryService;
     queryData: any;
     active: boolean;
+    usingChildren: boolean;
     workCenterMRUValues: any;
     queryRouteType: any;
     mdRoutingComponent: MdRoutingComponent;
@@ -71,19 +72,20 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     operationFormParams: any = {};
     isBUOracleERPIntegrated: boolean;
 
-    constructor(mdRoutingQueryService : MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, router: Router){
-        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
+    constructor(mdRoutingQueryService: MdRoutingQueryService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, router: Router) {
+        super("mdRoutingQuery", angularDataService, navigationService, mdRoutingDomain, tipSharedService, router);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingQueryService = mdRoutingQueryService;
         this.queryData = {};
         this.queryRouteType = {};
         this.active = true;
+        this.usingChildren = false;
         this.domain.usingChildren = false;
         this.mdRoutingComponent = mdRoutingComponent;
-       // this.findFormLoaded = {};
+        // this.findFormLoaded = {};
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
@@ -105,7 +107,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     getRoutingTypeList() {
-        let routingTypeList:string[] = [];
+        let routingTypeList: string[] = [];
         if (!this.queryRouteType) {
             return routingTypeList;
         }
@@ -132,36 +134,36 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             this.angularDataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
         }
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "routeCode":        this.queryData.routeCode ? this.queryData.routeCode.toUpperCase() : "",
-            "description":      this.queryData.description,
-            "routingNumber":    this.queryData.routingNumber,
-            "routingReleased":  this.queryData.routingReleased,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": this.queryData.routeCode ? this.queryData.routeCode.toUpperCase() : "",
+            "description": this.queryData.description,
+            "routingNumber": this.queryData.routingNumber,
+            "routingReleased": this.queryData.routingReleased,
             "auditTrailRevision": this.queryData.auditTrailRevision,
-            "routingRevision":  this.queryData.routingRevision,
-            "alternate":        this.queryData.alternate,
+            "routingRevision": this.queryData.routingRevision,
+            "alternate": this.queryData.alternate,
             "hostOrganization": this.queryData.hostOrganization,
-            "hostManaged":      this.queryData.hostManaged === true ? "T" : this.queryData.hostManaged === false ? "F" : "",
-            "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
-            "ncNumber":         this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
-            "dateRevisedFrom":  this.queryData.dateRevisedFrom ? dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
-            "dateRevisedTo":    this.queryData.dateRevisedTo ? dateToFrmtDate(this.queryData.dateRevisedTo) : null,
-            "whoModified":      this.queryData.revisedBy,
-            "routingTypeList":  this.getRoutingTypeList(),
-            "operationCode":    this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
-            "workCenter":       this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
-            "workCenterDesc":   this.queryData.workCenterDesc ? this.queryData.workCenterDesc : "",
-            "departmentCode":   this.queryData.departmentCode ? this.queryData.departmentCode.toUpperCase() : "",
-            "processCode":      this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
-            "toolNumber":       this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
-            "skillLevel":       this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
-            "rStatus":          (this.active == true ? "A" : "I"),
-            "planNumber":       this.queryData.planNumber,
-            "queryLbu":         this.domain.usingChildren,
-            "planRevision":     this.queryData.planRevision,
-            "partNumber":       this.queryData.partNumber,
-            "partRevision":     this.queryData.partRevision,
-           // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
+            "hostManaged": this.queryData.hostManaged === true ? "T" : this.queryData.hostManaged === false ? "F" : "",
+            "orgRouteCode": this.queryData.orgRouteCode ? this.queryData.orgRouteCode.toUpperCase() : "",
+            "ncNumber": this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
+            "dateRevisedFrom": this.queryData.dateRevisedFrom ? dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
+            "dateRevisedTo": this.queryData.dateRevisedTo ? dateToFrmtDate(this.queryData.dateRevisedTo) : null,
+            "whoModified": this.queryData.revisedBy,
+            "routingTypeList": this.getRoutingTypeList(),
+            "operationCode": this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
+            "workCenter": this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
+            "workCenterDesc": this.queryData.workCenterDesc ? this.queryData.workCenterDesc : "",
+            "departmentCode": this.queryData.departmentCode ? this.queryData.departmentCode.toUpperCase() : "",
+            "processCode": this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
+            "toolNumber": this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
+            "skillLevel": this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
+            "rStatus": (this.active == true ? "A" : "I"),
+            "planNumber": this.queryData.planNumber,
+            "queryLbu": (this.usingChildren ? this.usingChildren : false),
+            "planRevision": this.queryData.planRevision,
+            "partNumber": this.queryData.partNumber,
+            "partRevision": this.queryData.partRevision,
+            // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
         };
 
         // ✅ CRITICAL FIX: Store query params in domain for pagination use
@@ -171,6 +173,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
         // ✅ FIX: Don't call the API here - let the list component handle it
         // The query component should only set up the parameters and navigate to list
         this.domain.active = this.active;
+        this.domain.usingChildren = this.usingChildren;
         this.domain.routingData = {};
         this.domain.emptyHeader();
 
@@ -186,6 +189,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
         self.queryData = {};
         self.queryRouteType = {};
         self.active = true;
+        self.usingChildren = false;
         self.domain.usingChildren = false;
     }
 
@@ -199,7 +203,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
     openOperation() {
         this.operationFormParams = {
-            "appliesTo":      [ "APPLIES_TO_ROUTING" ],
+            "appliesTo": ["APPLIES_TO_ROUTING"],
             "nullPlanNumber": true
         };
         this.operationFindFormComponent.showFindForm();

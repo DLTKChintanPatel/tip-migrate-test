@@ -4,7 +4,12 @@ package com.tiptech.dbupdaterapplication;
 import com.tiptech.dbupdaterapplication.entities.TimeZoneSelectModal;
 import com.tiptech.dbupdaterapplication.util.SqlSecurityUtil;
 import com.tiptech.tipqadatamodel.domain.DomainBase;
-import org.hibernate.SessionFactory;
+import org.hibernate.boot.Metadata;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.tool.schema.spi.DelayedDropRegistryNotAvailableImpl;
+import org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
@@ -30,7 +35,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Properties;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -419,13 +427,60 @@ public class CreateDatabaseActionListeners implements ActionListener {
     }
 
     private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
+        StandardServiceRegistry registry = null;
         try {
             Log.appendLog("Creating database tables from hibernate file...\n");
-            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryConfigurationForDBCreate(connectionSettings);
-            sessionFactory.close();
+
+            String dbType = connectionSettings.getDatabaseType();
+            String connectionUrl = connectionSettings.getConnectionUrl();
+            String databaseName = connectionSettings.getDatabaseName();
+
+            String dialect = "oracle".equalsIgnoreCase(dbType)
+                    ? "org.hibernate.dialect.OracleDialect"
+                    : "org.hibernate.dialect.SQLServerDialect";
+            String driverClass = "oracle".equalsIgnoreCase(dbType)
+                    ? "oracle.jdbc.driver.OracleDriver"
+                    : "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+
+            if ("oracle".equalsIgnoreCase(dbType) && !connectionUrl.contains("jdbc:oracle:thin:@")) {
+                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+            } else if (!"oracle".equalsIgnoreCase(dbType) && !connectionUrl.contains("jdbc:sqlserver://")) {
+                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";encrypt=false;";
+            }
+
+            Properties prop = new Properties();
+            prop.setProperty("dialect", dialect);
+            prop.setProperty("hibernate.connection.driver_class", driverClass);
+            prop.setProperty("hibernate.connection.url", connectionUrl);
+            prop.setProperty("hibernate.connection.username", connectionSettings.getUserName());
+            prop.setProperty("hibernate.connection.password", connectionSettings.getPassword());
+            prop.setProperty("hibernate.connection.isolation", String.valueOf(Connection.TRANSACTION_READ_COMMITTED));
+            prop.setProperty("hibernate.show_sql", "false");
+            System.setProperty("com.sun.xml.bind.v2.bytecode.ClassTailor.noOptimize", "true");
+
+            registry = new StandardServiceRegistryBuilder()
+                    .configure("hibernate.cfg.xml")
+                    .applySettings(prop)
+                    .build();
+
+            Metadata metadata = new MetadataSources(registry).buildMetadata();
+
+            Map<String, Object> schemaSettings = new HashMap<>();
+            schemaSettings.put("hibernate.hbm2ddl.auto", "create");
+            SchemaManagementToolCoordinator.process(
+                    metadata,
+                    registry,
+                    schemaSettings,
+                    DelayedDropRegistryNotAvailableImpl.INSTANCE
+            );
+
             Log.appendLog("The tables from hibernate files have been created successfully.\n");
         } catch (Exception e) {
             Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage(), e);
+        } finally {
+            if (registry != null) {
+                StandardServiceRegistryBuilder.destroy(registry);
+            }
         }
     }
 

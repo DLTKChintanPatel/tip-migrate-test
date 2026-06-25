@@ -3,13 +3,13 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button id='smAssociatedDocumentsButton1' type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ lang().SUBMIT_DOC }}">
+                <button id='smAssociatedDocumentsButton1' type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly() || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ lang().SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{lang().SUBMIT_DOC}}</div>
                 </button>
                 <button id='smAssociatedDocumentsButton2' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly()" (click)="openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='smAssociatedDocumentsButton3' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || disableDeleteButton()" (click)="clickDelete()">
+                <button id='smAssociatedDocumentsButton3' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly() || disableDeleteButton()" (click)="clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>

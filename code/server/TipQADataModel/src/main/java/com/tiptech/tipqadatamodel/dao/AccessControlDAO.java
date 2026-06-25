@@ -3250,6 +3250,17 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         // Also exclude records without valid memo text (motdMtsn is null or 0)
         response.removeIf(motd -> (motd.getExpireDate() != null && motd.getExpireDate().before(expireDate))
                 || motd.getMotdMtsn() == null || motd.getMotdMtsn() == 0);
+
+        // Eagerly initialize gMotdExt while Hibernate session is still open
+        // This prevents lazy loading exceptions when serializing to JSON for client
+        // Fixes issue where RSK/APQ/FME/CM module MOTDs were not displaying
+        for (GMotd motd : response) {
+            if (motd.getgMotdExt() != null) {
+                // Access a property to force Hibernate to initialize the lazy-loaded object
+                motd.getgMotdExt().getGMotdPk();
+            }
+        }
+
         return response;
     }
 

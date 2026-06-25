@@ -182,9 +182,11 @@ import java.util.Calendar;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
@@ -620,7 +622,11 @@ public class TCMInventoryMasterService {
             calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
+        // Partial update: ignore key/audit fields and any field not present in the request JSON (on update path).
+        Set<String> presentFields = req.isIsNew() ? null : req.getInventoryPresentFields();
+        String[] exclude = PropertyHelper.computeIgnoredProperties(
+                reqInventory, presentFields,
+                "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty");
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
@@ -1716,6 +1722,7 @@ public class TCMInventoryMasterService {
             tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
             TcmInventoryRequalification requalification = request.getRequalificationRecord();
+            stampRequalificationTimeOfDay(requalification);
             if(request.isCommentUpdated()) {
                 requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
             }
@@ -3260,6 +3267,28 @@ public class TCMInventoryMasterService {
         }
 
         return response;
+    }
+
+    // Bug 2664217: stamp current time-of-day on dateOfRequalification so audit trail shows real save moment while preserving back-dating
+    private void stampRequalificationTimeOfDay(TcmInventoryRequalification requalification) {
+        if (requalification == null) {
+            return;
+        }
+        Calendar now = Calendar.getInstance();
+        requalification.setDateOfRequalification(combineWithCurrentTimeOfDay(requalification.getDateOfRequalification(), now));
+    }
+
+    private Date combineWithCurrentTimeOfDay(Date pickedDate, Calendar now) {
+        if (pickedDate == null) {
+            return null;
+        }
+        Calendar picked = Calendar.getInstance();
+        picked.setTime(pickedDate);
+        picked.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY));
+        picked.set(Calendar.MINUTE, now.get(Calendar.MINUTE));
+        picked.set(Calendar.SECOND, now.get(Calendar.SECOND));
+        picked.set(Calendar.MILLISECOND, now.get(Calendar.MILLISECOND));
+        return picked.getTime();
     }
 
     private void populateEnhancedRequalificationFields(TcmInventoryRequalification requalificationRec, TcmInventoryRequalification enhancedFields) {

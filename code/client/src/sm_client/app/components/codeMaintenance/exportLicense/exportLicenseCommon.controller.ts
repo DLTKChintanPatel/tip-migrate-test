@@ -86,8 +86,10 @@ export class ExportLicenseCommonController extends BaseComponentController {
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             return false;
                         } else {
+                            if (!this.domain.isNewRecord()) {
                             this.domain.exportLicenseRelations = data.exportLicenseRelations;
                             this.domain.orignialExportLicenseRelations = lodash.cloneDeep(this.domain.exportLicenseRelations);
+                        }
                             return true;
                         }
                     });

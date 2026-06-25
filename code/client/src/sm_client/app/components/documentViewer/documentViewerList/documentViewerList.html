@@ -46,12 +46,14 @@
                         </div>
                         <hr />
                         <div id="showChart" [hidden]="showChartView == 'F'">
-                            <tip-tree-list
-                                    [lang]="lang()"
-                                    [treeListConfig]="treeListOptions"
-                                    [treeListContainer]="treeViewListGridContainer"
-                                    [results]="dmTreeGridList">
-                                </tip-tree-list>
+                            @if (previewTreeVisible() && showChartView == 'T') {
+                                <tip-tree-list
+                                        [lang]="lang()"
+                                        [treeListConfig]="treeListOptions"
+                                        [treeListContainer]="treeViewListGridContainer"
+                                        [results]="dmTreeGridList">
+                                    </tip-tree-list>
+                            }
                         </div>
                         <div id="showNode" [hidden]="showChartView == 'T'">
                             <tip-node-view></tip-node-view>

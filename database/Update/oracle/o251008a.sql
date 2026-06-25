@@ -73,7 +73,26 @@ BEGIN
           :NEW.SN_CUSTOM_DATA_SUMMARY_PK := SN_CUSTOM_DATA_SUMMARY_SEQ.NEXTVAL;
         END;
         ';
-        dbms_output.put_line('Created TR_SN_CUSTOM_DATA_SUMMARY_TRG trigger');
+        -- Verify the trigger compiled as VALID (CREATE OR REPLACE does not raise an exception
+        -- for compilation errors -- it silently creates an INVALID trigger instead)
+        DECLARE
+          v_trigger_status VARCHAR2(20);
+        BEGIN
+          SELECT STATUS INTO v_trigger_status
+          FROM user_objects
+          WHERE object_name = 'TR_SN_CUSTOM_DATA_SUMMARY_TRG'
+            AND object_type = 'TRIGGER';
+
+          IF v_trigger_status != 'VALID' THEN
+            RAISE_APPLICATION_ERROR(-20003, 'Trigger TR_SN_CUSTOM_DATA_SUMMARY_TRG was created but compiled as ' ||
+              v_trigger_status || '. Check USER_ERRORS for details.');
+          END IF;
+
+          dbms_output.put_line('Created TR_SN_CUSTOM_DATA_SUMMARY_TRG trigger (status: ' || v_trigger_status || ')');
+        END;
+      EXCEPTION
+        WHEN OTHERS THEN
+          RAISE_APPLICATION_ERROR(-20003, 'Failed to create trigger TR_SN_CUSTOM_DATA_SUMMARY_TRG: ' || SQLERRM);
       END;
 
       -- Create unique index on SN_CUSTOM_DATA_SUMMARY

@@ -361,7 +361,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
      private setupCreateViewDataSourceTracking() {
         effect(() => {
             const rec = this.newRec();
-            untracked(() => this.createView().forEach(el => el.dataSource = rec));
+            untracked(() => {
+                this.createView().forEach(el => el.dataSource = rec);
+                this.refreshDataSource.update(v => v + 1);
+            });
         });
     }
 
@@ -1106,7 +1109,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             };
 
             this.ipInspectService.getNotCompleteSnOperations( openParams ).subscribe( data =>{
-                this.warningMessage = "";
+                this.warningMessage.set("");
                 this.additionalDataMessage = "";
                 if ( data.snOperationList.length > 0 ) {
                     let snOpList = sortSerialNum( data.snOperationList );
@@ -1137,7 +1140,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                         }
                     }
                     if ( this.additionalDataMessage != "" ) {
-                        this.warningMessage += this.lang().SN_OPERATIONS_NOT_COMPLETED;
+                        this.warningMessage.set(this.warningMessage() + this.lang().SN_OPERATIONS_NOT_COMPLETED);
                         showModal("notCompleteSnOperations");
                     }
                 } else {
@@ -1663,9 +1666,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.disOkRemoveSerialBtn.set(this.numberOfSn() == 0);
             getGridInstance(this.traceBySerialGridContainer).refresh();
         } else {
-            this.warningMessage = this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER;
+            this.warningMessage.set(this.lang().PLEASE_SELECT_THE_SERIAL_NUMBER);
             // angular.element('#warningMessNcIdent').modal('show');
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1691,12 +1694,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.newRec().lotQty) {
+        const serialGridDataLength = this.traceBySerialGridData().length;
+        if (serialGridDataLength > this.newRec().lotQty) {
             hideModal(this.warningMessForSerialModal()?.nativeElement);
             showModal(this.traceBySerial()?.nativeElement);
-        } else if (this.traceBySerialGridData.length < this.newRec().lotQty) {
+        } else if (serialGridDataLength < this.newRec().lotQty) {
             hideModal(this.warningMessForSerialModal()?.nativeElement);
-            if (this.traceBySerialGridData.length == 0) {
+            if (serialGridDataLength == 0) {
                 this.warningMessForSerialRequired = this.lang().SERIAL_REQUIRED;
                 this.messageDialogBoxService.show(this.warningMessForSerialRequired, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1706,11 +1710,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     setSerialNumbersForCreateIP() {
-        if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
+        const serialGridData = this.traceBySerialGridData();
+        if (serialGridData && serialGridData.length > 0) {
             this.domain.ipDto.serialList = [];
-            for ( let i = 0 ; i < this.traceBySerialGridData.length ; i++ ) {
+            for ( let i = 0 ; i < serialGridData.length ; i++ ) {
                 let obj = {
-                    "serialNum": this.traceBySerialGridData[i].serialNum,
+                    "serialNum": serialGridData[i].serialNum,
                     "quantity":  1
                 };
                 this.domain.ipDto.serialList.push( obj );
@@ -1920,9 +1925,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 return firstValueFrom(this.ipInspectService.saveCustomElementDataForIp(params)).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.getVariMessage(message);
+                        this.warningMessage.set(this.getVariMessage(message));
                         // this.displayErrorMessage(this.warningMessage);
-                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     return Promise.resolve([]);;
                 });

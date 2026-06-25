@@ -153,6 +153,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
@@ -181,6 +182,9 @@ public class GageAndToolController {
 
     @Autowired
     private HttpSession httpSession;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Loggable
     @RequestMapping(value = "gt/toolTypeStockRoomRel", method = RequestMethod.PUT)
@@ -290,9 +294,12 @@ public class GageAndToolController {
     }
 
     @RequestMapping(value = "/api/gt/saveOrUpdateGtmaster", method = RequestMethod.PUT)
-    public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody GtMasterRequestDTO request) {
+    public GtMasterResponseDTO saveOrupdateGtmasterAPI(@RequestBody Map<String, Object> requestBody) {
         GtMasterResponseDTO response = null;
-        //this end-point is not being called from front-end
+        GtMasterRequestDTO request = objectMapper.convertValue(requestBody, GtMasterRequestDTO.class);
+        if (requestBody != null) {
+            request.setPresentFields(new HashSet<String>(requestBody.keySet()));
+        }
         try {
             response = gageAndToolService.saveOrUpdateGtMaster(request);
         } catch (Exception e) {

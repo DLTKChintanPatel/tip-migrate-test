@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, effect, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -72,10 +72,9 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.screenIsViewOnly()
     );
 
-    // ✅ Component-specific refresh signal (not shared!)
-    private readonly refreshSkillGrid = signal<number>(0);
+    readonly refreshDataSource = signal<number>(0);
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
 
@@ -125,12 +124,6 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
 
-        // ✅ Watch ONLY this component's signal
-        effect(() => {
-            this.refreshSkillGrid();  // Track THIS component's signal
-            // ✅ Just mark for check - let Angular handle the update naturally
-            this.cdr.markForCheck();
-        });
     }
 
     ngOnInit(): void {
@@ -291,7 +284,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     }
                     this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData() );
                     // ✅ Trigger refresh for THIS component
-                    this.refreshSkillGrid.update(v => v + 1);
+                    this.refreshDataSource.update(v => v + 1);
                 }
                 if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
                     this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain)
@@ -345,7 +338,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     this.operationCodeSkillRelationListData.update(list => [...list, element]);
                 }
                 // ✅ Trigger refresh for THIS component
-                this.refreshSkillGrid.update(v => v + 1);
+                this.refreshDataSource.update(v => v + 1);
                 this.dataModified();
             }
         }
@@ -375,7 +368,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     }
                     this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData() );
                     // ✅ Trigger refresh for THIS component
-                    this.refreshSkillGrid.update(v => v + 1);
+                    this.refreshDataSource.update(v => v + 1);
                     this.isDataModified = false;
                     this.domain.saveDataDisable.set(true);
                     if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {

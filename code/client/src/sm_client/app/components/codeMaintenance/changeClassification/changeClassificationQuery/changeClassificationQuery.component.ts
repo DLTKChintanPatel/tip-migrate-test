@@ -42,9 +42,11 @@ export class ChangeClassificationQuery extends BaseComponentController {
 
     queryData() {
         let params: ChangeClassificationListRequestDTO = {
-            changeClassification: this.domain.userData.changeClassification,
-            changeClassificationDesc: this.domain.userData.changeClassificationDesc,
-            businessUnit: this.userData.businessUnit
+            changeClassification: this.domain.queryData.changeClassification,
+            changeClassificationDesc: this.domain.queryData.changeClassificationDesc,
+            rStatus: this.domain.queryData.active ? 'A' : 'I',
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.queryData.usingChildren
         };
 
         this.changeClassificationQueryService.getChangeClassificationList(params)
@@ -52,7 +54,7 @@ export class ChangeClassificationQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.changeClassificationList || [];
+                    this.domain.originalGridData = data.changeClassificationRecordList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

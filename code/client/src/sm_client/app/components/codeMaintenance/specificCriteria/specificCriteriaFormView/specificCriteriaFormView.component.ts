@@ -253,6 +253,23 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.setMemoAndAttachment()
         });
         this.getAttachmentSettings();
+        // Bug 2674600: create the history gridHelper and set its gridConfig BEFORE the view renders.
+        // If we wait for ngAfterViewInit, the hidden <tip-grid> inside the audit-trail modal will have
+        // already rendered with a null gridConfig, causing dxDataGrid to initialize without stateStoring.
+        // From that point, customLoad never fires (no getGridLayout API call) and the grid renders blank
+        // on first open. By setting gridConfig here, tip-grid's first render uses the real config with
+        // stateStoring present, so dxDataGrid registers customLoad during its initial creation.
+        //
+        // GridHelper's customLoad only uses angularDataService + genericConfigName (not the dxDataGrid
+        // instance), so it's safe to construct with null here; we patch in the real instance during
+        // ngAfterViewInit when the viewChild is available, in case toolbar handlers need it later.
+        this.specificCriteriaHistoryListGridHelper = new GridHelper(
+            this.angularDataService,
+            this.specificCriteriaHistoryListGridContainer,
+            this.specificCriteriaHistoryListGenericName,
+            null as any
+        );
+        this.specificCriteriaHistoryListGridConfig.set(this.getSpecificCriteriaHistoryGridConfig());
     }
 
     ngOnDestroy(): void {
@@ -271,8 +288,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     ngAfterViewInit(): void {
         this.setAttachmentBarsInCommon(this.instructionAttachmentBarRef(), this.dmTemplateAttachmentBarRef(), this.visibleAttachmentBarRef());
-        this.specificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaHistoryListGridContainer,
-            this.specificCriteriaHistoryListGenericName, this.auditDataGrid().getGridInstance());
+        // Bug 2674600: helper was already constructed in ngOnInit so dxDataGrid would see stateStoring
+        // on first render. Patch the real dxDataGrid instance in now that the viewChild is available —
+        // toolbar handlers and other GridHelper methods that operate on the grid need this.
+        (this.specificCriteriaHistoryListGridHelper as any).instance = this.auditDataGrid().getGridInstance();
         this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer,
             this.requiredToolsGenericName, this.requiredToolDataGrid().getGridInstance());
         this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer,
@@ -1236,13 +1255,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     let warningMessage = this.lang()[(data as any).message] ? this.lang()[(data as any).message] : (data as any).message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    showModal('#criteriaAuditTrailModal');
                     this.auditMemoText.set("");
-                    this.specificCriteriaHistoryListGridConfig.set(this.getSpecificCriteriaHistoryGridConfig());
                     this.specificCriteriaHistoryList.set([]);
                     if (data.ipCriteriaHistList) {
                         this.specificCriteriaHistoryList.set(data.ipCriteriaHistList);
                     }
+                    showModal('#criteriaAuditTrailModal');
                 }
             });
         }

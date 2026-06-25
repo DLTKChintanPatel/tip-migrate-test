@@ -1,9 +1,9 @@
 <div role="tabpanel" class="tab-pane active" id="tab_auditList">
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
-            <tip-query-builder 
-                [queryBuilderConfig]="queryArg" 
-                [lang]="lang()" 
+            <tip-query-builder
+                [queryBuilderConfig]="queryArg()"
+                [lang]="lang()"
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)">
             </tip-query-builder>
@@ -14,8 +14,8 @@
             <div class='col-xs-12'>
                 <tip-grid #auditListGrid
                     [gridContainer]="gridContainer"
-                    [gridConfig]="auditListGridConfig"
-                    [results]="customStore"
+                    [gridConfig]="auditListGridConfig()"
+                    [results]="customStore()"
                     [stateGenericName]="auditListGenericName"
                     [gridHelper]="auditListGridHelper"
                     [lang]="lang()"
@@ -30,8 +30,8 @@
 <tip-pivot-grid
     [pivotGridContainer]="pivotGridContainer"
     [stateGenericName]="pivotGridGenericName"
-    [pivotGridConfig]="pivotGridConfig"
-    [results]="pivotDataSource"
+    [pivotGridConfig]="pivotGridConfig()"
+    [results]="pivotDataSource()"
     [pivotGridHelper]="pivotGridHelper"
     [lang]="lang()">
 </tip-pivot-grid>

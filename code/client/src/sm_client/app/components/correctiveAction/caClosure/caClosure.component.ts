@@ -178,14 +178,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-		this.isFromCaUIConfig = false;
+		this.isFromCaUIConfig.set(false);
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		if (this.userData.restrictSupplier) {
 			this.getDefaultContacts();
 		}
 		this.caDataCopy.set(lodash.cloneDeep(this.domain.getCaData()));
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.isFromCaUIConfig = true;
+			this.isFromCaUIConfig.set(true);
 			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
@@ -253,7 +253,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	ngAfterViewInit(): void {
-		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
+		if (this.isFromCaUIConfig() && this.userData.isWebAdmin) {
 			this.adminUiDrawer()?.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
 		}
 		this.populateDateEffectivenessDueVaule();
@@ -297,7 +297,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		};
 
 		//Disable drag and drop when accessType is 'N' or 'V'
-		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
+		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig() || this.isViewOnlyUIConfig()) {
 			this.sortableOptionsAdminDrawer = {
 				"disabled": true
 			};
@@ -308,7 +308,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	initAttachmentBars() {
-		let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig() || !this.domain.relatedCaTypeAllowsEdit;
+		let isViewOnly = this.isFromCaUIConfig() || this.isViewOnlyUIConfig() || !this.domain.relatedCaTypeAllowsEdit;
 		this.closureAttachSettings = {
 			"isViewOnly": isViewOnly,
 			"moduleType": "CA",
@@ -381,6 +381,22 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						if (uiLayoutObj.d7EffectivenessView) {
 							this.d7EffectivenessView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.d7EffectivenessView, this.d7EffectivenessView(), allSavedElements, allDefaultElements));
 						}
+						// FIX: mergeUiLayout only merges saved properties for elements that moved sections
+						// (Case 3). For elements that stayed in their original section (Case 1),
+						// canEditWithoutReversing is NOT a DB column so it is absent from loadCustomElements()
+						// and is lost after merge. Restore it here from allSavedElements.
+						[this.generalView(), this.teamRecognitionView(), this.adminDrawerView(), this.d7EffectivenessView()].forEach(view => {
+							if (view) {
+								view.forEach(element => {
+									if (element.isCustomElement) {
+										const savedEl = allSavedElements.get(element.id);
+										if (savedEl && savedEl.canEditWithoutReversing !== undefined) {
+											element.canEditWithoutReversing = savedEl.canEditWithoutReversing;
+										}
+									}
+								});
+							}
+						});
 					}
 				} else {
 					let caTypeLocal = this.caType && this.caType.type ? this.caType.type : "";
@@ -395,10 +411,11 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let combinedArrayOfAllSection = [this.generalView(), this.teamRecognitionView(), this.adminDrawerView(), this.d7EffectivenessView()];
 				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 				let readOnlyForSupplierRestrictedUser: boolean = false;
-				if (this.isFromCaUIConfig) {
+				if (this.isFromCaUIConfig()) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
+					this.refreshDataSource.update(v => v + 1);
 				} else if (this.caRecord()) {
 					if ((this.caRecord().caStatus && this.caRecord().caStatus != 'WCL') || this.caData().recordAlreadyLocked) {
 						this.setScreenViewOnly();
@@ -416,7 +433,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					}
 				}
 
-				if (this.isFromCaUIConfig != true) {
+				if (this.isFromCaUIConfig() != true) {
 					if (this.caRecord()) {
 						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord().caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord())) {
 							this.domain.setProcessEnabled(true);
@@ -526,7 +543,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.lookUpUIElementById().get("effectivenessText").isReadOnly = true;
 			this.lookUpUIElementById().get("closureComment").isReadOnly = true;
 		}
-		if (this.isFromCaUIConfig || !this.domain.relatedCaTypeAllowsEdit) {
+		if (this.isFromCaUIConfig() || !this.domain.relatedCaTypeAllowsEdit) {
 			this.lookUpUIElementById().get("effectVerified").isReadOnly = true;
 			this.lookUpUIElementById().get("teamRecognized").isReadOnly = true;
 			this.lookUpUIElementById().get("dateEffectivenessDue").isReadOnly = true;
@@ -544,13 +561,13 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	 * Note: Closure tab logic applies per CA Letter (Line)
 	 */
 	applyDataSegmentEditLogic(): void {
-		if (this.isFromCaUIConfig) {
+		if (this.isFromCaUIConfig()) {
 			return;
 		}
 		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
-		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+		if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
 			return;
 		}
 		const allowedStatuses = ['WCL'];
@@ -565,6 +582,9 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+						if (element.attachmentSettings) {
+							element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+						}
 					}
 				});
 			}
@@ -662,7 +682,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "ngChangeEvent":           this.updateEffectivenessText.bind(this),
                 "bindValue":               "effectivenessText",
                 "zoomMemoEvent":           this.openZoomMemoFormCaClosure.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -758,7 +778,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "width":                   "col-md-12", //default is 'col-xs-12 col-sm-6 col-md-4'
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
                 "zoomMemoEvent":           this.openZoomMemoFormCaClosure.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "disableResize":           this.isFromCaUIConfig() || this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -818,7 +838,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             }
         ]);
 
-        if (this.isFromCaUIConfig && this.caTypeDomain) {
+        if (this.isFromCaUIConfig() && this.caTypeDomain) {
             [ ...this.d7EffectivenessView(),
                 ...this.generalView(),
                 ...this.teamRecognitionView()
@@ -866,7 +886,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	setScreenViewOnly() {
 		this.setIsStatusViewOnly(true);
 		this.closureAttachSettings.isViewOnly = true;
-		//this.effectivenessAttachSettings.isViewOnly = true;
+		this.effectivenessAttachSettings.isViewOnly = true;
 		// setTimeout(() =>{
 		//     $('#closureComment').attr('contenteditable', false);
 		//     $('#effectivenessText').attr('contenteditable', false);
@@ -892,8 +912,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			attachmentGrp: newEffectivenessAttachmentGrp
 		};
 
-		// Update the reference in the UI element configuration
-		let effectivenessElement = this.lookUpUIElementById().get("effectivenessText");
+		// BUG FIX [2655310]: lookUpUIElementById maps to original elements built at layout load time.
+		// The caLineItem effect creates spread copies in the view signals — tip-qa-ui holds those copies.
+		// Search current view signal arrays so the correct element object is updated.
+		const allCurrentViewsClosure = [
+			...this.generalView(),
+			...this.teamRecognitionView(),
+			...this.adminDrawerView(),
+			...this.d7EffectivenessView()
+		];
+		const effectivenessElement = allCurrentViewsClosure.find(el => el.id === "effectivenessText");
 		if (effectivenessElement) {
 			effectivenessElement.attachmentSettings = this.effectivenessAttachSettings;
 		}
@@ -908,8 +936,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			...this.closureAttachSettings,
 			attachmentGrp: newAttachmentGrp
 		};
-		
-		let closureCommentElement = this.lookUpUIElementById().get("closureComment");
+
+		const closureCommentElement = allCurrentViewsClosure.find(el => el.id === "closureComment");
 		if (closureCommentElement) {
 			closureCommentElement.attachmentSettings = this.closureAttachSettings;
 		}
@@ -1044,6 +1072,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	setIsStatusViewOnly(disabled?: boolean) {
+		if (!disabled && this.domain.lockedByOther()) { disabled = true; }
 		if (disabled || !this.domain.relatedCaTypeAllowsEdit) {
 			this.isCaViewOnly.set(disabled);
 		}
@@ -1056,7 +1085,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	applyMenuItemAccess() {
 		this.domain.userHasEditAccess.set(false);
-		if (this.isFromCaUIConfig == false) {
+		if (this.isFromCaUIConfig() == false) {
 			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsClosure336)) {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsClosure336)) {
 					this.setIsStatusViewOnly(false);
@@ -1345,6 +1374,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             } else {
                 this.caData.set({ ...this.caData(), caResults: data?.caRecord });
                 this.caRecord.set(data?.caRecord);
+                this.domain.setCaRecord(data?.caRecord);
                 this.setScreenViewOnly();
                 this.caDataWasSaved();
                 this.domain.setHeaderInfo( this.caData().caResults);
@@ -1556,7 +1586,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	forceLoginIdOpen(loginList) {
         this.loginIdContainer = 'loginIdContainer';
         this.loginIdGridConfig = this.getLoginIdGridConfig( this.loginIdContainer, this.forceLoginIdListGrid());
-        this.loginIdGridData = loginList;
+        this.loginIdGridData.set(loginList);
         showModal('#forceLoginIdModal');
     }
 
@@ -1730,19 +1760,17 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             case "stateChange":
                 if (event) {
                     //Warn user if leaving without saving
-                    if ((!this.isFromCaUIConfig && this.caRecord() && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
-                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
+                    if ((!this.isFromCaUIConfig() && this.caRecord() && this.caRecord().casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving()) ||
+                        (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
                         this.goingToStateWithoutSaving = event.goingToState;
-                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-						this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION || 'WARN_ON_NAVIGATION', this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
                                     }
                                 });
                         return false;
-                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
+                    } else if (this.isFromCaUIConfig() && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
                         this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
                         this.caTypeDomain.clearFlags();
                     }

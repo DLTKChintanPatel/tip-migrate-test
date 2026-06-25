@@ -104,6 +104,8 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaweb.service.PushNotificationService;
+import com.tiptech.dela.service.DelaDocumentIndexingService;
+import org.springframework.context.annotation.Lazy;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -174,6 +176,10 @@ public class DMDocumentController {
 
     @Autowired
     private PushNotificationService pushNotificationService;
+
+    @Autowired
+    @Lazy
+    private DelaDocumentIndexingService delaDocumentIndexingService;
 
     @Autowired
     private HttpSession httpSession;
@@ -419,6 +425,14 @@ public class DMDocumentController {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
                     response = dmDocumentService.voidDocument(req);
+                    // Immediately remove from DELA index on successful void (TC-0031 / DEF-015)
+                    if (response != null && response.getMessage() == null
+                            && req.getDmDocument() != null) {
+                        delaDocumentIndexingService.removeDocumentForBu(
+                            String.valueOf(req.getDmDocument().getDmsn()),
+                            req.getDmDocument().getBusinessUnit()
+                        );
+                    }
                 }
             }else{
                 throw new IllegalStateException("Unauthorized Access");

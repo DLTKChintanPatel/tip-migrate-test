@@ -99,6 +99,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.relationGridData = data.locationWorkCenterRelList ?? [];
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.GRID_DATA_CHANGED);
                 }
             });
         }
@@ -241,6 +242,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                     let message: string = "";
                     if (this.insertMultiple) {
                         this.relationGridData = data.locationWorkCenterRelList ?? [];
+                        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.GRID_DATA_CHANGED);
                         message = this.getVariMessage("DUPLICATE_WORK_CENTERS_ARE_NOT_ADDED");
                         message = message.replace("%1%", this.duplicateWorkCenterList.join(", "));
                     } else {
@@ -252,6 +254,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                     this.relationGridData = data.locationWorkCenterRelList ?? [];
                     this.relationNewRecord = false;
                     this.relationDataEdited = false;
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.GRID_DATA_CHANGED);
                 }
                 if (this.selectedRelationIndex > -1 && this.selectedRelationIndex < this.relationGridData.length) {
                     this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
@@ -269,7 +272,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
             "whoModified":      this.userData.loginId,
             "dateModified":     dateToFrmtDate(new Date()),
         };
-        this.relationGridData.push(newRelation);
+        this.relationGridData = [...this.relationGridData, newRelation];
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.relationGridData.length - 1;
         let dataGrid: dxDataGrid = this.relationGrid.getGridInstance();
@@ -279,7 +282,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
     cancelRelationChanges(): void {
         if (this.relationNewRecord) {
-            this.relationGridData.splice(this.relationGridData.length - 1, 1);
+            this.relationGridData = this.relationGridData.slice(0, -1);
             if (lodash.size(this.relationGridData)) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.relationGridData[this.selectedRelationIndex];
@@ -288,7 +291,9 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
             }
         } else {
             this.selectedRelation = this.selectedRelationOriginalData;
-            this.relationGridData[this.selectedRelationIndex] = this.selectedRelationOriginalData;
+            const restored = [...this.relationGridData];
+            restored[this.selectedRelationIndex] = this.selectedRelationOriginalData;
+            this.relationGridData = restored;
         }
         this.relationNewRecord = false;
         this.relationDataEdited = false;
@@ -325,6 +330,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
+                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.GRID_DATA_CHANGED);
             }
         });
     }
@@ -333,7 +339,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         if (lodash.size(this.relationGridData)) {
             let index = this.relationGridData.indexOf(this.selectedRelation);
             if (index != -1) {
-                this.relationGridData.splice(index, 1);
+                this.relationGridData = this.relationGridData.filter((_, i) => i !== index);
                 if (lodash.size(this.relationGridData)) {
                     if (this.relationGridData.length == index) {
                         this.selectedRelationIndex--;

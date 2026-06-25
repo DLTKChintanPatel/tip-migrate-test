@@ -19,7 +19,7 @@
         <label>{{lang().SUPPLIER}}: </label>
         <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
-        <div style="padding-left:.74em;" [hidden]="!activateBySiteCode">
+        <div style="padding-left:.74em;" [hidden]="!activateBySiteCode()">
             {{lang().SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span>
         </div>
         <div style="padding-bottom: 10px">

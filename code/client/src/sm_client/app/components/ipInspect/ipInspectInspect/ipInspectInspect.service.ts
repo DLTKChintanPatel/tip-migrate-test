@@ -47,6 +47,12 @@ export  class IpInspectInspectService {
         );
     }
 
+    getAdhocAttachment(params: AttachmentRequestDTO) {
+        return this.angularDataService.getAdhocAttachment(params).pipe(
+            map(response => response.body)
+        );
+    }
+
     getMemoHistText(params: MemoRequestDTO) {
         return this.angularDataService.getMemoHistText(params).pipe(
             map(response => response.body)

@@ -42,7 +42,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    getGSetup() : void {
+    getGSetup(onComplete?: () => void) : void {
         let params = {
         };
         this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body))
@@ -55,6 +55,9 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
                     }
                     this.domain.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
                     this.domain.currentSelectedRecordOriginal = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    if (onComplete) {
+                        onComplete();
+                    }
                 }
             });
     }

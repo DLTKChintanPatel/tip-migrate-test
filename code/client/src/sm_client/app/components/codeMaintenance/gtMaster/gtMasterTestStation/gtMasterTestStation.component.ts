@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal, effect, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -61,7 +61,6 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     tabViewOnly: boolean;
     gridCanEdit: boolean;
     gtMasterTestStationListGridData: GtTstStationResponseDTO[];
-    useAsTestStation: boolean;
     testStationNewRecord: boolean = false;
     currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType;
     multiSelectProgramFindForm: boolean;
@@ -69,8 +68,8 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     relationNewRecord: boolean;
     masterTestStationRecordIndex: number;
     currentTestStationSelectedRecordCopy: GtTstStationResponseDTO;
-    LocationGridkey: GtTstStationResponseDTOExtendedType;    
-    oldRecord: GtTstStationResponseDTOExtendedType;    
+    LocationGridkey: GtTstStationResponseDTOExtendedType;
+    oldRecord: GtTstStationResponseDTOExtendedType;
     goingToStateWithoutSaving: string;
     testStationAuditTrailData: GtTestStaionAuditTrailObj[];
     assetNumberList: GtMaster[];
@@ -90,6 +89,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain,
+        private cdr: ChangeDetectorRef,
         router: Router) {
         super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
         this.setupLazyLoadedComponentEffects();
@@ -106,7 +106,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        
+
         this.oldRecord = {};
         this.gridDataCopyBeforeInserting = [];
         this.relationDataEdited = false;
@@ -195,8 +195,12 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     } else {
                         this.domain.testStationData = data.gtTstStationList;
                         this.gtMasterTestStationListGridData = this.domain.testStationData;
-                        this.useAsTestStation = true;
                         this.relationDataEdited = false;
+                        // OnPush: the Insert Multiple / +/- buttons bind on domain.gtMaster.useAsTstStation.
+                        // This success handler runs in an async HTTP callback, so without an explicit
+                        // markForCheck() those [disabled] bindings aren't re-evaluated until the next CD
+                        // tick. Flag the view dirty so the buttons reflect the loaded record immediately.
+                        this.cdr.markForCheck();
 
                         if (!this.domain.viewOnly()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -674,7 +678,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     disableDeleteBtn() {
-        return this.domain.recordEdited() || this.tabViewOnly || this.domain.isGtMasterRecReadOnly() || !this.useAsTestStation || this.relationDataEdited == true;
+        return this.domain.recordEdited() || this.tabViewOnly || this.domain.isGtMasterRecReadOnly() || this.domain.gtMaster?.useAsTstStation != 'T' || this.relationDataEdited == true;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

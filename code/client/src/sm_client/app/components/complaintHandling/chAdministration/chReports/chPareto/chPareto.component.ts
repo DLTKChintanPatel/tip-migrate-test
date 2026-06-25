@@ -31,8 +31,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDownloadFileComponent,
         TipDateFieldModule,
-        FormsModule
-    ],    
+        FormsModule,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent
+    ],
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 

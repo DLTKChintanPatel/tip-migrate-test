@@ -47,6 +47,7 @@ export class DataSegmentFindFormComponent implements OnInit {
     segmentTypeList: { id: string; name: any; }[];
     fromEmbeded: boolean;
     moduleList: string[];
+    fromEngr: boolean = false;
 
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {};
@@ -289,6 +290,9 @@ export class DataSegmentFindFormComponent implements OnInit {
             "machineCapable":           null,
             "RStatus":                  'A'
         };
+        if (this.fromEngr) {
+            params.elementTypeList = this.segmentTypeList.map(x => x.id);
+        }
         this.angularDataService.findCustomElement(params)
             .subscribe(data =>{
                 if (data.message) {
@@ -423,6 +427,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     setUp(fromEngr?: boolean): void {
         this.segmentTypeList = this.getSegmentTypeList(fromEngr);
+        this.fromEngr = fromEngr === true;
         if (this.embeddedHtml) {
             this.findFormData.dataCaptureLevel = "O";
             this.fromEmbeded = true;

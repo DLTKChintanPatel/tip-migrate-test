@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -22,6 +23,15 @@ public class SaveReceiverTracebilityForNcRequestDTO {
     private Nonconform ncRecord;
     private List<NcMultipleReceivers> ncMultipleReceiverList;
     private List<String> selectedNcLetterLines;
+    private BigDecimal newAssociatedReceiverLotQty;
+
+    public BigDecimal getNewAssociatedReceiverLotQty() {
+        return newAssociatedReceiverLotQty;
+    }
+
+    public void setNewAssociatedReceiverLotQty(BigDecimal newAssociatedReceiverLotQty) {
+        this.newAssociatedReceiverLotQty = newAssociatedReceiverLotQty;
+    }
 
     public boolean isIsAutoAllocate() {
         return isAutoAllocate;

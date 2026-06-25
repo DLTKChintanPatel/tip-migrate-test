@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, ViewChild, NgZone } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
@@ -49,8 +49,8 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     @ViewChild(LoginIdFindFormComponent) assignedToFindForm: LoginIdFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
-    constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, angularDataService: AngularDataService, 
-        massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, angularDataService: AngularDataService,
+        massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private ngZone: NgZone) {
         super("massDocReassignmentQuery", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService, router);
         
         this.massDocReassignmentQueryService = massDocReassignmentQueryService;
@@ -149,8 +149,19 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
     
     approvalGroupFindFormGridClickOK(data) {
-        if (data) {
-            this.domain.queryData.assignedTo = data;
+        this.ngZone.run(() => {
+            if (data) {
+                this.domain.queryData.assignedTo = data;
+            }
+        });
+    }
+
+    onSeqNumberInput(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        const cleaned = input.value.replace(/[^0-9]/g, '');
+        if (input.value !== cleaned) {
+            input.value = cleaned;
+            this.domain.queryData.seqNumber = cleaned || null;
         }
     }
 

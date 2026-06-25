@@ -102,9 +102,7 @@ export class InventoryMasterService {
                 "dataField":    'container',
                 "dataType":     'string',
                 "allowEditing": true,
-                "caption":      lang.CONTAINER,
-                "cellTemplate":     "copyRecordGeneratorGridViewTemplate",
-                "editCellTemplate": "copyRecordGeneratorGridEditTemplate"
+                "caption":      lang.CONTAINER
             }
         ];
     }

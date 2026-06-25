@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input, signal } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -55,13 +55,14 @@ export class MemoTextFindFormComponent implements OnInit {
     @ViewChild(FindFormTextAttachmentComponent) findFormTextAttachmentComponent : FindFormTextAttachmentComponent; // To access components 
     
     modalTitle: string;
-    attachmentSettings: TipAttachmentSettings;
+    attachmentSettings = signal<TipAttachmentSettings | null>(null);
     editorConfig: any;
-    memoText: string | undefined;
+    memoText = signal<string | undefined>(undefined);
     memoResponseObj: MemoRequestDTO | null;
     textAction: string;
     addCheckBoxForTextAction: boolean;
     attachmentGrpTemplate: number;
+    attachmentGrp: number;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -83,7 +84,7 @@ export class MemoTextFindFormComponent implements OnInit {
     }
 
     prepareAttachmentSettings() {
-        this.attachmentSettings = FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData);
+        this.attachmentSettings.set(FindFormTextAttachmentUtils.getDefaultFindFormAttachmentSettings("G", this.userData));
     }
     
     prepareEditorConfig() {
@@ -168,38 +169,45 @@ export class MemoTextFindFormComponent implements OnInit {
                 let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.memoText = data?.text;
+                this.memoText.set(data?.text);
                 this.memoResponseObj = data;
-                this.attachmentSettings.businessUnit = memoTextRowData.businessUnit;
-                this.attachmentSettings.attachmentGrp = memoTextRowData.attachmentGrp;
+                this.attachmentGrp = memoTextRowData.attachmentGrp;
                 this.attachmentGrpTemplate = memoTextRowData.attachmentGrpTemplate;
+                this.attachmentSettings.set({
+                    ...this.attachmentSettings(),
+                    businessUnit:      memoTextRowData.businessUnit,
+                    attachmentGrp:     0,
+                    attachmentGrpList: [memoTextRowData.attachmentGrp, memoTextRowData.attachmentGrpTemplate].filter(g => g),
+                    useDmTemplate:     !!memoTextRowData.attachmentGrpTemplate
+                });
             }
         });
     }
 
     async memoTextGridClickOK() {
         let response: MemoTextFindFormResponse = {
-            memoText: this.memoText,
+            memoText: this.memoText(),
             attachmentGrp: await this.copyAttachments(),
             textAction: this.textAction,
         }
         this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(response);
     }
-    
+
     async copyAttachments(): Promise<number> {
-        if (!this.copyToAttachmentDTO || !(this.attachmentSettings.attachmentGrp || this.attachmentGrpTemplate)) {
+        if (!this.copyToAttachmentDTO || !(this.attachmentGrp || this.attachmentGrpTemplate)) {
             return 0;
         }
         if (this.textAction == 'R') {
             this.copyToAttachmentDTO.attachmentGrp = 0;
         }
+        const settings = this.attachmentSettings();
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType:            this.attachmentSettings.moduleType,
+                moduleType:            settings?.moduleType,
                 rStatus:               'A',
-                businessUnit:          this.attachmentSettings.businessUnit,
-                attachmentGrp:         this.attachmentSettings.attachmentGrp,
+                businessUnit:          settings?.businessUnit,
+                attachmentGrp:         this.attachmentGrp,
                 attachmentGrpTemplate: this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO":   this.copyToAttachmentDTO

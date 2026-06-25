@@ -252,6 +252,22 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             }
         }, { allowSignalWrites: true });
 
+        effect(() => {
+            const customData = this.domain.customElementData();
+            this.criticalView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.revisionView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+            this.RIDrawerView.update(elements => elements.map(el => ({
+                ...el,
+                dataSource: el.isCustomElement ? customData : el.dataSource
+            })));
+        }, { allowSignalWrites: true });
+
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -302,9 +318,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.setIsFieldReadOnly();
         });
 
-        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (saved) => {
+        this.subscribeToEventQueueService(this.riParametersDomain, 'RI_SETUP_LOADED', (event) => {
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
-            if (saved) {
+            // event.payload is the save flag; the callback receives the AppEvent, so checking it directly always saved on navigation instead of reloading.
+            if (event && event.payload) {
                 this.saveConfiguration();
             } else {
                 this.initializeUILayout();
@@ -642,6 +659,13 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.domain.riSetup.appliesToSiPartGroup = this.domain.lookUpUIElementById.get("partGroup").appliesToSi ? 'T' : 'F';
 
         this.riParametersDomain.currentSelectedRevision = this.domain.riSetup;
+        // Immediately reflect the validation selection (asterisk/red border) on every validate-capable field, without waiting for a reload.
+        [this.RIDrawerView(), this.criticalView(), this.revisionView()].forEach(view => {
+            view.forEach(el => {
+                if (el.isValidationIconVisible) { el.isRequired = el.validationType == 'V'; }
+            });
+        });
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     loadUILayoutRIIdent() {
@@ -1411,7 +1435,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "COMMODITY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.commCodeValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -1726,7 +1750,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "HOST_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.hostOrderNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               50,
@@ -2022,7 +2046,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "SUPPLIER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.supplierPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -2083,7 +2107,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "SALES_ORDER_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -2102,7 +2126,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "SALES_ORDER_LINE_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.salesOrdLineNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -2121,7 +2145,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "MANUFACTURER_PROCESS_REF",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manProcessRefValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -2140,7 +2164,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "displayLabelID":          "MANUFACTURER_PART_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              false,
+                "isRequired":              this.domain.riSetup.manPartNumValidate == 'V',
                 "drawRedBorder":           false,
                 "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
                 "maxlength":               255,
@@ -2775,6 +2799,10 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     }
 
     isRequiredFieldBasedOnValidationTypeAndAppliesToSI(validationTypeName, appliesToSiName) {
+        // In UI Config there is no RI record (no inspOrigin), so reflect the configured validation directly to show the asterisk/red border.
+        if (this.isFromRiUIConfig) {
+            return this.domain.riSetup[validationTypeName] == 'V';
+        }
         let inspOrigin = lodash.get(this, 'domain.modifiedRiIdentRec.riRecord.inspOrigin');
         return this.domain.riSetup[validationTypeName] == 'V'
             && (inspOrigin == 'R' || (inspOrigin == 'S' && this.domain.riSetup[appliesToSiName] == 'T'));

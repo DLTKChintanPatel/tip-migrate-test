@@ -52,6 +52,7 @@ import { LicenseVerificationComponent } from './common/html/global/licenseVerifi
 import { WarningMessageComponent } from './common/html/global/warningMessage.component';
 import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.component';
 import { DelaAssistantComponent } from './components/common/delaAssistant/delaAssistant.component';
+import { DelaStateService } from './components/common/delaAssistant/delaState.service';
 
  let context1: AppComponent;
 @Component({
@@ -274,7 +275,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService){
+    constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService, private delaStateService: DelaStateService){
         super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -301,6 +302,11 @@ export default class AppComponent extends BaseComponentController implements OnI
             if (this.delaEnabled && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
                 this.delaEnabled = false;
             }
+
+            // Mirror the resolved runtime-enabled value into the shared service. Drives the
+            // chat icon visibility; GPP tab visibility uses the separate install signal
+            // populated by loadDelaEnabledStatus and stays unaffected by this event.
+            this.delaStateService.setEnabled(this.delaEnabled);
 
             // If disabling and chatbox is open, close it
             if (!enabled && this.delaAssistantOpen) {
@@ -428,8 +434,6 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.routerEventsSubscription = this.router.events.pipe(
               filter(event => event instanceof NavigationEnd)
           ).subscribe((event: NavigationEnd) => {
-              console.log('toState ' + event.urlAfterRedirects);
-              // Need to extract state info from NavigationService or ActivatedRoute
               const currentStateInfo = this.navigationService.getCurrentState();
               const previousStateInfo = this.tipSharedService.stateInfoService.getPreviousState();
 
@@ -452,7 +456,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.navigate(['/app/unauthorizeddocumentviewer/query'])
+            this.navigate(['/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery'])
         } else {
             this.waitForUserData();
         }
@@ -1017,51 +1021,49 @@ export default class AppComponent extends BaseComponentController implements OnI
                         this.angularDataService.loginSuccess(this.userData.loginId, this.userData.businessUnit);
                     } else {
                         window.localStorage.removeItem('ssoapproverlogin');
-                        window.localStorage.removeItem('moduleSn');
-                        window.localStorage.removeItem('ncType');
-                        window.localStorage.removeItem('businessUnit');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('responsibleForAppr');
-                        window.localStorage.removeItem('ncApprPk');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('revision');
-                        window.localStorage.removeItem('markNoNaAppr');
-                        window.localStorage.removeItem('apprGroup');
-                        window.localStorage.removeItem('dmApprPk');
-                        window.localStorage.removeItem('docRev');
-                        window.localStorage.removeItem('approvedBy');
-                        window.localStorage.removeItem('presp');
-                        window.localStorage.removeItem('asmntOrder');
-                        window.localStorage.removeItem('approvalStatus');
-                        window.localStorage.removeItem('isNew');
-                        window.localStorage.removeItem('groupId');
-                        window.localStorage.removeItem('caType');
-                        window.localStorage.removeItem('caWhoResp');
-                        window.localStorage.removeItem('caApprPk');
-                        window.localStorage.removeItem('isInsert');
-                        window.localStorage.removeItem('chsn');
-                        window.localStorage.removeItem('chType');
-                        window.localStorage.removeItem('chWhoResp');
-                        window.localStorage.removeItem('chApprPk');
-                        window.localStorage.removeItem('password');
-                        window.localStorage.removeItem('newpassword');
-                        window.localStorage.removeItem('confirmpassword');
-                        window.localStorage.removeItem('chgPwNextLogin');
-                        window.localStorage.removeItem('loginIdToChangePassword');
-                        window.localStorage.removeItem('loginIdModify');
-                        window.localStorage.removeItem('ncNumber');
-                        window.localStorage.removeItem('siteCode');
-                        window.localStorage.removeItem('supplierNumber');
-                        window.localStorage.removeItem('securityGroups');
-                        window.localStorage.removeItem('modLinkFrom');
-                        window.localStorage.removeItem('modLinkPk');
-                        window.localStorage.removeItem('supervisorLoginId');
-                        window.localStorage.removeItem('validateSuperviseOverride');
-                        window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
-                        window.localStorage.removeItem('overConsumptionWarningDetail');
-                        window.localStorage.removeItem('whoApproved');
-                        window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     }
+                    window.localStorage.removeItem('moduleSn');
+                    window.localStorage.removeItem('ncType');
+                    window.localStorage.removeItem('businessUnit');
+                    window.localStorage.removeItem('groupId');
+                    window.localStorage.removeItem('responsibleForAppr');
+                    window.localStorage.removeItem('ncApprPk');
+                    window.localStorage.removeItem('asmntOrder');
+                    window.localStorage.removeItem('revision');
+                    window.localStorage.removeItem('markNoNaAppr');
+                    window.localStorage.removeItem('apprGroup');
+                    window.localStorage.removeItem('dmApprPk');
+                    window.localStorage.removeItem('docRev');
+                    window.localStorage.removeItem('approvedBy');
+                    window.localStorage.removeItem('presp');
+                    window.localStorage.removeItem('approvalStatus');
+                    window.localStorage.removeItem('isNew');
+                    window.localStorage.removeItem('caType');
+                    window.localStorage.removeItem('caWhoResp');
+                    window.localStorage.removeItem('caApprPk');
+                    window.localStorage.removeItem('isInsert');
+                    window.localStorage.removeItem('chsn');
+                    window.localStorage.removeItem('chType');
+                    window.localStorage.removeItem('chWhoResp');
+                    window.localStorage.removeItem('chApprPk');
+                    window.localStorage.removeItem('password');
+                    window.localStorage.removeItem('newpassword');
+                    window.localStorage.removeItem('confirmpassword');
+                    window.localStorage.removeItem('chgPwNextLogin');
+                    window.localStorage.removeItem('loginIdToChangePassword');
+                    window.localStorage.removeItem('loginIdModify');
+                    window.localStorage.removeItem('ncNumber');
+                    window.localStorage.removeItem('siteCode');
+                    window.localStorage.removeItem('supplierNumber');
+                    window.localStorage.removeItem('securityGroups');
+                    window.localStorage.removeItem('modLinkFrom');
+                    window.localStorage.removeItem('modLinkPk');
+                    window.localStorage.removeItem('supervisorLoginId');
+                    window.localStorage.removeItem('validateSuperviseOverride');
+                    window.localStorage.removeItem('overConsumptionAuthorizationFromTransactionModal');
+                    window.localStorage.removeItem('overConsumptionWarningDetail');
+                    window.localStorage.removeItem('whoApproved');
+                    window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
                     let menuItem = lodash.get(navigateWithStateParams, 'data.params.menuAccessMap');
                     let menuAccessMap = lodash.get(this.userData, 'menuAccessMap');
                     if (navigateToState && this.checkNavigatePermissionToState(menuAccessMap, menuItem)) {
@@ -1242,13 +1244,21 @@ export default class AppComponent extends BaseComponentController implements OnI
                 // Extract body from HTTP response (same as GlobalProductParametersService does)
                 const response = httpResponse?.body || httpResponse;
 
+                // "installed" — from dela.properties → dela.enabled. Drives Dela TAB visibility.
+                // Older servers without the field default to true so existing installs are unaffected.
+                const installed = response && response.installed !== undefined
+                    ? (response.installed === true || response.installed === 1 || response.installed === '1')
+                    : true;
+                this.delaStateService.setInstalled(installed);
+
+                // "enabled" — from G_SETUP.DELA_ENABLED. Drives Dela ICON visibility in the header.
                 if (response && response.enabled !== undefined && response.enabled !== null) {
                     this.delaEnabled = response.enabled === true || response.enabled === 1 || response.enabled === '1';
                     // JMW-0001.01/0001.02: Suppress Dela icon for supplier/customer restricted users
-                    if (this.delaEnabled && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
+                    if (this.delaEnabled && this.userData && (this.userData.restrictSupplier || this.userData.restrictCustomer)) {
                         this.delaEnabled = false;
                     }
-                    $log.info('[App] ✅ DELA enabled status loaded successfully:', this.delaEnabled);
+                    $log.info('[App] ✅ DELA status loaded — installed:', installed, 'enabled:', this.delaEnabled);
 
                     // Force UI update
                     if (this.changeDetector) {
@@ -1258,11 +1268,21 @@ export default class AppComponent extends BaseComponentController implements OnI
                     // Default to enabled if response is malformed
                     this.delaEnabled = true;
                 }
+
+                // Mirror runtime-enabled value into the shared service for any reactive consumer.
+                // Note: TAB visibility uses installed (above); ICON visibility uses this.delaEnabled
+                // directly via *ngIf in the template.
+                this.delaStateService.setEnabled(this.delaEnabled);
             },
             error: (error: any) => {
                 // Default to enabled on error (fail-safe: don't break existing functionality)
                 this.delaEnabled = true;
                 $log.error('[App] ❌ Error loading DELA enabled status:', error);
+
+                // Fail-open both signals: existing installs remain functional if the
+                // status endpoint is temporarily unreachable.
+                this.delaStateService.setInstalled(true);
+                this.delaStateService.setEnabled(this.delaEnabled);
             }
         });
     }
@@ -1397,7 +1417,10 @@ export default class AppComponent extends BaseComponentController implements OnI
             return;
         }
         for (let openItem in this.openItemsArray) {
-            if (toState.name.startsWith(this.openItemsArray[openItem].parentName)) {
+            const parentName = this.openItemsArray[openItem].parentName;
+            if (!parentName || !parentName.includes('.')) continue;
+            const normalizedParentName = '/' + parentName.replace(/\./g, '/');
+            if (toState.name === normalizedParentName || toState.name.startsWith(normalizedParentName + '/')) {
                 this.openItemsArray[openItem].url = toState.name;
             }
         }
@@ -2704,8 +2727,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmLocationToWorkCenter953'),
                                         "name":       lang.LOCATION_TO_WORK_CENTER,
-                                        "url":        "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
-                                        "parentName": "app.locationtoworkCenterrelation",
+                                        "url":        "app.locationtoworkcenterrelation.locationtoworkcenterrelationquery",
+                                        "parentName": "app.locationtoworkcenterrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmLocationToWorkCenter953 ? this.userData.menuAccessMap.MDfrmLocationToWorkCenter953.accessType : "N"
                                     },
                                     {
@@ -5314,6 +5337,15 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmViewToolGTTransactions233'
                             },
                             {
+                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction1156') && this.userData.businessUnitObj.buIsMasterBu == 'F',
+                                "name":         lang.CONSUMABLE_TRANSACTION,
+                                "url":          "app.consumabletransaction.outtransaction",
+                                "parentName":   "app.consumabletransaction",
+                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction1156 ? this.userData.menuAccessMap.GTfrmConsumableTransaction1156.accessType : "N",
+                                "moduleName":   "GT",
+                                "moduleAccess": 'GTfrmConsumableTransaction1156'
+                            },
+                            {
                                 "isVisible":    this.userCanViewPageForGt('GTfrmGageRRAnalysis231'),
                                 "name":         lang.GAGE_R_R_ANALYSIS,
                                 "url":          "app.gagerr.gagerrquery",
@@ -5502,15 +5534,6 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "accessType":   !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156 ? this.userData.gtData.gtAccessMap.GTfrmReorderPoint1156.accessType : "N",
                                 "moduleName":   "GT",
                                 "moduleAccess": 'GTfrmReorderPoint1156'
-                            },
-                            {
-                                "isVisible":    this.userCanViewPageForGt('GTfrmConsumableTransaction1156') && this.userData.businessUnitObj.buIsMasterBu == 'F',
-                                "name":         lang.CONSUMABLE_TRANSACTION,
-                                "url":          "app.consumabletransaction.outtransaction",
-                                "parentName":   "app.consumabletransaction",
-                                "accessType":   this.userData && this.userData.menuAccessMap.GTfrmConsumableTransaction1156 ? this.userData.menuAccessMap.GTfrmConsumableTransaction1156.accessType : "N",
-                                "moduleName":   "GT",
-                                "moduleAccess": 'GTfrmConsumableTransaction1156'
                             }
                         ]
                     }
@@ -6489,9 +6512,6 @@ export default class AppComponent extends BaseComponentController implements OnI
 
             // Enhanced error handling for route navigation
             this.navigateWithReload(route, params).catch(error => {
-                console.warn(`Navigation failed for route: ${route}`, error);
-                console.log(`Original state: ${menuItem.url}`);
-
                 // Show user-friendly message instead of crash
                 this.warningMessage = `This feature is currently under development. Route: ${menuItem.url}`;
                 if (this.messageDialogBoxService) {
@@ -6653,6 +6673,12 @@ export default class AppComponent extends BaseComponentController implements OnI
 
         modList = this.updateMotdStockRoomList(modList);
 
+        // Convert URL format to state name format for menu matching
+        // URL format: /app/riskmanagement/rsklist -> State name: app.riskmanagement.rsklist
+        // This fixes the format mismatch between toState.name (URL format with slashes)
+        // and menu item URLs (state name format with dots)
+        const toStateName = toState.name ? toState.name.replace(/^\//, '').replace(/\//g, '.') : '';
+
         // extract list of going to state
         if (toState.name == "/app/dashboard" || fromState == "/app/transfer") {
             if ((this.openedModules.filter(row => row === "DASH")).length == 0) {
@@ -6668,42 +6694,42 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAccessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "AC")).length == 0) {
                 modList = modList.filter(row => row.appliesToAc === "T");
                 this.openedModules.push("AC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getAuditManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "AM")).length == 0) {
                 modList = modList.filter(row => row.appliesToAm === "T");
                 this.openedModules.push("AM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getCorrectiveAction(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CA")).length == 0) {
                 modList = modList.filter(row => row.appliesToCa === "T");
                 this.openedModules.push("CA");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getComplaintHandling(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CH")).length == 0) {
                 modList = modList.filter(row => row.appliesToCh === "T");
                 this.openedModules.push("CH");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getDocumentManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "DM")).length == 0) {
                 modList = modList.filter(row => row.appliesToDm === "T");
                 this.openedModules.push("DM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && this.selectedStockRoom && this.selectedStockRoom.gtype && (this.buildFavoritesMenu(this.getGageTool(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             let gtModuleKey = "GT#" + this.selectedStockRoom.acGtsn;
             if ((this.openedModules.filter(row => row ===  gtModuleKey)).length == 0) {
                 modList = modList.filter(row => row.appliesToGt === "T"
@@ -6713,21 +6739,21 @@ export default class AppComponent extends BaseComponentController implements OnI
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getInProcessInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "IP")).length == 0) {
                 modList = modList.filter(row => row.appliesToIp === "T");
                 this.openedModules.push("IP");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getNonconformance(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "NC")).length == 0) {
                 modList = modList.filter(row => row.appliesToNc === "T");
                 this.openedModules.push("NC");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getReceivingInspection(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "RI")).length == 0) {
                 modList = modList.filter(row => row.appliesToRi === "T");
                 this.openedModules.push("RI");
@@ -6741,21 +6767,21 @@ export default class AppComponent extends BaseComponentController implements OnI
         //     } else {
         //         modList = [];
         //     }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getShopFloorExecution(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SFE")).length == 0) {
                 modList = modList.filter(row => row.appliesToSfe === "T");
                 this.openedModules.push("SFE");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getConfigurationManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SN")).length == 0) {
                 modList = modList.filter(row => row.appliesToSn === "T");
                 this.openedModules.push("SN");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getStatisticalProcessControl(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SPC")).length == 0) {
                 modList = modList.filter(row => row.appliesToSpc === "T");
                 this.openedModules.push("SPC");
@@ -6769,44 +6795,44 @@ export default class AppComponent extends BaseComponentController implements OnI
             //     } else {
             //         modList = [];
             //     }
-        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
                 this.openedModules.push("SR");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getAdvProductQuality(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "APQ")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToApq === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToApq === "T");
                 this.openedModules.push("APQ");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getRiskManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "RSK")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToRsk === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToRsk === "T");
                 this.openedModules.push("RSK");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getFailureModeEffects(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "FME")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToFme === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToFme === "T");
                 this.openedModules.push("FME");
             } else {
                 modList = [];
             }
-        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if ((this.buildFavoritesMenu(this.getTrainingManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "TM")).length == 0) {
                 modList = modList.filter(row => row.appliesToTm === "T");
                 this.openedModules.push("TM");
             } else {
                 modList = [];
             }
-        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+        } else if (this.userData != undefined && (this.buildFavoritesMenu(this.getChangeManagement(this.lang()).megaMenu.menuItem).filter(row => row.url === toStateName).length > 0)) {
             if ((this.openedModules.filter(row => row === "CM")).length == 0) {
-                modList = modList.filter(row => row.gMotdExt.appliesToCm === "T");
+                modList = modList.filter(row => row.gMotdExt && row.gMotdExt.appliesToCm === "T");
                 this.openedModules.push("CM");
             } else {
                 modList = [];
@@ -6882,7 +6908,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.domain.sfeOperationQuickGridData = this.angularDataService.getSfeOperationQuickGridData();
         //The clock controller expects the following varaibles to be available as domain varaible instead of a property of work order data
         this.domain.selectedWoHasLessSerialThanOrderQty = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.selectedWoHasLessSerialThanOrderQty : null;
-        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.domain.selectedWorkOrderData ? this.domain.selectedWorkOrderData.getPreventionMessageForLessSerialOnAWorkOrder : null;
+
+        this.domain.getPreventionMessageForLessSerialOnAWorkOrder = this.angularDataService.getPreventionMessageForLessSerialCallback() ?? null;
+
     }
 
     getPwadmin() {

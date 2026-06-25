@@ -75,6 +75,14 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 
+// NC query-builder column IDs (sourced from Q_FIELD seed data; stable across releases).
+// Used by loadSfeQuery() to build the conditions array sent to nc/queryNCList.
+const NC_Q_FIELD_WORK_ORDER     = 121;
+const NC_Q_FIELD_NC_STATUS      = 132;
+const NC_Q_FIELD_OPERATION_CODE = 218;
+const NC_Q_FIELD_STEP_ORDER     = 232;
+const NC_Q_FIELD_SUB_STEP_ORDER = 235;
+
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
@@ -186,7 +194,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     siState: string;
     ncRecord: ExtendedNonconform = {};
     ncLineItem: NcLineItem;
-    gDllFormsRec: GDllForms;
+    gDllFormsRec = signal<GDllForms>(null);
     popup67Obj: NcCostPopup;
     goingToStateWithoutSaving: string;
     goingToStateParam: any;
@@ -505,6 +513,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     lockNcRecord(ncsn) {
@@ -884,7 +893,6 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     openPopup67() {
         this.getNcPopup67Data();
-        showModal("#popUp67Modal");
     }
 
     updateDecimalPlace(popupObjectField) {
@@ -929,8 +937,9 @@ export class NonconformanceCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gDllFormsRec = data.gDllFormsRec;
                     this.popup67Obj = data.ncCostPopup;
+                    this.gDllFormsRec.set(data.gDllFormsRec);
+                    showModal("#popUp67Modal");
                 }
             });
     }
@@ -1220,7 +1229,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         // Enable "Edit without Reversing" icon for data segments in UI Config mode (all tabs)
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             elementToView.isEditWithoutReversingIconVisible = true;
         }
         elementToView.mruCapable = element.mruCapable === "T" ? true : false;
@@ -1283,6 +1292,15 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        // Sync to lookUpUIElementById in case mergeUiLayout (Case 3) created a shallow-cloned
+        // element for a different section — the clone shares attachmentSaveEvent (pointing back
+        // to this elementToView) but is a different object in the map.
+        if (this.lookUpUIElementById) {
+            const lookUpEl = this.lookUpUIElementById.get(elementToView.id);
+            if (lookUpEl && lookUpEl !== elementToView && lookUpEl.attachmentSettings) {
+                lookUpEl.attachmentSettings.attachmentGrp = attachmentGrp;
+            }
+        }
         this.dataModified();
     }
 
@@ -1447,11 +1465,11 @@ export class NonconformanceCommonController extends BaseComponentController {
                                                 value.attachmentSettings.attachmentGrp = data;
                                             });
                                         } else {
-                                            value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                            value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                         }
                                     }
                                 } else if(value.attachmentSettings) {
-                                    value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    value.attachmentSettings = { ...value.attachmentSettings, attachmentGrp: dataFromDb[i].attachmentGrp };
                                 }
                                 break;
                             case 'number':
@@ -2107,8 +2125,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             for (var value of this.lookUpUIElementById.values()) {
                 if (value && value.isCustomElement) {
                     value.isReadOnly = isReadOnly;
-                    if (value.elementType == 'attachmentbarWithTextarea') {
-                        value.attachmentSettings.isViewOnly = isReadOnly;
+                    if (value.elementType == 'attachmentbarWithTextarea' && value.attachmentSettings) {
+                        value.attachmentSettings = { ...value.attachmentSettings, isViewOnly: isReadOnly };
                     }
                 }
             }
@@ -2434,24 +2452,69 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
-        if (this.domain.sfeWorkOrder != workOrder) {
+        // Bug 2706514 (second reopen): the SFE Nonconformance tab was showing every NCR on
+        // the WO regardless of the operator's selected op step, because (a) the query only
+        // filtered by WORK_ORDER + non-Void and (b) the rebuild gate only triggered on WO
+        // change. Scope the query to the current op step (OpCode + StepOrder + SubStepOrder)
+        // and extend the rebuild gate to react when the step changes within the same WO.
+        const stepRecord = lodash.get(
+            this.domain.externalDomain,
+            'currentOperationInfo.woOperationStepRecord'
+        );
+        const opCode       = stepRecord ? stepRecord.operationCode : null;
+        const stepOrder    = stepRecord && stepRecord.stepOrder    != null ? String(stepRecord.stepOrder)    : null;
+        const subStepOrder = stepRecord && stepRecord.stepOrderSub != null ? String(stepRecord.stepOrderSub) : null;
+
+        const priorStep    = lodash.get(this.domain, 'sfeOperation.woOperationStepRecord');
+        const priorOpCode       = priorStep ? priorStep.operationCode : null;
+        const priorStepOrder    = priorStep && priorStep.stepOrder    != null ? String(priorStep.stepOrder)    : null;
+        const priorSubStepOrder = priorStep && priorStep.stepOrderSub != null ? String(priorStep.stepOrderSub) : null;
+
+        const stepChanged = opCode !== priorOpCode
+            || stepOrder !== priorStepOrder
+            || subStepOrder !== priorSubStepOrder;
+
+        if (this.domain.sfeWorkOrder != workOrder || stepChanged) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
-            let tempCondition = {
-                "relation":   "AND",
-                "conditions": [
-                    {
-                        "columnValue":    121,
+            const conditions: any[] = [
+                {
+                    "columnValue":    NC_Q_FIELD_WORK_ORDER,
+                    "operationValue": "1",
+                    "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                },
+                {
+                    "columnValue":    NC_Q_FIELD_NC_STATUS,
+                    "operationValue": "20",
+                    "criteriaValue":  [ "VD" ]
+                }
+            ];
+
+            // Only scope to the op step when one is actually selected; otherwise fall back
+            // to WO-wide listing (e.g. user lands on NC tab before picking a step).
+            if (stepRecord && opCode) {
+                conditions.push({
+                    "columnValue":    NC_Q_FIELD_OPERATION_CODE,
+                    "operationValue": "1",
+                    "criteriaValue":  [ opCode ]
+                });
+                if (stepOrder !== null) {
+                    conditions.push({
+                        "columnValue":    NC_Q_FIELD_STEP_ORDER,
                         "operationValue": "1",
-                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                    },
-                    {
-                        "columnValue":    132,
-                        "operationValue": "20",
-                        "criteriaValue":  [ "VD" ]
-                    }
-                ]
-            };
+                        "criteriaValue":  [ stepOrder ]
+                    });
+                }
+                if (subStepOrder !== null) {
+                    conditions.push({
+                        "columnValue":    NC_Q_FIELD_SUB_STEP_ORDER,
+                        "operationValue": "1",
+                        "criteriaValue":  [ subStepOrder ]
+                    });
+                }
+            }
+
+            const tempCondition = { "relation": "AND", "conditions": conditions };
 
             params.queryType = "NC";
             params.conditions = JSON.stringify(tempCondition);
@@ -2695,6 +2758,14 @@ export class NonconformanceCommonController extends BaseComponentController {
     protected ensureDomainNcDataLoaded(): Promise<void> {
         // Check if data already loaded
         const ncData = this.domain.getNcData();
+
+        // If navigated into a child NC from a parent, trust the currently loaded data.
+        // selectedListRow still points to the parent NC (from the query builder selection),
+        // so the ncsn comparison below would incorrectly trigger a parent NC reload
+        // whenever the user switches tabs on the child NC.
+        if (this.domain.parentncsn != null) {
+            return Promise.resolve();
+        }
 
         // BUG FIX: Check if we have the CORRECT record loaded, not just ANY record
         // This fixes the issue where selecting a different record in the list and then

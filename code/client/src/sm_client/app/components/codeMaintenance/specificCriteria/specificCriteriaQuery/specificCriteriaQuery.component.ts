@@ -138,13 +138,13 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     }
 
     queryData(){
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData().partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData().partNumber);
         }
-        if (this.domain.userData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
+        if (this.domain.queryData().customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData().customer);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData());
         this.convertDataForServer(queryDataCopy);
         let params: IpSpecificCriteriaRequestDTO = {
             "critCode":              queryDataCopy.critCode,

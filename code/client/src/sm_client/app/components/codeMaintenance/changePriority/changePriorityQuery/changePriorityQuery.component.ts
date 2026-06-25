@@ -45,9 +45,11 @@ export class ChangePriorityQuery extends BaseComponentController {
 
     queryData() {
         let params: ChangePriorityListRequestDTO = {
-            changePriority: this.domain.userData.changePriority,
-            changePriorityDesc: this.domain.userData.changePriorityDesc,
-            businessUnit: this.userData.businessUnit
+            changePriority: this.domain.queryData.changePriority,
+            changePriorityDesc: this.domain.queryData.changePriorityDesc,
+            rStatus: this.domain.queryData.active ? 'A' : 'I',
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.queryData.usingChildren
         };
 
         this.changePriorityQueryService.getChangePriorityList(params)
@@ -55,7 +57,7 @@ export class ChangePriorityQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.changePriorityList || [];
+                    this.domain.originalGridData = data.changePriorityRecordList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

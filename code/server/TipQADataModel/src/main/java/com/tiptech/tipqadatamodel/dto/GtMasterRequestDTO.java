@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -16,11 +18,13 @@ import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Set;
 
 /**
  *
  * @author SriHarsha
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class GtMasterRequestDTO extends BaseRequestDTO {
 
     private String toolNum;
@@ -206,6 +210,17 @@ public class GtMasterRequestDTO extends BaseRequestDTO {
     private String fromCopyWizard;
     private String sourceToolNum;
     private String useAssetStockLocRel;
+
+    @JsonIgnore
+    private Set<String> presentFields;
+
+    public Set<String> getPresentFields() {
+        return presentFields;
+    }
+
+    public void setPresentFields(Set<String> presentFields) {
+        this.presentFields = presentFields;
+    }
 
     /**
      * @return the toolNum

@@ -683,7 +683,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.receivingInspectionCriteriaGridCanEdit = false;
         this.faiAttachSettings.isViewOnly = true;
         this.resultAttachSettings.isViewOnly = true;
+        if (this.instructionAttachSettings) { this.instructionAttachSettings.isViewOnly = true; }
         this.instructionEditAttachSettings.isViewOnly = true;
+        if (this.resultsCommentsAttachSettings) { this.resultsCommentsAttachSettings.isViewOnly = true; }
     }
 
     convertDateForCriteriaUi(date: string): Date {

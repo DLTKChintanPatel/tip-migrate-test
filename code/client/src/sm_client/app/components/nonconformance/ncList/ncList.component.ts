@@ -350,7 +350,18 @@ export class NcListComponent extends NonconformanceCommonController implements O
 	loadListGridBasedOnPreviousActions(): void {
 		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid());
-			this.loadNcListGrid();
+			// Bug 2706514 : after the operator creates an NC via SFE TI
+			// and saves it, isGridUninitializedAfterRecordCreation is set to true. In
+			// the SFE NC context, falling through to the no-args loadNcListGrid() here
+			// triggers an unscoped open query that ignores the WO + op-step filtering
+			// built by loadSfeQuery in ngAfterViewInit above, causing every NC in the
+			// BU to appear on the SFE Nonconformance tab. Reuse the scoped lastQuery
+			// in SFE context to keep the list bound to the operator's selected step.
+			if (this.domain.isShopFloorNc() && !isObjectNullOrEmpty(this.domain.lastQuery)) {
+				this.loadNcListGrid(this.domain.lastQuery);
+			} else {
+				this.loadNcListGrid();
+			}
 		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery() && !this.domain.isShopFloorNc() && this.domain.showLine()) {
             this.refreshData();
         } else if (this.passedQuery()) {
@@ -489,7 +500,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     listGetGridConfig() {
         let gridConfig = this.ncListGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.groupPanel = { visible: false };
         gridConfig.columns = this.ncListService.getListGridColumns(this.lang());
 
         gridConfig.export = {
@@ -651,6 +661,21 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.domain.ncType.set({});
 		this.domain.ncTypeObject.set(null);
+		// Patch ncData with known list-row values and clear record-specific data so toolbar buttons reflect the newly selected record immediately.
+		// nclines/nclinesD/ncHoldRel are only cleared when staying on the List tab; when navigating to a detail tab the full record loads immediately.
+		this.domain.ncData.update(data => ({
+			...data,
+			ncStatus: rowData.ncStatus,
+			ncTypeObject: null,
+			...(navigateToPage ? {} : { nclines: [], nclinesD: [], ncHoldRel: null }),
+			ncRecord: data.ncRecord ? {
+				...data.ncRecord,
+				ncStatus: rowData.ncStatus,
+				ncType: rowData.ncType,
+				ncTypeRev: rowData.ncTypeRev,
+				ncRecNum: rowData.ncRecNum
+			} : data.ncRecord
+		}));
 
 		this.changeSelectedRow();
 
@@ -1156,7 +1181,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorNc() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorNc() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !(this.domain.externalDomain?.userHasSkill() ?? false)));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

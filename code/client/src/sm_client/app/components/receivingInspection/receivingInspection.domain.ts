@@ -101,7 +101,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isIdentificationTabEdited: boolean;
     isResultsTabEdited: boolean;
     drawRedBorderRiIdent: any;
-    customElementData: any;
+    customElementData = signal<any>({});
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     displayLabelID: any;
     savedDataConfirmMsgs: string[][];
@@ -242,7 +242,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isIdentificationTabEdited = false;
         this.isResultsTabEdited = false;
         this.drawRedBorderRiIdent = {};
-        this.customElementData = {};
+        this.customElementData.set({});
         this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
         this.displayLabelID = {
             "supplier":            'SUPPLIER',

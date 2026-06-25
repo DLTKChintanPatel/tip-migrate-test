@@ -382,9 +382,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     readyForApproval(): void {
-        const opListGridData = this.parentVm.domain.workInstructions().opListGridData;
-
-        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(opListGridData ?? [])) {
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions()?.opListGridData ?? [])) {
             return;
         }
         if (!this.planApprovalType) {
@@ -534,7 +532,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     reload (data: any): void {
-        this.loadGAApprovalsGrid();
+        if (this.screenName !== 'workInstruction') {
+            this.loadGAApprovalsGrid();
+        }
         this.notifyParentToUpdateData(data);
         if (data.gWorkOrderResponse) {
             if (data.gWorkOrderResponse.dateModifiedRouting && !this.fromMdWorkOrder) {

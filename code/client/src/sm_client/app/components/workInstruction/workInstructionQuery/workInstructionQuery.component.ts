@@ -517,6 +517,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryApply() {
+        this.clearLockedWorkOrdersCache();
         // Preserve the existing header ONLY if it has a work order (set from work order find form)
         // Don't preserve if user is doing a manual query with dataObject criteria
         let existingHeader = this.domain.workInstructions().header;

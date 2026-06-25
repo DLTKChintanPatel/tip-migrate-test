@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, input } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, input, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
@@ -40,28 +40,26 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   operationRecord: GOperation;
   routeCodeOrOpenWOUpdated: boolean;
 
-  openWorkOrderListGridConfig: any;
+  openWorkOrderListGridConfig = signal<any>(null);
   openWorkOrderListGridContainer:string;
   openWorkOrderListGenericName: string;
   openWorkOrderListGridCanEdit : boolean;
   openWorkOrderGridHelper: GridHelper;
-  openWorkOrderListGridData: OpenWOWaitingOperationRoutingRecordResponseDTO[];
+  openWorkOrderListGridData = signal<OpenWOWaitingOperationRoutingRecordResponseDTO[]>([]);
   @ViewChild(GridComponent) openWorkOrderDataGrid: GridComponent;
-  
-  routeCodeTemplateListGridConfig: any;
+
+  routeCodeTemplateListGridConfig = signal<any>(null);
   routeCodeTemplateListGridContainer: string;
   routeCodeTemplateListGenericName: string;
   routeCodeTemplateListGridCanEdit: boolean;
   routeCodeTemplateGridHelper: GridHelper;
-  routeCodeTemplateListGridData: RouteCodeTemplateResponseDTO[];
+  routeCodeTemplateListGridData = signal<RouteCodeTemplateResponseDTO[]>([]);
   @ViewChild(GridComponent) routeCodeTemplateDataGrid: GridComponent;
 
   constructor(tipOperationUpdateFormService: TipOperationUpdateFormService, angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
     this.tipOperationUpdateFormService = tipOperationUpdateFormService;
     this.enums = new Enums();
-    this.routeCodeTemplateListGridData = [];
-    this.openWorkOrderListGridData = [];
     this.routeCodeTemplateListGridCanEdit = true;
     this.openWorkOrderListGridCanEdit = true;
     this.isFromMfgPlan = false;
@@ -90,23 +88,20 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
             this.showOperationUpdateFormWarningModal();
         } else {
             if ( data.openWOWaitingOperationRoutingList && !this.isFromMfgPlan) {
-                this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
+                this.openWorkOrderListGridData.set(data.openWOWaitingOperationRoutingList);
             } else {
-                this.openWorkOrderListGridData = [];
+                this.openWorkOrderListGridData.set([]);
             }
             if ( data.routeCodeTemplateList ) {
-                this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
+                this.routeCodeTemplateListGridData.set(data.routeCodeTemplateList);
             } else {
-                this.routeCodeTemplateListGridData = [];
+                this.routeCodeTemplateListGridData.set([]);
             }
 
-            if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
-                this.showUpdateOperationCodeModal()
-                // let self = this
-                // setTimeout(function(){
-                this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig();
-                this.routeCodeTemplateListGridConfig = this.getRouteCodeGridConfig();
-                // }, 1000);
+            if ( this.openWorkOrderListGridData().length > 0 || this.routeCodeTemplateListGridData().length > 0 ) {
+                this.openWorkOrderListGridConfig.set(this.getOpenWorkOrderGridConfig());
+                this.routeCodeTemplateListGridConfig.set(this.getRouteCodeGridConfig());
+                this.showUpdateOperationCodeModal();
             }
         }
     } );
@@ -460,17 +455,17 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   }
 
   routeCodeTemplateSelectAll () {
-    this.routeCodeTemplateListGridData.forEach( obj => {
-        obj.selected = "T";
+    this.routeCodeTemplateListGridData.update(list => {
+        list.forEach(obj => { obj.selected = "T"; });
+        return [...list];
     });
   }
 
   routeCodeTemplateUnselectAll () {
-      this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-          // Unselect all rows, regardless of update status
-          // Users should be able to unselect everything including already-updated rows
-          obj.selected = "F";
-      } );
+      this.routeCodeTemplateListGridData.update(list => {
+          list.forEach(obj => { obj.selected = "F"; });
+          return [...list];
+      });
   }
 
   updateRouteCodeTemplateList () {
@@ -479,10 +474,11 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         "operationRecord":       this.operationRecord
     };
     let arrayOfSelectedRowIndexes = [];
-    for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
+    const routeCodeTemplateList = this.routeCodeTemplateListGridData();
+    for ( let i = 0; i < routeCodeTemplateList.length;i++ ) {
         // Check for both string "T" and boolean true to handle different grid state formats
-        if ( this.routeCodeTemplateListGridData[i].selected == "T" || (this.routeCodeTemplateListGridData[i].selected as any) === true) {
-            params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
+        if ( routeCodeTemplateList[i].selected == "T" || (routeCodeTemplateList[i].selected as any) === true) {
+            params.routeCodeTemplateList.push( routeCodeTemplateList[i] );
             arrayOfSelectedRowIndexes.push( i );
         }
     }
@@ -495,12 +491,13 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                 this.showOperationUpdateFormWarningModal();
             } else {
                 if ( data.routeCodeTemplateList ) {
-                    this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
+                    const updatedRouteCodeTemplateList = data.routeCodeTemplateList;
                     this.routeCodeOrOpenWOUpdated = true;
                     for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
+                        updatedRouteCodeTemplateList[arrayOfSelectedRowIndexes[i]].selected = "T";
+                        updatedRouteCodeTemplateList[arrayOfSelectedRowIndexes[i]].updated = "T";
                     }
+                    this.routeCodeTemplateListGridData.set(updatedRouteCodeTemplateList);
                 }
             }
         } );
@@ -514,16 +511,16 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   //Open WO updating
 
   openWOSelectAll () {
-    this.openWorkOrderListGridData.forEach( obj => {
-        obj.selected = "T";
-    } );
+    this.openWorkOrderListGridData.update(list => {
+        list.forEach(obj => { obj.selected = "T"; });
+        return [...list];
+    });
   }
 
   openWOUnselectAll () {
-    this.openWorkOrderListGridData.forEach( obj => {
-        // Unselect all rows, regardless of update status
-        // Users should be able to unselect everything including already-updated rows
-        obj.selected = "F";
+    this.openWorkOrderListGridData.update(list => {
+        list.forEach(obj => { obj.selected = "F"; });
+        return [...list];
     });
   }
 
@@ -533,12 +530,13 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
           "operationRecord":                   this.operationRecord
       };
       let arrayOfSelectedRowIndexes = [];
-      for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
+      const openWOWaitingOperationRoutingList = this.openWorkOrderListGridData();
+      for ( let i = 0; i < openWOWaitingOperationRoutingList.length;i++ ) {
           // Check for both string "T" and boolean true to handle different grid state formats
           // Also check updated status with both string "F" and boolean false
-          if ( ( this.openWorkOrderListGridData[i].selected == "T" || (this.openWorkOrderListGridData[i].selected as any) === true) &&
-               ( this.openWorkOrderListGridData[i].updated == "F" || (this.openWorkOrderListGridData[i].updated as any) === false) ) {
-              params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
+          if ( ( openWOWaitingOperationRoutingList[i].selected == "T" || (openWOWaitingOperationRoutingList[i].selected as any) === true) &&
+               ( openWOWaitingOperationRoutingList[i].updated == "F" || (openWOWaitingOperationRoutingList[i].updated as any) === false) ) {
+              params.openWOWaitingOperationRoutingList.push( openWOWaitingOperationRoutingList[i] );
               arrayOfSelectedRowIndexes.push( i );
           }
       }
@@ -551,12 +549,13 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                   this.showOperationUpdateFormWarningModal();
               } else {
                   if ( data.openWOWaitingOperationRoutingList ) {
-                      this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
+                      const updatedOpenWOWaitingOperationRoutingList = data.openWOWaitingOperationRoutingList;
                       this.routeCodeOrOpenWOUpdated = true;
                       for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
+                          updatedOpenWOWaitingOperationRoutingList[arrayOfSelectedRowIndexes[i]].selected = "T";
+                          updatedOpenWOWaitingOperationRoutingList[arrayOfSelectedRowIndexes[i]].updated = "T";
                       }
+                      this.openWorkOrderListGridData.set(updatedOpenWOWaitingOperationRoutingList);
                   }
               }
           } );

@@ -59,7 +59,7 @@
       </column>
     </property>
     <property name="apprRejectReason" type="string">
-      <column length="30" name="APPR_REJECT_REASON"/>
+      <column length="50" name="APPR_REJECT_REASON"/>
     </property>
     <property name="apprRejectCommentMtsn" type="java.lang.Long">
       <column name="APPR_REJECT_COMMENT_MTSN" precision="10" scale="0"/>

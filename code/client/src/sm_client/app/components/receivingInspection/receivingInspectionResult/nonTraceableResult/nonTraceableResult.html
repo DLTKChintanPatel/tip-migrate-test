@@ -19,9 +19,9 @@
                             <tip-ui-sortable
                                 connectWith="#RINonTraceableResultParentId .tipitem"
                                 className="row tipitem margin-betn-divs"
-                                [(list)]="inspectedQuantityView"
+                                [list]="inspectedQuantityView()" (listChange)="inspectedQuantityView.set($event)"
                                 [options]="sortableOptionsInspQualityView">
-                                @for (element of inspectedQuantityView; track element.id) {
+                                @for (element of inspectedQuantityView(); track element.id) {
                                     <div class="tip-ui-sortable-item"
                                             [ngClass]="{'col-xs-4': element.isVisible}"
                                             >
@@ -41,9 +41,9 @@
                             <tip-ui-sortable
                                 connectWith="#RINonTraceableResultParentId .tipitem"
                                 className="row tipitem margin-betn-divs"
-                                [(list)]="quantityView"
+                                [list]="quantityView()" (listChange)="quantityView.set($event)"
                                 [options]="sortableOptionsQualityView">
-                                @for (element of quantityView; track element.id) {
+                                @for (element of quantityView(); track element.id) {
                                     <div class="tip-ui-sortable-item"
                                             [ngClass]="{'col-xs-4': element.isVisible}"
                                             >

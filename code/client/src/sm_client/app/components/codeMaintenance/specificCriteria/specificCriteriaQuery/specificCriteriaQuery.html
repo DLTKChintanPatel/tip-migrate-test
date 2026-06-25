@@ -79,7 +79,7 @@
                     </div>
                 </div>
                 <div class="equal-margin">
-                    <dx-check-box [value]="domain.queryData().prvntIfPriorCritIncmp" (onValueChanged)="onQueryDataChange('prvntIfPriorCritIncmp', $event.value, true)" id="prvntIfPriorCritIncmp" name="prvntIfPriorCritIncmp" text={{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
+                    <dx-check-box [value]="domain.queryData().prvntIfPriorCritIncmp" (onValueChanged)="onQueryDataChange('prvntIfPriorCritIncmp', $event, true)" id="prvntIfPriorCritIncmp" name="prvntIfPriorCritIncmp" text={{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                         class="dx-check-box-font-fix" (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_Prior_Criticality_Code_Incomplete', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:14')">
                     </dx-check-box>
                 </div>
@@ -136,7 +136,7 @@
                         </select>
                     </div>
                 <div class="equal-margin">
-                    <dx-check-box [value]="domain.queryData().revisionRequired" (onValueChanged)="onQueryDataChange('revisionRequired', $event.value, true)" id="revisionRequired" name="revisionRequired" text={{lang().REVISION_REQUIRED}}
+                    <dx-check-box [value]="domain.queryData().revisionRequired" (onValueChanged)="onQueryDataChange('revisionRequired', $event, true)" id="revisionRequired" name="revisionRequired" text={{lang().REVISION_REQUIRED}}
                         class="dx-check-box-font-fix" (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:13')">
                     </dx-check-box>
                 </div>
@@ -169,7 +169,7 @@
                         </tip-date-field>
                     </div>
                     <div class="equal-margin">
-                        <dx-check-box [value]="domain.queryData().approved" (onValueChanged)="onQueryDataChange('approved', $event.value, true)" id="approved" name="approved" text={{lang().APPROVED}}
+                        <dx-check-box [value]="domain.queryData().approved" (onValueChanged)="onQueryDataChange('approved', $event, true)" id="approved" name="approved" text={{lang().APPROVED}}
                             class="dx-check-box-font-fix" (focus)="helpModalListener(lang().APPROVED, 'Approved', '5903c55dd7606e70bcb1b187788d4e6c95cdd3dfbb0e05fcae886e0a8c6816ff:17')">
                         </dx-check-box>
                     </div>
@@ -206,7 +206,7 @@
                         </div>
                     </div>
                     <div class="equal-margin">
-                        <dx-check-box [value]="domain.queryData().completed" (onValueChanged)="onQueryDataChange('completed', $event.value, true)" id="completed" name="completed" text={{lang().COMPLETED}} class="dx-check-box-font-fix"></dx-check-box>
+                        <dx-check-box [value]="domain.queryData().completed" (onValueChanged)="onQueryDataChange('completed', $event, true)" id="completed" name="completed" text={{lang().COMPLETED}} class="dx-check-box-font-fix"></dx-check-box>
                     </div>
                 </div>
             </div>

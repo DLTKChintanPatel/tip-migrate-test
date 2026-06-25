@@ -89,7 +89,7 @@
             </column>
         </property>
         <property name="docRevision" type="long">
-            <column name="DOC_REVISION" precision="10" scale="0">
+            <column name="DOC_REVISION" precision="10" scale="0" default="1">
                 <comment>Revision: Numerical revision of the document (G_ITEM_MASTER.REVISION).</comment>
             </column>
         </property>

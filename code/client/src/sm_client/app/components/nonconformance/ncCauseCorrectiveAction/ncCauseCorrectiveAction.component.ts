@@ -1,5 +1,5 @@
 
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, WritableSignal} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -89,7 +89,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	screenPerm: boolean;
 	hasDependency = signal<boolean>(true);
 	dataLoading = signal<boolean>(false);
-	generalView: TipQaUiElement[] = [];
+	generalView = signal<TipQaUiElement[]>([]);
 	ncDomainData = signal<ExtendedNonconformanceDTO>(null);
 	// ncLineItemOrig inherited from base class
 	isStatusViewOnly = signal<boolean>(false);
@@ -103,7 +103,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: any;
     ncLineItemCauseCodesList = signal<GCauseCodesExtended[]>([]);
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router, private cdr: ChangeDetectorRef) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
         super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -235,8 +235,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         super.activate();
         this.initAttachmentBars();
         this.initUISortingOptions();
-        this.loadNcDomainData();
-        this.updateViews();
+        // updateViews() (via getAllAttachments) resolves attachment-bar elements through
+        // this.lookUpUIElementById, which loadUILayoutCaCo() builds asynchronously. Defer it until
+        // that promise resolves so the per-letter attachmentGrp is bound on first render
+        // (matches ncDiscrepancy/ncDisposition, which call updateViews inside the layout .then chain).
+        this.loadNcDomainData().then(() => {
+            this.updateViews();
+        });
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -253,7 +258,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
 
         };
-		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateNcType.bind(this));
+		this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView(), this.updateNcType.bind(this));
         this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView(), this.updateNcType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.isFromNcUIConfig() || this.userData.menuAccessMap.NCfrmNcType372.accessType != "E") {
@@ -317,7 +322,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
     }
 
@@ -326,6 +331,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     caCodeModified(): void {
@@ -378,7 +384,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
         this.popupView.set([]);
 
-        this.generalView = [
+        this.generalView.set([
             {
                 "id":             "ncLetter",
                 "elementType":    "input",
@@ -515,10 +521,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
                 "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
             }
-    ];
+    ]);
 
         if (this.isFromNcUIConfig() && this.ncTypeSetupDomain) {
-            this.generalView.forEach(element => {
+            this.generalView().forEach(element => {
                     if (element) {
                         element.localizationService = this.ncTypeSetupDomain.localizationService;
                         element.labelEditEnabled = this.userData.isWebAdmin;
@@ -527,12 +533,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         }
     }
 
-    loadNcDomainData(): void {
-        this.bindDataToScreen();
+    loadNcDomainData(): Promise<void> {
+        return this.bindDataToScreen();
     }
 
     //  /** bindDataToScreen binds the CACause information to the UI: Fields, grids and the CACause Objective attachment bar. */
-    bindDataToScreen(): void {
+    bindDataToScreen(): Promise<void> {
         this.ncDomainData.set(this.domain.ncData());
         let currentLetter = 'A';
         if (this.domain.currentSelectedLetter) {
@@ -550,7 +556,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (this.ncRecord) {
             this.checkModifyNclineC();
         }
-        this.loadUILayoutCaCo();
+        return this.loadUILayoutCaCo();
     }
 
     populateCodes(): void {
@@ -758,12 +764,13 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     updateViews(): void {
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.populateCodes();
-        this.getAllAttachments();
         this.resetMemoTextFlags();
         let promise1 = this.loadMemosForLine();
         promise1.then(() => {
-            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.NCDrawerView(), this.popupView());
+            this.getAllAttachments();
+            this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.NCDrawerView(), this.popupView());
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -902,7 +909,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.setIsStatusViewOnly(true, canEditThisStatus);
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
         this.isScreenViewOnly.set(true);
     }
@@ -1003,7 +1010,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             //Include all view except adminDrawerView
             this.validData = true;
             this.focusId = "";
-            this.generalView.forEach((element) => {
+            this.generalView().forEach((element) => {
                 this.isCustomElementValid(element);
             });
             this.popupView().forEach((element) => {
@@ -1197,7 +1204,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.domain.ncData.set(ncData);
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
-                                    // this.eraseRedBorders();
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     // Based on NC status change the state
                                     this.changeState();
                                 }
@@ -1231,10 +1238,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayoutCaCo(): void {
+    loadUILayoutCaCo(): Promise<void> {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
-        Promise.all([ loadCustomElementPromise ]).then(() => {
+        return Promise.all([ loadCustomElementPromise ]).then(() => {
             let ncType = this.ncType.typeCode;
             let typeRev = this.ncType.typeRev;
             let params: LoadLayoutRequestDTO = {
@@ -1244,12 +1251,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "typeRev":      typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result => {
+            return super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.NCDrawerView(), this.popupView()]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.NCDrawerView(), this.popupView()]);
                         if (uiLayoutObj.adminDrawerView) {
                             this.NCDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.NCDrawerView(), allSavedElements, allDefaultElements));
                             this.originalNCDrawerView = [];
@@ -1258,17 +1265,18 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             });
                         }
                         if (uiLayoutObj.generalView) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.popupView) {
                             this.popupView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView(), allSavedElements, allDefaultElements));
                         }
                     }
                 }
-                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.NCDrawerView(), this.popupView());
-                let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
+                this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.NCDrawerView(), this.popupView());
+                let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.applyAttachmentSettingsToElements();
                 super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig()) {
                     this.setScreenViewOnly(true);
@@ -1333,8 +1341,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
-                // Trigger change detection for OnPush strategy after async data load
-                this.cdr.markForCheck();
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -1367,7 +1374,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
         // Apply granular edit logic to data segments only when global permission allows
         const allViews = [
-            this.generalView,
+            this.generalView(),
             this.NCDrawerView(),
             this.popupView()
         ];
@@ -1378,6 +1385,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     // Only apply to custom elements (data segments)
                     if (element.isCustomElement) {
                         element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                        if (element.attachmentSettings) {
+                            element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+                        }
                     }
                 });
             }
@@ -1442,14 +1452,14 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView(), this.popupView() ];
-        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType);
+        let combinedArrayOfAllSection = [ this.generalView(), this.NCDrawerView(), this.popupView() ];
+        uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateNcType.bind(this));
     }
 
     /** Save UI layout configuration into the database */
@@ -1462,7 +1472,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.ncType = ncDataObj.ncTypeObject ? ncDataObj.ncTypeObject : this.domain.ncType();
         this.updateRecordsToElementsRelation();
         let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView(), true);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
         let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView(), true);
         let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView, "popupView": popupView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1820,10 +1830,21 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             // Note: We can't directly update settings here as we don't know which local object to update
             // The parent should have already set prevAttachGrp before calling getAllAttachments
         });
+        this.applyAttachmentSettingsToElements();
+	}
+
+    applyAttachmentSettingsToElements(): void {
         this.causeAttachSettings = {...this.causeAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCause, prevAttachGrp: this.causeAttachSettings.attachmentGrp};
         this.correctiveActionAttachSettings = {...this.correctiveActionAttachSettings, attachmentGrp: this.ncLineItem.attachGrpCa, prevAttachGrp: this.correctiveActionAttachSettings.attachmentGrp};
         this.ncDescAttachmentSettings = {...this.ncDescAttachmentSettings, attachmentGrp: this.getNcDescriptionAttachmentGrp(this.ncLineItem.ncLetter), prevAttachGrp: this.ncDescAttachmentSettings.attachmentGrp};
-	}
+
+        const causeEl = this.lookUpUIElementById?.get("causeDescription");
+        if (causeEl) causeEl.attachmentSettings = this.causeAttachSettings;
+        const caEl = this.lookUpUIElementById?.get("correctiveActionDescription");
+        if (caEl) caEl.attachmentSettings = this.correctiveActionAttachSettings;
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.ncDescAttachmentSettings;
+    }
 
     updateDmWhereUsedList(): void {
         this.getAllAttachments();

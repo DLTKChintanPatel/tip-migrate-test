@@ -1,8 +1,10 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, ViewChild, signal } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcTaskPlanTemplateNameDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameDeleteRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
@@ -27,6 +29,7 @@ import { CommonModule } from '@angular/common';
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     domain: NcTaskPlanTemplateDomain;
+    refreshDataSource = signal<number>(0);
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(angularDataService: AngularDataService, ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, navigationService: NavigationService,
@@ -41,6 +44,8 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
+        [DOMAIN_EVENT_TYPES.RECORD_CHANGED, DOMAIN_EVENT_TYPES.CREATE_RECORD, DOMAIN_EVENT_TYPES.CANCEL_CHANGES]
+            .forEach(event => this.subscribeToEventQueueService(this.domain as any, event, () => this.refreshDataSource.update(v => v + 1)));
     }
 
     ngOnDestroy(): void {

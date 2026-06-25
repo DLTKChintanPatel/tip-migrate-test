@@ -13,6 +13,7 @@ public class WorkOrderNotesResponseDTO extends BaseDTO{
     private String text;
     private Long attachmentGrp;
     private Long notesMtsn;
+    private Long workOrderRevision;
     
     public String getText() {
         return text;
@@ -36,5 +37,13 @@ public class WorkOrderNotesResponseDTO extends BaseDTO{
 
     public void setNotesMtsn(Long notesMtsn) {
         this.notesMtsn = notesMtsn;
+    }
+
+    public Long getWorkOrderRevision() {
+        return workOrderRevision;
+    }
+
+    public void setWorkOrderRevision(Long workOrderRevision) {
+        this.workOrderRevision = workOrderRevision;
     }
 }

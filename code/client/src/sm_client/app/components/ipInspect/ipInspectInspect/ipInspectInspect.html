@@ -44,13 +44,17 @@
         </div>
         <div class="row">
             <!-- left column-->
-            @if (domain.selectedCriteria()?.attachment) {
+            @if (domain.selectedCriteria()?.attachmentGrpViewable) {
                 <div class="col-xs-12 col-sm-12 col-md-6">
-                    <tip-zoom-zoom-image [fieldName]="domain.selectedCriteria()?.pk" [visibleImage]="inspectionImage()" [lang]="lang()"></tip-zoom-zoom-image>
+                    <div style="height:400px;">
+                        <div id="ipImageDiv" [ngStyle]="{'height':'390px','overflow': 'hidden', 'width':'100%'}">
+                            <img [src]="image()" style="height:inherit;display: block; margin-left: auto; margin-right: auto; height: 300px;" />
+                        </div>
+                    </div>
                 </div>
             }
             <!-- right column-->
-            <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria()?.attachment }">
+            <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria()?.attachmentGrpViewable }">
                 <div class="row pull-right" [hidden]="resultRemarksExpanded()">
                     <button id='ipInspectInspectButton16' type="button" class="btn btn-default" [hidden]="instructionsExpanded()" (click)="expandInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
                     <button id='ipInspectInspectButton17' type="button" class="btn btn-primary" [hidden]="!instructionsExpanded()" (click)="contractInstructions()" style="pointer-events: auto;cursor:pointer"><i class="glyphicon glyphicon-fullscreen noMargin"></i></button>
@@ -71,7 +75,7 @@
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
                             <input id='ipInspectInspect1' type="text" [disabled]="!canEditIP() || (domain.inspectDetails().ipRec.inspStatus == 'C' && domain.inspectDetails().ipPwadmin.editClosedInsp == 'F')"
-                                [ngModel]="domain.selectedCriteria()?.faiResultTrace" (ngModelChange)="updateFaiResultTrace($event)" (change)="dataModified()" class="form-control" id="resultTraceability"
+                                [ngModel]="domain.selectedCriteria()?.faiResultTrace" (ngModelChange)="updateFaiResultTrace($event)" maxlength="30" class="form-control" id="resultTraceability"
                                 (focus)="helpModalListener(lang().RESULT_TRACEABILITY_NO, 'Result_Traceability_No', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:4')"/>
                         </div>
                     </div>

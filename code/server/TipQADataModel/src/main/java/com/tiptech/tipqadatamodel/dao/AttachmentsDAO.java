@@ -1882,10 +1882,31 @@ public class AttachmentsDAO extends BaseDAO {
     @Transactional
     public long instantiateAttachments(String module, String busUnit, long oldGrpId) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        return instantiateAttachments(session, module, busUnit, oldGrpId);
+        return instantiateAttachments(session, module, busUnit, busUnit, oldGrpId);
     }
 
     public long instantiateAttachments(Session session, String module, String busUnit, long oldGrpId) throws Exception {
+        return instantiateAttachments(session, module, busUnit, busUnit, oldGrpId);
+    }
+
+    @Transactional
+    public long instantiateAttachments(String module, String srcBusinessUnit, String destBusinessUnit, long oldGrpId) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return instantiateAttachments(session, module, srcBusinessUnit, destBusinessUnit, oldGrpId);
+    }
+
+    // Bug 2521530: Copy attachments from the criteria's source BU into a NEW attachment
+    // group under the destination BU. srcBusinessUnit is where the original IP/RI/AM/GT
+    // attachment grp lives (the Common Criteria's owning BU); destBusinessUnit is the BU
+    // that the new inspection/audit/cal record is being created in.
+    public long instantiateAttachments(Session session, String module,
+                                       String srcBusinessUnit, String destBusinessUnit,
+                                       long oldGrpId) throws Exception {
+
+        if (isNullorEmpty(srcBusinessUnit) || isNullorEmpty(destBusinessUnit)) {
+            throw new IllegalArgumentException(
+                "instantiateAttachments requires non-empty srcBusinessUnit and destBusinessUnit");
+        }
 
         CriteriaBuilder builder = session.getCriteriaBuilder();
 
@@ -1895,7 +1916,7 @@ public class AttachmentsDAO extends BaseDAO {
 
         final List<Predicate> predicates = new ArrayList<>(3);
 
-        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("businessUnit"), srcBusinessUnit));
         predicates.add(builder.equal(root.get("RStatus"), "A"));
         predicates.add(builder.equal(root.get("attachmentGrp"), oldGrpId));
 
@@ -1906,9 +1927,8 @@ public class AttachmentsDAO extends BaseDAO {
         if (!rlist.isEmpty()) {
             String relName = module.toUpperCase() + "_GRP_TO_ATTACH";
             String atName = module.toUpperCase() + "_CRIT_ATTACH";
-            // new grp #
-            newGrpId = getNextId(relName, busUnit, "ATTACHMENT_GRP");
-            // copy/etc
+            // new grp # is generated under the destination BU's sequence
+            newGrpId = getNextId(relName, destBusinessUnit, "ATTACHMENT_GRP");
 
             for ( GrpToAttach oldGrp : rlist) {
                 AttachmentResponseDTO oldAt = getAttachment(session, module.toUpperCase(), oldGrp.getBusinessUnit(), oldGrp.getAtSn(), oldGrp.getAtRev());
@@ -1916,7 +1936,7 @@ public class AttachmentsDAO extends BaseDAO {
                 if (oldAt != null && oldAt.getMessage().startsWith("Success")) {
 
                     AttachmentUpdateRequestDTO ur = new AttachmentUpdateRequestDTO();
-                    ur.setBusinessUnit(busUnit);
+                    ur.setBusinessUnit(destBusinessUnit);
                     ur.setDocViewed("F");
                     ur.setFilename(oldAt.getFilename());
                     ur.setProprietary(oldAt.getProprietary());
@@ -1939,7 +1959,7 @@ public class AttachmentsDAO extends BaseDAO {
 
                     GrpToAttach newGrp = (GrpToAttach) c.getDeclaredConstructor().newInstance();
                     newGrp.setAttachmentGrp(newGrpId);
-                    newGrp.setBusinessUnit(busUnit);
+                    newGrp.setBusinessUnit(destBusinessUnit);
                     newGrp.setrStatus("A");
                     newGrp.setAtSn(res.getAtSn());
                     newGrp.setAtRev(res.getAtRev());

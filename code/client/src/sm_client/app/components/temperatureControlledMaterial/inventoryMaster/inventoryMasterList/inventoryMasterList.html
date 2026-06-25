@@ -43,5 +43,5 @@
     </div>
 </div>
 <tip-condition-format [lang]="lang()" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate()"
-                        (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
+                        (onContentReady)="refreshGrid()" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>

@@ -527,23 +527,26 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.data) {
                 this.selectedAssociation = e.data;
             }
-            e.component.selectRows([this.selectedAssociation], false);
+            if (e.rowIndex >= 0) {
+                e.component.selectRowsByIndexes([e.rowIndex]);
+            }
         };
 
         gridConfig.onEditorPreparing =  (e) => {
-            let valueChangedSuper;
-            if (e.parentType === "dataRow" && e.dataField === "associationType") {
+            if (e.parentType === "dataRow" && (e.dataField === "associationType" || e.dataField === "association")) {
                 let currentRow = e.row.data;
-                e.editorOptions.readOnly = this.domain.addedAssociationList
-                    .findIndex(x => x.association == currentRow.association
-                                 && x.associationType == currentRow.associationType) < 0;
-                valueChangedSuper = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged =  (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                e.editorOptions.readOnly = !!currentRow?.acIdAssociationPk;
+                const valueChangedSuper = e.editorOptions.onValueChanged;
+                e.editorOptions.onValueChanged = (args) => {
+                    // Mutate row data directly here (in addition to DX's own setCellValue path)
+                    // so that by the time save-button click runs validation, lastRow.association
+                    // is already set — blur fires synchronously before click, so this lands first.
+                    if (e.dataField === "association" && currentRow) {
+                        currentRow.association = args.value ? String(args.value).toUpperCase() : args.value;
+                    }
                     this.associationDataChanged();
                     valueChangedSuper(args);
                 };
@@ -551,11 +554,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         gridConfig.onEditingStart = (e) => {
-
-             e.cancel = this.domain.addedAssociationList
-            .findIndex(x => x.association == this.selectedAssociation.association
-                         && x.associationType == this.selectedAssociation.associationType) < 0;
-           
+            e.cancel = !!e.data?.acIdAssociationPk;
         }
 
         gridConfig.onSelectionChanged = (e) => {
@@ -565,6 +564,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.stateStoring = this.loginIdAssociationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.loginIdAssociationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
+    }
+
+    override validateAssociationData() {
+        const grid = this.loginIdAssociationDataGrid()?.getGridInstance();
+        if (grid) {
+            grid.closeEditCell();
+        }
+        return super.validateAssociationData();
     }
 
     createNewAssociation() {
@@ -579,8 +586,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 this.domain.addedAssociationList.push(newRow);
                 this.associationDataChanged();
                 this.selectedAssociation = newRow;
-                grid.refresh();
-                grid.selectRows([this.selectedAssociation], false);
             });
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.lang()[warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -591,12 +596,16 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         let grid = this.loginIdAssociationDataGrid().getGridInstance();
         let selectedRow = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         if (selectedRow) {
-            let index = this.domain.addedAssociationList
-                .findIndex(x => x.association == selectedRow.association
-                                && x.associationType == selectedRow.associationType);
-
-            if (index > -1) {
-                this.domain.addedAssociationList.splice(index, 1);
+            if (!selectedRow.acIdAssociationPk) {
+                // New (in-memory) row — drop from addedAssociationList; do NOT send to
+                // backend as a delete (it was never saved, so getLoginAssociation would
+                // return null and the server would NPE on setDateModified).
+                const index = this.domain.addedAssociationList.findIndex(x =>
+                    x === selectedRow ||
+                    (x.association == selectedRow.association && x.associationType == selectedRow.associationType));
+                if (index > -1) {
+                    this.domain.addedAssociationList.splice(index, 1);
+                }
             } else {
                 this.domain.deletedAssociationList.push(selectedRow);
             }
@@ -614,11 +623,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             grid.selectRowsByIndexes([newLength > dataIndex ? dataIndex : dataIndex - 1]);
             this.selectedAssociation = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         }
-    }
-
-    onAssociationValueChanged(e, options) {
-        options.data.association = lodash.toUpper(e.value);
-        this.associationDataChanged();
     }
 
     associationAuditTrail() {

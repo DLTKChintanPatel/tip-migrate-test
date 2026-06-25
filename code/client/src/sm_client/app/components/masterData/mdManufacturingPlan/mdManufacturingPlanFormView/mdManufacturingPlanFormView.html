@@ -1,4 +1,5 @@
 <!-- --ignore-html-conversion -->
+<div hidden>{{refreshDataSource()}}</div>
 <div class="white-bk">
     <!-- Audit Trail Modal -->
     <div class="modal" id="mdManufacturingPlanAuditTrailListModal" tabindex="-1" role="dialog"
@@ -172,7 +173,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor1' #sfHeaderContainer
-                    [(value)]="demoModel3"
+                    [value]="demoModel3()" (valueChange)="demoModel3.set($event)"
                     [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState()">
                     </dx-html-editor>
                     <tip-attachment-bar  #sfHeaderText
@@ -222,7 +223,7 @@
             <div class="row">
                 <div class="col-sm-12">
                 <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor2' #changeCommentsContainer
-                [(value)]="demoModel1"
+                [value]="demoModel1()" (valueChange)="demoModel1.set($event)"
                 [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                 </dx-html-editor>
                 </div>
@@ -250,7 +251,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor3' #planCommentsContainer
-                    [(value)]="demoModel2"
+                    [value]="demoModel2()" (valueChange)="demoModel2.set($event)"
                     [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                     </dx-html-editor>
                 </div>

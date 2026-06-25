@@ -857,6 +857,9 @@ public class RoutingCodeService {
             outbound.setReworkStep(step.getReworkStep());
             outbound.setRoutingSequenceId(step.getRoutingSequenceId());
             outbound.setRoutingRevision(step.getRoutingRevision());
+            // TFS-2093935-JMW-0013.11: Copy date effectiveness fields
+            outbound.setStartDate(step.getStartDate());
+            outbound.setEndDate(step.getEndDate());
 
             // Set fields not in source to null
             outbound.setStepType(null);

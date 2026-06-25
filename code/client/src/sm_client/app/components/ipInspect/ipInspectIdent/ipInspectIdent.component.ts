@@ -376,6 +376,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.ipTypeParamsDomain.saveDataDisable = false;
         this.ipTypeParamsDomain.dataChanged = true;
         this.ipTypeParamsDomain.deleteDisable = true;
+        // Immediately reflect the Validate/Required selection (asterisk/red border) on every configurable field, without waiting for a reload.
+        [this.criticalView(), this.adminDrawerView()].forEach(view => {
+            view.forEach(el => {
+                if (el && (el.isValidationIconVisible || el.isRequiredIconVisible)) {
+                    el.isRequired = !el.isLocked && (el.validationType == 'V' || el.forceRequired);
+                }
+            });
+        });
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -439,7 +448,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
                     this.enableDisableShowHideFields();
                     this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
-                    if (!this.canEditIpUiConfig) {
+                    this.refreshDataSource.update(v => v + 1);
+                    if (!this.canEditIpUiConfig()) {
                         this.criticalView.update(view => {
                             uiLayoutUtils.disableValidationIcons(view);
                             return [...view];
@@ -459,14 +469,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                             this.checkRecordLockStatus(this.domain.inspectDetails().ipRec.ipsn).then( data => {
                                 if (!objectIsEmpty(data)) {
                                     if (data.message) {
-                                        this.warningMessage = this.getVariMessage(data.message);
-                                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                        this.warningMessage.set(this.getVariMessage(data.message));
+                                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                                     } else if ( data.isLocked && this.domain.lockedByOther()) {
                                         //Only two fields are editable in screen
                                         this.setScreenViewOnly();
                                         if (data.lockedBy != this.userData.loginId) {
-                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                                            this.warningMessage.set(this.generateRecordLockInfoMessage(data));
+                                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                                         }
                                     } else {
                                         this.subscribeRecordLockUpdate(this.domain.inspectDetails().ipRec);
@@ -1275,8 +1285,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     enableDisableShowHideFields() {
 
         // set default readonly and change...
-        Object.keys( this.lookUpUIElementById ).forEach( ( key ) => {
-            let item = this.lookUpUIElementById.get(key);
+        this.lookUpUIElementById.forEach( ( item, key ) => {
             item.isReadOnly = false;
             item.ngChangeEvent = this.valChanged.bind(this);
         } );
@@ -1463,8 +1472,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().ERROR_SAVING_UI_LAYOUT + result.message);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             this.updateCreateUi(adminDrawerView, criticalView);
         });
@@ -1567,8 +1576,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
-                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().ERROR_SAVING_UI_LAYOUT + result.message);
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -1582,8 +1591,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     auditTrail () {
-        this.warningMessage = "Coming Soon!";
-        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+        this.warningMessage.set("Coming Soon!");
+        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     showAuditTrail() {
@@ -2003,8 +2012,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             for (const element of selectedElements) {
                 let duplicateElement = this.lookUpUIElementById.get(element.elementId);
                 if ( duplicateElement ) {
-                    this.warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.warningMessage.set(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let newElementToAdd = structuredClone( element );
                     this.prepareElementToDisplay( newElementToAdd, true );
@@ -2127,8 +2136,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
@@ -2156,6 +2165,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngAfterViewInit(): void {
         this.activate();
+        this.auditTrailComponent.loadComponent();
     }
 }
 

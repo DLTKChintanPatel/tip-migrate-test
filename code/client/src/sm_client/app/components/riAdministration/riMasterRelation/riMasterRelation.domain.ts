@@ -184,19 +184,18 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     }
 
     getNewRecord(userData: any): RiMasterQueryResultRecordDTO {
+        const dflt = this.riSetup?.dfltKeyRelVal;
         return {
             isSkipLotModified:      false,
             isFirstReceiptModified: false,
             isSamplingModified:     false,
             rstatus:                "A",
-            partRevision:           this.newRecordNavigationState == "/app/rimasterrelation/rimasterrelationsampling"
-                                        ? this.riSetup.substPartRev
-                                        : null,
-            partNumber:             "",
-            manufacturer:           "",
-            supplier:               "",
-            siteCode:               "",
-            partFamily:             "",
+            partRevision:           this.partRevisionDisabled ? this.riSetup?.substPartRev : null,
+            partNumber:             this.partNumberDisabled       ? dflt : "",
+            manufacturer:           this.manufacturerDisabled     ? dflt : "",
+            supplier:               this.supplierSiteCodeDisabled ? dflt : "",
+            siteCode:               this.supplierSiteCodeDisabled ? dflt : "",
+            partFamily:             this.partFamilyDisabled       ? dflt : "",
             businessUnit:           userData.businessUnit,
             riMasterPk:             0,
             useAsFirstRcpt:         "F",

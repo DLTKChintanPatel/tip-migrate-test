@@ -228,6 +228,28 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Ensure the SQLite schema exists before a batch job begins.
+     * Called from DMSVectorSyncJobListener.beforeJob() to self-heal when the startup
+     * init() was skipped (e.g. G_SETUP unreachable at Tomcat startup with a fresh dela.db).
+     * Uses CREATE TABLE IF NOT EXISTS throughout so it is fully idempotent.
+     */
+    public void ensureSchemaInitialized() {
+        try {
+            List<String> tables = jdbcTemplate.queryForList(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name='dela_documents'",
+                String.class);
+            if (tables.isEmpty()) {
+                logger.warn("dela_documents table missing — schema was not initialized at startup. Initializing now...");
+                initializeSchema();
+                logger.info("✓ SQLite schema bootstrapped successfully by beforeJob()");
+            }
+        } catch (Exception e) {
+            logger.error("Failed to bootstrap SQLite schema in beforeJob(): {}", e.getMessage(), e);
+            throw new RuntimeException("SQLite schema bootstrap failed", e);
+        }
+    }
+
+    /**
      * Initialize database schema if not exists
      */
     private void initializeSchema() {
@@ -305,6 +327,12 @@ public class DelaSQLiteRepository {
             } catch (Exception e) {
                 logger.debug("program_code column already exists in dela_documents (migration skipped)");
             }
+            try {
+                jdbcTemplate.execute("ALTER TABLE dela_document_chunks ADD COLUMN business_unit TEXT");
+                logger.info("✓ Migration: added business_unit column to dela_document_chunks");
+            } catch (Exception e) {
+                logger.debug("business_unit column already exists in dela_document_chunks (migration skipped)");
+            }
 
             // Create FTS5 full-text search table
             jdbcTemplate.execute(
@@ -326,6 +354,7 @@ public class DelaSQLiteRepository {
                 "  chunk_text TEXT NOT NULL," +
                 "  chunk_tokens INTEGER," +
                 "  vector_id TEXT," +
+                "  business_unit TEXT," +
                 "  created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
                 "  FOREIGN KEY (dmsn) REFERENCES dela_documents(dmsn) ON DELETE CASCADE" +
                 ")"
@@ -545,6 +574,27 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Update dm_status for a specific (DMSN, BUSINESS_UNIT) row in dela_documents.
+     * Called by ObsoleteCleanupTasklet to mark OBS documents as 'V' so that
+     * DelaPermissionFilterService can apply alwViewObsDoc filtering at query time.
+     *
+     * @param dmsn         Document serial number
+     * @param businessUnit Business unit
+     * @param status       New dm_status value (e.g. 'V' for OBS/VD)
+     */
+    public void updateDmStatusForBu(String dmsn, String businessUnit, String status) {
+        try {
+            jdbcTemplate.update(
+                "UPDATE dela_documents SET dm_status = ? WHERE dmsn = ? AND business_unit = ?",
+                status, dmsn, businessUnit);
+            logger.info("Updated dm_status to '{}' for DMSN={} BU={}", status, dmsn, businessUnit);
+        } catch (Exception e) {
+            logger.error("Failed to update dm_status for DMSN={} BU={}", dmsn, businessUnit, e);
+            throw new RuntimeException("Failed to update dm_status", e);
+        }
+    }
+
+    /**
      * Delete document and all related data
      */
     public void deleteDocument(String dmsn) {
@@ -609,20 +659,131 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Delete all chunks for a (DMSN, business unit) pair before re-indexing.
+     * Called by DMSDocumentWriter before inserting fresh chunks so that
+     * repeated re-indexing does not accumulate stale chunk rows.
+     */
+    public void deleteChunksForDocument(String dmsn, String businessUnit) {
+        try {
+            jdbcTemplate.update(
+                "DELETE FROM dela_document_chunks WHERE dmsn = ? AND business_unit = ?",
+                dmsn, businessUnit
+            );
+        } catch (Exception e) {
+            logger.warn("Failed to delete existing chunks for DMSN={} BU={}: {}", dmsn, businessUnit, e.getMessage());
+        }
+    }
+
+    /**
      * Save document chunk
      */
     public void saveDocumentChunk(String chunkId, String dmsn, int chunkIndex,
-                                  String chunkText, int tokenCount, String vectorId) {
+                                  String chunkText, int tokenCount, String vectorId, String businessUnit) {
         try {
             String sql = "INSERT OR REPLACE INTO dela_document_chunks " +
-                "(chunk_id, dmsn, chunk_index, chunk_text, chunk_tokens, vector_id) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+                    "(chunk_id, dmsn, chunk_index, chunk_text, chunk_tokens, vector_id, business_unit) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-            jdbcTemplate.update(sql, chunkId, dmsn, chunkIndex, chunkText, tokenCount, vectorId);
+            jdbcTemplate.update(sql, chunkId, dmsn, chunkIndex, chunkText, tokenCount, vectorId, businessUnit);
 
         } catch (Exception e) {
             logger.error("Failed to save document chunk: {}", chunkId, e);
         }
+    }
+
+    /**
+     * Direct part-number lookup against indexed document metadata.
+     *
+     * Vector search ranks short, template-shaped enrichment chunks like
+     * "[Associated Part Numbers: ABC-123]" poorly against natural-language queries,
+     * and embedding models can't reliably distinguish between similar alphanumeric
+     * part identifiers. So PN-based queries (which JMW-0002 was designed to support)
+     * frequently return zero hits even when the doc is indexed and the PN is linked.
+     *
+     * This method bypasses the vector path: given a list of PN-like tokens extracted
+     * from the query, it scans the comma-separated part_numbers column and returns
+     * matching documents directly. Comma-anchored LIKE prevents substring false
+     * positives between PNs that share prefixes (e.g., "ABC-12" vs "ABC-123").
+     *
+     * The result is merged with the vector search results in
+     * {@link com.tiptech.dela.service.DelaVectorSearchService} upstream of the
+     * permission filter — so JMW-0001 through JMW-0006 still apply.
+     *
+     * @param pnTokens   case-sensitive PN tokens to look up; empty list returns empty result
+     * @param businessUnit mandatory BU scope; matches the same isolation as vector search
+     * @return up to {@code limit} SearchResult rows, each populated from dela_documents
+     *         + chunk_index 0 from dela_document_chunks (for LLM context). Empty list on error.
+     */
+    public List<com.tiptech.dela.dto.SearchResult> findDocumentsByPartNumber(
+            List<String> pnTokens, String businessUnit, int limit) {
+        List<com.tiptech.dela.dto.SearchResult> results = new ArrayList<>();
+        if (pnTokens == null || pnTokens.isEmpty() || businessUnit == null || businessUnit.trim().isEmpty()) {
+            return results;
+        }
+
+        try {
+            StringBuilder sql = new StringBuilder(
+                "SELECT d.dmsn, d.business_unit, d.dm_status, d.file_name, d.document_title, " +
+                "       d.document_path, d.dept_number, d.dm_type_code, d.superseded, " +
+                "       d.project_code, d.part_numbers, d.program_code, d.file_type, " +
+                "       c.chunk_text AS first_chunk_text, c.chunk_id AS first_chunk_id " +
+                "FROM dela_documents d " +
+                "LEFT JOIN dela_document_chunks c " +
+                "  ON c.dmsn = d.dmsn AND c.business_unit = d.business_unit AND c.chunk_index = 0 " +
+                "WHERE d.business_unit = ? " +
+                "  AND d.part_numbers IS NOT NULL AND d.part_numbers != '' " +
+                "  AND ("
+            );
+            List<Object> params = new ArrayList<>();
+            params.add(businessUnit);
+            for (int i = 0; i < pnTokens.size(); i++) {
+                if (i > 0) sql.append(" OR ");
+                // Comma-anchored LIKE — '%,TOKEN,%' against ',' || part_numbers || ','
+                // ensures ABC-12 does NOT match ABC-123.
+                sql.append("',' || d.part_numbers || ',' LIKE ?");
+                params.add("%," + pnTokens.get(i) + ",%");
+            }
+            sql.append(") LIMIT ?");
+            params.add(limit > 0 ? limit : 50);
+
+            List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql.toString(), params.toArray());
+
+            for (Map<String, Object> row : rows) {
+                com.tiptech.dela.dto.SearchResult r = new com.tiptech.dela.dto.SearchResult();
+                String dmsn = (String) row.get("dmsn");
+                String bu = (String) row.get("business_unit");
+                r.setDmsn(dmsn);
+                r.setBusinessUnit(bu);
+                r.setDmStatus((String) row.get("dm_status"));
+                r.setFileName((String) row.get("file_name"));
+                r.setDocumentTitle((String) row.get("document_title"));
+                r.setDocumentPath((String) row.get("document_path"));
+                r.setDeptNumber((String) row.get("dept_number"));
+                r.setDmTypeCode((String) row.get("dm_type_code"));
+                r.setSuperseded((String) row.get("superseded"));
+                r.setProjectCode((String) row.get("project_code"));
+                r.setPartNumbers((String) row.get("part_numbers"));
+                r.setProgramCode((String) row.get("program_code"));
+                r.setFileType((String) row.get("file_type"));
+                // Synthetic chunkId — searchDocumentsEnhanced merges by chunkId, so if multiple
+                // PN-direct hits had null chunkId (LEFT JOIN miss for docs without chunks), they
+                // would collide on null and overwrite each other in the merge map. Using a
+                // deterministic synthetic ID ensures distinct PN-direct hits stay distinct, and
+                // same (dmsn,bu) from two enhanced-search passes deduplicates correctly.
+                String realChunkId = (String) row.get("first_chunk_id");
+                r.setChunkId(realChunkId != null ? realChunkId : "pn-direct-" + dmsn + "-" + bu);
+                r.setChunkIndex(0);
+                r.setChunkText((String) row.get("first_chunk_text"));
+                // Synthetic max similarity — direct PN match is a stronger signal than any
+                // cosine score and should sort above vector hits when both surface the doc.
+                r.setSimilarityScore(1.0);
+                results.add(r);
+            }
+            logger.debug("PN direct lookup: {} hits for tokens={} BU={}", results.size(), pnTokens, businessUnit);
+        } catch (Exception e) {
+            logger.error("PN direct lookup failed for tokens={} BU={}: {}", pnTokens, businessUnit, e.getMessage(), e);
+        }
+        return results;
     }
 
     /**
@@ -1684,7 +1845,7 @@ public class DelaSQLiteRepository {
                .append("  vectorlite_search(e.embedding_vector, ?, ?) as distance ")
                .append("FROM dela_embeddings e ")
                .append("INNER JOIN dela_document_chunks c ON c.embedding_rowid = e.rowid ")
-               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
                .append("WHERE vectorlite_search(e.embedding_vector, ?, ?) IS NOT NULL ");
 
             if (businessUnit != null && !businessUnit.trim().isEmpty()) {
@@ -1852,7 +2013,7 @@ public class DelaSQLiteRepository {
                .append("  d.superseded, ")     // JMW-0005: superseded flag
                .append("  d.program_code ")    // JMW-0004: program code access control
                .append("FROM dela_document_chunks c ")
-               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
                .append("WHERE c.vector_id IN (");
 
             // Add placeholders for rowids
@@ -1923,6 +2084,90 @@ public class DelaSQLiteRepository {
         } catch (Exception e) {
             logger.error("Python-based vector search failed: {}", e.getMessage(), e);
             throw new RuntimeException("Python-based vector search failed", e);
+        }
+    }
+
+    /**
+     * Keyword fallback search on chunk_text using LIKE.
+     *
+     * Called when vector similarity search returns 0 results. Searches the raw stored
+     * chunk text for any of the provided keywords. This handles queries like
+     * "tell me about alcazar" where the term appears only as a passing mention
+     * in a document and its chunk embedding is dominated by unrelated semantics.
+     *
+     * Results are assigned a fixed low similarity score (0.1) so the LLM still
+     * receives the context, but callers can distinguish keyword matches from
+     * real vector matches if needed.
+     *
+     * @param keywords list of search terms (already lower-cased by caller)
+     * @param limit max rows to return
+     * @param businessUnit optional BU filter
+     * @return list of result maps using the same keys as vectorSearchViaPython
+     */
+    public List<Map<String, Object>> keywordSearchChunks(List<String> keywords, int limit, String businessUnit) {
+        if (keywords == null || keywords.isEmpty()) return new ArrayList<>();
+
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("SELECT DISTINCT c.chunk_id, c.dmsn, c.chunk_index, c.chunk_text, ")
+               .append("  c.chunk_tokens, c.vector_id, ")
+               .append("  d.document_title, d.file_name, d.document_path, d.business_unit, ")
+               .append("  d.file_type, d.dm_status, d.dept_number, d.project_code, ")
+               .append("  d.part_numbers, d.dm_type_code, d.superseded, d.program_code ")
+               .append("FROM dela_document_chunks c ")
+               .append("INNER JOIN dela_documents d ON d.dmsn = c.dmsn AND (c.business_unit IS NULL OR d.business_unit = c.business_unit) ")
+               .append("WHERE (");
+
+            List<Object> params = new ArrayList<>();
+            for (int i = 0; i < keywords.size(); i++) {
+                if (i > 0) sql.append(" OR ");
+                sql.append("LOWER(c.chunk_text) LIKE ? OR LOWER(d.document_title) LIKE ?");
+                params.add("%" + keywords.get(i).toLowerCase() + "%");
+                params.add("%" + keywords.get(i).toLowerCase() + "%");
+            }
+            sql.append(")");
+
+            if (businessUnit != null && !businessUnit.trim().isEmpty()) {
+                sql.append(" AND d.business_unit = ?");
+                params.add(businessUnit);
+            }
+
+            sql.append(" LIMIT ?");
+            params.add(limit);
+
+            logger.info("Keyword fallback search: keywords={}, BU={}", keywords, businessUnit);
+
+            return jdbcTemplate.query(sql.toString(), params.toArray(), (rs, rowNum) -> {
+                String vectorIdStr = rs.getString("vector_id");
+                Long vectorId = vectorIdStr != null ? Long.parseLong(vectorIdStr) : null;
+
+                Map<String, Object> result = new HashMap<>();
+                result.put("chunkId",       rs.getString("chunk_id"));
+                result.put("dmsn",          rs.getString("dmsn"));
+                result.put("chunkIndex",    rs.getInt("chunk_index"));
+                result.put("chunkText",     rs.getString("chunk_text"));
+                result.put("chunkTokens",   rs.getInt("chunk_tokens"));
+                result.put("vectorId",      vectorId);
+                result.put("documentTitle", rs.getString("document_title"));
+                result.put("fileName",      rs.getString("file_name"));
+                result.put("documentPath",  rs.getString("document_path"));
+                result.put("businessUnit",  rs.getString("business_unit"));
+                result.put("fileType",      rs.getString("file_type"));
+                result.put("dmStatus",      rs.getString("dm_status"));
+                result.put("deptNumber",    rs.getString("dept_number"));
+                result.put("projectCode",   rs.getString("project_code"));
+                result.put("partNumbers",   rs.getString("part_numbers"));
+                result.put("dmTypeCode",    rs.getString("dm_type_code"));
+                result.put("superseded",    rs.getString("superseded"));
+                result.put("programCode",   rs.getString("program_code"));
+                result.put("similarityScore", 0.1);
+                result.put("distance",        0.9);
+                return result;
+            });
+
+        } catch (Exception e) {
+            logger.error("Keyword fallback search failed: {}", e.getMessage(), e);
+            return new ArrayList<>();
         }
     }
 

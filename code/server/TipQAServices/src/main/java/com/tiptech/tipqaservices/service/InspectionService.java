@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
@@ -61,6 +62,7 @@ import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
@@ -340,6 +342,9 @@ public class InspectionService {
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+
+    @Autowired
+    private WarehouseDAO warehouseDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -1329,7 +1334,6 @@ public class InspectionService {
 
         copyProperties( req.getIpRec(), ipRecord, ignoreArray );
 
-
         IpType ipType = inspectionDAO.getIpType( ipRecord.getTypeCode(), ipRecord.getTypeRev(), ipRecord.getBusinessUnit() );
         IpSetup ipSetup = inspectionDAO.getIpSetup( ipRecord.getBusinessUnit() );
 
@@ -1350,6 +1354,11 @@ public class InspectionService {
             if(!isNull(req.getIsInitiating()) && req.getIsInitiating()){
                 ipRecord.setInspStatus("S");
                 ipRecord.setDateInsp(dateUtils.getCurrentUTCDate());
+                // Reset quantity fields to zero during initiation to prevent stale values
+                ipRecord.setQtyAccepted(BigDecimal.ZERO);
+                ipRecord.setQtyRejected(BigDecimal.ZERO);
+                ipRecord.setQtyMrb(BigDecimal.ZERO);
+                ipRecord.setQtyScrap(BigDecimal.ZERO);
             }
 
             String comment = req.getIpRec().getComments();
@@ -1395,6 +1404,7 @@ public class InspectionService {
             }
 
             inspectionDAO.saveIpRecord( ipRecord );
+
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
             } else {
@@ -1639,8 +1649,10 @@ public class InspectionService {
             ipResult.setInspectionLevel(dto.getInspectionLevel());
             long oldGrp = dto.getAttachmentGrp();
             if ( oldGrp > 0) {
-                // casing of "Ip" required for CriteriaBuilder
-                long newGrp = attachmentsDAO.instantiateAttachments("Ip", dto.getBusinessUnit(), oldGrp);
+                // Bug 2521530: src BU = criteria's originating BU (where the common-crit attachment lives),
+                // dest BU = the inspection's BU. Passing dest twice copied unrelated rows from the wrong BU.
+                String srcBu = isNullorEmpty(dto.getOriginatingBusinessUnit()) ? dto.getBusinessUnit() : dto.getOriginatingBusinessUnit();
+                long newGrp = attachmentsDAO.instantiateAttachments("Ip", srcBu, dto.getBusinessUnit(), oldGrp);
                 ipResult.setInstAttachmentGrp(newGrp);
             } else {
                 ipResult.setInstAttachmentGrp(0L);
@@ -2007,6 +2019,17 @@ public class InspectionService {
         gHostTrans.setQtyMrb(ipRecordQtyMrb);
         gHostTrans.setQtyRejected(ipRecordQtyRejected);
         gHostTrans.setQtyScrap(ipRecordQtyScrap);
+        //Check for REASON_CD_SCRAP, REJ_RSN_CD triggered when the scrap qty > 0 when outbound agent runs.
+        //For IP: In G_HOST_TRANS table Reason code REASON_CD_SCRAP, REJ_RSN_CD will only be updated if the warehouse is filled in for IP
+        if (!isNullorEmpty(inspectionResponseDTO.getWarehouse())) {
+            List<String> buList = businessUnitService.getBusinessUnitList(inspectionResponseDTO.getBusinessUnit());
+            List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, inspectionResponseDTO.getWarehouse(), null, null, null, null);
+            if (!warehouses.isEmpty()) {
+                GWarehouse warehouse = warehouses.get(0);
+                gHostTrans.setReasonCdReject(warehouse.getReasonCdReject() == null ? null : warehouse.getReasonCdReject().toUpperCase());
+                gHostTrans.setReasonCdScrap(warehouse.getReasonCdScrap() == null ? null : warehouse.getReasonCdScrap().toUpperCase());
+            }
+        }
         gHostTrans.setInspId( ipsn );
         gHostTrans.setDateModified( dateUtils.getCurrentUTCDate() );
         if ( "C".equals( inspectionResponseDTO.getInspStatus() ) ) {
@@ -3845,8 +3868,10 @@ public class InspectionService {
         ipResult.setRevisionDate( utilDAO.getCurrentUTCDate() );
         long oldGrp = crit.getAttachmentGrp();
         if (oldGrp > 0) {
-            // casing of "Ip" required for CriteriaBuilder
-            long newGrp = attachmentsDAO.instantiateAttachments("Ip", ipResult.getBusinessUnit(), oldGrp);
+            // Bug 2521530: src BU = the IP_COMM_CRIT row's BU (the criteria's owning BU);
+            // dest BU = the inspection's BU.
+            long newGrp = attachmentsDAO.instantiateAttachments("Ip",
+                    crit.getBusinessUnit(), ipResult.getBusinessUnit(), oldGrp);
             ipResult.setInstAttachmentGrp(newGrp);
         } else {
             ipResult.setInstAttachmentGrp(0L);
@@ -5031,9 +5056,9 @@ public class InspectionService {
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCriteria.setDateApproved(now);
                 ipCriteria.setCritStatus("A");
-                ipCriteria.setApprovedBy("system");
+                ipCriteria.setApprovedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                 ipCriteria.setIsApprovedByModified("F");
-                ipCriteria.setCompletedBy("system");
+                ipCriteria.setCompletedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                 ipCriteria.setDateCompleted(now);
             } else if(!isNull(ipCriteria.getIsApprovedByModified()) && ipCriteria.getIsApprovedByModified().equals("T")) {
                 ipCriteria.setDateApproved(now);
@@ -5069,7 +5094,7 @@ public class InspectionService {
                     ipCriteria.setDateApproved(null);
                     ipCriteria.setCritStatus("W");
                     ipCriteria.setApprovedBy(null);
-                    ipCriteria.setCompletedBy("system");
+                    ipCriteria.setCompletedBy(fromGenericIntf ? "system" : userInfo.getLoginId());
                     ipCriteria.setDateCompleted(now);
                 }
             }
@@ -5394,9 +5419,9 @@ public class InspectionService {
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCommonCriteria.setDateApproved(now);
                 ipCommonCriteria.setCritStatus("A");
-                ipCommonCriteria.setApprovedBy("system");
+                ipCommonCriteria.setApprovedBy(userInfo.getLoginId());
                 requestData.setIsApprovedByModified("F");
-                ipCommonCriteria.setCompletedBy("system");
+                ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
                 ipCommonCriteria.setDateCompleted(now);
             } else if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
                 ipCommonCriteria.setDateApproved(now);
@@ -5423,7 +5448,7 @@ public class InspectionService {
                     ipCommonCriteria.setDateApproved(null);
                     ipCommonCriteria.setCritStatus("W");
                     ipCommonCriteria.setApprovedBy(null);
-                    ipCommonCriteria.setCompletedBy("system");
+                    ipCommonCriteria.setCompletedBy(userInfo.getLoginId());
                     ipCommonCriteria.setDateCompleted(now);
                 }
             }
@@ -7409,38 +7434,40 @@ public class InspectionService {
                 // common criteria
                 IpCommCrit crit = inspectionDAO.getIpCommonCriteriaByCritCode(res.getCritCode(), res.getOriginatingBusinessUnit());
 
-                if ("C".equals(crit.getAccountability())) {
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    List<String> toolNumList = toolList.stream()
-                            .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null)
-                            .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
-                            .collect(Collectors.toList());
-                    String toolNums = String.join(", ", toolNumList);
-                    dto3.setTooling(toolNums);
-                } else if ("P".equals(crit.getAccountability())) {
-                    dto.setProcessSpec(res.getProcessSpec());
-                    dto.setProcessCategory(res.getProcessCategory());
-                    dto.setProcessName(crit.getCritDesc());
-                    dto.setCustomerApproval(res.getCustomerApproval());
-                }
-
-                if ("F".equals(crit.getAccountability())) {
-                    String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(functionalTest)) {
-                        functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
-                    } else {
-                        functionalTest = regCritFunctionaltestResult;
+                if (!isNull(crit)) {
+                    if ("C".equals(crit.getAccountability())) {
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+                        List<String> toolNumList = toolList.stream()
+                                .filter(item-> crit.getCritCode().equals(item.getCritCode()) && item.getAssetNum()!=null)
+                                .map(item-> item.getAssetDesc()!= null ? String.format("%s %s",item.getAssetNum(),item.getAssetDesc()) : item.getAssetNum())
+                                .collect(Collectors.toList());
+                        String toolNums = String.join(", ", toolNumList);
+                        dto3.setTooling(toolNums);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        dto.setProcessSpec(res.getProcessSpec());
+                        dto.setProcessCategory(res.getProcessCategory());
+                        dto.setProcessName(crit.getCritDesc());
+                        dto.setCustomerApproval(res.getCustomerApproval());
                     }
-                }
-                if ("A".equals(crit.getAccountability())) {
-                    String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
-                    if(!isNullorEmpty(acceptanceReport)) {
-                        acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
-                    } else {
-                        acceptanceReport = regCritAcceptanceReportResult;
+
+                    if ("F".equals(crit.getAccountability())) {
+                        String regCritFunctionaltestResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(functionalTest)) {
+                            functionalTest = functionalTest + ", " + regCritFunctionaltestResult;
+                        } else {
+                            functionalTest = regCritFunctionaltestResult;
+                        }
+                    }
+                    if ("A".equals(crit.getAccountability())) {
+                        String regCritAcceptanceReportResult = getCriteriaFaiReportString(ipsn, crit.getCritDesc(), crit.getTarget(), res);
+                        if(!isNullorEmpty(acceptanceReport)) {
+                            acceptanceReport = acceptanceReport + ", " + regCritAcceptanceReportResult;
+                        } else {
+                            acceptanceReport = regCritAcceptanceReportResult;
+                        }
                     }
                 }
             }
@@ -7823,6 +7850,7 @@ public class InspectionService {
             } else {
                 ipSampLevel.setIpMasterPk(ipMasterPk);
                 ipSampLevel.setCurrLvlRev(1L);
+                ipSampLevel.setChangeEvent(dateUtils.getCurrentUTCDate());
             }
             populateDefaultValues(ipSampLevel, ipMasterPk);
 

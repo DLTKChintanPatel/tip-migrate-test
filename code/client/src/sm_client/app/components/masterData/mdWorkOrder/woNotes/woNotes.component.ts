@@ -139,7 +139,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     saveAttachments (attachmentGrp: number) {
-        this.workOrderAttachSettings.attachmentGrp = attachmentGrp;
+        this.workOrderAttachSettings = { ...this.workOrderAttachSettings, attachmentGrp };
         this.dataChanged();
         this.cdr.markForCheck();
     }
@@ -183,7 +183,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                         this.navigate(['error'], { "data": data.message });
                     } else {
                         this.workOrderNotes = data.text;
-                        this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.workOrderAttachSettings = { ...this.workOrderAttachSettings, attachmentGrp: data.attachmentGrp };
                         this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                         this.cdr.markForCheck();
@@ -195,7 +195,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         } else {
             // For new work orders, initialize with empty values
             this.workOrderNotes = "";
-            this.workOrderAttachSettings.attachmentGrp = 0;
+            this.workOrderAttachSettings = { ...this.workOrderAttachSettings, attachmentGrp: 0 };
             this.prevAttachmentGrp = 0;
             this.cdr.markForCheck();
         }
@@ -219,13 +219,18 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     } else {
                         this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;
-                        this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.workOrderAttachSettings = { ...this.workOrderAttachSettings, attachmentGrp: data.attachmentGrp };
                         this.prevAttachmentGrp = data.attachmentGrp;
                         this.domain.setWorkOrderNotesData(data);
                         this.domain.recordEdited = false;
                         this.domain.selectedListRow.attachmentGrp = data.attachmentGrp;
                         this.domain.selectedListRow.workOrderNoteMtsn = data.notesMtsn;
-                        this.cdr.markForCheck();
+                        // Sync revision to prevent G_WORK_ORDERS_AUDIT001 unique constraint violation on subsequent saves (Bug-2642372)
+                        if (data.workOrderRevision != null) {
+                            this.domain.selectedListRow.workOrderRevision = data.workOrderRevision;
+                            this.domain.currentGridResults[this.domain.currentWoRecordIndex].workOrderRevision = data.workOrderRevision;
+                        }
+						this.cdr.markForCheck();
                         setTimeout(() => {
                             this.isDataLoading = false;
                         }, 600);

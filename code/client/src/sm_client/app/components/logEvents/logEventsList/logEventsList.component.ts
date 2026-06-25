@@ -72,17 +72,16 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.domain.dispatchEvent("UPDATE_HEADER");
     }
 
-    drilldownPlanner(partPlanner) : void {
-        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.showInfoDrilldownFrom(partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
-        }, 100);
+    drilldownPlanner(data: SnLogEventSummaryDTO) : void {
+        if (!data) { return; }
+        this.showInfoDrilldownFrom(data.partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER, data.businessUnit);
     }
 
-    showInfoDrilldownFrom(fieldData, caption, type): void {
+    showInfoDrilldownFrom(fieldData, caption, type, businessUnit): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "businessUnit": businessUnit,
                 "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(component => {

@@ -59,9 +59,10 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         this.domain.routeScreenReadOnly.set(false);
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
                 
-        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
-        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
-                !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
+        // Fix Bug #2319898 + regression fix: Accept Edit access from either SFE Routing or MD Routing
+        const hasRoutingEditAccess = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == 'E'
+            || this.userData.menuAccessMap.MDfrmRouting953?.accessType == 'E';
+        if ( !hasRoutingEditAccess || !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly.set(true);
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -190,6 +191,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                         this.resetRecordSubscription(this.domain.oldRouteCode.grouteCodePk, data.routeCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
                     }
                     this.domain.routingData.gRouteCode = data.routeCode;
+                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.domain.routingData.operationSteps = data.operationSteps;
                     this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                     this.setGRouteCode();
@@ -229,6 +231,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                     //There are few cases where the application wants to access gRouteCode property from
                     // routinData object but in case of reactivation, routingData object does not have gRouteCode object as property
                     this.domain.routingData.gRouteCode = data.routeCode;
+                    this.mdManufacturingPlanRoutingComponent.routingDataVersion.update(v => v + 1);
                     this.setGRouteCode();
                     if (data.routeCode) {
                         this.mdManufacturingPlanRoutingComponent.populateRouteFieldsOfCurrentSelectedPlan(data.routeCode, data.updatedPlan);
@@ -245,6 +248,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     allowUpdatingRoute() {
+        this.mdManufacturingPlanRoutingComponent.routingDataVersion();
         return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly() && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }

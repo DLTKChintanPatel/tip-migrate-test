@@ -2,15 +2,17 @@
 <div class="row">
     <div class="col-sm-12">
         <dx-html-editor id='findFormTextAttachmentHTMLEditor1' #findFormHtmlEditor
-            [(value)]="memoText"
-            [readOnly]="!editable"
+            [value]="memoText()"
+            (valueChange)="memoText.set($event)"
+            [readOnly]="!editable()"
         ></dx-html-editor>
     </div>
     <div class="col-sm-12">
-        <tip-attachment-bar 
+        <tip-attachment-bar
             #findFormAttachment
             [lang]="lang()"
-            [(settings)]="attachmentSettings" 
+            [settings]="attachmentSettings()"
+            (settingsChange)="attachmentSettings.set($event)"
             (saveAttachmentGrp)="attachmentSaveEvent($event)"
         ></tip-attachment-bar>
     </div>

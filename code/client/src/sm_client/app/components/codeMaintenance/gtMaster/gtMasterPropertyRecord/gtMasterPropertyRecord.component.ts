@@ -462,7 +462,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         if (this.isFromGtMasterUIConfig) {
             this.setScreenViewOnly();
         } else {
-            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
+            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly()) {
                 this.setScreenViewOnly();
             }
         }
@@ -1083,7 +1083,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {

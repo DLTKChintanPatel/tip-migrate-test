@@ -140,14 +140,38 @@ public class ShopFloorDAO extends BaseDAO {
 
     public List<SFEWorkOrderDTO> getPaginatedSfeWorkOrders(QueryRequestDTO req, QueryOptionsDTO qOptions,
                                                            List<String> businessUnitList, String loginId, String customer) {
+        // Build the data CTE first — it mutates qOptions criteria (G_WORK_ORDER_OPERATION_STEPS
+        // rewriting and WO_OFFSET/WO_PRIORITY casts). The lean count CTE consumes the
+        // already-rewritten criteria.
         CteQueryResponseDTO baseCte = buildPaginatedSfeWorkOrderCte(
                 req, qOptions, customer, loginId, businessUnitList.get(0));
+
+        // The lean count CTE drops the OpenNcCounts join, so it can't honor the offline NC
+        // filter (which appends "AND onc.OPEN_COUNT > 0" inside the CTE body, beyond the
+        // substring scan's reach). Fall back to using baseCte for the count in that case.
+        boolean offlineNcFilterActive = qOptions != null
+                && qOptions.getOfflineNonDbFilter() != null
+                && qOptions.getOfflineNonDbFilter().get("OFFLINE_NC_COUNT_FILTER") != null;
+        CteQueryResponseDTO countCte = offlineNcFilterActive
+                ? null
+                : buildPaginatedSfeWorkOrderCountCte(req, qOptions, customer, loginId, businessUnitList.get(0));
 
         PaginationQueryParams params = PaginationQueryParams.builder()
                 .qOptions(qOptions)
                 .loadOptions(req.getLoadOptions())
                 .exportingData(req.getExportingData())
                 .baseCte(baseCte)
+                .splitCountQuery(true)
+                .countBaseCte(countCte)
+                .countBaseCteUnsafeFor(java.util.Arrays.asList(
+                        "SN_TRANS_CURR.", "SN_TRANS_HIST.", "sc.WO_SERIAL_COUNT", "onc.OPEN_COUNT"))
+                // Deferred join (late row lookup): page the work-order PKs off the lean count CTE,
+                // then join SerialCounts/SNTransCurr/SNTransHist/OpenNcCounts for only that page.
+                // Only fires for the PK-ordered case (non-inspection default sort); otherwise the
+                // regular split data query is used (see PaginationUtilDAO.isDeferredJoinEligible).
+                .deferredJoin(true)
+                .deferredJoinPkColumn("G_WORK_ORDERS.G_WORK_ORDERS_PK")
+                .deferredJoinKeyColumn("G_WORK_ORDERS_PK")
                 .defaultOrderByColumn(req.getIsInspectionQuery() ? "DATE_ADDED" : "G_WORK_ORDERS_PK")
                 .orderAscendingByDefault(req.getIsInspectionQuery())
                 .columnMapping(SfeWorkOrderRecordColumns.toMap())
@@ -179,47 +203,124 @@ public class ShopFloorDAO extends BaseDAO {
             String customer,
             String loginId,
             String businessUnit) {
-        String baseCteName = "baseSfeWoListCte";
+        return buildPaginatedSfeWorkOrderCte(req, qOptions, customer, loginId, businessUnit, false);
+    }
+
+    /**
+     * Lean variant of {@link #buildPaginatedSfeWorkOrderCte} for the count half of a split
+     * pagination query. Omits the aggregation CTEs/joins that only contribute SELECT-list values
+     * (SerialCounts, SNTransCurr, SNTransHist) so the optimizer doesn't need to evaluate them
+     * for a COUNT(*). OpenNcCounts is retained because the offline NC filter and the
+     * {@code openNcCount} column mapping can reference {@code onc.OPEN_COUNT} in the WHERE.
+     *
+     * <p>The caller is responsible for falling back to {@link #buildPaginatedSfeWorkOrderCte} —
+     * via {@code PaginationQueryParams.countBaseCteUnsafeFor} — when the assembled filter or
+     * saved-query joins reference {@code SN_TRANS_CURR.}, {@code SN_TRANS_HIST.}, or
+     * {@code sc.WO_SERIAL_COUNT}, since those would be unresolved against this CTE.
+     */
+    public CteQueryResponseDTO buildPaginatedSfeWorkOrderCountCte(
+            QueryRequestDTO req,
+            QueryOptionsDTO qOptions,
+            String customer,
+            String loginId,
+            String businessUnit) {
+        return buildPaginatedSfeWorkOrderCte(req, qOptions, customer, loginId, businessUnit, true);
+    }
+
+    private CteQueryResponseDTO buildPaginatedSfeWorkOrderCte(
+            QueryRequestDTO req,
+            QueryOptionsDTO qOptions,
+            String customer,
+            String loginId,
+            String businessUnit,
+            boolean forCountQuery) {
+        String baseCteName = forCountQuery ? "baseSfeWoListCountCte" : "baseSfeWoListCte";
         StringBuilder sb = new StringBuilder(4092);
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(false, null));
-        sb.append(addSerialTransactionQuery(false));
-        sb.append(",SerialCounts AS (\n");
-        sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
-        sb.append(" FROM G_SERIAL_ASSIGN \n");
-        sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
-        sb.append(")\n");
-        
+        // Aggregation CTEs (OpenNcCounts, SerialCounts, SNTransCurr, SNTransHist) only feed
+        // SELECT-list columns or the offline NC filter; they're dropped from the count CTE.
+        // The caller falls back to baseCte when those columns are filtered on.
+        // Bug 2676970: the four work-order aggregations (SerialCounts, OpenNcCounts, SNTransCurr,
+        // SNTransHist) are no longer pre-built as whole-table GROUP BY / ROW_NUMBER CTEs here. They are
+        // attached to the base query as correlated OUTER APPLY inline views (see
+        // appendSfeWorkOrderAggregationApply) so the aggregation work scales to the driving work-order
+        // rows (a page, or the matching set) instead of the entire table. The lean count CTE
+        // (forCountQuery) never carried these aggregations.
+
         // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
         // Pre-aggregate to WO level to avoid row duplication in baseSfeWoListCte.
         boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
             qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
         if (hasGroupNumberFilter) {
-            sb.append(buildWoGroupInfoCte());
+            String woGroupInfo = buildWoGroupInfoCte();
+            // buildWoGroupInfoCte() prepends a comma; strip it when WoGroupInfo is the first CTE
+            // in the chain (happens in lean count-CTE mode with no preceding aggregation CTEs).
+            if (sb.length() == 0 && woGroupInfo.startsWith(",")) {
+                sb.append(woGroupInfo, 1, woGroupInfo.length());
+            } else {
+                sb.append(woGroupInfo);
+            }
         }
 
-        sb.append(",").append(baseCteName).append(" AS (\n");
+        if (sb.length() > 0) {
+            sb.append(",");
+        }
+        sb.append(baseCteName).append(" AS (\n");
 
         // Add the SELECT statement
         sb.append("SELECT \n");
-        sb.append(getCommonWorkOrderSelection(req.getIsInspectionQuery()));
-        sb.append(", \n");
-        sb.append("G_WORK_ORDERS.WORK_ORDER, \n");
-        sb.append("G_WORK_ORDERS.ORDER_QTY, \n");
-        sb.append("G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n");
-        sb.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n");
-        sb.append("G_WORK_ORDERS.BUSINESS_UNIT, \n");
-        sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
-        sb.append("G_WORK_ORDERS.PLAN_REVISION, \n");
-        sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n");
-        sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n");
-        sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
-        sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        if (forCountQuery) {
+            // Count query only needs row cardinality. PART_NUMBER is required by the
+            // export-restriction wrapper (LEFT JOIN ItemMasterInfo IMI ON baseRecord.PART_NUMBER
+            // = IMI.PART_NUMBER); without it the count query fails with "Invalid column name
+            // 'PART_NUMBER'" on SQL Server. dynamicKey is kept as the row-cardinality column.
+            sb.append("G_WORK_ORDERS.PART_NUMBER, \n");
+            sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        } else {
+            sb.append(getCommonWorkOrderSelection(req.getIsInspectionQuery()));
+            sb.append(", \n");
+            sb.append("G_WORK_ORDERS.WORK_ORDER, \n");
+            sb.append("G_WORK_ORDERS.ORDER_QTY, \n");
+            sb.append("G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n");
+            sb.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n");
+            sb.append("G_WORK_ORDERS.BUSINESS_UNIT, \n");
+            sb.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
+            sb.append("G_WORK_ORDERS.PLAN_REVISION, \n");
+            sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n");
+            sb.append("G_WORK_ORDERS.CHANGE_EVENT_NUM, \n");
+            sb.append("onc.OPEN_COUNT as OPEN_NC_COUNT,\n");
+            sb.append("SN_TRANS_CURR.NEXT_WORK_CENTER, \n");
+            sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK AS dynamicKey \n");
+        }
 
         sb.append("FROM G_WORK_ORDERS \n");
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter);
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(false, null)); // Add NC counts join
+        // includeAggregationJoins=false: the old SerialCounts / SN_TRANS_* LEFT JOINs are replaced by
+        // the correlated OUTER APPLY block below (data path only). The count CTE never carried them.
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, false);
+        if (!forCountQuery) {
+            appendSfeWorkOrderAggregationApply(sb); // Bug 2676970: per-page correlated aggregation
+        }
+
+        // Rewrite any saved-query criteria that reference G_WORK_ORDER_OPERATION_STEPS columns
+        // directly. Those joins are excluded above (row duplication risk), so the criteria must
+        // use a correlated EXISTS instead. The numeric-text rewrite (WO_OFFSET/WO_PRIORITY) is
+        // not idempotent, so skip both rewrites for the count-CTE pass — the data-CTE pass
+        // mutates qOptions in place and runs first.
+        if (!forCountQuery && qOptions != null && qOptions.getCriteria() != null) {
+            List<String> rewrittenCriteria = new ArrayList<>();
+            for (String crit : qOptions.getCriteria()) {
+                if (crit.contains("G_WORK_ORDER_OPERATION_STEPS.")) {
+                    rewrittenCriteria.add(rewriteGwoosToExists(crit));
+                } else if (crit.contains("G_WORK_ORDERS.WO_OFFSET")
+                        || crit.contains("G_WORK_ORDERS.WO_PRIORITY")
+                        || crit.contains("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY")) {
+                    rewrittenCriteria.add(rewriteNumericColumnTextOp(crit));
+                } else {
+                    rewrittenCriteria.add(crit);
+                }
+            }
+            qOptions.setCriteria(rewrittenCriteria);
+        }
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
@@ -316,6 +417,15 @@ public class ShopFloorDAO extends BaseDAO {
             QueryOptionsDTO qOptions,
             QueryRequestDTO req,
             boolean hasGroupNumberFilter) {
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, true);
+    }
+
+    private void addSfeWorkOrderQueryJoins(
+            StringBuilder sb,
+            QueryOptionsDTO qOptions,
+            QueryRequestDTO req,
+            boolean hasGroupNumberFilter,
+            boolean includeAggregationJoins) {
         sb.append("LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
         sb.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_ITEM_MASTER_EXT ON G_ITEM_MASTER_EXT.PART_NUMBER = G_WORK_ORDERS.PART_NUMBER AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:buList) \n");
@@ -323,8 +433,10 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
         sb.append(" LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT IN (:buList) \n");
         sb.append("LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sb.append(addSerialTransactionQuery(true)); // Add serial transaction joins
+        if (includeAggregationJoins) {
+            sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append(addSerialTransactionQuery(true)); // Add serial transaction joins
+        }
 
         if (req.getIsFromDashboard()) {
             // Add dashboard-specific joins
@@ -368,9 +480,69 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append(" FROM SFE_WORK_ORDER_GROUPS swg ").append(lockString);
         sb.append(" INNER JOIN G_WORK_ORDER_OPERATION_STEPS wos ").append(lockString);
         sb.append("   ON wos.STEP_SN = swg.SNSN\n");
+        // Bug 2676970: scope to the user's business units (this CTE was previously unscoped).
+        sb.append(" WHERE wos.BUSINESS_UNIT IN ( :buList )\n");
         sb.append(" GROUP BY wos.WORK_ORDER, wos.BUSINESS_UNIT\n");
         sb.append(")\n");
         return sb.toString();
+    }
+
+    /**
+     * Rewrites a saved-query criteria string that directly references G_WORK_ORDER_OPERATION_STEPS
+     * into a correlated EXISTS subquery. The table is excluded from the WO-level base CTE joins
+     * to prevent row duplication, so any filter against it must use EXISTS instead.
+     * Uses ANSI-only syntax — works identically on SQL Server and Oracle.
+     */
+    private String rewriteGwoosToExists(String crit) {
+        String trimmed = crit.trim();
+        String relation;
+        String condition;
+        if (trimmed.toUpperCase().startsWith("AND ")) {
+            relation = "AND ";
+            condition = trimmed.substring(4).trim();
+        } else if (trimmed.toUpperCase().startsWith("OR ")) {
+            relation = "OR ";
+            condition = trimmed.substring(3).trim();
+        } else {
+            relation = "";
+            condition = trimmed;
+        }
+        condition = condition.replace("G_WORK_ORDER_OPERATION_STEPS.", "gwoos_f.");
+        return relation + "EXISTS (SELECT 1 FROM G_WORK_ORDER_OPERATION_STEPS gwoos_f"
+               + " WHERE gwoos_f.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER"
+               + " AND gwoos_f.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT"
+               + " AND " + condition + ")";
+    }
+
+    /**
+     * Rewrites a legacy saved-query criteria string for a numeric WO column
+     * (WO_OFFSET, WO_PRIORITY, HOST_WORK_ORDER_PRIORITY) ONLY when it was built with a
+     * text-style operation — a LIKE pattern or an empty-string blank / not-blank comparison —
+     * by an older 'text' Q_FIELD configuration. Those operations compare the column as text, so
+     * the column is wrapped in CAST(... AS VARCHAR(50)) to avoid SQL Server's "Error converting
+     * data type varchar to numeric" failure (and the equivalent Oracle mismatch).
+     *
+     * Numeric comparisons (=, <>, <, >, <=, >=) must NOT be cast. The right-hand side of those
+     * is a numeric literal, so casting the column to VARCHAR would:
+     *   1. on SQL Server, fail converting the scaled string (e.g. '1.0000') back to the numeric
+     *      literal — a new SQL error; and
+     *   2. break equality, because CAST(CAST(1 AS NUMERIC(10,4)) AS VARCHAR) yields '1.0000',
+     *      which never equals the user-entered '1' (the original "Equals returns no rows" defect).
+     * Leaving the column bare lets the database compare numerically and keeps the predicate
+     * index-friendly. Now that these fields use the 'number' op group, current queries take this
+     * bare path; the CAST remains only for backward compatibility with legacy text-op saved queries.
+     */
+    private String rewriteNumericColumnTextOp(String crit) {
+        boolean isTextStyleOp = crit.toUpperCase().contains(" LIKE ")
+                || crit.contains("= ''")
+                || crit.contains("!= ''");
+        if (!isTextStyleOp) {
+            return crit;
+        }
+        return crit
+                .replace("G_WORK_ORDERS.WO_OFFSET",                "CAST(G_WORK_ORDERS.WO_OFFSET AS VARCHAR(50))")
+                .replace("G_WORK_ORDERS.WO_PRIORITY",              "CAST(G_WORK_ORDERS.WO_PRIORITY AS VARCHAR(50))")
+                .replace("G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY", "CAST(G_WORK_ORDERS.HOST_WORK_ORDER_PRIORITY AS VARCHAR(50))");
     }
 
     private void addSfeWorkOrderQueryConditions(
@@ -432,22 +604,51 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
+        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
+        // work orders that are actually on the call board for this approval group, up front. This is
+        // logically implied by the INNER JOIN to G_WORK_ORDER_CALL_BOARD below (a row only survives if its
+        // work order is on the call board), so it does NOT change the result set — but it lets the optimizer
+        // SEEK the ~page-worth of work orders via index G_WORK_ORDER_OPERATION_STEPS9 instead of scanning and
+        // aggregating the whole business unit. On a 15M-row BU this took the base query from ~155s to ~0.4s.
+        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 		SELECT gwocb_f.WORK_ORDER FROM G_WORK_ORDER_CALL_BOARD gwocb_f " + getNolockString() + "\n");
+        sql.append(" 		WHERE gwocb_f.BUSINESS_UNIT IN (:buList) \n");
+        sql.append(" 		AND gwocb_f.APPROVAL_GROUP IN (:approvalGroup) \n");
+        sql.append(" 		AND gwocb_f.R_STATUS = 'A' ) \n");
     }
 
     private void addWorkOrderOperationStepsJoinWithWorkOrder(StringBuilder sql) {
-        sql.append(" LEFT JOIN (SELECT gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString());
-        sql.append("    WHERE gwoos2.STEP_SN IN \n");
+        // Bug 2676970 (per-page): correlate the latest-approved-step lookup to the current work order
+        // instead of grouping the whole business unit. Previously this was a non-correlated derived
+        // table whose inner query ran MAX(STEP_SN) GROUP BY GROUP_ID, BUSINESS_UNIT over every approved
+        // step in the BU on each callboard load — measured at ~5m36s (whole DB) and still ~2m22s over
+        // ~15.1M rows for a large BU (Qarbon MVF) even after BU-scoping. As a correlated OUTER APPLY
+        // keyed on G_WORK_ORDERS.WORK_ORDER it is evaluated per driving work order and served by index
+        // G_WORK_ORDER_OPERATION_STEPS7 (BUSINESS_UNIT, PLAN_APPROVAL_STATUS, GROUP_ID, STEP_SN, ...).
+        // The inner MAX is still computed across the work order's full GROUP_ID (groups can span work
+        // orders), and a row matches iff its STEP_SN is the max of its own group — identical to the
+        // previous "STEP_SN IN (set of per-group maxima)" filter — so the selected latest-approved
+        // step rows (and therefore the result cardinality) are unchanged. Alias gwoos and its columns
+        // are preserved for the downstream G_WORK_ORDER_CALL_BOARD / ACTION_ITEM joins and conditions.
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sql.append(" OUTER APPLY (SELECT " + hint + "gwoos2.* from G_WORK_ORDER_OPERATION_STEPS gwoos2 "+getNolockString()+"\n");
+        sql.append("    WHERE gwoos2.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sql.append("    AND gwoos2.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sql.append("    AND gwoos2.R_STATUS = 'A' \n");
+        sql.append("    AND gwoos2.STEP_SN IN \n");
         sql.append("     ( SELECT MAX(gwoos3.STEP_SN) \n");
         sql.append("       FROM G_WORK_ORDER_OPERATION_STEPS gwoos3 " + getNolockString() + "\n");
         sql.append("       INNER JOIN G_WORK_ORDERS gwo ON gwoos3.WORK_ORDER = gwo.WORK_ORDER AND gwoos3.BUSINESS_UNIT = gwo.BUSINESS_UNIT ");
         sql.append("       WHERE  ");
         sql.append("       gwoos3.AUDIT_TRAIL_REVISION <= gwo.AUDIT_TRAIL_REVISION\n");
         sql.append("       AND gwoos3.PLAN_APPROVAL_STATUS = 'APPROVED' \n");
+        // Correlate the per-group MAX to the current work order's group (and BU). GROUP_ID can span
+        // work orders, so the MAX still sees the whole group; only the candidate work order is fixed.
+        sql.append("       AND gwoos3.GROUP_ID = gwoos2.GROUP_ID \n");
+        sql.append("       AND gwoos3.BUSINESS_UNIT = gwoos2.BUSINESS_UNIT \n");
         sql.append("       GROUP BY gwoos3.GROUP_ID, gwoos3.BUSINESS_UNIT) \n");
-        sql.append(" ) gwoos ON \n");
-        sql.append(" gwoos.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
-        sql.append(" AND gwoos.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-        sql.append(" AND gwoos.R_STATUS = 'A' \n");
+        sql.append(" ) gwoos \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForActionItem(StringBuilder sb) {
@@ -486,11 +687,23 @@ public class ShopFloorDAO extends BaseDAO {
          sb.append("AND ai.ACTION_ITEM_NUMBER is NOT NULL \n");
          sb.append("AND ai.STATUS <> 'CLS'\n");
          sb.append("AND ai.R_STATUS = 'A' \n");
+         String assignedTo = isActionItemQueryForApprovalGroup ? ":approvalGroup" : ":loginId";
          if (isActionItemQueryForApprovalGroup) {
              sb.append("AND ai.ASSIGNED_TO = :approvalGroup \n");
          } else {
              sb.append("AND ai.ASSIGNED_TO = :loginId \n");
          }
+         // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
+         // work orders that actually have a matching open action item, up front. This is logically implied by
+         // the "ai.ACTION_ITEM_NUMBER IS NOT NULL" + open/assigned conditions above (the LEFT JOIN to ACTION_ITEM
+         // only survives for those work orders), so it does NOT change the result set — but it lets the optimizer
+         // SEEK that small set of work orders (index G_WORK_ORDER_OPERATION_STEPS9) instead of scanning and
+         // aggregating the whole business unit, the same way the inspection call board is fixed.
+         sb.append("AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+         sb.append("    SELECT ai_f.WORK_ORDER FROM ACTION_ITEM ai_f " + getNolockString() + "\n");
+         sb.append("    WHERE ai_f.BUSINESS_UNIT IN (:buList) \n");
+         sb.append("    AND ai_f.R_STATUS = 'A' AND ai_f.STATUS <> 'CLS' \n");
+         sb.append("    AND ai_f.ASSIGNED_TO = " + assignedTo + " ) \n");
     }
 
     private void addSfeWorkOrderDashboardJoinsForWitness(StringBuilder sql) {
@@ -533,6 +746,20 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
         sql.append(" 	AND (G_WORK_ORDERS.ORDER_QTY > c.SUM_QUANTITY \n");
         sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
+        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table, up front,
+        // to work orders that have a witness-pending ('S') step whose operation actually REQUIRES witness for
+        // this approval group. Witness selectivity is driven by the operation's witness config (G_OPERATION_EXT
+        // APPROVAL_GROUP / REQ_SFE_WITNESS) — NOT by 'S' status alone (many work orders have 'S' steps). Every
+        // displayed work order's latest-approved step (gwoos) is such a step (the goe + 'S' conditions above),
+        // so this is a proven SUPERSET — it does NOT change the result set, but it lets the optimizer seek the
+        // small witness-required set instead of scanning/aggregating the whole business unit. The goe join here
+        // mirrors the main query's goe join (OPERATION_CODE + BUSINESS_UNIT + REVISION=OPCODE_REVISION).
+        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 		SELECT wos_w.WORK_ORDER FROM G_WORK_ORDER_OPERATION_STEPS wos_w " + getNolockString() + "\n");
+        sql.append(" 		INNER JOIN G_OPERATION_EXT goe_w " + getNolockString() + " ON goe_w.OPERATION_CODE = wos_w.OPERATION_CODE \n");
+        sql.append(" 			AND goe_w.BUSINESS_UNIT IN (:buList) AND goe_w.REVISION = wos_w.OPCODE_REVISION \n");
+        sql.append(" 		WHERE wos_w.BUSINESS_UNIT IN (:buList) AND wos_w.OPERATION_STATUS = 'S' AND wos_w.R_STATUS = 'A' \n");
+        sql.append(" 		AND goe_w.REQ_SFE_WITNESS <> 'N' AND goe_w.APPROVAL_GROUP = :approvalGroup ) \n");
     }
 
 
@@ -672,6 +899,12 @@ public class ShopFloorDAO extends BaseDAO {
                 .loadOptions(req.getLoadOptions())
                 .exportingData(req.getExportingData())
                 .baseCte(baseCte)
+                // Split the count out of the data query: a lean SELECT COUNT(*) plus a TOP-N data
+                // query, instead of COUNT(*) OVER() which forced Oracle to materialize/buffer the
+                // whole result set before OFFSET/FETCH. Uses the full base CTE for the count (no
+                // lean count CTE) because this operation-step grid orders by composite columns
+                // (STEP_ORDER/STEP_ORDER_SUB/BATCH_NUMBER), so PK-paged deferred join does not apply.
+                .splitCountQuery(true)
                 .defaultOrderByColumn(req.getIsInspectionQuery() ? "DATE_ADDED" : "G_WORK_ORDERS_PK")
                 .orderAscendingByDefault(req.getIsInspectionQuery())
                 .tiebreakerOrderByColumns(req.getIsInspectionQuery() ? null :
@@ -723,12 +956,17 @@ public class ShopFloorDAO extends BaseDAO {
         String baseCteName = "baseSfeWoRouteCte";
         StringBuilder sb = new StringBuilder(11000);
         workOrderDao.addWoOpStepItemsSubQueries(sb, getNolockString());
-        sb.append(addSerialTransactionQuery(false));
-        sb.append(",SerialCounts AS (\n");
-        sb.append(" SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n");
-        sb.append(" FROM G_SERIAL_ASSIGN \n");
-        sb.append(" GROUP BY WORK_ORDER, BUSINESS_UNIT \n");
-        sb.append(")\n");
+        // Bug 2676970: SerialCounts (G_SERIAL_ASSIGN) and SNTransCurr/SNTransHist (the ROW_NUMBER window
+        // CTEs from addSerialTransactionQuery) are no longer whole-table CTEs here — they are attached as
+        // correlated OUTER APPLY lookups (appendSerialCountApply / appendSnTransApply) after the joins
+        // below, computed per displayed row instead of over the whole table.
+        // Detect if the saved query includes a GROUP_NUMBER filter requiring SFE_WORK_ORDER_GROUPS.
+        // Pre-aggregate to WO level to avoid row duplication in baseSfeWoRouteCte.
+        boolean hasGroupNumberFilter = qOptions != null && qOptions.getJoins() != null &&
+            qOptions.getJoins().stream().anyMatch(j -> j.contains("SFE_WORK_ORDER_GROUPS"));
+        if (hasGroupNumberFilter) {
+            sb.append(buildWoGroupInfoCte());
+        }
         sb.append(COMMA_DELIMITER + NEW_LINE_SEPARATOR);
         sb.append(baseCteName).append(" AS (\n");
         sb.append("SELECT \n");
@@ -799,7 +1037,14 @@ public class ShopFloorDAO extends BaseDAO {
 
         workOrderDao.addWoOpStepItemsSubQueriesJoin(sb);
 
-        addSfeWorkOrderQueryJoins(sb, qOptions, req, false);
+        // includeAggregationJoins=false: SerialCounts / SN_TRANS_* are attached as OUTER APPLY below
+        // instead of as whole-table CTE joins.
+        addSfeWorkOrderQueryJoins(sb, qOptions, req, hasGroupNumberFilter, false);
+
+        // Bug 2676970: per-page correlated SerialCount + latest-row SN_TRANS lookups (NOT the WO-level
+        // open-NC count — path 2 uses its own operation-step onc from addWoOpStepItemsSubQueriesJoin).
+        appendSerialCountApply(sb);
+        appendSnTransApply(sb);
 
         addSfeWorkOrderQueryConditions(sb, qOptions, customer, loginId, businessUnit, req);
 
@@ -813,6 +1058,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append("     G_WORK_ORDER_OPERATION_STEPS_1.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
         sb.append("     AND G_WORK_ORDER_OPERATION_STEPS_1.AUDIT_TRAIL_REVISION <= G_WORK_ORDERS_1.AUDIT_TRAIL_REVISION\n");
         sb.append("            AND G_WORK_ORDER_OPERATION_STEPS_1.BUSINESS_UNIT IN (:buList)\n");
+        // Bug 2676970: scope the work order table (G_WORK_ORDERS) side to the user's business units too.
+        sb.append("            AND G_WORK_ORDERS_1.BUSINESS_UNIT IN (:buList)\n");
         sb.append("            GROUP BY GROUP_ID) \n");
         sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT IN (:buList)) \n");
         if ("T".equals(req.getShowGroupOp())) {
@@ -1069,6 +1316,11 @@ public class ShopFloorDAO extends BaseDAO {
                 .loadOptions(req.getLoadOptions())
                 .exportingData(req.getExportingData())
                 .baseCte(baseCte)
+                // Split the count out of the data query (lean COUNT(*) + TOP-N data) to drop the
+                // COUNT(*) OVER() full-materialization. Uses the full base CTE for the count (no lean
+                // count CTE): the traceable-item grid orders by G_WORK_ORDERS_PK while its row key is
+                // SN_TRANS_CURR_PK, so PK-paged deferred join does not apply.
+                .splitCountQuery(true)
                 .defaultOrderByColumn("G_WORK_ORDERS_PK")
                 .columnMapping(SfeTraceableItemRecodColumns.toMap())
                 .filterClauseModifier(getSfeTraceableItemFilterClauseModifier())
@@ -1092,12 +1344,10 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        sb.append(" SerialCounts AS (\n");
-        sb.append( " SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT \n" );
-        sb.append( " FROM G_SERIAL_ASSIGN \n" );
-        sb.append( " GROUP BY WORK_ORDER, BUSINESS_UNIT \n" );
-        sb.append(")\n");
-        sb.append("," + baseCteName + " AS (\n");
+        // Bug 2676970: SerialCounts is attached as a correlated OUTER APPLY (appendSerialCountApply)
+        // among the joins below, instead of a whole-table GROUP BY CTE over G_SERIAL_ASSIGN. This is
+        // now the first (only) CTE, so it carries no leading comma.
+        sb.append(baseCteName + " AS (\n");
         sb.append( "SELECT SN_TRANS_CURR.WORK_ORDER, \n" );
         sb.append( "SFE_PRIORITY.PRIORITY, \n" );
         sb.append( "SFE_WORK_ORDER_PRIORITY.PRIORITY_SEQUENCE, \n" );
@@ -1152,17 +1402,21 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PLAN_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
         sb.append( "G_WORK_ORDERS.ROUTE_NUMBER, \n" );
-        sb.append( "G_PROJECT.PROJECT_DESC, \n" );
+        sb.append( "GP1.PROJECT_DESC, \n" );
         sb.append( "SN_TRANS_CURR.NEXT_WORK_CENTER, \n" );
         sb.append( "G_WORK_ORDERS.G_WORK_ORDERS_PK, \n" );
-        sb.append( "SN_TRANS_CURR.SN_TRANS_CURR_PK AS dynamicKey \n");
+        sb.append( "SN_TRANS_CURR.SN_TRANS_CURR_PK AS dynamicKey, \n");
+        sb.append( "G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.HOLD_STEP_ORDER, \n" );
+        sb.append( "G_WORK_ORDERS.HOLD_STEP_ORDER_SUB, \n" );
+        sb.append( "G_WORK_ORDERS.CHANGE_EVENT_NUM \n" );
         sb.append( "FROM SN_TRANS_CURR \n" );
         sb.append( "INNER JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = G_WORK_ORDERS.PROJECT AND G_PROJECT.BUSINESS_UNIT IN (:buList) \n");
+        sb.append(" LEFT JOIN G_PROJECT GP1 ON GP1.PROJECT = G_WORK_ORDERS.PROJECT AND GP1.BUSINESS_UNIT IN (:buList) \n");
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = SN_TRANS_CURR.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = SN_TRANS_CURR.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN SFE_WORK_ORDER_PRIORITY ON SFE_WORK_ORDER_PRIORITY.PRIORITY = SFE_PRIORITY.PRIORITY AND SFE_WORK_ORDER_PRIORITY.BUSINESS_UNIT = SFE_PRIORITY.BUSINESS_UNIT \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = SN_TRANS_CURR.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
-        sb.append(" LEFT JOIN SerialCounts sc ON sc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND sc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        appendSerialCountApply(sb); // Bug 2676970: correlated SerialCount lookup (was a whole-table CTE join)
         for ( String join : qOptions.getJoins() ) {
             sb.append( join );
             sb.append( "\n" );
@@ -1251,6 +1505,10 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setNextWorkCenter(rr.nextString());
             rr.next(); // Skip G_WORK_ORDERS.G_WORK_ORDERS_PK
             dto.setDynamicKey(rr.nextValueAsString());
+            dto.setPlanApprovalStatus(rr.nextString());
+            dto.setHoldStepOrder(rr.nextLongOrNull());
+            dto.setHoldStepOrderSub(rr.nextLongOrNull());
+            dto.setChangeEventNum(rr.nextLongOrNull());
             totalCount = rr.nextLong();
             response.add(dto);
         }
@@ -5135,6 +5393,9 @@ public class ShopFloorDAO extends BaseDAO {
             // Use ROW_NUMBER() to guarantee exactly one row per WORK_ORDER + BUSINESS_UNIT.
             // The old MAX(OPDATETIME) approach produced duplicates for serialized work orders
             // when multiple serials were processed at the same timestamp.
+            // Bug 2676970: scope to :buList so we don't sort the entire SN_TRANS_CURR / SN_TRANS_HIST
+            // tables on Qarbon. Downstream joins restrict to the same BUs anyway, so the filter does
+            // not change the result set.
             sql.append(",SNTransCurr AS (\n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, \n");
             sql.append("STEP_ORDER, \n");
@@ -5148,6 +5409,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_CURR " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(")\n");
@@ -5158,6 +5420,7 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION, \n");
             sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
             sql.append("FROM SN_TRANS_HIST " + lockString + "\n");
+            sql.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
             sql.append(") t \n");
             sql.append("WHERE t.rn = 1 \n");
             sql.append(") \n");
@@ -5167,6 +5430,119 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return sql.toString();
+    }
+
+    /**
+     * Bug 2676970: appends the four work-order aggregations as correlated OUTER APPLY inline views
+     * instead of whole-table GROUP BY / ROW_NUMBER CTEs. Each APPLY is correlated on
+     * (WORK_ORDER, BUSINESS_UNIT) so it is evaluated for the driving G_WORK_ORDERS rows and, backed by
+     * the covering indexes added in o260612a / m260612a, resolves to an index range scan / top-1 seek
+     * rather than scanning G_SERIAL_ASSIGN / NONCONFORM / SN_TRANS_CURR / SN_TRANS_HIST in full.
+     *
+     * <p>Aliases (sc, onc, SN_TRANS_CURR, SN_TRANS_HIST) and exposed column names are kept identical to
+     * the previous CTE joins, so the positional DTO mapping in {@link #mapWorkOrderRowsToDtos} is
+     * unchanged. Each APPLY returns 0 or 1 row (scalar aggregate guarded by HAVING COUNT(*) &gt; 0; or
+     * top-1 by OPDATETIME), so it preserves both the LEFT-JOIN cardinality and the old NULL-when-no-rows
+     * semantics. OUTER APPLY is supported on Oracle 12c+ and SQL Server; only the top-1 syntax differs.
+     *
+     * <p>NOTE (Bug 2676970 research): verify with DBMS_XPLAN on heavy data that Oracle keeps these as
+     * lateral lookups. {@code /*+ NO_MERGE *}{@code /} is applied to discourage the optimizer from
+     * decorrelating them back into whole-table hash joins; PUSH_PRED may additionally be needed.
+     */
+    private void appendSfeWorkOrderAggregationApply(StringBuilder sb) {
+        // Path 1 (WO list) needs all four: serial count, open-NC count, and the two latest-row lookups.
+        appendSerialCountApply(sb);
+        appendOpenNcCountApply(sb);
+        appendSnTransApply(sb);
+    }
+
+    /**
+     * Bug 2676970: correlated SerialCounts lookup (sc.WO_SERIAL_COUNT) over G_SERIAL_ASSIGN, keyed on
+     * G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT). Shared by paths 1, 2 and 3. HAVING COUNT(*) > 0
+     * reproduces the old LEFT JOIN-to-GROUP BY NULL-when-no-rows behaviour.
+     */
+    private void appendSerialCountApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("COUNT(DISTINCT sa.SERIALNUM) AS WO_SERIAL_COUNT \n");
+        sb.append("   FROM G_SERIAL_ASSIGN sa").append(lock).append("\n");
+        sb.append("   WHERE sa.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sb.append("     AND sa.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) sc \n");
+    }
+
+    /**
+     * Bug 2676970: correlated work-order-level OpenNcCounts lookup (onc.OPEN_COUNT, selected as
+     * OPEN_NC_COUNT) over NONCONFORM, keyed on G_WORK_ORDERS (WORK_ORDER, BUSINESS_UNIT). Used by path 1
+     * only — path 2 has its own operation-step {@code onc} (OpenNcCountsStep), so it must NOT also emit
+     * this WO-level one (the alias would collide).
+     */
+    private void appendOpenNcCountApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint)
+          .append("SUM(CASE WHEN nc.NC_STATUS <> 'CLS' AND nc.NC_STATUS <> 'VD' THEN 1 ELSE 0 END) AS OPEN_COUNT \n");
+        sb.append("   FROM NONCONFORM nc").append(lock).append("\n");
+        sb.append("   WHERE nc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sb.append("     AND nc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) onc \n");
+    }
+
+    /**
+     * Bug 2676970: correlated latest-row lookups SN_TRANS_CURR (multiple columns) and SN_TRANS_HIST
+     * (NEXT_OPERATION) per work order, ORDER BY OPDATETIME DESC top-1, keyed on G_WORK_ORDERS. Shared by
+     * paths 1 and 2. Replaces the whole-table ROW_NUMBER() window CTEs from addSerialTransactionQuery.
+     */
+    private void appendSnTransApply(StringBuilder sb) {
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
+
+        // SNTransCurr -> latest SN_TRANS_CURR row per work order (ORDER BY OPDATETIME DESC, top 1).
+        sb.append(" OUTER APPLY ( \n");
+        if (mssql) {
+            sb.append("   SELECT TOP 1 stc.LAST_OPERATION, stc.STEP_ORDER, stc.STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_OPERATION_STEP_ORDER, stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_WORK_CENTER, stc.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_CURR stc").append(lock).append("\n");
+            sb.append("   WHERE stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY stc.OPDATETIME DESC \n");
+        } else {
+            sb.append("   SELECT ").append(hint).append("stc.LAST_OPERATION, stc.STEP_ORDER, stc.STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_OPERATION_STEP_ORDER, stc.NEXT_OPERATION_STEP_ORDER_SUB, \n");
+            sb.append("          stc.NEXT_WORK_CENTER, stc.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_CURR stc \n");
+            sb.append("   WHERE stc.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND stc.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY stc.OPDATETIME DESC \n");
+            sb.append("   FETCH FIRST 1 ROW ONLY \n");
+        }
+        sb.append(" ) SN_TRANS_CURR \n");
+
+        // SNTransHist -> latest SN_TRANS_HIST row per work order (NEXT_OPERATION).
+        sb.append(" OUTER APPLY ( \n");
+        if (mssql) {
+            sb.append("   SELECT TOP 1 sth.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_HIST sth").append(lock).append("\n");
+            sb.append("   WHERE sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY sth.OPDATETIME DESC \n");
+        } else {
+            sb.append("   SELECT ").append(hint).append("sth.NEXT_OPERATION \n");
+            sb.append("   FROM SN_TRANS_HIST sth \n");
+            sb.append("   WHERE sth.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+            sb.append("     AND sth.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
+            sb.append("   ORDER BY sth.OPDATETIME DESC \n");
+            sb.append("   FETCH FIRST 1 ROW ONLY \n");
+        }
+        sb.append(" ) SN_TRANS_HIST \n");
     }
 
     public List<SFEToolUsage> getSFEToolUSageListForRecord(SFEToolUsageDTO req) throws Exception{

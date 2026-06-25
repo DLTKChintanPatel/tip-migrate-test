@@ -113,33 +113,103 @@ public class DmsBatchController {
     @org.springframework.beans.factory.annotation.Value("${dela.sqlite.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/dela.db}")
     private String sqliteDatabasePath;
 
+    /**
+     * Install-time DELA enabled flag from dela.properties.
+     * Source of truth for "is DELA installed in this TIPQA build".
+     * Used by guard methods to reject batch/scheduler operations when the installer
+     * was run with No, preventing back-door enablement via direct endpoint calls.
+     */
+    @org.springframework.beans.factory.annotation.Value("${dela.enabled:false}")
+    private boolean delaEnabledFromProperties;
+
     /** Lazily-created JdbcTemplate for the TIP main datasource (Oracle or SQL Server). */
     private org.springframework.jdbc.core.JdbcTemplate tipJdbcTemplate() {
         return new org.springframework.jdbc.core.JdbcTemplate(tipDataSource);
     }
 
     /**
-     * Count documents actually indexed in dela_documents SQLite table.
-     * Ground-truth count — unaffected by checkpoint stale values or retry overcounting.
+     * Count documents actually indexed in dela_documents SQLite table,
+     * excluding stale rows for documents that are currently PENDING-failed.
+     *
+     * Problem with plain COUNT(*): when a document that was previously indexed
+     * fails on a subsequent run, DMSDocumentWriter records the failure in
+     * dela_skipped_documents (retry_status=PENDING) but does NOT delete the
+     * document's old row from dela_documents.  This leaves a stale row that
+     * inflates the count (e.g. "145 of 145" when only 142 are correctly indexed).
+     *
+     * Fix: exclude any (dmsn, business_unit) pair that has an active PENDING
+     * failure in dela_skipped_documents — these rows represent failed docs whose
+     * stale data should not be counted as "successfully indexed".
      *
      * Uses a direct JDBC connection (not the Spring-managed bean) to avoid any
      * autowiring / lazy-init ordering issues in the servlet context.
      * WAL mode + busy_timeout ensure the read succeeds even while writer threads are active.
      */
     private long getIndexedDocumentCount() {
+        return getIndexedDocumentCount(null);
+    }
+
+    /**
+     * Per-run variant: count documents whose last_modified is on or after the given
+     * job start time.  This is the correct progress-bar numerator for a re-index — it
+     * starts at 0 for every new job and grows as the writer upserts each document
+     * (saveDocumentMetadata bumps last_modified = CURRENT_TIMESTAMP on every INSERT
+     * OR REPLACE, so docs touched in the current run are easily distinguishable from
+     * those left over from previous runs).
+     *
+     * Why this matters: dela_documents uses INSERT OR REPLACE, so re-indexing the
+     * same docs does NOT change COUNT(*).  Without a date filter, a freshly started
+     * re-index inherits the previous run's cumulative count (e.g. "148 of 151" =
+     * 98% before any work has been done in the new run).
+     *
+     * Timezone safety: SQLite stores CURRENT_TIMESTAMP as UTC TEXT.  jobStartTime is
+     * LocalDateTime in JVM zone.  Both sides are normalized to UTC epoch seconds via
+     * strftime('%s', ...) and atZone(systemDefault()).toEpochSecond().
+     *
+     * Pass null to get the cumulative count (legacy behavior — used for retry jobs
+     * where the small per-run set would yield a misleading display like "3 of 151").
+     */
+    private long getIndexedDocumentCount(java.time.LocalDateTime jobStartTime) {
         String jdbcUrl = "jdbc:sqlite:" + sqliteDatabasePath;
-        logger.debug("Querying indexed document count from SQLite: {}", jdbcUrl);
-        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(jdbcUrl);
-             java.sql.Statement stmt = conn.createStatement()) {
+        logger.debug("Querying indexed document count from SQLite: {} (jobStartTime={})", jdbcUrl, jobStartTime);
 
-            // WAL allows concurrent reads; busy_timeout retries up to 5s on lock contention
-            stmt.execute("PRAGMA journal_mode=WAL");
-            stmt.execute("PRAGMA busy_timeout=5000");
+        // Exclude PENDING-failed stale rows (a doc that failed in a previous run may
+        // still have an old row in dela_documents — must not count as "indexed").
+        final String pendingExclusion =
+            " WHERE NOT EXISTS (" +
+            "   SELECT 1 FROM dela_skipped_documents dsd " +
+            "   WHERE dsd.dmsn = dd.dmsn " +
+            "   AND dsd.business_unit = dd.business_unit " +
+            "   AND dsd.retry_status = 'PENDING'" +
+            " )";
 
-            try (java.sql.ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM dela_documents")) {
-                long count = rs.next() ? rs.getLong(1) : 0L;
-                logger.debug("Indexed document count = {}", count);
-                return count;
+        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(jdbcUrl)) {
+            try (java.sql.Statement pragma = conn.createStatement()) {
+                pragma.execute("PRAGMA journal_mode=WAL");
+                pragma.execute("PRAGMA busy_timeout=5000");
+            }
+
+            if (jobStartTime == null) {
+                try (java.sql.Statement stmt = conn.createStatement();
+                     java.sql.ResultSet rs = stmt.executeQuery(
+                         "SELECT COUNT(*) FROM dela_documents dd" + pendingExclusion)) {
+                    long count = rs.next() ? rs.getLong(1) : 0L;
+                    logger.debug("Cumulative indexed document count = {}", count);
+                    return count;
+                }
+            }
+
+            long startEpochSecs = jobStartTime.atZone(java.time.ZoneId.systemDefault()).toEpochSecond();
+            String sql = "SELECT COUNT(*) FROM dela_documents dd" + pendingExclusion +
+                " AND CAST(strftime('%s', dd.last_modified) AS INTEGER) >= ?";
+            try (java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setLong(1, startEpochSecs);
+                try (java.sql.ResultSet rs = ps.executeQuery()) {
+                    long count = rs.next() ? rs.getLong(1) : 0L;
+                    logger.debug("Per-run indexed document count (since {} = epoch {}) = {}",
+                        jobStartTime, startEpochSecs, count);
+                    return count;
+                }
             }
         } catch (Exception e) {
             logger.warn("Could not query indexed document count from SQLite [{}]: {} - {}",
@@ -218,6 +288,33 @@ public class DmsBatchController {
     }
 
     /**
+     * Count PENDING failures scoped to a specific job execution.
+     * Used for the UI progress denominator — avoids stale PENDING rows from previous
+     * runs inflating the denominator (e.g. "5 of 8" when 3 failures are from an old run).
+     */
+    private long getPendingSkippedCount(Long jobExecutionId) {
+        if (jobExecutionId == null) return 0L;
+        String jdbcUrl = "jdbc:sqlite:" + sqliteDatabasePath;
+        try (java.sql.Connection conn = java.sql.DriverManager.getConnection(jdbcUrl);
+             java.sql.Statement pragmaStmt = conn.createStatement();
+             java.sql.PreparedStatement ps = conn.prepareStatement(
+                 "SELECT COUNT(*) FROM dela_skipped_documents " +
+                 "WHERE retry_status = 'PENDING' AND job_execution_id = ?")) {
+
+            pragmaStmt.execute("PRAGMA journal_mode=WAL");
+            pragmaStmt.execute("PRAGMA busy_timeout=5000");
+            ps.setLong(1, jobExecutionId);
+            try (java.sql.ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : 0L;
+            }
+        } catch (Exception e) {
+            logger.warn("Could not query current-run failed count from SQLite [{}]: {} - {}",
+                jdbcUrl, e.getClass().getSimpleName(), e.getMessage());
+            return 0L;
+        }
+    }
+
+    /**
      * Count total REL documents available for indexing.
      * Standard SQL — compatible with both Oracle and SQL Server.
      */
@@ -264,13 +361,26 @@ public class DmsBatchController {
             StringBuilder sql = new StringBuilder(
                 "SELECT COUNT(*) FROM DM_DOCUMENT d " +
                 "INNER JOIN DM_TYPE dt ON d.DM_TYPE_CODE = dt.DM_TYPE_CODE AND d.BUSINESS_UNIT = dt.BUSINESS_UNIT " +
-                "WHERE d.DM_STATUS IN ('REL','OBS','VD') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
+                "WHERE d.DM_STATUS IN ('REL','OBS') AND d.FILENAME IS NOT NULL AND dt.INCLUDE_IN_DELA = 'Y'");
             List<Object> params = new ArrayList<>();
 
-            // Date-scope filter
-            if (("fromDate".equalsIgnoreCase(indexingOption) || "newOnly".equalsIgnoreCase(indexingOption))
+            // Date-scope filter — mirrors DMSDocumentReader logic exactly
+            if ("newOnly".equalsIgnoreCase(indexingOption)) {
+                // For newOnly, always use start of today at query time — same as DMSDocumentReader.
+                // INDEX_START_DATE from G_SETUP is intentionally ignored: it is stale by design
+                // because initializeDefaults() sets the option programmatically without updating it.
+                java.util.Calendar cal = java.util.Calendar.getInstance();
+                cal.set(java.util.Calendar.HOUR_OF_DAY, 0);
+                cal.set(java.util.Calendar.MINUTE, 0);
+                cal.set(java.util.Calendar.SECOND, 0);
+                cal.set(java.util.Calendar.MILLISECOND, 0);
+                sql.append(" AND d.DATE_RELEASED >= ?");
+                params.add(new java.sql.Timestamp(cal.getTimeInMillis()));
+                logger.debug("  newOnly scope: using today's start-of-day: {}",
+                    new java.text.SimpleDateFormat("MM/dd/yyyy").format(cal.getTime()));
+            } else if ("fromDate".equalsIgnoreCase(indexingOption)
                     && indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
-                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MM/dd/yyyy");
                 sdf.setLenient(false);
                 java.util.Date startDate = sdf.parse(indexStartDateStr.trim());
                 sql.append(" AND d.DATE_RELEASED >= ?");
@@ -402,6 +512,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
         logger.info("Restart requested: {}", restart);
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         // Task 2591407: Check if restart requested and stopped job exists
         if (restart) {
@@ -551,6 +668,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
         logger.info("Requested Job Execution ID: {}", jobExecutionId != null ? jobExecutionId : "AUTO (latest running)");
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         try {
             // If no jobExecutionId provided, find the most recent running job
@@ -1136,6 +1260,13 @@ public class DmsBatchController {
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
 
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
+
         try {
             // Get pending skipped documents
             List<Map<String, Object>> skippedDocs = skippedDocRepository.getPendingSkippedDocuments();
@@ -1294,7 +1425,24 @@ public class DmsBatchController {
 
         // Ground-truth count of documents actually present in dela_documents SQLite table.
         // More reliable than checkpointSuccess (which overcounts due to retries and stale state).
-        long indexedCount = getIndexedDocumentCount();
+        //
+        // For full / scheduled / "Run Once" indexing jobs: pass jobExecution.getStartTime()
+        // so the count is scoped to this run (starts at 0, grows to scope at completion).
+        // Without this, re-indexing the same docs shows a stuck progress bar — INSERT OR
+        // REPLACE doesn't change COUNT(*), so the previous run's cumulative count is what
+        // gets returned at t=0 of the new run (e.g. "148 of 151" = 98% before any work).
+        //
+        // For retry jobs (mode=RETRY): pass null to keep the cumulative count.  Retry
+        // processes only the small set of PENDING docs; a per-run filter would display
+        // a misleading "3 of 151" instead of the user-friendly "148 → 151" progression.
+        String jobMode = null;
+        try {
+            jobMode = jobExecution.getJobParameters().getString("mode");
+        } catch (Exception ignore) { /* missing mode → treat as non-retry */ }
+        boolean isRetryJob = "RETRY".equals(jobMode);
+        long indexedCount = isRetryJob
+            ? getIndexedDocumentCount()
+            : getIndexedDocumentCount(jobExecution.getStartTime());
         response.put("indexedDocumentCount", indexedCount);
 
         // Total REL documents available in DM_DOCUMENT (kept for backwards compatibility).
@@ -1308,6 +1456,18 @@ public class DmsBatchController {
         long scopeFilteredTotal = getScopeFilteredTotal();
         response.put("scopeFilteredTotal", scopeFilteredTotal);
 
+        // Expose indexingOption so Angular can choose the correct denominator logic per mode.
+        // For scoped modes (newOnly/fromDate), Angular must NOT fall back to totalInDB when
+        // scopeFilteredTotal is 0 (e.g. no docs today) — that would show the wrong denominator.
+        try {
+            GSetup gsOpt = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            String opt = (gsOpt != null && gsOpt.getIndexingOption() != null)
+                ? gsOpt.getIndexingOption() : "all";
+            response.put("indexingOption", opt);
+        } catch (Exception e) {
+            response.put("indexingOption", "all");
+        }
+
         // Ground-truth failed-document count: PENDING rows in dela_skipped_documents.
         // Spring Batch step.skipCount only reflects skips in the CURRENT execution via the
         // official fault-tolerance path.  Documents that failed in a previous run, or were
@@ -1315,6 +1475,14 @@ public class DmsBatchController {
         // dela_skipped_documents with retry_status='PENDING'.  This is the authoritative count.
         long pendingSkippedCount = getPendingSkippedCount();
         response.put("pendingSkippedCount", pendingSkippedCount);
+
+        // Failures scoped to THIS job execution only — used by the UI denominator calculation.
+        // pendingSkippedCount (above) includes stale PENDING rows from previous runs, which
+        // inflates the denominator (e.g. "5 of 8" when 3 failures are from an old run).
+        // currentRunFailedCount is scoped to jobExecution.getId() so the denominator reflects
+        // only what this run actually attempted.
+        long currentRunFailedCount = getPendingSkippedCount(jobExecution.getId());
+        response.put("currentRunFailedCount", currentRunFailedCount);
 
         // Elapsed seconds since the job started (useful while the job is STARTED)
         if (jobExecution.getStartTime() != null) {
@@ -1447,11 +1615,29 @@ public class DmsBatchController {
         step.put("fileCount",  successful);
         response.put("steps", java.util.Collections.singletonList(step));
 
-        // Live ground-truth counts from SQLite / SQL Server (same helpers as buildJobExecutionResponse)
-        response.put("indexedDocumentCount", getIndexedDocumentCount());
+        // Live ground-truth counts from SQLite / SQL Server (same helpers as buildJobExecutionResponse).
+        //
+        // Pass the persisted START_TIME so the indexed count is scoped to the last run
+        // recorded in DMS_SYNC_STATUS — otherwise re-indexing after a server restart would
+        // show the cumulative count from earlier runs and stick the progress bar near 100%.
+        // DMS_SYNC_STATUS doesn't track retry vs full-index, so per-run scoping is the
+        // safe default here (the user is on the Status tab inspecting the last run).
+        java.time.LocalDateTime syncStartLdt = null;
+        if (syncSummary.get("START_TIME") instanceof Timestamp) {
+            syncStartLdt = ((Timestamp) syncSummary.get("START_TIME")).toLocalDateTime();
+        }
+        response.put("indexedDocumentCount", getIndexedDocumentCount(syncStartLdt));
         response.put("totalDocumentsInDB",   getTotalRelDocumentCount());
         response.put("scopeFilteredTotal",   getScopeFilteredTotal());
         response.put("pendingSkippedCount",  getPendingSkippedCount());
+        try {
+            GSetup gsOpt = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            String opt = (gsOpt != null && gsOpt.getIndexingOption() != null)
+                ? gsOpt.getIndexingOption() : "all";
+            response.put("indexingOption", opt);
+        } catch (Exception e) {
+            response.put("indexingOption", "all");
+        }
 
         // Last-processed checkpoint from DMS_SYNC_STATUS
         Object lastDmsn = syncSummary.get("LAST_PROCESSED_DMSN");
@@ -1491,6 +1677,29 @@ public class DmsBatchController {
     }
 
     /**
+     * Defense-in-depth guard for batch / scheduler endpoints.
+     *
+     * Returns a 503 response when DELA was not enabled at install time
+     * ({@code dela.enabled=false} in dela.properties). This closes the back-door
+     * where a user could URL-direct-navigate to the Setup tab and invoke
+     * /start, /scheduler/enable, or /scheduler/disable even though the installer
+     * was run with No.
+     *
+     * @return {@code null} when DELA is installed (request may proceed); a 503
+     *         ResponseEntity otherwise (caller must return it).
+     */
+    private ResponseEntity<Map<String, Object>> guardDelaInstalled() {
+        if (delaEnabledFromProperties) {
+            return null;
+        }
+        logger.warn("Rejecting DELA batch/scheduler request — dela.enabled=false in dela.properties. " +
+                "Re-run the TIPQA installer and select Yes to enable DELA.");
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(createErrorResponse("DELA_NOT_INSTALLED",
+                        "DELA is not installed on this TIPQA server. Re-run the TIPQA installer and select Yes at the DELA prompt to enable."));
+    }
+
+    /**
      * Format duration in human-readable format
      */
     private String formatDuration(long durationMs) {
@@ -1527,21 +1736,24 @@ public class DmsBatchController {
         logger.info("DELA enabled status requested by user: {}", userInfo.getLoginId());
 
         try {
-            // Get GSetup record (menuHeading is typically "Global Product Parameters")
-            //com.tiptech.tipqadatamodel.domain.GSetup gSetup = gSetupDAO.getGSetup("Global Product Parameters");
             GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
             Map<String, Object> response = new HashMap<>();
 
+            // "installed" reflects the install-time choice captured in dela.properties → dela.enabled.
+            // Tied to the WAR's bundled config; cannot change without re-running the installer.
+            // Drives Dela TAB visibility in Global Product Parameters.
+            response.put("installed", delaEnabledFromProperties);
+
+            // "enabled" reflects the runtime G_SETUP.DELA_ENABLED column (admin-toggleable via Enable/Disable).
+            // Drives Dela chat ICON visibility in the header.
             if (gSetup != null && gSetup.getDelaEnabled() != null) {
-                // Convert Integer (1 or 0) to boolean
                 boolean enabled = gSetup.getDelaEnabled() == 1;
                 response.put("enabled", enabled);
-                logger.info("DELA enabled status: {}", enabled);
+                logger.info("DELA status: installed={} enabled={}", delaEnabledFromProperties, enabled);
             } else {
-                // Default to true if column doesn't exist yet or is null
                 response.put("enabled", true);
-                logger.info("DELA enabled status: true (default - column not found or null)");
+                logger.info("DELA status: installed={} enabled=true (column null — default)", delaEnabledFromProperties);
             }
 
             response.put("timestamp", new java.util.Date());
@@ -1550,7 +1762,9 @@ public class DmsBatchController {
         } catch (Exception e) {
             logger.error("Failed to get DELA enabled status", e);
             // On error, default to enabled (fail-safe: don't break existing functionality)
+            // installed is reported from the @Value field, which always has a definite value
             Map<String, Object> response = new HashMap<>();
+            response.put("installed", delaEnabledFromProperties);
             response.put("enabled", true);
             response.put("error", "Failed to read configuration: " + e.getMessage());
             response.put("timestamp", new java.util.Date());
@@ -1585,6 +1799,13 @@ public class DmsBatchController {
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         try {
             // Get GSetup record
@@ -1662,6 +1883,13 @@ public class DmsBatchController {
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
+
+        // Defense-in-depth: reject if DELA was not enabled at install time
+        ResponseEntity<Map<String, Object>> guard = guardDelaInstalled();
+        if (guard != null) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return guard;
+        }
 
         try {
             // Get GSetup record

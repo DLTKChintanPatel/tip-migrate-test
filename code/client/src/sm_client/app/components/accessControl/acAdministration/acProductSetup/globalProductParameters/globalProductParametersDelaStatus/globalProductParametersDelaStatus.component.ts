@@ -71,7 +71,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     isLoadingErrorDocuments = false; // Loading state for error documents
 
     // Button states for Enable/Disable toggle
-    indexingEnabled = false;  // false = Stopped (show "Enable"), true = Active (show "Disable")
+    indexingEnabled = false;  // master toggle: DELA on/off (controls icon + overall access)
+    schedulerEnabled = false; // indexing button: scheduled batch on/off (independent of master toggle)
     isRunOnce = false;        // true when Run Once is active (disables Enable button)
     screenIsViewOnly = false; // View-only mode (disables all buttons)
 
@@ -149,21 +150,82 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                             ? response.pendingSkippedCount
                             : (step.skipCount || 0);
 
+                        // Failures from THIS run only — safe to use in denominator calculation.
+                        // failedCount (above) includes stale PENDING rows from old runs which
+                        // would inflate the denominator. currentRunFailedCount is scoped to the
+                        // current job_execution_id by the backend.
+                        const currentRunFailed: number = response.currentRunFailedCount || 0;
+
                         // --- DENOMINATOR ---
                         // scopeFilteredTotal is computed by the backend from G_SETUP:
-                        //   "all"              → COUNT(REL docs)                  (= totalDocumentsInDB)
-                        //   "fromDate"/"newOnly" → COUNT(REL docs WHERE DATE_RELEASED >= startDate)
-                        // It is stable mid-run (unlike step.readCount which grows chunk-by-chunk)
-                        // and scope-correct for every mode (unlike totalDocumentsInDB which is
-                        // always the full REL count, wrong for date-filtered modes).
+                        //   "all"              → COUNT(REL docs)
+                        //   "fromDate"         → COUNT(REL docs WHERE DATE_RELEASED >= INDEX_START_DATE)
+                        //   "newOnly"          → COUNT(REL docs WHERE DATE_RELEASED >= today-midnight)
                         //
-                        // Fallback chain: scopeFilteredTotal → totalInDB → step.readCount
-                        const scopeTotal: number = response.scopeFilteredTotal > 0
-                            ? response.scopeFilteredTotal
-                            : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
-                        const denominator: number = Math.max(scopeTotal, indexedCount, 1);
+                        // For scoped modes (newOnly/fromDate), scopeFilteredTotal IS the denominator.
+                        // Do NOT fall back to totalInDB — it counts all REL docs regardless of scope,
+                        // which inflates the denominator (e.g. "1 of 133" instead of "1 of 1").
+                        //
+                        // For all mode: keep the existing fallback chain since there is no scope.
+                        const indexingOption: string = response.indexingOption || 'all';
+                        const scopeCount: number = response.scopeFilteredTotal || 0;
 
-                        this.statusData.indexingProgress.current = indexedCount;
+                        // A terminal job is one that has finished running (any outcome).
+                        // For terminal jobs the live scopeFilteredTotal reflects the CURRENT
+                        // config at poll time, not the scope that was active when the job ran.
+                        // "newOnly" uses today-midnight: docs indexed yesterday are no longer
+                        // "in scope", making scopeCount=0 → Math.min(12, 0) = 0 → "0 of 1".
+                        // Fix: for terminal jobs show indexedCount directly; skip the cap.
+                        const isTerminalStatus: boolean = response.status === 'COMPLETED' ||
+                            response.status === 'FAILED' || response.status === 'STOPPED';
+
+                        let denominator: number;
+                        let displayCurrent: number;
+
+                        if (indexingOption === 'newOnly' || indexingOption === 'fromDate') {
+                            if (isTerminalStatus) {
+                                // Job finished: denominator = indexed + ALL pending failures.
+                                // Do NOT use scopeCount — it is a live DM_DOCUMENT query that grows
+                                // as new docs are released today, inflating the denominator silently.
+                                // Use failedCount (all PENDING) not currentRunFailed — indexedCount
+                                // is now accurate (NOT EXISTS excludes stale PENDING rows from
+                                // dela_documents), so including all outstanding failures makes the
+                                // numbers consistent: e.g. "146 of 149, 3 failed" instead of the
+                                // contradictory "146 of 146" with "3 failed" banner.
+                                const totalAttempted: number = indexedCount + failedCount;
+                                denominator = Math.max(totalAttempted, 1);
+                                displayCurrent = indexedCount;
+                            } else {
+                                // Job running: cap current at scope to prevent >100% when
+                                // SQLite has historical docs from prior full-index runs
+                                // (Root Cause 3, deferred).
+                                denominator = Math.max(scopeCount, 1);
+                                displayCurrent = Math.min(indexedCount, scopeCount);
+                            }
+                        } else {
+                            // 'all' mode: fallback chain handles cases where scope query failed.
+                            const scopeTotal: number = scopeCount > 0
+                                ? scopeCount
+                                : (totalInDB > 0 ? totalInDB : (step.readCount || 0));
+                            denominator = Math.max(scopeTotal, indexedCount, 1);
+                            if (isTerminalStatus && response.status === 'COMPLETED') {
+                                // COMPLETED: indexedCount (COUNT(*) FROM dela_documents) overcounts
+                                // after retries because prior-run rows remain in the table.
+                                // Ground truth: denominator minus still-failing docs.
+                                displayCurrent = Math.max(0, denominator - failedCount);
+                            } else {
+                                // STARTED/STOPPED: during a retry, indexedCount overcounts because
+                                // dela_documents accumulates rows from all runs. Use the smaller of
+                                // the two estimates: raw count vs (denominator - current failures).
+                                // Fresh runs: failedCount=0 so denominator-failedCount=denominator,
+                                //   Math.min picks indexedCount (correct).
+                                // Retry runs: indexedCount is inflated, Math.min picks the lower
+                                //   denominator-failedCount value (correct).
+                                displayCurrent = Math.min(indexedCount, Math.max(0, denominator - failedCount));
+                            }
+                        }
+
+                        this.statusData.indexingProgress.current = displayCurrent;
                         this.statusData.indexingProgress.total   = denominator;
                         this.statusData.failedDocuments.count    = failedCount;
                         this.statusData.failedDocuments.hasErrors = failedCount > 0;
@@ -225,8 +287,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             next: (response: any) => {
                 console.log('[DEBUG] Scheduler status response received:', response);
 
-                // Set button state based on DELA_ENABLED flag
                 this.indexingEnabled = response.enabled === true;
+                this.schedulerEnabled = response.enabled === true;
 
                 console.log('[DEBUG] Scheduler enabled status:', this.indexingEnabled);
 
@@ -235,8 +297,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             },
             error: (error) => {
                 console.error('[ERROR] Error loading scheduler status:', error);
-                // Default to disabled on error
                 this.indexingEnabled = false;
+                this.schedulerEnabled = false;
                 this.cdr.detectChanges();
             }
         });
@@ -468,6 +530,46 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     }
 
     /**
+     * Toggle scheduled indexing on/off — controlled by "Enable/Disable Indexing" button.
+     * Does NOT update indexingEnabled so the master toggle visual stays unchanged.
+     * Dispatches dela-status-changed to hide/show the sidebar icon.
+     */
+    toggleScheduler(): void {
+        if (this.schedulerEnabled) {
+            this.schedulerEnabled = false;
+            this.cdr.detectChanges();
+            this.globalProductParametersService.disableDelaScheduler().subscribe({
+                next: () => {
+                    this.schedulerEnabled = false;
+                    this.cdr.detectChanges();
+                    window.dispatchEvent(new CustomEvent('dela-status-changed', { detail: { enabled: false } }));
+                },
+                error: () => {
+                    this.schedulerEnabled = true; // revert on error
+                    this.cdr.detectChanges();
+                }
+            });
+        } else {
+            if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+                return;
+            }
+            this.schedulerEnabled = true;
+            this.cdr.detectChanges();
+            this.globalProductParametersService.enableDelaScheduler().subscribe({
+                next: () => {
+                    this.schedulerEnabled = true;
+                    this.cdr.detectChanges();
+                    window.dispatchEvent(new CustomEvent('dela-status-changed', { detail: { enabled: true } }));
+                },
+                error: () => {
+                    this.schedulerEnabled = false; // revert on error
+                    this.cdr.detectChanges();
+                }
+            });
+        }
+    }
+
+    /**
      * Enable DELA auto-scheduling
      * Sets DELA_ENABLED = 1 in G_SETUP table
      * The scheduler will automatically run batch jobs every 12 hours
@@ -604,6 +706,14 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             next: (response: any) => {
                 console.log('[DEBUG] Run Once job started successfully:', response);
 
+                // Reset progress counters so the UI doesn't show stale values from a previous run
+                this.statusData.indexingProgress.current = 0;
+                this.statusData.indexingProgress.total = 0;
+                this.statusData.failedDocuments.count = 0;
+                this.statusData.failedDocuments.hasErrors = false;
+                this.statusData.lastIndexedDocument.name = '';
+                this.statusData.lastIndexedDocument.timestamp = '';
+
                 // Update status
                 this.statusData.indexingStatus = 'Indexing';
                 this.cdr.detectChanges();
@@ -611,9 +721,9 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
                 // Show success message
                 console.log('[SUCCESS] Run Once job started successfully');
 
-                // Immediate refresh to get progress
-                this.loadBatchStatus();
-
+                // Do NOT call loadBatchStatus() here — doing so immediately overwrites the
+                // reset values above with the server's stale previous-run data (the new job
+                // hasn't started writing yet). Let polling handle the first real update.
                 // Start polling to track progress
                 this.startStatusPolling();
             },

@@ -4,6 +4,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import { SfeClock } from "src/sm_client/app/common/dataservice/domain/sfeClock.model";
+import { CustomDataFieldDTO } from "src/sm_client/app/common/dataservice/dto/customDataFieldDTO.model";
 import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     SfeListInfo,
@@ -92,6 +93,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
 
     // ========== SIGNALS - Converted during Angular 20 migration ==========
 
+    refreshSerialModal = signal<number>(0);
     // List/Query info - converted to signals
     infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
@@ -183,7 +185,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     customInstViewNBatchInfoDeferredForSingleQtyWo: (elementList: SfeTipQaUiElement[]) => void;
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
-    userHasSkill: boolean;
+    userHasSkill = signal<boolean>(false);
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -254,7 +256,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     hasCustomDataCapure: boolean;
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
-    warningMessage: string;
+    warningMessage = signal<string>('');
     selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
@@ -266,6 +268,8 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     serialNumbersInfoFetchedForCompletion: boolean;
     notCompletedSerials: string[];
     currentSelectedBatchIndex: number;
+    pendingHighlightRowKey: string; // Bug 2641233: dynamicKey of just-saved batch to highlight on return to List tab
+    routeCustomDataFields: { [key: string]: CustomDataFieldDTO }; // Bug 2641233: persisted route custom fields so segment columns survive return to List tab
     batchNumbers: string[];
     totalBatchQty: number;
     timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
@@ -573,7 +577,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     clearDomainForClearScreen(): void {
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-        this.userHasSkill = false;
+        this.userHasSkill.set(false);
         // Update gridData via signal to maintain reactivity
         this.updateCurrentInfo(info => {
             info.gridData = [];

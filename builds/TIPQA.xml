@@ -1,7 +1,7 @@
 <project>
     <shortName>TIP</shortName>
     <fullName>TIPWEB</fullName>
-    <version>10.0.0-TIP.17</version>
+    <version>10.0.0-TIP.20</version>
     <splashImage>build_root/DeltekTipLogo.png</splashImage>
     <componentList>
         <component>
@@ -520,10 +520,6 @@
             <name>default_tomcat_directory</name>
             <value>apache-tomcat</value>
         </setInstallerVariable>
-        <setInstallerVariable>
-            <name>delaEnabled</name>
-            <value>true</value>
-        </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
@@ -578,51 +574,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
-        <propertiesFileGet>
-            <file>${pre_installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <variable>previousDelaEnabled</variable>
-            <ruleList>
-                <isTrue>
-                    <value>${previousInstallDetected}</value>
-                </isTrue>
-            </ruleList>
-        </propertiesFileGet>
-        <showQuestion>
-            <default>yes</default>
-            <text>Do you want to install the DELA AI Assistant feature?
-
-DELA enables AI-powered document search and chat. It requires Python 3.8+ on this server.
-
-Select Yes to include DELA, or No to skip it.</text>
-            <title>DELA AI Chat Assistant</title>
-            <variable>delaEnabled</variable>
-            <ruleList>
-                <isFalse>
-                    <value>${previousDelaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </showQuestion>
-        <showText>
-            <height>500</height>
-            <text>DELA AI Assistant requires Python 3.8 or higher.
-
-If Python is already installed: required the below packages to install for Dela.
-
-If Python is not yet installed on this server:
-  1. Download Python 3.8+ from python.org
-  2. Select "Add Python to PATH" and "Install for all users"
-  3. After installing Python, run: pip install numpy vectorlite-py</text>
-            <title>Python Required for DELA</title>
-            <ruleList>
-                <isTrue>
-                    <value>${delaEnabled}</value>
-                </isTrue>
-                <isFalse>
-                    <value>${previousDelaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </showText>
         <setInstallerVariable>
             <name>domainName</name>
             <value>${env(USERDNSDOMAIN)}</value>
@@ -662,6 +613,30 @@ If Python is not yet installed on this server:
                 </compareTextLength>
             </ruleList>
         </setInstallerVariable>
+        <showText>
+            <title>Prerequisite: Python Runtime for the Dela Feature</title>
+            <text>The Dela feature requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP if Dela will be used.
+
+Required steps (perform on each TIP web server):
+
+1. Install Python 3.10 or higher.
+   - Download from https://www.python.org/downloads/ (or use your organization's approved package source).
+   - During installation on Windows, select "Add Python to PATH".
+   - Verify the installation by opening a command prompt and running:
+       python --version
+   - The output must show version 3.10 or higher.
+
+2. Install the required packages using pip. Run the following command in a command prompt:
+       pip install numpy vectorlite-py
+   - If multiple Python versions are present, ensure you use the pip associated with Python 3.10+
+     (for example, python -m pip install numpy vectorlite-py).
+   - Verify the packages installed successfully:
+       pip show numpy vectorlite-py
+
+3. Restart the TIPWEBAppServer service on each web server after Python and the packages are installed, so TIP can detect the runtime.
+
+NOTE: These steps must be repeated on all TIP web servers in the environment. If any web server is missing Python or the required packages, the Dela feature will not function on that server.</text>
+        </showText>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
@@ -1013,31 +988,8 @@ If Python is not yet installed on this server:
                         </compareValues>
                     </ruleList>
                 </ruleGroup>
-                <isFalse>
-                    <value>${onlyReplaceWarfile}</value>
-                </isFalse>
             </ruleList>
         </unzip>
-        <propertiesFileSet>
-            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <value>true</value>
-            <ruleList>
-                <isTrue>
-                    <value>${delaEnabled}</value>
-                </isTrue>
-            </ruleList>
-        </propertiesFileSet>
-        <propertiesFileSet>
-            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <value>false</value>
-            <ruleList>
-                <isFalse>
-                    <value>${delaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </propertiesFileSet>
         <unzip>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
@@ -2232,14 +2184,15 @@ saml.keystore.alias.password = ${aliasPassword}
 		url="jdbc:${dbType}://${dbServer}${instanceName}${mssqlPort};databaseName=${dbName};encrypt=false;"
 		username="${dbUsername}"
 		password="${dbPassword}"
-		maxTotal="500"
+		maxTotal="300"
+		minIdle="20"
 		maxIdle="50"
-		maxWaitMillis="10000"
+		maxWaitMillis="3000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedOnMaintenance="true"
-		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="600" 
+		removeAbandonedOnMaintenance="false"
+		timeBetweenEvictionRunsMillis="300000"
+		removeAbandonedTimeout="180"
 		/&gt;
 &lt;/Context&gt;</text>
             <ruleList>
@@ -2281,14 +2234,15 @@ saml.keystore.alias.password = ${aliasPassword}
 		url="jdbc:${dbType}:thin:@${dbServer}${oraclePort}${oracleOperator}${dbName}"
 		username="${dbUsername}"
 		password="${dbPassword}"
-		maxTotal="500"
+		maxTotal="300"
+		minIdle="20"
 		maxIdle="50"
-		maxWaitMillis="10000"
+		maxWaitMillis="3000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedOnMaintenance="true"
-		timeBetweenEvictionRunsMillis="600000"
-		removeAbandonedTimeout="600" 
+		removeAbandonedOnMaintenance="false"
+		timeBetweenEvictionRunsMillis="300000"
+		removeAbandonedTimeout="180"
 		/&gt;
 &lt;/Context&gt;
 </text>

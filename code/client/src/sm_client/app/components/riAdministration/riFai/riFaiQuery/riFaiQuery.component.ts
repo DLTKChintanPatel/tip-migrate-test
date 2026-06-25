@@ -71,7 +71,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         this.domain.userViewOnly = !this.userCanEdit;
         this.domain.recAreActive = false;
         this.siteCodeList = [];
-        if ( !this.domain.userData ) {
+        if ( !this.domain.queryData ) {
             this.initQueryData();
         }
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -110,32 +110,32 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     }
 
     runFaiQuery(): void {
-        if (this.domain.userData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+        if (this.domain.queryData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
-        if (this.domain.userData.vnumber) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.vnumber);
+        if (this.domain.queryData.vnumber) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.vnumber);
         }
         // build params
         let params: RiFaiRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
-        params.partNumber = this.domain.userData.partNumber;
-        params.partRevision = this.domain.userData.partRevision;
-        params.manufacturer = this.domain.userData.manufacturer;
-        params.vnumber = this.domain.userData.vnumber;
-        params.siteCode = this.domain.userData.siteCode;
-        params.firstDate = dateToFrmtDate( this.domain.userData.firstDate );
-        params.partType = this.domain.userData.partType;
-        params.faiType = this.domain.userData.faiType;
-        params.reviewedBy = this.domain.userData.reviewedBy;
-        params.reviewDate = dateToFrmtDate( this.domain.userData.reviewDate );
-        params.faiOrgCode = this.domain.userData.faiOrgCode;
-        params.poNumber = this.domain.userData.poNumber;
-        params.risn = this.domain.userData.risn;
-        params.faiComplete = this.domain.userData.faiComplete === true ? 'T' : this.domain.userData.faiComplete === false ? 'F' : null;
-        params.completedBy = this.domain.userData.completedBy;
-        params.dateCompleted = dateToFrmtDate( this.domain.userData.dateCompleted );
-        params.hardCopy = this.domain.userData.hardCopy === true ? 'T' : this.domain.userData.hardCopy === false ? 'F' : null;
+        params.partNumber = this.domain.queryData.partNumber;
+        params.partRevision = this.domain.queryData.partRevision;
+        params.manufacturer = this.domain.queryData.manufacturer;
+        params.vnumber = this.domain.queryData.vnumber;
+        params.siteCode = this.domain.queryData.siteCode;
+        params.firstDate = dateToFrmtDate( this.domain.queryData.firstDate );
+        params.partType = this.domain.queryData.partType;
+        params.faiType = this.domain.queryData.faiType;
+        params.reviewedBy = this.domain.queryData.reviewedBy;
+        params.reviewDate = dateToFrmtDate( this.domain.queryData.reviewDate );
+        params.faiOrgCode = this.domain.queryData.faiOrgCode;
+        params.poNumber = this.domain.queryData.poNumber;
+        params.risn = this.domain.queryData.risn;
+        params.faiComplete = this.domain.queryData.faiComplete === true ? 'T' : this.domain.queryData.faiComplete === false ? 'F' : null;
+        params.completedBy = this.domain.queryData.completedBy;
+        params.dateCompleted = dateToFrmtDate( this.domain.queryData.dateCompleted );
+        params.hardCopy = this.domain.queryData.hardCopy === true ? 'T' : this.domain.queryData.hardCopy === false ? 'F' : null;
 
         // execute/store/goto list
         this.riFaiQueryService.queryRiFai( params ).subscribe( data => {
@@ -154,7 +154,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     }
 
     initQueryData(): void {
-        this.domain.userData = {
+        this.domain.queryData = {
             "partTypeChoice": [ { "id": 'D', "name": this.lang().DETAIL }, { "id": 'A', "name": this.lang().ASSEMBLY } ],
             "faiTypeChoice":  [ { "id": 'P', "name": this.lang().PARTIAL }, { "id": 'F', "name": this.lang().FULL } ]
         };
@@ -162,24 +162,25 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
     clearFaiQuery (): void {
         // TODO: Fix hlog usage - $log.info( "clearFaiQuery" );
-        this.initQueryData();
+        this.domain.queryData = {};
+        this.siteCodeList = [];
     }
 
     validateSupplierAndGetSiteCodes(): void {
-        if (this.domain.userData && this.domain.userData.vnumber) {
+        if (this.domain.queryData && this.domain.queryData.vnumber) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.vnumber
+                "supplier":     this.domain.queryData.vnumber
             };
             this.riFaiQueryService.getSupplierName(params).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeList && this.domain.userData.siteCode && this.siteCodeList.indexOf(this.domain.userData.siteCode) < 0) {
-                    this.domain.userData.siteCode = "";
+                if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
+                    this.domain.queryData.siteCode = "";
                 }
                 this.siteCodeList.sort();
             });
-        } else if(this.domain.userData) {
-            this.domain.userData.siteCode = "";
+        } else if(this.domain.queryData) {
+            this.domain.queryData.siteCode = "";
             this.siteCodeList = [];
         }
     }
@@ -193,7 +194,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
     partNumberFindFormGridClickOK ( selectedRows: PartNumberFindFormEvent ): void {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].partNumber) {
-             this.domain.userData.partNumber = selectedRows[0].partNumber;
+             this.domain.queryData.partNumber = selectedRows[0].partNumber;
         }
     }
 
@@ -205,8 +206,8 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {
-            this.domain.userData.vnumber = selectedRow[0].supplierNumber;
-            this.domain.userData.siteCode = selectedRow[0].siteCode ? selectedRow[0].siteCode : null;
+            this.domain.queryData.vnumber = selectedRow[0].supplierNumber;
+            this.domain.queryData.siteCode = selectedRow[0].siteCode ? selectedRow[0].siteCode : null;
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -219,7 +220,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
      
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent): void {
         if (rows && rows.length > 0 && rows[0] && rows[0].manufacturer) {
-            this.domain.userData.manufacturer = rows[0].manufacturer;
+            this.domain.queryData.manufacturer = rows[0].manufacturer;
         }
     }
 

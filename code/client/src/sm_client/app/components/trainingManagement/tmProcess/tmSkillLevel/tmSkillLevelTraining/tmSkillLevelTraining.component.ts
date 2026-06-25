@@ -39,6 +39,7 @@ import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/t
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 
 interface TypeCodeDropDownItem {
     id: string;
@@ -60,7 +61,8 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
         SkillLevelFindFormComponent,
         TrainingTypeFindFormComponent,
         SkillClassificationFindFormComponent,
-        CourseTemplateFindFormComponent
+        CourseTemplateFindFormComponent,
+        TipTrueFalseValueDirective
     ],
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {

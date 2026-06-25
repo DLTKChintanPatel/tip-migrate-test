@@ -32,4 +32,6 @@ export interface GLotTransactions {
     comStockInv?: string;
     commonStockFl?: string;
     mrpOp?: string;
+    serialnum?: string;
+    sourceType?: 'LOT' | 'SN';
 }

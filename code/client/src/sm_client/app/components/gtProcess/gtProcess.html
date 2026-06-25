@@ -56,13 +56,13 @@
                     </a>
             </li>
             <li id="ipToolCriteria" role="presentation" routerLinkActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{lang().TOOL_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesstoolcriteria']"
+                <a id="ipIdent" attr.title="{{domain.criteriaTabName}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesstoolcriteria']"
                     aria-controls="tab_disposition" role="tab">
                         {{domain.criteriaTabName}}
                     </a>
             </li>
             <li id="gtCaliResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.processChoice == 'C'">
-                <a id="caliResults" attr.title="{{lang().CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesscaliresults']"
+                <a id="caliResults" attr.title="{{domain.resultTabName}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtprocess/gtprocesscaliresults']"
                     aria-controls="tab_disposition" role="tab">
                     {{domain.resultTabName}}
                 </a>

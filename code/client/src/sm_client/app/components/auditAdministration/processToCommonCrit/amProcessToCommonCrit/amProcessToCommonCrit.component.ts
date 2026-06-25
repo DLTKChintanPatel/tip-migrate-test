@@ -63,6 +63,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     originalAmProcessToCommonCritListGridData: AmProcessToCrit[];
     oldRecord: AmProcessToCrit;
     commonCritGridkey: AmProcessToCrit;
+    private loadRequestId: number = 0;
 
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -111,6 +112,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     loadGridConfigAndData () {
         this.amProcessToCommonCritGridConfig = this.getProcessToCommonCritGridConfig();
+        this.selectedRelation = null;
         this.loadProcessToCommonCritData();
     }
 
@@ -226,8 +228,11 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
+        this.amProcessToCommonCritListGridData = [];
+        this.dataGrid?.getGridInstance()?.option('dataSource', this.amProcessToCommonCritListGridData);
         let currentProcessCode = this.domain.getCurrentSelectedRecord();
         if (currentProcessCode) {
+            const requestId = ++this.loadRequestId;
             let params : GetAmProcessCodesToCommonCritListRequestDTO = {
                 "processCode":            currentProcessCode.processCode,
                 "businessUnit":           this.userData.businessUnit,
@@ -239,15 +244,21 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             };
             this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
                 .subscribe(data => {
+                    if (requestId !== this.loadRequestId) return;
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.amProcessToCommonCritListGridData = data.processCodesToCommonCritList;
+                        const newData = data.processCodesToCommonCritList || [];
+                        this.amProcessToCommonCritListGridData.length = 0;
+                        newData.forEach(item => this.amProcessToCommonCritListGridData.push(item));
                         this.originalAmProcessToCommonCritListGridData = lodash.cloneDeep(this.amProcessToCommonCritListGridData);
                         this.relationDataEdited = false;
+                        this.dataGrid.getGridInstance().refresh();
                         if (this.amProcessToCommonCritListGridData.length) {
                             this.selectedRelation = this.amProcessToCommonCritListGridData[0];
                             this.changeSelectedRow();
+                        } else {
+                            this.selectedRelation = null;
                         }
                     }
                 });
@@ -256,7 +267,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.selectedRelation as any[], false);
+        dataGrid.selectRows([this.selectedRelation], false);
     }
 
     addProcessToCommonCrit() {

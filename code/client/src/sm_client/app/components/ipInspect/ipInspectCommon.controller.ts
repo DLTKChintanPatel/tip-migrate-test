@@ -62,6 +62,7 @@ export class IpInspectCommonController extends BaseComponentController {
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
     myType: any;
+    warningMessage = signal<string>('');
     readonly newRec = signal<any>({});
     isInitiating: boolean;
     hasCustomElement: boolean;
@@ -166,7 +167,7 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorIP() && ((this.domain.externalDomain?.sfeViewOnly() ?? true) || !(this.domain.externalDomain?.userHasSkill() ?? false)));
     }
 
     setConditionalAttributes ( rec, luobj ) {
@@ -580,9 +581,9 @@ export class IpInspectCommonController extends BaseComponentController {
             return this.ipInspectService.getSavedCustomElementDataForIp( params ).subscribe( data => {
                 let message = data.message;
                 if ( message ) {
-                    this.warningMessage = this.getVariMessage(message);
+                    this.warningMessage.set(this.getVariMessage(message));
                     // this.displayErrorMessage( this.warningMessage );
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if ( data.customElementsData && data.customElementsData.length > 0) {
                         this.assignCustomDataToElement( data.customElementsData, "",false );
@@ -877,7 +878,7 @@ export class IpInspectCommonController extends BaseComponentController {
             let createWarningMessage = this.getVariMessage(ekey);
             createWarningMessage = createWarningMessage.replace( "%1%", this.getVariMessage(dkey) );
             this.setIpInspectYesNoMessage( createWarningMessage );
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.YESNO);
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
             this.saveFunc();
@@ -959,8 +960,8 @@ export class IpInspectCommonController extends BaseComponentController {
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data && data) {
                 if (data.message) {
-                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[data.message] ? this.lang()[data.message] : data.message);
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false);
                 }
@@ -1093,8 +1094,8 @@ export class IpInspectCommonController extends BaseComponentController {
                     if ( this.domain.getFlagChange() ) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
+                        this.warningMessage.set(this.lang().WARN_ON_NAVIGATION);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()),
                         this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.changeState();
@@ -1158,9 +1159,9 @@ export class IpInspectCommonController extends BaseComponentController {
                     data = data;
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
+                        this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
                         //this.displayErrorMessage(this.warningMessage);
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     resolve([]);
                 });
@@ -1490,7 +1491,7 @@ export class IpInspectCommonController extends BaseComponentController {
         }
         this.ipInspectGridConfig.set(this.getIpGridConfig( this.getIPInspectGridColumns( this.lang() ) ));
         this.ncGridConfig.set(this.getNcGridConfig( this.getNCGridColumns( this.lang() ) ));
-        this.loadNcIpHistoryData(this.showLimitedRecord, self);
+        this.loadNcIpHistoryData(this.showLimitedRecord(), self);
     }
     loadNcIpHistoryData(showLimitedRecord, self) {
         let promises = [];
@@ -2145,6 +2146,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (from != "faiCheckAdjust") {
             this.faiCheckAdjust();
         }
+        this.refreshDataSource.update(v => v + 1);
     }
     createUiFields () {
         const fields = this.ipInspectService.getCreateUiFields(this);
@@ -2167,8 +2169,8 @@ export class IpInspectCommonController extends BaseComponentController {
             return firstValueFrom(this.ipInspectService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage(message));
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -2419,7 +2421,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 this.partNumberModified = false;
                 this.domain.part = data.itemMaster;
-                if (this.newRec) {
+                if (this.newRec()) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
                     // Flow over custom element data from item master using existing method
                     if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
@@ -3373,8 +3375,8 @@ export class IpInspectCommonController extends BaseComponentController {
             return firstValueFrom(this.ipInspectService.getSavedCustomElementDataForIp(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.getVariMessage(message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.getVariMessage(message));
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
                         this.customElementsDataforNC = data.customElementsData;
@@ -3841,22 +3843,30 @@ export class IpInspectCommonController extends BaseComponentController {
     } 
 
     override hasUnsavedChanges(): boolean {
-        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
-
-        // Check if flagChange is set (indicates unsaved changes)
         if (this.domain.getFlagChange()) {
-            $log.info("IP has unsaved changes - flagChange is true");
             return true;
+        }
+
+        // IP Type Parameters > UI Configuration tab reuses IpInspectIdent /
+        // IpInspectCreateUi for layout editing. getData() short-circuits in
+        // that mode, so origDetails is never captured — the deep-equal
+        // below would always report a diff against the empty baseline.
+        if (this.domain.getIsStateFromIpUIConfig()) {
+            return false;
         }
 
         // Check if inspection details have been modified
         if (this.domain.inspectDetails() && this.domain.origDetails) {
-            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails(), this.domain.origDetails);
-            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
-            if (hasDataChanges) {
-                $log.info("IP form has unsaved changes detected via data comparison");
-                return true;
-            }
+            // System-managed fields mutated post-clone, not by user input:
+            //   typeRev/enumTypes — written during UI layout setup
+            //   dateInsp/dateCompleted — reformatted for display when the
+            //   Result tab loads (ipInspectResult.component.ts:846-847)
+            const excludedIpRecProps = ['typeRev', 'enumTypes', 'dateInsp', 'dateCompleted'];
+            const currentData: any = lodash.cloneDeep(this.domain.inspectDetails());
+            const copyData: any = lodash.cloneDeep(this.domain.origDetails);
+            currentData.ipRec = lodash.omit(currentData.ipRec || {}, excludedIpRecProps);
+            copyData.ipRec = lodash.omit(copyData.ipRec || {}, excludedIpRecProps);
+            return !lodash.isEqual(currentData, copyData);
         }
 
         return false;

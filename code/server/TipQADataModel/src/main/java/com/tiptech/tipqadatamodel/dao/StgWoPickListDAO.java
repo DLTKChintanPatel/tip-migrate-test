@@ -295,6 +295,9 @@ public class StgWoPickListDAO extends BaseDAO {
         sql.append("    and T.RECEIVER_NUM = :recieverNum ");
 
         NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("HEAT_CODE", String.class);
+        query.addScalar("LOT_CODE", String.class);
+        query.addScalar("DATE_CODE", String.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("partNumber", partNumber);
         query.setParameter("recieverNum", recieverNum);

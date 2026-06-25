@@ -86,6 +86,10 @@ export class DetectionControl extends BaseComponentController implements OnInit,
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();
+                // OnPush on GenericCodeMaintenanceListComponent skips re-evaluating
+                // [results]="domain.getOriginalGridData()" after removeFromGrid swaps the array,
+                // so push the updated array straight into dx-data-grid.
+                this.domain.getDataGrid()?.getGridInstance()?.option('dataSource', this.domain.getOriginalGridData());
                 this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });

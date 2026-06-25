@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, viewChild, effect, signal, computed } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, effect, signal, computed } from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -51,7 +51,8 @@ import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dt
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,        
+        ReassigneeFindFormComponent,
+        TipTaskPlanCommonComponent, 
         TipZoomMemoFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
@@ -105,6 +106,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	currentRowIsReadOnly = signal<boolean>(false);
 	selectTask = signal<boolean>(false);
 	addDeleteDisable = signal<boolean>(false);
+    ncTaskPlanSelectedRowCount = signal<number>(0);
     saveCancelDisable = signal<boolean>(false);
 	reSeqDisable = signal<boolean>(false);
 	instructionReadOnly = signal<boolean>(true);
@@ -159,6 +161,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     // Computed signals for derived state
     deleteDisable = computed(() => {
+        this.ncTaskPlanSelectedRowCount(); // re-evaluate when grid selection changes
         return TaskPlanUtil.isDeleteDisabledForMultiple(
             this.ncTaskPlanGrid(),
             this.addDeleteDisable(),
@@ -469,6 +472,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         gridConfig.onSelectionChanged = (e) => {
 
             let promise: Promise<void>;
+
+            this.ncTaskPlanSelectedRowCount.set(e.selectedRowsData.length);
 
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
@@ -832,6 +837,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.resultReadOnly.set(true);
             this.dispoTaskInsAttachSettings.isViewOnly = true;
             this.resultsAttachSettings.isViewOnly = true;
+            this.ncTaskPlanCodeAttachSettings.isViewOnly = true;
+            this.ncTaskTemplateCodeAttachSettings.isViewOnly = true;
         });
     }
 
@@ -971,38 +978,38 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     dateExtendedValidation () {
-        let isDateExtendedUpdated = false;
-        let index = -1;
-        for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
-            if (isNullOrUndefined(this.ncTaskPlanGridData()[i].ncTaskPlanPk)) {
-                if (this.ncTaskPlanGridData()[i].dateExtended && !!this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
-                    isDateExtendedUpdated = true;
-                    index = i;
-                }
-            } else {
-                let ncTaskPlanPk = this.ncTaskPlanGridData()[i].ncTaskPlanPk;
-                index = this.taskPlanGridDataCopy().findIndex(taskPlan => taskPlan.ncTaskPlanPk == ncTaskPlanPk);
-                if (index == -1 || !this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
-                    continue;
-                }
-                let dateExtendedValue = this.taskPlanGridDataCopy()[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy()[index].dateExtended)) : null;
-                let updatedDateExtendedValue = this.ncTaskPlanGridData()[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData()[i].dateExtended)) : null;
-                if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
-                    isDateExtendedUpdated = true;
-                    break;
-                }
+    let isDateExtendedUpdated = false;
+    let index = -1;
+    for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
+        if (isNullOrUndefined(this.ncTaskPlanGridData()[i].ncTaskPlanPk)) {
+            if (this.ncTaskPlanGridData()[i].dateExtended && !!this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
+                isDateExtendedUpdated = true;
+                index = i;
+            }
+        } else {
+            let ncTaskPlanPk = this.ncTaskPlanGridData()[i].ncTaskPlanPk;
+            index = this.taskPlanGridDataCopy().findIndex(taskPlan => taskPlan.ncTaskPlanPk == ncTaskPlanPk);
+            if (index == -1 || !this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
+                continue;
+            }
+            let dateExtendedValue = this.taskPlanGridDataCopy()[index].dateExtended ? dateToFrmtDate(new Date(this.taskPlanGridDataCopy()[index].dateExtended)) : null;
+            let updatedDateExtendedValue = this.ncTaskPlanGridData()[i].dateExtended ? dateToFrmtDate(new Date(this.ncTaskPlanGridData()[i].dateExtended)) : null;
+            if (updatedDateExtendedValue && (dateExtendedValue != updatedDateExtendedValue)) {
+                isDateExtendedUpdated = true;
+                break;
             }
         }
-        if (isDateExtendedUpdated) {
-            this.dateExtendedRecordIndex.set(index);
+    }
+    if (isDateExtendedUpdated) {
+        this.dateExtendedRecordIndex.set(index);
 
-            this.taskPlanCommonComponent.loadComponent().then((element) => {
-                element.showReasonDateExtendedCommentModal();
-            });
+        this.taskPlanCommonComponent.loadComponent().then((element) => {
+            element.showReasonDateExtendedCommentModal();
+        });
 
-            return false;
-        }
-        return true;
+        return false;
+    }
+    return true;
     }
 
     reasonDateExtendedModalClosed({ okClicked, reason }: ReasonDateExtendedModalClosedEvent) {
@@ -1025,9 +1032,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.validateTaskPlans(continueWithoutResultComment, continueWithoutAssignTo, skipDateActionDueValidation);
         }
         if (this.validFail()) {
-            return Promise.resolve();
+        return Promise.resolve();
         } else if (this.ncType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
-            return Promise.resolve();
+        return Promise.resolve();
         }
 
         let ncLettersList;

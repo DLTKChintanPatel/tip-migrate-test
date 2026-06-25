@@ -11,7 +11,7 @@
                     <div style="clear: both;"></div>
                 </div>
                 <button id='apqVoidFormButton1' class="btn btn-sm btn-primary pull-right" type="button" name="button"
-                    [disabled]="domain.readOnly() || !domain.currentSelectedRecord() || !domain.currentSelectedRecord()?.apqnumber || !canVoid()"
+                    [disabled]="domain.readOnly() || !domain.currentSelectedRecord() || !domain.currentSelectedRecord()?.apqnumber || !canVoid() || isDifferentBusinessUnit()"
                     (click)="confirmVoid()"
                 >{{lang().VOID_APQ}}</button>
             </div>

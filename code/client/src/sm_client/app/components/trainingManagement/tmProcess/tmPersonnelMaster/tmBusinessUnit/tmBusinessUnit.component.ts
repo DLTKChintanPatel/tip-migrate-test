@@ -31,6 +31,7 @@ import { FindSupplierRecordDataDTO } from 'src/sm_client/app/common/dataservice/
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CellClickEvent } from 'devextreme/ui/data_grid';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'tm-business-Unit',
@@ -44,8 +45,9 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
         JobCodeFindFormComponent,
         SupplierFindFormComponent,
         PersonnelIdFindFormComponent,
-        TipInfoDrilldownComponent
-    ],    
+        TipInfoDrilldownComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();

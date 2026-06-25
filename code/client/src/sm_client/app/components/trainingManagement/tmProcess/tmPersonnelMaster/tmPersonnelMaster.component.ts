@@ -29,7 +29,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
-import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { TipNavigationBarComponent, TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'tm-personnel-master',
@@ -41,7 +41,8 @@ import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-
         DxHtmlEditorModule,
         FormsModule,
         PersonnelToSkillRelPromptComponent,
-        GridComponent
+        GridComponent,
+        TipNavigationBarComponent
     ],
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
@@ -386,5 +387,6 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     setDataOnNavigation(data: TipNavigationEvent): void {
         this.setRecord(data.record);
+        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 }

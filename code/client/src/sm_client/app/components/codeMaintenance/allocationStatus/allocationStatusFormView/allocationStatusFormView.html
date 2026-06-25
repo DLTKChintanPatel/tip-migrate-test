@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveRecord()" [attr.data-refresh]="refreshDataSource()">
     <div class="white-bk container-fluid">
         <div class="col-sm-4" style="margin-right:60px;">
             <div class="equal-margin">
@@ -21,12 +21,15 @@
                     {{ lang().DEFAULT_FOR_NEW_ALLOCATION }}
                 </label>
             </div>
-            <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
+            @if (userData.businessUnitObj.materialTransaction !== 'F') {
+            <div class="equal-margin">
                 <label>{{ lang().HOST_TRANSACTION_TYPE_ID }}</label>
                 <input id='allocationStatusFormView4' maxlength="50" type="text" class="form-control input-sm" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)"  [ngModel]="recordSignal().hostTransactionTypeId" (ngModelChange)="onRecordPropertyChange('hostTransactionTypeId', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().HOST_TRANSACTION_TYPE_ID, 'Transaction_ID', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:3')">
             </div>
-            <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
+            }
+            @if (userData.businessUnitObj.materialTransaction !== 'F') {
+            <div class="equal-margin">
                 <label (focus)="helpModalListener(lang().TRANSACTION_TYPE, 'Transaction_Type', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:4')" >{{ lang().TRANSACTION_TYPE }}</label>
                 <div class="col-md-12" style="border:2px solid #dddddd;">
                     <div class="col-md-6">
@@ -45,6 +48,7 @@
                     </div>
                 </div>
             </div>
+            }
             <div class="equal-margin">
                 <input id='allocationStatusFormView7' class="form-check-input" type="checkbox" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit) || recordSignal().transactionType == 'P'" [ngModel]="recordSignal().suppressHostDeAllocation" (ngModelChange)="onRecordPropertyChange('suppressHostDeAllocation', $event); suppressHostDeAllocationRecordClick()">
                 <label class="form-check-label">
@@ -64,8 +68,8 @@
             <div class="row">
                 <tip-grid #reasonCodeGrid
                     [gridContainer]="reasonCodeGridContainer"
-                    [gridConfig]="reasonCodeGridConfig"
-                    [results]="reasonCodeGridData"
+                    [gridConfig]="reasonCodeGridConfig()"
+                    [results]="reasonCodeGridData()"
                     [stateGenericName]="reasonCodeGridGenericName" 
                     [gridHelper]="reasonCodeGridHelper"
                     [lang]="lang()"

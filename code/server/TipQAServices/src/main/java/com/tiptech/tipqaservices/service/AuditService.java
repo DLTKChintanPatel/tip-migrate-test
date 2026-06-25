@@ -1377,8 +1377,10 @@ public class AuditService {
         AmResult amres = new AmResult();
         PropertyHelper.copyProperties(req, amres);
         if (commCrit != null && commCrit.getAttachmentGrp() > 0) {
-            // the casing of "Am" is required to work with CriteriaBuilder
-            long newGrp = attachmentsDAO.instantiateAttachments("Am", amres.getBusinessUnit(), commCrit.getAttachmentGrp());
+            // Bug 2521530: src BU = the AmCommCrit's owning BU (req.origBusinessUnit, also stored on amres);
+            // dest BU = the audit record's BU. Same-BU lookup was leaking attachments cross-BU.
+            String srcBu = !isNullorEmpty(amres.getOrigBusinessUnit()) ? amres.getOrigBusinessUnit() : amres.getBusinessUnit();
+            long newGrp = attachmentsDAO.instantiateAttachments("Am", srcBu, amres.getBusinessUnit(), commCrit.getAttachmentGrp());
             amres.setInstAttachmentGrp(newGrp);
         } else {
             amres.setInstAttachmentGrp(0L);
@@ -2419,50 +2421,22 @@ public class AuditService {
         return response;
     }
 
-    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request){
+    public AuditSchedulingQueryResponseDTO getAuditSchedulingList(AuditSchedulingQueryRequestDTO request) {
         AuditSchedulingQueryResponseDTO response = new AuditSchedulingQueryResponseDTO();
-//        List<String> availableAuditTypes = auditDAO.getAvailableAuditTypes(request.getBusinessUnit());
-//        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-//        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
-//        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
+
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        if(!isNull(userInfo.getRestrictCustomer())) {
+        if (!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomer(userInfo.getRestrictCustomer());
         }
+
         List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
-//        List<AuditListResultDTO> resultList = new ArrayList<>();
-//        for(AuditListResultDTO audit: tempList){
-//            boolean isAllowedToView = true;
-//            List<String> partNumbers = new ArrayList<>();
-//            if(partNumbers.size()>0){
-//                for(String partNumber: partNumbers){
-//                    if(isAllowedToView && exportLicenseSvc.exportRestricted(partNumber, "", Boolean.TRUE)){
-//                        isAllowedToView = false;
-//                    }
-//                }
-//            }
-//            if(isAllowedToView){
-//                resultList.add(audit);
-//            }
-//        }sdsdi,.lfnghs
-//        HashMap<String, String> auditTypesAvailableToViewOnly = new HashMap<>();
-//
-//        //AuditTypes which are available to view and/or edit
-//        for(String key: auditTypesToView){
-//            auditTypesAvailableToViewOnly.put(key, key);    //Key and value both are samejfggvybnyg
-//        }
-//
-//        //Keep AuditTypes which are available to view only(not available for edit)
-//        for(String key: auditTypesToEdit){
-//            auditTypesAvailableToViewOnly.remove(key);    //Key and value both are same
-//        }
-//        for(AuditListResultDTO audit : resultList){
-//            if (auditTypesAvailableToViewOnly.containsKey(audit.getAuditType())) {
-//                audit.setIsAuditViewOnly(Boolean.TRUE);
-//            }else{
-//                audit.setIsAuditViewOnly(Boolean.FALSE);
-//            }
-//        }
+
+        for (AmRecord audit : tempList) {
+            if ("C".equals(audit.getAuditStatus())) {
+                audit.setIsAuditViewOnly(Boolean.TRUE);
+            }
+        }
+
         response.setAmRecordList(tempList);
         return response;
     }
@@ -3446,8 +3420,10 @@ public class AuditService {
            amResult.setBlankInstMtsn(Long.valueOf(0));
            amResult.setOrigBusinessUnit(commonCrit.getBusinessUnit());
            if (commonCrit.getAttachmentGrp() > 0) {
-               // casing of "Am" required for CriteriaBuilder
-               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), commonCrit.getAttachmentGrp());
+               // Bug 2521530: src BU = the AmCommCrit's owning BU; dest BU = the audit record's BU.
+               long newGrp = attachmentsDAO.instantiateAttachments("Am",
+                       commonCrit.getBusinessUnit(), amResult.getBusinessUnit(),
+                       commonCrit.getAttachmentGrp());
                amResult.setInstAttachmentGrp(newGrp);
            } else {
                amResult.setInstAttachmentGrp(0L);
@@ -3480,8 +3456,10 @@ public class AuditService {
            amResult.setBlankInstMtsn(new Long(0));
            amResult.setOrigBusinessUnit(specificCrit.getBusinessUnit());
            if ( specificCrit.getAttachmentGrp() > 0) {
-               // casing of "Am" is required for CriteriaBuilder
-               long newGrp = attachmentsDAO.instantiateAttachments("Am", amResult.getBusinessUnit(), specificCrit.getAttachmentGrp());
+               // Bug 2521530: src BU = the AmCriteria's owning BU; dest BU = the audit record's BU.
+               long newGrp = attachmentsDAO.instantiateAttachments("Am",
+                       specificCrit.getBusinessUnit(), amResult.getBusinessUnit(),
+                       specificCrit.getAttachmentGrp());
                amResult.setInstAttachmentGrp(newGrp);
            } else {
                amResult.setInstAttachmentGrp(0L);

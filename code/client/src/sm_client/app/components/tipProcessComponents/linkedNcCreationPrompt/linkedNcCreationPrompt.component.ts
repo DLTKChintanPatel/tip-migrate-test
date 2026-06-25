@@ -19,6 +19,7 @@ import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/d
 import {firstValueFrom} from "../../../utils/observableUtils";
 import {hideModal, showModal} from "../../../utils/htmlComponentUtils";
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
+import * as lodash from 'lodash';
 import {NcLineItem} from "../../nonconformance/nonconformanceCommon.controller";
 import {GtRepair} from "src/sm_client/app/common/dataservice/domain/gtRepair.model";
 import {NcTypeExtDTO} from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
@@ -647,10 +648,14 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     createNcWithNcTypeRouting(ncType : NcTypeExtDTO, ncRecordParams : NcCreateAndUpdateRequestDTO ) : void {
+        // Fix: clone parentLines and selectedLetters in SEPARATE cloneDeep calls so they
+        // get independent caches and produce distinct cloned objects. After this, the JSON
+        // serialization has no repeated object references and the receiving side gets
+        // real objects in both arrays.
         let ncDataInfo : LinkedNcRecordCreateDataInfo = {
             "ncRecordParams":              ncRecordParams,
-            "parentLines":                 this.parentLines,
-            "selectedLetters":             this.selectedLetters,
+            "parentLines":                 lodash.cloneDeep(this.parentLines),
+            "selectedLetters":             lodash.cloneDeep(this.selectedLetters),
             "letterFieldName":             this.letterFieldName,
             "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
@@ -659,7 +664,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             "inspOrigin":                  this.inspOrigin
         };
 
-        // Store ncDataInfo in sessionStorage to avoid History API cloning issues with signals
         sessionStorage.setItem('ncDataInfo', JSON.stringify(ncDataInfo, getCircularReplacer()));
 
         if (this.parentModule == 'RI') {

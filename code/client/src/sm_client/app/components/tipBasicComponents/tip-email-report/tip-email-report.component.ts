@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { BaseReportDTO } from 'src/sm_client/app/common/dataservice/dto/baseReportDTO.model';
@@ -53,7 +53,8 @@ export class TipEmailReportComponent implements OnInit {
   private emailClassAndParams: EmailClassParamsType;
 
   constructor(private angularDataService: AngularDataService,
-    private messageDialogBoxService: MessageDialogBoxService) {
+    private messageDialogBoxService: MessageDialogBoxService,
+    private cdr: ChangeDetectorRef) {
     this.userData = this.angularDataService.getUser().getUserData();
   }
 
@@ -62,6 +63,7 @@ export class TipEmailReportComponent implements OnInit {
 
   private initialize(emailData?: EmailDataType) {
     this.emailData = emailData ? emailData : {};
+    this.cdr.detectChanges();
   }
 
   async emailReportSendFunction() {
@@ -181,15 +183,16 @@ export class TipEmailReportComponent implements OnInit {
   }
 
   public openEmailReport(emailClassAndParams: EmailClassParamsType, emailData?: EmailDataType) {
-    showModal(this.emailReport.nativeElement)
     if (!emailClassAndParams.emailParams) {
       emailClassAndParams.emailParams = {}
     }
-    if (!emailClassAndParams.emailClass) {
-      hideModal(this.emailReport.nativeElement);
-    }
     this.emailClassAndParams = emailClassAndParams;
     this.initialize(emailData);
+    if (!emailClassAndParams.emailClass) {
+      hideModal(this.emailReport.nativeElement);
+      return;
+    }
+    showModal(this.emailReport.nativeElement)
   }
 
   private getRecordCountFromListContainer(fields: any, listContainer: string): number {

@@ -1519,6 +1519,8 @@ constructor(
             this.chTypeObject.reqInstitution = this.lookUpUIElementById.get("institution").forceRequired ? "T" : "F";
 
             this.chTypeDomain.recordEdited = true;
+            // Reflect Required/Validate selections on the UI Config preview immediately (asterisk + red border) for all fields, same as the reload path
+            this.enableDisableFields();
         }
     }
 
@@ -1617,6 +1619,7 @@ constructor(
             "bindValue":               "chSummary",
             "ngChangeEvent":           this.dataModified.bind(this),
             "zoomMemoEvent":           this.zoomMemoEvent.bind(this),
+            "onZoomClose":             () => this.refreshDataSource.update(v => v + 1),
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,

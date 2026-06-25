@@ -4,8 +4,9 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button id='cmProcessingButton1' class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton" 
+                    <button id='cmProcessingButton1' class="btn btn-primary btn-md" type="button" name="cmTaskPlanButton"
                         (click)="openTaskPlanning()"
+                        [disabled]="cmRecord?.cmStatus != 'WP' && (domain.cmTaskPlanGridData?.length || 0) == 0"
                         [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
                     <button id='cmProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !cmTypeDomain || cmTypeDomain.isScreenReadOnly"

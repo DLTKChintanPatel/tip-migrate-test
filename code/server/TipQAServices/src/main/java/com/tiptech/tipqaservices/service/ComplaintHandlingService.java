@@ -241,6 +241,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -3162,6 +3163,7 @@ public class ComplaintHandlingService {
 
     private ChIdentification processChToWE(ChIdentification chRecord, ChType chTypeObj, ChProcessToNextStatusRequestDTO req,
                                            List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
+        deleteOrphanedEvaluationRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
         insertIntoChEvaluationFromChProductComplaint(chRecord, chProductComplaintList);
         chRecord.setChStatus("WE");
         chRecord.setLastEscLoginid(null);
@@ -3182,6 +3184,7 @@ public class ComplaintHandlingService {
     private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj,
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
+            deleteOrphanedCcaRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChCcaFromChProductComplaint(chRecord, chProductComplaintList);
             chRecord.setChStatus("WCA");
             chRecord.setLastEscLoginid(null);
@@ -3381,6 +3384,7 @@ public class ComplaintHandlingService {
                                             ChProcessToNextStatusRequestDTO req, List<ChProductComplaintDTO> chProductComplaintList) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
 //          if(chRecord.getNcStatus().equals("NEW") || chRecord.getNcStatus().equals("SPR") || chRecord.getNcStatus().equals("WPD") || chRecord.getNcStatus().equals("WCA")){
+            deleteOrphanedClosureRecords(chRecord.getChsn(), chRecord.getBusinessUnit());
             insertIntoChClosureFromChProductComplaint(chRecord, chProductComplaintList);
 //          }
         }else{
@@ -3587,7 +3591,145 @@ public class ComplaintHandlingService {
             }
         }
     }
-       
+
+    private void deleteOrphanedEvaluationRecords(long chsn, String businessUnit) {
+        // Open our own session for all operations
+        Session session = null;
+        Transaction tx = null;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+
+            // Query CH_PRODUCT records using DAO
+            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
+            Set<String> existingLetters = chProducts.stream()
+                    .map(ChProduct::getChLetter)
+                    .collect(Collectors.toSet());
+
+            // Query CH_EVALUATION records using DAO
+            List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(session, chsn, businessUnit);
+
+            // Delete CH_EVALUATION records that don't have a corresponding CH_PRODUCT
+            for (ChEvaluation evaluation : chEvaluations) {
+                if (!existingLetters.contains(evaluation.getChLetter())) {
+                    logger.info("[CH Process] Deleting orphaned CH_EVALUATION for CHSN: {}, Letter: {}",
+                        chsn, evaluation.getChLetter());
+
+                    session.delete(evaluation);
+
+                    // Also delete corresponding ChEvaluationStd record
+                    ChEvaluationStd evaluationStd = complaintHandlingDAO.getChEvaluationStd(
+                        session, chsn, evaluation.getChLetter(), businessUnit);
+                    if (evaluationStd != null) {
+                        session.delete(evaluationStd);
+                    }
+
+                    // Also delete corresponding ChSerialEvaluation records for this letter
+                    List<ChSerialEvaluation> serialEvaluations = complaintHandlingDAO.getChSerialEvaluation(
+                        session, chsn, evaluation.getChLetter(), businessUnit);
+
+                    if (serialEvaluations != null && !serialEvaluations.isEmpty()) {
+                        for (ChSerialEvaluation serialEval : serialEvaluations) {
+                            logger.info("[CH Process] Deleting orphaned CH_SERIAL_EVALUATION for CHSN: {}, Letter: {}, SN: {}",
+                                chsn, serialEval.getChLetter(), serialEval.getSn());
+                            session.delete(serialEval);
+                        }
+                    }
+                }
+            }
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error("[CH Process] Error deleting orphaned evaluation records for CHSN: {}", chsn, e);
+            throw new RuntimeException("Failed to delete orphaned evaluation records", e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+    }
+
+    private void deleteOrphanedCcaRecords(long chsn, String businessUnit) {
+        // Open our own session for all operations
+        Session session = null;
+        Transaction tx = null;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+
+            // Query CH_PRODUCT records using DAO
+            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
+            Set<String> existingLetters = chProducts.stream()
+                    .map(ChProduct::getChLetter)
+                    .collect(Collectors.toSet());
+
+            // Query CH_CCA records using DAO
+            List<ChCca> chCcas = complaintHandlingDAO.getChCauseCorrectiveActions(session, chsn, businessUnit);
+
+            for (ChCca cca : chCcas) {
+                if (!existingLetters.contains(cca.getChLetter())) {
+                    logger.info("[CH Process] Deleting orphaned CH_CCA for CHSN: {}, Letter: {}",
+                        chsn, cca.getChLetter());
+                    session.delete(cca);
+                }
+            }
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error("[CH Process] Error deleting orphaned CCA records for CHSN: {}", chsn, e);
+            throw new RuntimeException("Failed to delete orphaned CCA records", e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+    }
+
+    private void deleteOrphanedClosureRecords(long chsn, String businessUnit) {
+        // Open our own session for all operations
+        Session session = null;
+        Transaction tx = null;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+
+            // Query CH_PRODUCT records using DAO
+            List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(session, chsn, businessUnit);
+            Set<String> existingLetters = chProducts.stream()
+                    .map(ChProduct::getChLetter)
+                    .collect(Collectors.toSet());
+
+            // Query CH_CLOSURE records using DAO
+            List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(session, chsn, businessUnit);
+
+            for (ChClosure closure : chClosures) {
+                if (!existingLetters.contains(closure.getChLetter())) {
+                    logger.info("[CH Process] Deleting orphaned CH_CLOSURE for CHSN: {}, Letter: {}",
+                        chsn, closure.getChLetter());
+                    session.delete(closure);
+                }
+            }
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error("[CH Process] Error deleting orphaned closure records for CHSN: {}", chsn, e);
+            throw new RuntimeException("Failed to delete orphaned closure records", e);
+        } finally {
+            if (session != null) {
+                session.close();
+            }
+        }
+    }
+
     private void insertIntoChCcaFromChProductComplaint(ChIdentification chRecord, List<ChProductComplaintDTO> chProductComplaints) throws SQLException, IllegalAccessException, InvocationTargetException{
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chRecord.getChsn(), chRecord.getBusinessUnit());
         //Insert data in intermidiate tab

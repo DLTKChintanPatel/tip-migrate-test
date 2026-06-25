@@ -63,7 +63,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     targetRow: ProcessCapabilityDTO;
     selectedRowIndex: number;
     newProcessCode: string;
-    commentsText: string;
+    commentsText = signal<string>('');
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
@@ -127,7 +127,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
         this.subscribeToEventQueueService(this.domain, 'SUPPLIER_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
-            this.commentsText = '';
+            this.commentsText.set('');
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
@@ -356,10 +356,10 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smProcessCapabilityService.getMemoText(commentTextReqDto).subscribe(data => {
-                    this.commentsText = data.text;
+                    this.commentsText.set(data.text);
                 });
         } else {
-            this.commentsText = '';
+            this.commentsText.set('');
         }
     }
 
@@ -384,7 +384,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         let row: ProcessCapabilityDTO = this.getSelectedRow();
         if (row != null) {
             row.commentsRevised = true;
-            row.commentsText = this.commentsText;
+            row.commentsText = this.commentsText();
             this.dataModified();
         }
     }
@@ -444,7 +444,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     fillMemoText(): void {
         let row: ProcessCapabilityDTO = this.getSelectedRow();
         if (row != null) {
-            row.commentsText = this.commentsText;
+            row.commentsText = this.commentsText();
         }
     }
 

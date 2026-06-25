@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -39,18 +40,19 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
+    refreshDataSource = signal<number>(0);
     messageDialogBoxService: MessageDialogBoxService;
     currentSupplier: SupplierListResultDTOExt;
-    activateBySiteCode: boolean;
+    activateBySiteCode = signal<boolean>(false);
     currentSiteCode: string;
     customElementData: any;
     focusId: string;
     srCategoryList: SrCategoryList[];
-    adminDrawerView: TipQaUiElement[] = [];
+    adminDrawerView = signal<TipQaUiElement[]>([]);
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    isFromSupplierCategoryUIConfig: boolean;
+    isFromSupplierCategoryUIConfig = signal<boolean>(false);
     angularDataService: AngularDataService;
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -202,7 +204,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
-                            this.adminDrawerView.push(data.elements[i]);
+                            this.adminDrawerView.update(arr => [...arr, data.elements[i]]);
                         }
                     }
                 }
@@ -213,7 +215,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     isSegmentLabelEditAllowed(): boolean {
-        return this.isFromSupplierCategoryUIConfig;
+        return this.isFromSupplierCategoryUIConfig();
     }
 
     resetSegmentLabelEditEnabled(): void {
@@ -240,7 +242,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 elementToView.typeCodeChangeEvent();
             };
         }
-        if (this.isFromSupplierCategoryUIConfig) {
+        if (this.isFromSupplierCategoryUIConfig()) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
@@ -589,7 +591,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
-                    this.adminDrawerView.push(newElementToAdd);
+                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;

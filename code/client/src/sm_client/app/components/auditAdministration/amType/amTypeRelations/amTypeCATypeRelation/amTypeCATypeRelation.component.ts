@@ -163,6 +163,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         return this.relationService.getCATypeList(params).subscribe(data => {
             if (data.caTypeList) {
                 this.caTypeList = data.caTypeList;
+                this.dataGrid?.getGridInstance()?.refresh();
             }
         });
     }

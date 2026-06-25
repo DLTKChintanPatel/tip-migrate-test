@@ -35,7 +35,9 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
     relationDataEdited: boolean;
     isCommentsUpdated: boolean;
     comments: string;
-    isStyleEngineering: boolean;
+    get isStyleEngineering(): boolean {
+        return this.currentSelectedRecord?.cmStyle === 'engineeringChangeRequest';
+    }
     dmNumberReadOnly: boolean = false;
     localizationService: LocalizationService;
     allAttachmentBars: TipAttachmentBarComponent[];
@@ -70,7 +72,6 @@ export class CmTypeDomain extends EventQueueService<CmTypeDomainEventTypes, any>
         this.showHistory = false;
         this.isScreenReadOnly = false;
         this.savedIsScreenReadOnly = false;
-        this.isStyleEngineering = false;
         this.allAttachmentBars = [];
     }
 

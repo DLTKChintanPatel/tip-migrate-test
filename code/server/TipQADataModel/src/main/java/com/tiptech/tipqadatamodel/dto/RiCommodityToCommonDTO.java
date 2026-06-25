@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
@@ -17,6 +18,7 @@ import java.util.Date;
  *
  * @author rs
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class RiCommodityToCommonDTO {
     private long riCommToCritPk;
     private String commRefNum;

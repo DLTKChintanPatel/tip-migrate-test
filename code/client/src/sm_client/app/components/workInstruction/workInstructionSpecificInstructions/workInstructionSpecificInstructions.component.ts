@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -63,7 +63,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
     routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
-    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, private elementRef: ElementRef, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, private elementRef: ElementRef, protected router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService, workInstructionService, notificationService, router);
 
         // Effects for lazy-loaded components
@@ -422,7 +422,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                  || (this.domain.wiSpecInstLockState.lockedSn > 0 && !this.domain.wiSpecInstLockState.lockedByOther)
                  || this.domain.accessType() != 'E'
                  || (wi.selectedOperationStep && (wi.selectedOperationStep.operationStatus != 'W' && wi.selectedOperationStep.operationStatus != null && wi.selectedOperationStep.operationStatus != 'A'))
-                 || (wi.selectedWo && (wi.selectedWo.manufacturingPlanRequired == 'T' && wi.selectedWo.planApprovalStatus == 'APPROVED'))
+                 || (wi.selectedWo && wi.selectedWo.planApprovalStatus == 'APPROVED')
                  || (wi.specificInstructionsHeader && wi.header && (wi.specificInstructionsHeader.workOrder && wi.specificInstructionsHeader.workOrder === wi.header.workOrder && wi.queryType != 'routing'))
                  || (wi.queryType == 'routing' && wi.selectedRouting && wi.selectedRouting.planNumber !== 0)
                  || this.hasChangeEventParent()
@@ -519,7 +519,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     if (data && data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         if (this.warningMessage && this.warningMessage.trim() && this.warningMessage !== '') {
-                            this.cdr.detectChanges();
+                            this.refreshDataSource.update(v => v + 1);
                             setTimeout(() => {
                                 showModal('#generalWorkSpecInstructionWarningModal');
                             }, 0);
@@ -528,9 +528,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         const currentWi = this.domain.workInstructions();
                         if (currentWi.specificInstructionsHeader.snSpecInstructionsPk == 0) {
                             this.domain.workInstructions.update(wi => {
-                                wi.specificInstructionList = [];
-                                wi.specificInstructionsIndex = 0;
+                                if (!wi.specificInstructionList) {
+                                    wi.specificInstructionList = [];
+                                }
                                 wi.specificInstructionList.push(data.snSpecificInstruction);
+                                wi.specificInstructionsIndex = wi.specificInstructionList.length - 1;
                                 wi.specificInstructions = data.snSpecificInstruction;
                                 wi.specificInstructionsHeader = lodash.cloneDeep(wi.specificInstructions);
                                 return wi;

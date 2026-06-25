@@ -87,6 +87,10 @@ public class SFETraceableItemDTO {
     private String projectDesc;
     private String nextWorkCenter;
     private String dynamicKey;
+    private String planApprovalStatus;
+    private Long holdStepOrder;
+    private Long holdStepOrderSub;
+    private Long changeEventNum;
 
     public SFETraceableItemDTO () {
     }
@@ -553,5 +557,37 @@ public class SFETraceableItemDTO {
 
     public void setDynamicKey(String dynamicKey) {
         this.dynamicKey = dynamicKey;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public Long getHoldStepOrder() {
+        return holdStepOrder;
+    }
+
+    public void setHoldStepOrder(Long holdStepOrder) {
+        this.holdStepOrder = holdStepOrder;
+    }
+
+    public Long getHoldStepOrderSub() {
+        return holdStepOrderSub;
+    }
+
+    public void setHoldStepOrderSub(Long holdStepOrderSub) {
+        this.holdStepOrderSub = holdStepOrderSub;
+    }
+
+    public Long getChangeEventNum() {
+        return changeEventNum;
+    }
+
+    public void setChangeEventNum(Long changeEventNum) {
+        this.changeEventNum = changeEventNum;
     }
 }

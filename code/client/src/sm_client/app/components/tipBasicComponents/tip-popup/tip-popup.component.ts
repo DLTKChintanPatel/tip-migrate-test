@@ -57,6 +57,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
         DefectCodeFindFormComponent,
         CauseCodeFindFormComponent,
         PartNumberFindFormComponent,
+        PersonnelIdFindFormComponent,
+        JobCodeFindFormComponent,
         TipInfoDrilldownComponent,
         TipPopupUiElements,
         TipAttributeDirectivesModule,
@@ -228,6 +230,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
         let excludeDateConversionElementId: TipQaUiElementId[] = ['ncConcProdPermitPopupReviewDate']
         if (this.currentPopupInfo.model) {
+            if (!params.businessUnit) {
+                params.businessUnit = this.record?.businessUnit || this.userData.businessUnit;
+            }
             popupParams[this.currentPopupInfo.model] = [convertDateBeforeSavingToDb(params, popupElements, excludeDateConversionElementId)];
         }
         // Add grid data if popup is configured to save grid data on OK
@@ -1126,6 +1131,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
                 if (element.gridPopup.enableNavigation) {
                     element.gridPopup.selectedIndex = gridData.length > 0 ? 0 : -1;
                 }
+                // Force dx-data-grid to refresh when the popup is reopened — the grid
+                // component instance is reused (trackByIndex) and caches its previous
+                // data view; without this, stale rows from the previous CA record show
+                // until user triggers a refresh (e.g., by clicking Add).
+                element.dataGrid?.getGridInstance()?.refresh();
             }
         });
     }

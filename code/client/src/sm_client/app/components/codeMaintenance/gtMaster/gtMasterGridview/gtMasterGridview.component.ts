@@ -458,7 +458,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     refreshData(): void {
         if (this.domain.lastQuery) {
             this.domain.queryArg.autoLoad = false;
-            this.loadGTMasterData(this.domain.lastQuery);
+            this.getGridInstance()?.getDataSource()?.reload();
         }
     }
 

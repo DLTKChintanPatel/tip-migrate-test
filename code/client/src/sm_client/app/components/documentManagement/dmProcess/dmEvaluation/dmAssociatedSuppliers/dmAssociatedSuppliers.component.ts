@@ -315,14 +315,20 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                     } else {
                         this._isCreatingNewRelation.set(false);
                         this.domain.updateRelationDataEditFlag(false);
-                        this._selectedRelation.update(rel => ({
-                            ...rel,
-                            GDmVendorRelPk: data.dmVendorRel.GDmVendorRelPk,
-                            whoModified: data.dmVendorRel.whoModified,
-                            dateModified: data.dmVendorRel.dateModified,
-                            siteCode: data.dmVendorRel.siteCode,
-                            notification: data.dmVendorRel.notification
-                        }));
+                        const savedIndex = this._selectedRelationIndex();
+                        this._gridData.update(grid => {
+                            const newGrid = [...grid];
+                            newGrid[savedIndex] = {
+                                ...newGrid[savedIndex],
+                                GDmVendorRelPk: data.dmVendorRel.GDmVendorRelPk,
+                                whoModified: data.dmVendorRel.whoModified,
+                                dateModified: data.dmVendorRel.dateModified,
+                                siteCode: data.dmVendorRel.siteCode,
+                                notification: data.dmVendorRel.notification
+                            };
+                            return newGrid;
+                        });
+                        this._selectedRelation.set(this._gridData()[savedIndex]);
                         this.domain.dmData.update(dmData => ({
                             ...dmData,
                             suppliers: [...this._gridData()],
@@ -394,6 +400,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 }
             }
         }
+        this.domain.updateRelationDataEditFlag(false);
         this.domain.dmData.update(dmData => ({
             ...dmData,
             suppliers: [...this._gridData()]

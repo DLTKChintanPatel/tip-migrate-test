@@ -1463,7 +1463,7 @@ public class InspectionDAO extends BaseDAO {
         final List<Predicate> predicates = new ArrayList<>(2);
 
         predicates.add(builder.equal(root.get("businessUnit"), busUnit));
-        predicates.add(builder.equal(root.get("riTransactSn"), transSn));
+        predicates.add(builder.equal(root.get("ipTransactSn"), transSn));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -2023,6 +2023,21 @@ public class InspectionDAO extends BaseDAO {
         }
         sb.append( " AND x.BUSINESS_UNIT in :BUSINESS_UNITS " );
         sb.append( " AND c.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        // Bug 2521530: when the same CRIT_CODE exists in more than one BU in the user's BU
+        // list, the independent BU filters above produce a non-deterministic cartesian.
+        // Correlate c.BUSINESS_UNIT to the relation's BU when a local copy exists; otherwise
+        // fall back to the lexicographically-first BU in the user's list. IP_COMM_CRIT is
+        // the BU-ownership anchor even when the outer query reads from IP_COMM_CRIT_HIST.
+        sb.append( " AND c.BUSINESS_UNIT = (" );
+        sb.append( "   SELECT MIN(c2.BUSINESS_UNIT) FROM IP_COMM_CRIT c2 " );
+        sb.append( "    WHERE c2.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "      AND c2.BUSINESS_UNIT in :BUSINESS_UNITS " );
+        sb.append( "      AND (c2.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "           OR NOT EXISTS (SELECT 1 FROM IP_COMM_CRIT c3 " );
+        sb.append( "                            WHERE c3.CRIT_CODE = c.CRIT_CODE " );
+        sb.append( "                              AND c3.BUSINESS_UNIT = x.BUSINESS_UNIT " );
+        sb.append( "                              AND c3.BUSINESS_UNIT in :BUSINESS_UNITS)) " );
+        sb.append( " ) " );
 
         if ( "T".equals( reqCritApproval ) ) {
             sb.append( "  AND CRIT_REV = (SELECT MAX(CRIT_REV) " );
@@ -3980,7 +3995,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("COALESCE(ipt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from IP_TRANSACT first, fallback to IP_FIRST_RECEIPT
+        sql.append("COALESCE(ipt.SERIAL_NUM, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // IP_TRANSACT.SERIAL_NUM (not BEGINNING_SN — that column exists only on RI_TRANSACT), fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -4015,7 +4030,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
-        sql.append("left join ip_transact ipt on ipt.WORK_ORDER = rec.WORK_ORDER and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT and ipt.PART_NUMBER = rec.PART_NUMBER \n");
+        sql.append("left join ip_transact ipt on ipt.IPSN = rec.IPSN and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT \n");
         sql.append("where fr.business_unit in ( :buList ) \n");
 
         if ( controlInspectionsAtMbu ) {
@@ -4108,7 +4123,9 @@ public class InspectionDAO extends BaseDAO {
                 dto.setMfgProcessRef((String) item[8]);
                 dto.setvNumber((String) item[9]);
                 dto.setPoNumber((String) item[10]);
-                String ptype = (String) item[11];
+                // Oracle JDBC returns CHAR(1) columns as java.lang.Character while SQL Server returns String.
+                // Use Objects.toString so the same code works on both drivers (bug 2688558 QE retest on Oracle).
+                String ptype = java.util.Objects.toString(item[11], null);
                 if ("D".equals(ptype)) {
                     dto.setDetailFAI("X");
                     dto.setAssemblyFAI(" ");
@@ -4116,7 +4133,7 @@ public class InspectionDAO extends BaseDAO {
                     dto.setDetailFAI(" ");
                     dto.setAssemblyFAI("X");
                 }
-                String ftype = (String) item[12];
+                String ftype = java.util.Objects.toString(item[12], null);
                 if ("F".equals(ftype)) {
                     dto.setFullFAI("X");
                     dto.setPartialFAI(" ");
@@ -4125,7 +4142,8 @@ public class InspectionDAO extends BaseDAO {
                     dto.setPartialFAI("X");
                 }
                 dto.setReason((String) item[13]);
-                String complete = (String) item[14];
+                // CASE expression literal 'T'/'F' is CHAR(1) on Oracle and comes back as Character.
+                String complete = java.util.Objects.toString(item[14], null);
                 // Bug 2534482: item[14] is now derived from IP_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
                 // 'T' = ALL criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
                 // 'F' = ANY criteria NOT marked FAI Complete → Section 19 = Yes (documented nonconformance exists)

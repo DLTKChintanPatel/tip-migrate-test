@@ -1,10 +1,9 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
-    <span [hidden]="true">{{refreshDataSource()}}</span>
     <div class="col-sm-7">
     </div>
     <div id="SMGeneralParentId" class="white-bk">
-        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig()">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smGeneralButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
@@ -15,54 +14,54 @@
         </div>
         <tip-admin-ui-drawer 
             connectWith="#SMGeneralParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            *ngIf="isFromSupplierCategoryUIConfig() && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
             
         <div>
             <tip-ui-sortable
-                connectWith="#SMGeneralParentId .tipitem" 
+                connectWith="#SMGeneralParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="criticalView"
+                [list]="criticalView()" (listChange)="criticalView.set($event)"
                 [options]="sortableOptionsCriticalView"
-                *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
-                <div *ngFor="let element of criticalView"
+                *ngIf="isFromSupplierCategoryUIConfig() || criticalView().length > 0">
+                <div *ngFor="let element of criticalView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#SMGeneralParentId .tipitem" 
+                connectWith="#SMGeneralParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="quantityView"
+                [list]="quantityView()" (listChange)="quantityView.set($event)"
                 [options]="sortableOptionsQuantityView"
-                *ngIf="isFromSupplierCategoryUIConfig || (quantityView && quantityView.length > 0)">
-                <div *ngFor="let element of quantityView"
+                *ngIf="isFromSupplierCategoryUIConfig() || quantityView().length > 0">
+                <div *ngFor="let element of quantityView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#SMGeneralParentId .tipitem" 
+                connectWith="#SMGeneralParentId .tipitem"
                 className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
+                [list]="standardView()" (listChange)="standardView.set($event)"
                 [options]="sortableOptionsStandardView"
-                *ngIf="isFromSupplierCategoryUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                *ngIf="isFromSupplierCategoryUIConfig() || standardView().length > 0">
+                <div *ngFor="let element of standardView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
-            <tip-validation-type-info [lang]="lang()" *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+            <tip-validation-type-info [lang]="lang()" *ngIf="isFromSupplierCategoryUIConfig() && userData.isWebAdmin"></tip-validation-type-info>
         </div>
     </div>
 </div>
@@ -76,7 +75,7 @@
                         {{lang().CHANGING_CR_CATEGORY_WARNING}}
                     </div>
                 </div>
-                <div class="row" *ngIf="activateBySiteCode">
+                <div class="row" *ngIf="activateBySiteCode()">
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{lang().SITE_CODE}}">{{lang().SITE_CODE}}</label>
                         <input id='smGeneral1' type="text" class="form-control" [(ngModel)]="previewQicData.siteCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', 'fef327ae4d5ff57e21750d659192f33a9b0c3bdf77bc3588caa18aa33f56a706:0')" >

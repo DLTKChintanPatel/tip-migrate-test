@@ -74,6 +74,9 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "resetEscIfReassign",
             "limitReassignToAuthor",
             "sendEmailReassigned",
+            "reqTaskActionDueDate",
+            "sendTaskEmailAssigned",
+            "sendTaskEmailPrior",
             "forceApqSummary",
             "lockSupplierFld",
             "lockPnFld",
@@ -86,7 +89,9 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
             "lockPoLineFld",
             "lockSiteCode",
             "lockBuyerFld",
-            "lockCustomerName"
+            "lockCustomerName",
+            "validateAssignedToDueDateWp",
+            "requireCommentOnDateExtended"
         ];
         this.saveDataWarningModalActive = false;
     }

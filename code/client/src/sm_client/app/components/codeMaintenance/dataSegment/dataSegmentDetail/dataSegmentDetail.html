@@ -20,7 +20,7 @@
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_SEGMENT_LABEL}}">{{lang().DEFAULT_SEGMENT_LABEL}}</label>
                     <input type="text" id="defaultSegmentLabel" class="form-control" [maxlength]="40" name="defaultSegmentLabel" autocomplete="off"
-                    [(ngModel)]="segmentRecord.defaultSegmentLabel" (ngModelChange)="dataModified();"
+                    [(ngModel)]="segmentRecord.defaultSegmentLabel" (ngModelChange)="dataModified(); updatePreviewElement();"
                     [readonly]="screenIsViewOnly || domain.viewOnly"
                     (focus)="helpModalListener(lang().DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
                 </div>

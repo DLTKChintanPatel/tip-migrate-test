@@ -38,6 +38,7 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     tcManageIndentureConfigService : TcManageIndentureConfigService;
     domain : TraceableConfigurationDomain;
     isScreenViewOnly = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
 
     manageIndenturedConfig = signal<GSerialAssign>({});
     manageIndenturedSelectedRow = signal<TraceableIndenturedTreeView>({});

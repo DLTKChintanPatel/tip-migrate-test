@@ -87,7 +87,7 @@
       <column length="25" name="REPORTED_BY_CITY"/>
     </property>
     <property name="reportedByState" type="string">
-      <column length="60" name="REPORTED_BY_STATE"/>
+      <column length="2" name="REPORTED_BY_STATE"/>
     </property>
     <property name="reportedByZip" type="string">
       <column length="20" name="REPORTED_BY_ZIP"/>

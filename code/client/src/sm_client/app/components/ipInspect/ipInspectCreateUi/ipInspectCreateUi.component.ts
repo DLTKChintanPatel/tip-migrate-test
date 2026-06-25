@@ -295,8 +295,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
-                    this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(this.lang()[message] ? this.lang()[message] : message);
+                    this.showMessageBox( this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -395,8 +395,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
-                this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(this.lang().ERROR_SAVING_UI_LAYOUT + result.message);
+                this.showMessageBox( this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
         //     }

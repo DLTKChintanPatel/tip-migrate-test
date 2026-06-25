@@ -437,6 +437,7 @@ class BaseComponentController {
 
     logout(dologout) {
         $log.info("Component Logout");
+        this.angularDataService.setIsProcessingLogout(true);
         let user = this.getUser();
         let isSamlUser = false;
         if (dologout) {
@@ -1608,7 +1609,11 @@ class BaseComponentController {
     assignUILayoutDataBindSource(element) {
         let dataSource = this.getMultiPartObjectFromThis(element.dataSourceName);
         if (dataSource) {
-            element.dataSource = dataSource;
+            // If the resolved value is a Signal (callable function), invoke it to get the actual
+            // data object rather than the signal accessor. Without this, updateElementValue() writes
+            // to a property on the signal function itself, so the signal value never reflects user edits
+            // and reactive reads like this.caLineItem() always return the original server data.
+            element.dataSource = typeof dataSource === 'function' ? dataSource() : dataSource;
             if (element.defaultValue) {
                 element.dataSource[element.bindValue] = element.defaultValue;
             }
@@ -1635,8 +1640,8 @@ class BaseComponentController {
         }
     }
 
-    getMultiPartObjectFromThis(referenceString) {
-        let obj = this;
+    getMultiPartObjectFromThis(referenceString): any {
+        let obj: any = this;
         if (referenceString) {
             let names = referenceString.split(".");
             names.forEach(name => {

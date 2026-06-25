@@ -25,7 +25,6 @@ import {
     AllCommunityModule,
     SelectEditorModule,
     ITextFilterParams,
-    SideBarDef,
 } from "ag-grid-community";
 
 // Register AG Grid modules
@@ -72,7 +71,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     columnDefs: (ColDef | ColGroupDef)[] = [];
     defaultColDef: ColDef = {};
     rowSelection: "single" | "multiple" = "single";
-    rowGroupPanelShow = 'always';
 
     // Pagination
     paginationPageSize = 20;
@@ -91,30 +89,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
     // Auto-edit on tab navigation
     enableAutoEditOnTab = false;
-
-    statusBar = {
-    statusPanels: [
-      { statusPanel: 'agTotalRowCountComponent' },
-      { statusPanel: 'agFilteredRowCountComponent' },
-      { statusPanel: 'agSelectedRowCountComponent' },
-      { statusPanel: 'agAggregationComponent' },
-        ],
-    };
-
-      sideBar: SideBarDef | string | string[] | boolean | null = {
-    toolPanels: [
-      {
-        id: 'columns',
-        labelDefault: 'Columns',
-        labelKey: 'columns',
-        iconKey: 'columns',
-        toolPanel: 'agColumnsToolPanel',
-        toolPanelParams: {
-          suppressValues: true,
-        },
-      },
-    ],
-  };
 
     readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
@@ -237,7 +211,6 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 sortable: true,
                 resizable: this.gridConfig.allowColumnResizing !== false,
                 editable: true,
-                enableRowGroup: true,
                 singleClickEdit: true,
                 floatingFilter: true,
                 filter: "agTextColumnFilter",

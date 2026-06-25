@@ -95,6 +95,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     index: number;
     lookUpParams = signal<any>({});
     copyStepsOption = signal<string>("");
+    warningMessage = signal<string>('');
     isAutoSaving = signal<boolean>(false);
     currentSelectedIndex = signal<any>(null);
     defaultSelectAll = signal<boolean>(false);
@@ -644,16 +645,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     addStepRelation() {
-        this.acquireLockAndMarkDirty(
-            'Step Order - Add',
-            () => this.domain.wiLockState.isStepOrderDirty,
-            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-            () => this.domain.screenIsViewOnly()
-        );
-        this.domain.recordEdited.set(true);
-        this.opRecordedEdited.set(true);
-        this.opNewRecord.set(true);
-        this.checkIfNewRecord.set(true);
         //gridAddRow(this.workOrderStepGridContainer);
         let params = {
             "stepOrderSub":           1,
@@ -681,28 +672,49 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const currentSelectedIndex = this.selectedStepIndex();
         const currentOpStepList = this.opStepListGridData();
         const newIndex = currentSelectedIndex != null ? currentSelectedIndex + 1 : currentOpStepList.length;
-        this.selectedStepIndex.set(newIndex > currentOpStepList.length ? currentOpStepList.length : newIndex);
 
-        this.opStepListGridData.update(list => {
-            list.splice(this.selectedStepIndex(), 0, params);
-            return list;
-        });
-        this.selectedStep.set(params);
-        this.newRec.set(this.selectedStepIndex());
-        const workOrderStepGrid = this.workOrderStepGridComponent();
-        if (workOrderStepGrid) {
-            let dataGrid = workOrderStepGrid.getGridInstance();
-            dataGrid.selectRowsByIndexes([this.selectedStepIndex()]);
+        const performAdd = () => {
+            this.domain.recordEdited.set(true);
+            this.opRecordedEdited.set(true);
+            this.opNewRecord.set(true);
+            this.checkIfNewRecord.set(true);
+            this.selectedStepIndex.set(newIndex > currentOpStepList.length ? currentOpStepList.length : newIndex);
+            this.opStepListGridData.update(list => {
+                list.splice(this.selectedStepIndex(), 0, params);
+                return list;
+            });
+            this.selectedStep.set(params);
+            this.newRec.set(this.selectedStepIndex());
+            const workOrderStepGrid = this.workOrderStepGridComponent();
+            if (workOrderStepGrid) {
+                let dataGrid = workOrderStepGrid.getGridInstance();
+                dataGrid.selectRowsByIndexes([this.selectedStepIndex()]);
+            }
+            this.domain.workInstructions.update(wi => {
+                wi.selectedOperationStepIndex = this.selectedStepIndex();
+                wi.selectedOperationStep = params;
+                return wi;
+            });
+            if (this.stepOrderAttachSettings()) {
+                this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: 0 }));
+            }
+            this.getSpecificInstructionList(params);
+        };
+
+        if (this.domain.wiLockState.pendingSaveCount > 0) {
+            performAdd();
+        } else {
+            const workOrder = this.domain.workInstructions().selectedWo?.workOrder;
+            this.lockWorkInstruction(workOrder).then(lockStatus => {
+                if (lockStatus && lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') {
+                    if (!this.domain.wiLockState.isStepOrderDirty) {
+                        this.domain.wiLockState.pendingSaveCount++;
+                    }
+                    this.domain.wiLockState.isStepOrderDirty = true;
+                    performAdd();
+                }
+            });
         }
-        this.domain.workInstructions.update(wi => {
-            wi.selectedOperationStepIndex = this.selectedStepIndex();
-            wi.selectedOperationStep = params;
-            return wi;
-        });
-        if (this.stepOrderAttachSettings()) {
-            this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: 0 }));
-        }
-        this.getSpecificInstructionList(params);
     }
 
     RowValidation(data, applyingStepList) {
@@ -729,7 +741,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
                 if (duplicate > 1) {
                     response = false;
-                    this.warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
+                    this.warningMessage.set(this.lang().DUPLICATE_ROUTING_STEP);
                     showModal('#generalRoutingOpWarningModal');
                 }
                 // TCS-1980 Removing step hold validation
@@ -742,24 +754,24 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 // }
             } else {
                 response = false;
-                this.warningMessage = this.lang().BLANK_OPERATION_CODE;
+                this.warningMessage.set(this.lang().BLANK_OPERATION_CODE);
                 showModal('#generalRoutingOpWarningModal');
             }
         } else {
             response = false;
-            this.warningMessage = this.lang().BLANK_STEP_ORDER;
+            this.warningMessage.set(this.lang().BLANK_STEP_ORDER);
             showModal('#generalRoutingOpWarningModal');
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I" && data.launchExternalType != "S") {
             response = false;
-            this.warningMessage = this.lang().OPERATION_CODE_INSPECTION;
+            this.warningMessage.set(this.lang().OPERATION_CODE_INSPECTION);
             showModal('#generalRoutingOpWarningModal');
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            this.warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
+            this.warningMessage.set(this.lang().OPERATION_CODE_NOT_INSPECTION);
             showModal('#generalRoutingOpWarningModal');
         }
 
@@ -776,7 +788,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             const workOrderStepGrid = this.workOrderStepGridComponent();
             let row = workOrderStepGrid?.getGridInstance().getSelectedRowsData();
             let fieldName = "stepQty";
-            this.showWarningMessage(this.getVariMessage(this.warningMessage)).then(() => {
+            this.showWarningMessage(this.warningMessage()).then(() => {
                 this.focusCellByStepQuantity(fieldName, this.selectedStep());
             });
         }
@@ -789,9 +801,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const stepQty = this.domain.workInstructions().selectedWo?.stepQty;
         if ((this.domain.workInstructions().selectedWo.traceByInventoryItemNumber === "T" || assignedSerialData === null || assignedSerialData.length === 0)
             && stepQty != null && parseInt(stepQty.toString()) !== stepQty) {
-                this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
+                this.warningMessage.set(this.getVariMessage('PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO'));
         } else {
-            this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
+            this.warningMessage.set(this.getVariMessage('PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO'));
         }
     }
 
@@ -810,7 +822,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     showWarningMessage(message) {
-        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     saveStepRelation(newSelectedRow) {
@@ -881,7 +893,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const previousStepQty = this.prevStepQuantity();
         if (!(currentStepQty > 0 && currentStepQty <= this.domain.workInstructions().selectedWo.orderQty)) {
             this.setStepQuantityWarningMessage();
-            this.showWarningMessage(this.getVariMessage(this.warningMessage));
+            this.showWarningMessage(this.warningMessage());
         } else {
             if (previousStepQty !== currentStepQty) {
                 this.prevStepQuantity.set(currentStepQty);
@@ -987,51 +999,68 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 if (doesNcExist) {
                     this.tipSharedService.messageDialogBoxService.show(this.lang().NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.recordEdited.set(true);
-                    const stepToDelete = { ...currentSelectedStep };
-                    stepToDelete.RStatus = 'I';
-                    stepToDelete.planApprovalStatus = "NEW";
-                    this.deletedStepRelationList.update(list => [...list, stepToDelete]);
-                    this.updateSaveStepsList(stepToDelete);
-                    this.clearUpdatedOpStepsList(stepToDelete);
+                    const performDelete = () => {
+                        this.domain.recordEdited.set(true);
+                        const stepToDelete = { ...currentSelectedStep };
+                        stepToDelete.RStatus = 'I';
+                        stepToDelete.planApprovalStatus = "NEW";
+                        this.deletedStepRelationList.update(list => [...list, stepToDelete]);
+                        this.updateSaveStepsList(stepToDelete);
+                        this.clearUpdatedOpStepsList(stepToDelete);
 
-                    const selectedIndex = this.selectedStepIndex();
-                    this.opStepListGridData.update(list => {
-                        const newList = [...list];
-                        newList.splice(selectedIndex, 1);
-                        return newList;
-                    });
+                        const selectedIndex = this.selectedStepIndex();
+                        this.opStepListGridData.update(list => {
+                            const newList = [...list];
+                            newList.splice(selectedIndex, 1);
+                            return newList;
+                        });
 
-                    const opStepList = this.opStepListGridData();
-                    if (opStepList.length > 0) {
-                        if (selectedIndex == 0) {
-                            this.selectedStep.set(opStepList[0]);
-                            this.domain.workInstructions.update(wi => {
-                                wi.selectedOperationStepIndex = 0;
-                                wi.selectedOperationStep = opStepList[0];
-                                return wi;
-                            });
-                        } else {
-                            const newIndex = selectedIndex - 1;
-                            this.selectedStepIndex.set(newIndex);
-                            this.newRec.set(newIndex);
-                            this.selectedStep.set(opStepList[newIndex]);
-                            this.domain.workInstructions.update(wi => {
-                                wi.selectedOperationStepIndex = newIndex;
-                                wi.selectedOperationStep = opStepList[newIndex];
-                                return wi;
-                            });
+                        const opStepList = this.opStepListGridData();
+                        if (opStepList.length > 0) {
+                            if (selectedIndex == 0) {
+                                this.selectedStep.set(opStepList[0]);
+                                this.domain.workInstructions.update(wi => {
+                                    wi.selectedOperationStepIndex = 0;
+                                    wi.selectedOperationStep = opStepList[0];
+                                    return wi;
+                                });
+                            } else {
+                                const newIndex = selectedIndex - 1;
+                                this.selectedStepIndex.set(newIndex);
+                                this.newRec.set(newIndex);
+                                this.selectedStep.set(opStepList[newIndex]);
+                                this.domain.workInstructions.update(wi => {
+                                    wi.selectedOperationStepIndex = newIndex;
+                                    wi.selectedOperationStep = opStepList[newIndex];
+                                    return wi;
+                                });
+                            }
+                            const workOrderStepGrid = this.workOrderStepGridComponent();
+                            let dataGrid = workOrderStepGrid?.getGridInstance();
+                            dataGrid?.selectRows([this.selectedStep()], false);
                         }
-                        const workOrderStepGrid = this.workOrderStepGridComponent();
-                        let dataGrid = workOrderStepGrid?.getGridInstance();
-                        dataGrid?.selectRows([this.selectedStep()], false);
+                    };
+
+                    if (this.domain.wiLockState.pendingSaveCount > 0) {
+                        performDelete();
+                    } else {
+                        const workOrder = this.domain.workInstructions().selectedWo?.workOrder;
+                        this.lockWorkInstruction(workOrder).then(lockStatus => {
+                            if (lockStatus && lockStatus.lockedBy === this.userData.loginId && lockStatus.lockedInOtherSession !== 'T') {
+                                if (!this.domain.wiLockState.isStepOrderDirty) {
+                                    this.domain.wiLockState.pendingSaveCount++;
+                                }
+                                this.domain.wiLockState.isStepOrderDirty = true;
+                                performDelete();
+                            }
+                        });
                     }
                 }
             });
     }
 
     applyRequest() {
-        this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
+        this.warningMessage.set(this.lang().APPLY_SESSION_CHANGES);
         this.continueModel.set(() => this.applyStepRelation());
         showModal('#yesRoutingOpWarningModal');
     }
@@ -1067,7 +1096,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
-                        this.warningMessage = data.message;
+                        this.warningMessage.set(data.message);
                         showModal('#generalRoutingOpWarningModal');
                     } else {
                         this.updateDmWhereUsedList();
@@ -1080,8 +1109,17 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         }
                         let manufacturingPlanRequired = lodash.cloneDeep(this.domain.workInstructions().selectedWo.manufacturingPlanRequired);
                         this.domain.workInstructions.update(wi => {
+                            // Preserve change comments fields — server response for operation steps
+                            // does not include them, but they must stay in sync with header to
+                            // avoid falsely enabling the Change Comments Save button.
+                            const savedChangeCommentsText = wi.header.changeCommentsText;
+                            const savedChangeCommentsMtsn = wi.header.changeCommentsMtsn;
+                            const savedAttachGrp = wi.header.attachGrpChangeComments;
                             wi.selectedWo = data.workOrder;
                             wi.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
+                            wi.selectedWo.changeCommentsText = savedChangeCommentsText;
+                            wi.selectedWo.changeCommentsMtsn = savedChangeCommentsMtsn;
+                            wi.selectedWo.attachGrpChangeComments = savedAttachGrp;
                             return wi;
                         });
                         this.convertDates(this.domain.workInstructions().selectedWo);
@@ -1092,7 +1130,16 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData());
                         this.setUpdatedWoValuesInWorkOrderList(this.domain.workInstructions().selectedWo);
                         this.domain.newRecord = false;
-                        this.domain.recordEdited.set(false);
+                        this.releaseLockAndMarkClean(
+                            'Step Order',
+                            () => this.domain.wiLockState.isStepOrderDirty,
+                            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                            () => {
+                                this.domain.recordEdited.set(false);
+                                this.opNewRecord.set(false);
+                                this.opRecordedEdited.set(false);
+                            }
+                        );
 
                         const opStepList = this.opStepListGridData();
                         const currentSelectedStep = this.selectedStep();
@@ -1152,7 +1199,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     cancelRequest() {
-        this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
+        this.warningMessage.set(this.lang().CANCEL_SESSION_CHANGES);
         this.continueModel.set(() => this.cancelStepRelation());
         showModal('#yesRoutingOpWarningModal');
     }
@@ -1665,7 +1712,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 .then(data => {
                     $log.info('operationList: ', data);
                     if (data.message) {
-                        this.warningMessage = data.message;
+                        this.warningMessage.set(data.message);
                         showModal('#generalRoutingOpWarningModal');
                     } else {
                         this.opStepListGridData.set(data.woOpStepList || []);
@@ -1933,8 +1980,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             .then(data => {
                 $log.info('routingList: ', data);
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     return data;
                 }
@@ -1953,8 +2000,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         return firstValueFrom(this.angularDataService.getGWorkOrderOperationStepList(params)).then(data => {
             if (data.message) {
-                this.warningMessage = data.message;
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage.set(data.message);
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let woOpStepList = data.woOpStepList;
                 let woOpStepData = {
@@ -2104,10 +2151,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
             }
             if (!holdStepValidationPassed) {
-                this.warningMessage = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2");
-                this.warningMessage = this.warningMessage.replace("%1%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0));
-                this.warningMessage = this.warningMessage.replace("%2%", lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0));
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#selectCopyStepsGridForWo"));
+                const holdStepMsg = this.getVariMessage("ONE_OR_MORE_SELECTED_STEP_ORDER_SUB_STEP_ORDER_RECORDS_TO_COPY_ARE_LESS_THAN_THE_HOLD_STEP_ORDER_1_SUB_STEP_ORDER_2")
+                    .replace("%1%", String(lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", 0)))
+                    .replace("%2%", String(lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", 0)));
+                this.warningMessage.set(holdStepMsg);
+                this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => showModal("#selectCopyStepsGridForWo"));
             } else if ( hasDup ) {
                 this.messageDialogBoxService.show("STEP_EXIST_WORK_ORDER_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2617,8 +2665,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             };
             this.workOrderStepRelationService.getAssignedSerialNumbersForWorkOrder(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.warningMessage.set(data.message);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.assignedSerialNumberList) {
                         if (this.isFetchByStep() === false) {
@@ -2776,9 +2824,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     validateAssignSerialLength(assignedSerialLength, stepQty) {
         if (assignedSerialLength !== stepQty) {
-            this.warningMessage = this.getVariMessage("NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY");
-            this.warningMessage = this.warningMessage.replace("%1%", stepQty);
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage.set(this.getVariMessage("NUMBER_OF_SELECTED_SERIAL_NUMBERS_NOT_EQUAL_STEP_QTY").replace("%1%", stepQty));
+            this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
             hideModal("#serialCompletionModal");

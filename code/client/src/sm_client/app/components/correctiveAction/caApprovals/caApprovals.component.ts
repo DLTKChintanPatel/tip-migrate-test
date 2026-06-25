@@ -207,6 +207,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			this.caApprovalsGridConfig = this.getApprovalsGridConfig();
 		}
 		this.forceLoginIdApprGridConfig = this.getForceLoginIdApprGridConfig();
+		this.loginIdGridConfig = this.getLoginIdGridConfig(this.loginIdContainer, this.forceLoginIdListGrid());
 		this.refreshMapSource();
 	}
 
@@ -1236,9 +1237,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	forceLoginIdOpen(loginList) {
-		this.loginIdContainer = 'loginIdContainer';
-		this.loginIdGridConfig = this.getLoginIdGridConfig(this.loginIdContainer, this.forceLoginIdListGrid());
-		this.loginIdGridData = loginList;
+		this.loginIdGridData.set(loginList);
 		showModal('#forceLoginIdModal');
 	}
 

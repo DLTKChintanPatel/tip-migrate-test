@@ -52,6 +52,7 @@ export class GridComponent implements OnInit, OnChanges {
 	private loadIndicatorTimer: ReturnType<typeof setTimeout>;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
+	@Input() refreshDataSource: boolean;
 	rowClickTracker?: TipGridRowCickTrackerType;
 
 	isExporting?: boolean;
@@ -66,11 +67,15 @@ export class GridComponent implements OnInit, OnChanges {
 	// handleGridRowSelection, causing updateHeaderRowSelection to be called twice
 	isProgrammaticSelectionInProgress: boolean = false;
 	isListGrid: boolean;
+	isColumnWidthFixApplied: boolean = false;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
 	constructor() {}
 
 	ngOnInit(): void {
+		// Bug 2623616: Reset flag on component initialization
+		this.isColumnWidthFixApplied = false;
+
 		if (!this.gridConfig) {
 			this.gridConfig = GridComponent.getGridDefaultConfig<any>('gridContainer');
 			this.setLoadIndicatorAfterPause();
@@ -477,6 +482,34 @@ export class GridComponent implements OnInit, OnChanges {
 				}, 20);
 			}
 		}
+
+		// Bug 2623616: Fix grid column headers by clearing widths and forcing recalculation
+		if (!this.isColumnWidthFixApplied) {
+			const gridElement = dataGrid.element();
+			const containerWidth = gridElement ? gridElement.offsetWidth : 0;
+
+			if (containerWidth > 0) {
+				setTimeout(() => {
+					// Clear cached widths and force recalculation
+					dataGrid.beginUpdate();
+					const currentAutoWidth = dataGrid.option('columnAutoWidth');
+					dataGrid.option('columnAutoWidth', false);
+					dataGrid.option('columnAutoWidth', currentAutoWidth);
+					dataGrid.endUpdate();
+					dataGrid.repaint();
+
+					setTimeout(() => {
+						const visibleColumns = dataGrid.getVisibleColumns();
+						const allColumnsHaveWidth = visibleColumns.every((col: any) => {
+							return col.visibleWidth && col.visibleWidth > 30;
+						});
+						if (allColumnsHaveWidth) {
+							this.isColumnWidthFixApplied = true;
+						}
+					}, 200);
+				}, 800);
+			}
+		}
 	}
 
 	checkAlreadySelected(selectedRows: any[]) {
@@ -816,14 +849,6 @@ export class GridComponent implements OnInit, OnChanges {
 		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
 
-			// TFS-2528864: After clearing sessionStorage, force DevExtreme to reload state to prevent column misalignment
-			// When sessionStorage is cleared AFTER grid initialization, DevExtreme's in-memory state becomes out of sync
-			// Calling state(null) forces the grid to reinitialize with cleared state and recalculate column widths
-			// Only executes when sessionStorage was actually cleared (when listQueryInitiated = true)
-			const grid = this.getGridInstance();
-			if (grid && this.currentGridState?.listQueryInitiated) {
-				grid.state(null);
-			}
 		}
 
 		let useParamsFilter = true;

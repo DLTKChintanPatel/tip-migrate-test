@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges, signal} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -107,6 +107,12 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         KeywordFindFormComponent,
         ContractFindFormComponent,
         WorkShiftFindFormComponent,
+        ReassigneeFindFormComponent,
+        DmCategoryFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        OperationFindFormComponent,
         TipQaUiComponent
     ]
 })
@@ -203,6 +209,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     rows: QueryBuilderRowType[];
     level: number;
     savedQueries: QueryRecord[];
+    refreshDataSource = signal<number>(0);
     queryDdList: QueryRecord[];
     quickFindDetails: QueryDetailsType;
     supplierField: number;
@@ -1102,7 +1109,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     getSavedQueryByName(name: string): QueryRecord|null {
-        return this.savedQueries.find((q) => q.name === name);
+        let trimmedName = name ? name.trim() : name;
+        return this.savedQueries.find((q) => (q.name ? q.name.trim() : q.name) === trimmedName);
     }
 
     applyMenuItemAccess() {
@@ -1644,6 +1652,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     saveQuery(): void {
+        this.newQuery.name = this.newQuery.name ? this.newQuery.name.trim() : this.newQuery.name;
+
         if (!this.newQuery.name) {
 			this.showWarningMessage("QUERY_NAME_IS_BLANK");
             return;
@@ -1721,6 +1731,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             } else {
                 $log.info('query deleted successfully');
                 this.getUserSavedQueries().then((data) => {
+                    this.refreshDataSource.update(v => v + 1);
                     if (data) {
                         if (this.defaultQuery && this.defaultQuery.details && this.defaultQuery.details.conditions) {
                             this.runQuery(this.defaultQuery, 'QB');

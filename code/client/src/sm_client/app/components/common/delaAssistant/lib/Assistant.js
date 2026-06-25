@@ -116,6 +116,7 @@ export class Assistant extends HTMLElement {
     this.logo.setAttribute("id", "logo");
 
     this.expander = document.createElement("button");
+    this.expander.setAttribute("tabindex", "-1");
     this.expander.appendChild(this.logo);
     this.fab.append(this.expander);
 

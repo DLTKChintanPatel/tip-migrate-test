@@ -29,6 +29,7 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	gridInfo = input<CodeMaintenanceGridInfo<any>>({});
     templates = input<TipGridDxTemplates[]>();
+    refreshDataSource = input<number>(0);
 
     dataGrid = viewChild(GridComponent);
 

@@ -34,19 +34,20 @@
             <tip-admin-ui-drawer
                 connectWith="#NCCauseParentId .tipitem"
                 [elementsArray]="NCDrawerView()"
+                (elementsArrayChange)="NCDrawerView.set($event.slice())"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromNcUIConfig() || (generalView && generalView.length > 0)) {
+            @if (isFromNcUIConfig() || (generalView() && generalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCCauseParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [list]="generalView"
+                    [list]="generalView()" (listChange)="generalView.set($event)"
                     [options]="sortableOptionsGeneralView">
-                    @for (element of generalView; track element.id) {
+                    @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>

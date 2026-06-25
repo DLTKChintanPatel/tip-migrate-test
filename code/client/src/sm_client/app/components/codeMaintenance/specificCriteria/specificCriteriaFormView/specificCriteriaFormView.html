@@ -871,11 +871,11 @@
             <div class="modal-body" >
                     <div class="row">   
                         <div class="col-md-12 col-sm-12 col-xs-12">
-                            <tip-grid 
+                            <tip-grid
                                 #specificCriteriaHistoryGrid
                                 [gridContainer]="specificCriteriaHistoryListGridContainer"
                                 [gridConfig]="specificCriteriaHistoryListGridConfig()"
-                                [results]="specificCriteriaHistoryList"
+                                [results]="specificCriteriaHistoryList()"
                                 [stateGenericName]="specificCriteriaHistoryListGenericName"
                                 [gridHelper]="specificCriteriaHistoryListGridHelper"
                                 [lang]="lang()">
@@ -1063,7 +1063,7 @@
                                 #customDataCalcGrid
                                 [gridContainer]="customDataCalcGridContainer"
                                 [gridConfig]="customDataCalcGridConfig()"
-                                [results]="customDataCalcGridData"
+                                [results]="customDataCalcGridData()"
                                 [stateGenericName]="customDataCalcGridGenericName"
                                 [gridHelper]="customDataCalcGridHelper"
                                 [lang]="lang()">

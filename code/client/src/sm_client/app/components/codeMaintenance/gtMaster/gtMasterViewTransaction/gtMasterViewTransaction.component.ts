@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild, signal } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,6 +39,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     currentSelectedRecord: GtTransRecordDTO;
 
     gtMasterViewTransactionGridComponent = viewChild.required<GridComponent>(GridComponent);
+    readonly refreshDataSource = signal<number>(0);
 
     constructor(private gtMasterViewTransactionService: GtMasterViewTransactionService,
         private gtMasterGridViewService: GtMasterGridViewService,
@@ -56,6 +57,8 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_ASSET_TRANS_GENERIC_NAME;
 
+        this.viewTransactionListGridData = [];
+
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.updateViewTransaction();
         });
@@ -63,7 +66,6 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.updateViewTransaction();
         });
-        this.updateViewTransaction();
     }
 
     ngOnDestroy(): void {
@@ -73,6 +75,9 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     ngAfterViewInit(): void {
         this.gtMasterViewTransactionGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterViewTransactionGridComponent().getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+            this.updateViewTransaction();
+        }
     }
 
     updateViewTransaction () {
@@ -102,11 +107,7 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
                 } else {
                     this.viewTransactionListGridData = [];
                 }
-                setTimeout(() => {
-                    if (this.gtMasterViewTransactionGridComponent()) {
-                        this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
-                    }
-                }, 0);
+                this.refreshDataSource.update(v => v + 1);
             }, error => {
                 // RACE CONDITION FIX: Check if error is still for the currently selected tool
                 const currentToolNum = this.domain.currentSelectedRecord()?.toolNum;
@@ -115,19 +116,11 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
                 }
 
                 this.viewTransactionListGridData = [];
-                setTimeout(() => {
-                    if (this.gtMasterViewTransactionGridComponent()) {
-                        this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
-                    }
-                }, 0);
+                this.refreshDataSource.update(v => v + 1);
             });
         } else {
             this.viewTransactionListGridData = [];
-            setTimeout(() => {
-                if (this.gtMasterViewTransactionGridComponent()) {
-                    this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
-                }
-            }, 0);
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 

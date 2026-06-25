@@ -131,13 +131,16 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.changeRecordTo(this.domain.getNewRecord(this.userData));
+            const blank = this.domain.getNewRecord(this.userData);
+            this.changeRecordTo(blank);
+            this.codeMaintenanceFormViewComponent?.changeRecordTo(blank);
             this.createNewComment();
             this.setMemoAndAttachment();
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
+            this.codeMaintenanceFormViewComponent?.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         });
 
@@ -153,7 +156,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
             TipAttachmentBarComponent.cancelAttachmentBars([this.commentAttachment])
                 .then(() => {
-                    this.changeRecordTo(this.domain.getCurrentSelectedRecord());
+                    const current = this.domain.getCurrentSelectedRecord();
+                    this.changeRecordTo(current);
+                    this.codeMaintenanceFormViewComponent?.changeRecordTo(current);
                     this.setMemoAndAttachment();
                 });
         });
@@ -191,23 +196,40 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getMemo() {
         if (this.domain.record) {
             if (this.domain.record.exportCommentMtsn > 0) {
+                const requestedMtsn = this.domain.record.exportCommentMtsn;
                 let params: MemoRequestDTO = {
                     moduleType:     "AC",
                     businessUnit:   this.domain.record.businessUnit,
                     rStatus:        "A",
-                    mtsn:           this.domain.record.exportCommentMtsn,
+                    mtsn: requestedMtsn,
                 };
                 this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
+                    // Discard the response if the user clicked + to create a new record while this
+                    if (this.domain.isNewRecord() || this.domain.record?.exportCommentMtsn !== requestedMtsn) {
+                        return;
+                    }
                     if (data.message) {
-                        this.domain.memoText = "";
+                        this.setCommentsElement("");
                     } else {
-                        this.domain.memoText = data.text;
+                        this.setCommentsElement(data.text);
                     }
                 });
             } else {
-                this.domain.memoText = "";
+                this.setCommentsElement("");
             }
         }
+    }
+
+    setCommentsElement(memoHtml: string) {
+        this.memoLoading = true;
+        this.domain.memoText = memoHtml;
+        // The [(value)] two-way binding does not reliably push the new HTML into the underlying Quill
+        if (this.commentHtmlEditorComponent?.instance) {
+            this.commentHtmlEditorComponent.instance.option('value', memoHtml || '');
+        }
+        setTimeout(() => {
+            this.memoLoading = false;
+        }, 300);
     }
 
     getAuditMemoText() {

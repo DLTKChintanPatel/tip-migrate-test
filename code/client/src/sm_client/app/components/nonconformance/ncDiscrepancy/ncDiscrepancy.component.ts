@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -108,6 +108,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
         TipUiSortableComponent,
         PartNumberFindFormComponent,
         DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
         TipZoomMemoFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
@@ -307,7 +308,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     taskPlanTemplates = signal<NcTaskPlanTemplateResponseDTO[]>([]);
     taskPlanTemplateLower = signal<NcTaskPlanTemplateLower[]>([]);
     taskPlanTemplateLowerGridConfig = signal<TipGridConfig<NcTaskPlanTemplateLower>>(null);
-    ncTaskTemplateCodeText: string;
+    ncTaskTemplateCodeText = signal<string>('');
     ncTaskPlanGridData: NcTaskPlanExtended[];
     thisContext: NcDiscrepancyComponent;
     isCreateApprovalGroup = signal<boolean>(false);
@@ -735,6 +736,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.domain.isNcUpdating.set(true);
             this.lockNcRecord(this.ncRecord.ncsn);
         }
+        this.refreshDataSource.update(v => v + 1);
     }
 
     defectCodeModified(): void {
@@ -1527,7 +1529,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.setElementState("dispPn", this.ncType.lockDispPnFld, subAssyAppliesOnDis ? this.ncType.dispPnValidate : 'D', "F");
             this.setElementState("dispPnSn", this.ncType.lockDispSnFld, subAssyAppliesOnDis ? this.ncType.dispSnValidate : 'D', "F");
             this.setElementState("referenceDesignator", "F", subAssyAppliesOnDis ? this.ncType.dispRefDesigValidate : 'D', this.ncType.requireRefDesig);
-            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            this.setElementState("responsibleUser", this.isFromNcUIConfig() ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
@@ -1665,7 +1667,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
         this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
-        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection, this.updateNcType.bind(this));
+        uiLayoutUtils.assignTypeCodeChangeEvent(this.combinedArrayOfAllSection(), this.updateNcType.bind(this));
     }
 
     openTaskPlanning(): void {
@@ -2350,7 +2352,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 resolve(this.llBomListGrid().getGridInstance().getSelectedRowKeys());
             };
             this.llBomModalOkEnabled.set(false);
-            if (!this.llBomListGridConfig) {
+            if (!this.llBomListGridConfig()) {
                 this.llBomListGridConfig.set(this.getLlBomGridConfig());
             }
             this.llBomListGridData.set(lodash.cloneDeep(llBoms));
@@ -2534,6 +2536,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
                                     this.domain.setHighestLetter(this.currentLetterScope.letterHighest);
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     if (this.ncRecord.ncStatus == 'SPR' || this.ncRecord.ncStatus == 'WPD') {
                                         this.clearSelectedLetterAndLine();
                                         let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncRecord.ncStatus == 'WPD' && this.ncType.typePrePopup == 75) : false;
@@ -2894,12 +2897,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.enableDisableTaskPlanButton();
         this.populateCodes();
         let defectPromise = this.loadDefectCodes();
-        this.getAllAttachments();
         let memoPromise = this.loadMemosForLine(this.currentLetterScope.currentNumber);
         Promise.all([ defectPromise, memoPromise ]).then(() => {
+            this.getAllAttachments();
             this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView());
             this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
             this.updateUiElementDataSource();
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -3131,6 +3135,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.combinedArrayOfAllSection.set([ this.generalView(), this.subAssyView(), this.standardView(), this.NCDrawerView(), this.childView(), this.popupView() ]);
                 this.disableIconsForViewOnlyUsers(this.combinedArrayOfAllSection());
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.combinedArrayOfAllSection());
+                this.getAllAttachments();
                 this.resetMemoTextFlags();
                 super.setHeaderInfo(this.ncRecord);
                 if (this.isFromNcUIConfig()) {
@@ -3236,6 +3241,35 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
                 this.expendOrHideSubAssyPanel();
+                // Re-bind the memo text and attachments to the final (merged / view-only) element set.
+                // loadUILayout rebuilds the elements via mergeUiLayout and, at view-only statuses (e.g. CLS/VD),
+                // setScreenViewOnly() replaces their attachmentSettings. Because the per-line bind normally runs on
+                // the separate getAllocatedBasedOnLetter() chain, that work can land on the pre-merge elements and be
+                // lost - leaving the text/attachments blank at CLS. Re-bind only the data source + attachments here
+                // (no populateCodes, which would re-emit dropdown change events) and keep it inside a dataLoading
+                // window so the programmatic bind never flips the record dirty / enables Save & Cancel. (Bug 2639301)
+                this.dataLoading.set(true);
+                this.loadMemosForLine(this.currentLetterScope.currentNumber).then(() => {
+                    this.getAllAttachments();
+                    this.updateUiElementDataSource();
+                    this.refreshDataSource.update(v => v + 1);
+                    this.dataLoading.set(false);
+                    // On this initial layout render the inline discrepancy / investigation attachment
+                    // bars are created with their attachment group already set, so the bar wrapper's
+                    // settings effect treats it as the first emission and skips it (it only reloads on a
+                    // later settings change). For an NC line carried over from an inspection the group is
+                    // present from the first render, so the bar never reloads and the attachments that are
+                    // already linked to the line do not display until the user navigates to another letter
+                    // and back. Re-emit the attachment settings once on the next tick, after the bars exist,
+                    // so the effect sees a real change and loads the already-present attachments. Kept inside
+                    // a dataLoading window so this programmatic refresh never marks the record dirty.
+                    setTimeout(() => {
+                        this.dataLoading.set(true);
+                        this.getAllAttachments();
+                        this.refreshDataSource.update(v => v + 1);
+                        this.dataLoading.set(false);
+                    });
+                });
             });
         });
     }
@@ -3282,6 +3316,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     // Only apply to custom elements (data segments)
                     if (element.isCustomElement) {
                         element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                        if (element.attachmentSettings) {
+                            element.attachmentSettings = { ...element.attachmentSettings, isViewOnly: element.isReadOnly };
+                        }
                     }
                 });
             }
@@ -4199,7 +4236,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gDllFormsRec = data.gDllFormsRec;
+                    this.gDllFormsRec.set(data.gDllFormsRec);
                     this.popup75ObjHeader = data.ncTracePopupHeader;
                     this.popup75Obj = data.popup75InfoObj;
                     this.popUp75PnList.set(data.popUp75PnList || []);
@@ -4513,8 +4550,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     openWcaComments(): void {
         this.caCommentsModel.set("");
-        this.causeAttachmentSettings.attachmentGrp = 0;
-        this.caAttachmentSettings.attachmentGrp = 0;
+        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: 0 };
+        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: 0 };
         this.prevCauseAttachGrp = 0;
         this.prevCaAttachGrp = 0;
         showModal('#wcaCommentModel');
@@ -4529,8 +4566,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data && data.nclineC) {
-                        this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
-                        this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
+                        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: data.nclineC.attachGrpCause };
+                        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: data.nclineC.attachGrpCa };
                         this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
                         this.prevCaAttachGrp = data.nclineC.attachGrpCa;
                         let params1: MemoRequestDTO = {
@@ -4583,11 +4620,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     saveCauseAttachment(attach: number): void {
-        this.causeAttachmentSettings.attachmentGrp = attach;
+        this.causeAttachmentSettings = { ...this.causeAttachmentSettings, attachmentGrp: attach };
     }
 
     saveCaAttachment(attach: number): void {
-        this.caAttachmentSettings.attachmentGrp = attach;
+        this.caAttachmentSettings = { ...this.caAttachmentSettings, attachmentGrp: attach };
     }
 
     setEditorConfigCa(): void {
@@ -5542,10 +5579,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.ncDiscrepancyService.getMemoText(ncTaskTemplateCodeTextReqDto)
                     .subscribe(data => {
                         rowData.ncTaskCodeText = data.text;
-                        this.ncTaskTemplateCodeText = data.text;
+                        this.ncTaskTemplateCodeText.set(data.text);
                     });
             } else {
-                this.ncTaskTemplateCodeText = '';
+                this.ncTaskTemplateCodeText.set('');
                 rowData.ncTaskCodeText = '';
             }
         });
@@ -5868,9 +5905,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getAllAttachments() {
-		this.discrepancyAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrp;
-        this.investigationAttachSettings.attachmentGrp = this.ncLineItem.attachmentGrpInvestigation;
-	}
+        this.discrepancyAttachSettings = { ...this.discrepancyAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrp, revision: (this.discrepancyAttachSettings?.revision ?? 0) + 1 };
+        const ncDescEl = this.lookUpUIElementById?.get("ncDesc");
+        if (ncDescEl) ncDescEl.attachmentSettings = this.discrepancyAttachSettings;
+
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp: this.ncLineItem.attachmentGrpInvestigation, revision: (this.investigationAttachSettings?.revision ?? 0) + 1 };
+        const ncInvestEl = this.lookUpUIElementById?.get("ncInvestigation");
+        if (ncInvestEl) ncInvestEl.attachmentSettings = this.investigationAttachSettings;
+    }
 
     updateDmWhereUsedListForNcDiscrepancy(): void {
         let dmAttachmentBarComponents: TipAttachmentBarComponent[] = [];

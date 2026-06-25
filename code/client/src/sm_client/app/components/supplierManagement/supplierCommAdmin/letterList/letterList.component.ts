@@ -1,6 +1,6 @@
 'use strict';
 
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,6 +36,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
     gridConfig: TipGridConfig<SrVendorLetter>;
     gridDataSource: TipGridDataSource<SrVendorLetter>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    refreshDataSource = signal<number>(0);
 
     constructor(supplierCommAdminListService: LetterListService, supplierCommAdminDomain: SupplierCommAdminDomain,
                 tipSharedService: TipSharedService, protected router: Router) {
@@ -143,6 +144,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
                     this.domain.currentGridResults = lodash.cloneDeep(data.letterSetupList);
                     this.domain.gridSettings = {};
                     this.setupGrid();
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
     }

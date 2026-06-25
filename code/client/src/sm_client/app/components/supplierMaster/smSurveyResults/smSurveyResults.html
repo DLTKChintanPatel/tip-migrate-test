@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMSurveyResultsParentId" style="margin-bottom: 11%" class="white-bk">
-        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
+        <div class="row" [hidden]="!isFromSupplierCategoryUIConfig()">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smSurveyResultsButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
@@ -12,24 +12,24 @@
         </div>
         <tip-admin-ui-drawer 
             connectWith="#SMSurveyResultsParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
-            *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
+            *ngIf="isFromSupplierCategoryUIConfig() && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
         <div class="row">
             <div class="col-md-8">
                 <tip-ui-sortable
-                    connectWith="#SMSurveyResultsParentId .tipitem" 
+                    connectWith="#SMSurveyResultsParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
+                    [list]="criticalView()" (listChange)="criticalView.set($event)"
                     [options]="sortableOptionsCriticalView"
-                    *ngIf="isFromSupplierCategoryUIConfig || (criticalView && criticalView.length > 0)">
-                    <div *ngFor="let element of criticalView"
+                    *ngIf="isFromSupplierCategoryUIConfig() || criticalView().length > 0">
+                    <div *ngFor="let element of criticalView()"
                         class="tip-ui-sortable-item"
                         [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -38,15 +38,15 @@
                     <fieldset class="scheduler-border tip-ui-sortable-item">
                         <legend class="scheduler-border" attr.title="{{lang().AUDIT_MODULE_RESULTS}}">{{lang().AUDIT_MODULE_RESULTS}}</legend> 
                         <tip-ui-sortable
-                            connectWith="#SMSurveyResultsParentId .tipitem" 
-                            [(list)]="auditResultsView"
+                            connectWith="#SMSurveyResultsParentId .tipitem"
+                            [list]="auditResultsView()" (listChange)="auditResultsView.set($event)"
                             className="row tipitem"
                             [options]="sortableAuditResultsView"
-                            *ngIf="isFromSupplierCategoryUIConfig || (auditResultsView && auditResultsView.length > 0)">
-                            <div *ngFor="let element of auditResultsView"
+                            *ngIf="isFromSupplierCategoryUIConfig() || auditResultsView().length > 0">
+                            <div *ngFor="let element of auditResultsView()"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>

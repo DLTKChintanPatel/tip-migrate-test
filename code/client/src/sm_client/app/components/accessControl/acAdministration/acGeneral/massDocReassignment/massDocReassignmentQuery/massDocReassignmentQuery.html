@@ -12,7 +12,7 @@
                         <label class="wrap-lablel" style="width:170px;float: right" [attr.title]="lang().SEQUENCE_NUMBER">{{lang().SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input id="mdrQuerySeqNum" type="text" class="form-control" pattern="\d*" maxlength="10" [(ngModel)]="domain.queryData.seqNumber" [disabled]="domain.queryData.queryBy == 'SUPERVISOR'" (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:0')">
+                        <input id="mdrQuerySeqNum" type="text" class="form-control" maxlength="10" [(ngModel)]="domain.queryData.seqNumber" [disabled]="domain.queryData.queryBy == 'SUPERVISOR'" (input)="onSeqNumberInput($event)" (focus)="helpModalListener(lang().SEQUENCE_NUMBER, 'Sequence_Number', 'd42494b4992f8a45ed0b0525071ab699055a41ba53520a758b75b7b95dd1339a:0')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

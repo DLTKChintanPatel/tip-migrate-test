@@ -1029,18 +1029,20 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
             return false;
         }
 
-        let tabList: string[] = [ 'list', 'actionhistory', 'closure', 'approvals', 'processing' ];
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+        // Bug 2683285: previously used Array.splice which mutated the list and corrupted
+        // subsequent checks; also incorrectly disabled REVERSE on the Closure tab for WCL.
+        // REVERSE is now enabled on any process tab (anything except list/actionhistory)
+        // and the reverse target is derived from the current status in targetCmStatusForPage().
+        const nonProcessTabs: string[] = [ 'list', 'actionhistory' ];
+        if (this.checkCurrentPage(nonProcessTabs)) {
+            return false;
+        }
+        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T'
+                && (row.cmStatus === 'WCL' || row.cmStatus === 'WA' || row.cmStatus === 'WP')) {
             return true;
         }
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
-            return true;
-        }
-        if (this.domain.cmPwadmin.alwReverseRevisionOther === 'T' && row.cmStatus === 'WP'  && !this.checkCurrentPage(tabList)) {
-            return true;
-        }
-        if ( this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS' &&
-                !this.checkCurrentPage(tabList.splice(0, 2)) && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T' ) {
+        if (this.domain.cmPwadmin.alwReverseRevisionClose === 'T' && row.cmStatus === 'CLS'
+                && lodash.get(cmType, "alwRvrsFromCls", 'F') === 'T') {
             return true;
         }
         return false;
@@ -1100,16 +1102,19 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     targetCmStatusForPage(): string {
-        if (this.checkCurrentPage([ 'identification' ])) {
-            return 'NEW';
-        } else if (this.checkCurrentPage([ 'processing' ])) {
-            return 'WP';
-        } else if (this.checkCurrentPage([ 'approvals' ])) {
-            return 'WA';
-        } else if (this.checkCurrentPage([ 'closure' ])) {
-            return 'WCL';
-        } else {
+        // Bug 2683285: reverse target is "one step back" in the CM lifecycle and must be
+        // driven by the current status, not the active tab. Previously the closure tab
+        // always targeted WCL, which meant a no-op reverse when the record was itself in WCL.
+        let row: ExtendedCmRecord = this.domain.getCmRecord();
+        if (!row) {
             return null;
+        }
+        switch (row.cmStatus) {
+            case 'WP':  return 'NEW';
+            case 'WA':  return 'WP';
+            case 'WCL': return 'WA';
+            case 'CLS': return 'WCL';
+            default:    return null;
         }
     }
 

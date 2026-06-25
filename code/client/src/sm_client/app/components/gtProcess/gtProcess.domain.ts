@@ -150,6 +150,7 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         this.validationMap = new Map();
         this.accessType = null;
         this.gtListForReportDownload = [];
+        this.operationStatusList = [];
         this.initGridStateInfo();
     }
 
@@ -183,7 +184,9 @@ export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtPro
         data.push({
             "statusCode": ''
         });
-        this.operationStatusList = lodash.cloneDeep(data);
+        const cloned = lodash.cloneDeep(data);
+        this.operationStatusList.length = 0;
+        cloned.forEach((item: GOperationStatus) => this.operationStatusList.push(item));
     }
 
     resetToolCriteria() {

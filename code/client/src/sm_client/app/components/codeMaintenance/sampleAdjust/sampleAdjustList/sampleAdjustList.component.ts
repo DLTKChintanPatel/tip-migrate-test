@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SampleAdjustListService } from './sampleAdjustList.service';
@@ -27,6 +27,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     domain: SampleAdjustDomain;
     angularDataService: AngularDataService;
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
+    refreshDataSource = signal<number>(0);
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(sampleAdjustListService: SampleAdjustListService, angularDataService: AngularDataService,
@@ -52,6 +53,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
             this.sampleAdjustListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.refreshDataSource.update(val => val + 1);
     }
 
     ngOnDestroy(): void {

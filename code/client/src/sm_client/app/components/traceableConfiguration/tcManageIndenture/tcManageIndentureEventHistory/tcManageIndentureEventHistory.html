@@ -34,7 +34,7 @@
                         <tcmanageindenturelogevents/>
                     } -->
                     @if (showGrid()) {
-                        <log-events-log-event></log-events-log-event>
+                        <log-events-log-event [refreshDataSource]="refreshDataSource()"></log-events-log-event>
                     }
                 </div>
             </div>

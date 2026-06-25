@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, Signal } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusFormViewService } from './inventoryStatusFormView.service';
@@ -37,6 +37,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     newInventoryStatusRecord: any;
     recordSignal = signal<any>({});
     readOnlySignal = signal<boolean>(false);
+    refreshDataSource = signal<number>(0);
 
     codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
     disabledState: any;
@@ -201,20 +202,20 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     changeInventoryCheckboxFromBoolean() {
-        this.recordSignal.update(r => {
-            r.inActive = this.inActive ? 'T' : 'F';
-            r.preReleaseState = this.preReleaseState ? 'T' : 'F';
-            r.preventCheckIn = this.preventCheckIn ? 'T' : 'F';
-            r.preventCheckOut = this.preventCheckOut ? 'T' : 'F';
-            r.defaultForNew = this.defaultForNew ? 'T' : 'F';
-            r.dfltOpnCntnrTransVal = this.dfltOpnCntnrTransVal ? 'T' : 'F';
-            r.alwTransAllocLabWorkOnly = this.alwTransAllocLabWorkOnly ? 'T' : 'F';
-            r.defaultForTraceConfig = this.defaultForTraceConfig ? 'T' : 'F';
-            r.preventUseExpiredMaterial = this.preventUseExpiredMaterial ? 'T' : 'F';
-            r.rStatus = 'A';
-            r.revisedAt = "";
-            return r;
-        });
+        this.recordSignal.update(r => ({
+            ...r,
+            inActive:                 this.inActive ? 'T' : 'F',
+            preReleaseState:          this.preReleaseState ? 'T' : 'F',
+            preventCheckIn:           this.preventCheckIn ? 'T' : 'F',
+            preventCheckOut:          this.preventCheckOut ? 'T' : 'F',
+            defaultForNew:            this.defaultForNew ? 'T' : 'F',
+            dfltOpnCntnrTransVal:     this.dfltOpnCntnrTransVal ? 'T' : 'F',
+            alwTransAllocLabWorkOnly: this.alwTransAllocLabWorkOnly ? 'T' : 'F',
+            defaultForTraceConfig:    this.defaultForTraceConfig ? 'T' : 'F',
+            preventUseExpiredMaterial: this.preventUseExpiredMaterial ? 'T' : 'F',
+            rStatus:                  'A',
+            revisedAt:                ""
+        }));
     }
 
     saveData(reactiveWhenDuplicate?: boolean) {
@@ -311,6 +312,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         const formViewComp = this.codeMaintenanceFormViewComponent();
         if (formViewComp) {
             formViewComp.valueChanged();
+            this.refreshDataSource.update(val => val + 1);
         }
         this.updateDefaultForTraceConfigValue();
     }
@@ -319,6 +321,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         const formViewComp = this.codeMaintenanceFormViewComponent();
         if (formViewComp) {
             formViewComp.valueChanged();
+            this.refreshDataSource.update(val => val + 1);
         }
         this.updateDefaultForTraceConfigValue();
     }
@@ -378,13 +381,11 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     }
 
     onRecordPropertyChange(property: string, value: any) {
-        this.recordSignal.update(r => {
-            r[property] = value;
-            return r;
-        });
+        this.recordSignal.update(r => ({ ...r, [property]: value }));
         const formViewComp = this.codeMaintenanceFormViewComponent();
         if (formViewComp) {
             formViewComp.valueChanged();
+            this.refreshDataSource.update(val => val + 1);
         }
     }
 }

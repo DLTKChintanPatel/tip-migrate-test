@@ -19,7 +19,12 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     originalGridDataResults: (SpcMachines)[];
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
-    queryData: WritableSignal<{ active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string}>;
+    queryData: WritableSignal<{ active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string}> = signal({
+        allowQueryLbu: false, 
+        active: true, 
+        machine: null, 
+        machineDesc: null
+    });
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;

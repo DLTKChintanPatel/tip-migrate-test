@@ -42,7 +42,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
     ngOnInit(): void {
         super.onInit();
         if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
-            this.getGSetup();
+            this.getGSetup(() => this.domain.refreshDataSource.update(v => v + 1));
         }
     }
 

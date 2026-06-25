@@ -49,6 +49,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     gridListConfig: TipGridConfig<AmAuditToCrit>;
     gridListHelper: GridHelper;
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
+    private loadRequestId: number = 0;
 
     queryInactiveCriterias: boolean = false;
     originalCommonCritGridData: AmAuditToCrit[] = [];
@@ -109,7 +110,10 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
+        this.amAuditTypeToCommonCritListGridData = [];
+        this.dataGrid?.getGridInstance()?.option('dataSource', this.amAuditTypeToCommonCritListGridData);
         if (currentAuditTypeCode) {
+            const requestId = ++this.loadRequestId;
             let params: AuditTypeCommonCritRequestDTO = {
                 "auditTypeCode":      currentAuditTypeCode.auditTypeCode,
                 "rStatus":            "A",
@@ -118,17 +122,23 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 "queryLbu":           this.domain.queryData.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
-            this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data =>{
+            this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data => {
+                if (requestId !== this.loadRequestId) return;
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.amAuditTypeToCommonCritListGridData = lodash.get(data, 'auditTypeToCommonCritList', []);
+                    const newData = lodash.get(data, 'auditTypeToCommonCritList', []);
+                    this.amAuditTypeToCommonCritListGridData.length = 0;
+                    newData.forEach(item => this.amAuditTypeToCommonCritListGridData.push(item));
                     this.originalCommonCritGridData = lodash.cloneDeep(this.amAuditTypeToCommonCritListGridData);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
+                    this.dataGrid.getGridInstance().refresh();
                     if (this.amAuditTypeToCommonCritListGridData.length) {
                         this.selectedRelationRecord = this.amAuditTypeToCommonCritListGridData[0];
                         this.changeSelectedRow();
+                    } else {
+                        this.selectedRelationRecord = null;
                     }
                 }
             });

@@ -785,6 +785,19 @@ public class CriteriaDAO extends BaseDAO{
        return queryList(RiCommToCrit.class, conditions);
     }
 
+    public RiCommToCrit getRiCommToCritByPk(long riCommToCritPk){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riCommToCritPk", riCommToCritPk));
+        RiCommToCrit record = querySingle(RiCommToCrit.class, conditions);
+        if (record != null) {
+            // Detach so the caller's saveOrUpdate() (which opens its own session) doesn't
+            // self-deadlock against an auto-flush of this still-managed row.
+            session.evict(record);
+        }
+        return record;
+    }
+
     public List<RiPgrpToCrit> getRiPartGroupToCritList(String partGroup, List<String> businessUnits){
         List<QueryCondition> conditions = new ArrayList<>();
        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
