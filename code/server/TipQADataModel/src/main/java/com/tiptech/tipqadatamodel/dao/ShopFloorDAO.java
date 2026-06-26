@@ -610,7 +610,7 @@ public class ShopFloorDAO extends BaseDAO {
         // work order is on the call board), so it does NOT change the result set — but it lets the optimizer
         // SEEK the ~page-worth of work orders via index G_WORK_ORDER_OPERATION_STEPS9 instead of scanning and
         // aggregating the whole business unit. On a 15M-row BU this took the base query from ~155s to ~0.4s.
-        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 	AND G_WORK_ORDERS.WORK_ORDER IN ( \n");
         sql.append(" 		SELECT gwocb_f.WORK_ORDER FROM G_WORK_ORDER_CALL_BOARD gwocb_f " + getNolockString() + "\n");
         sql.append(" 		WHERE gwocb_f.BUSINESS_UNIT IN (:buList) \n");
         sql.append(" 		AND gwocb_f.APPROVAL_GROUP IN (:approvalGroup) \n");
@@ -699,7 +699,7 @@ public class ShopFloorDAO extends BaseDAO {
          // only survives for those work orders), so it does NOT change the result set — but it lets the optimizer
          // SEEK that small set of work orders (index G_WORK_ORDER_OPERATION_STEPS9) instead of scanning and
          // aggregating the whole business unit, the same way the inspection call board is fixed.
-         sb.append("AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+         sb.append("AND G_WORK_ORDERS.WORK_ORDER IN ( \n");
          sb.append("    SELECT ai_f.WORK_ORDER FROM ACTION_ITEM ai_f " + getNolockString() + "\n");
          sb.append("    WHERE ai_f.BUSINESS_UNIT IN (:buList) \n");
          sb.append("    AND ai_f.R_STATUS = 'A' AND ai_f.STATUS <> 'CLS' \n");
@@ -754,7 +754,7 @@ public class ShopFloorDAO extends BaseDAO {
         // so this is a proven SUPERSET — it does NOT change the result set, but it lets the optimizer seek the
         // small witness-required set instead of scanning/aggregating the whole business unit. The goe join here
         // mirrors the main query's goe join (OPERATION_CODE + BUSINESS_UNIT + REVISION=OPCODE_REVISION).
-        sql.append(" 	AND G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN ( \n");
+        sql.append(" 	AND G_WORK_ORDERS.WORK_ORDER IN ( \n");
         sql.append(" 		SELECT wos_w.WORK_ORDER FROM G_WORK_ORDER_OPERATION_STEPS wos_w " + getNolockString() + "\n");
         sql.append(" 		INNER JOIN G_OPERATION_EXT goe_w " + getNolockString() + " ON goe_w.OPERATION_CODE = wos_w.OPERATION_CODE \n");
         sql.append(" 			AND goe_w.BUSINESS_UNIT IN (:buList) AND goe_w.REVISION = wos_w.OPCODE_REVISION \n");
