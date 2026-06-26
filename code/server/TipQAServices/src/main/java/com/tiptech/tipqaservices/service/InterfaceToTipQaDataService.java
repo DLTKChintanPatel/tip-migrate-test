@@ -6977,10 +6977,6 @@ public class InterfaceToTipQaDataService {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         try {
-            List<RiRecord> riRecords = riRecordDAO.getListByHostOrderNumber(stgReceiver.getParentTransactionId(),
-                    businessUnit, stgReceiver.getHostOrganization());
-            Map<String, RiRecord> riRecordsByReceiverNum = riRecords.stream().collect(toMap(RiRecord::getReceiverNum, Function.identity()));
-
             List<SrReceiver> srReceivers = srReceiverDAO.getSrReceiverByHostOrderNumber(
                     stgReceiver.getParentTransactionId(), businessUnit);
             if (srReceivers.isEmpty()) {
@@ -6990,6 +6986,32 @@ public class InterfaceToTipQaDataService {
                                 "SR_RECEIVER found",
                         logs);
                 return;
+            }
+
+            List<RiRecord> riRecords = riRecordDAO.getListByHostOrderNumber(stgReceiver.getParentTransactionId(),
+                    businessUnit, stgReceiver.getHostOrganization());
+
+            // Bug 2624795: build the per-receiver guard map. For combined receivers RI_RECORD.HOST_ORDER_NUMBER is
+            // the literal "MULTIPLE" (set in processTransactionTypeReceive), so the lookup above returns nothing and
+            // the INSP_STATUS='W' guard below would be bypassed - letting a TRANSFER overwrite unrelated/completed
+            // receivers' host ids. Fall back to a RECEIVER_NUM lookup so the guard works for combined receivers too.
+            // NOTE: the fallback only populates the guard map - it must NOT be added to riRecords, otherwise the
+            // RI_RECORD update loop below would overwrite HOST_ORDER_NUMBER="MULTIPLE". RI_RECORD is unique on
+            // (RECEIVER_NUM, BUSINESS_UNIT), so each lookup returns a single record.
+            Map<String, RiRecord> riRecordsByReceiverNum;
+            if (riRecords.isEmpty()) {
+                riRecordsByReceiverNum = new HashMap<>();
+                for (SrReceiver sr : srReceivers) {
+                    String receiverNum = sr.getReceiverNum();
+                    if (receiverNum != null && !riRecordsByReceiverNum.containsKey(receiverNum)) {
+                        RiRecord ri = riRecordDAO.getRiRecordByReceiverNum(receiverNum, businessUnit, null);
+                        if (ri != null) {
+                            riRecordsByReceiverNum.put(receiverNum, ri);
+                        }
+                    }
+                }
+            } else {
+                riRecordsByReceiverNum = riRecords.stream().collect(toMap(RiRecord::getReceiverNum, Function.identity()));
             }
 
             for (SrReceiver srReceiver : srReceivers) {
@@ -7015,7 +7037,9 @@ public class InterfaceToTipQaDataService {
             List<GHostTrans> gHostTransList = stgReceiverDAO.getGHostTransList(stgReceiver.getParentTransactionId(),
                     businessUnit, stgReceiver.getHostOrganization(), "RI");
             for (GHostTrans gHostTrans : gHostTransList) {
-                if(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()).getInspStatus()))) {
+                // Bug 2624795: never re-stamp a record already sent to Oracle (TRANSTAT='C').
+                if((riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) == null || (riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()) != null && "W".equals(riRecordsByReceiverNum.get(gHostTrans.getQaOrderNumber()).getInspStatus())))
+                        && !"C".equals(gHostTrans.getTranstat())) {
                     gHostTrans.setHostOrderNumber(stgReceiver.getHostOrderNumber());
                     session.update(gHostTrans);
                 }
@@ -7061,6 +7085,84 @@ public class InterfaceToTipQaDataService {
         }
     }
 
+
+    /**
+     * Bug 2624795 remediation: one correction of a stored HOST_ORDER_NUMBER back to its
+     * Oracle-authoritative value (the receiver's own RECEIVE-root transaction id).
+     */
+    public static class HostOrderCorrection {
+        public final String entity;            // SR_RECEIVER | G_HOST_TRANS | RI_RECORD
+        public final String receiverNum;
+        public final String oldHostOrderNumber;
+        public final String newHostOrderNumber;
+        public HostOrderCorrection(String entity, String receiverNum, String oldHon, String newHon) {
+            this.entity = entity;
+            this.receiverNum = receiverNum;
+            this.oldHostOrderNumber = oldHon;
+            this.newHostOrderNumber = newHon;
+        }
+    }
+
+    /**
+     * Bug 2624795 data remediation core. Given each receiver's authoritative HOST_ORDER_NUMBER from
+     * Oracle (keyed by receiver number), corrects every stored value that does not match and returns the
+     * audit list (old -&gt; new) for every change made. The caller persists the mutated entities and writes
+     * the audit list.
+     *
+     * Unlike the "share-detection + TRANSTAT in (P,R)" remediation, this:
+     *   - corrects G_HOST_TRANS rows in ANY status, INCLUDING completed ('C') - that is where the
+     *     corruption actually lives (rows TIP marked 'C' after sending, which Oracle then rejected);
+     *   - leaves combined receivers' RI_RECORD.HOST_ORDER_NUMBER = "MULTIPLE" untouched;
+     *   - only touches rows whose stored value is actually wrong (idempotent / safe to re-run).
+     *
+     * correctHostOrderByReceiver maps RECEIVER_NUM (= G_HOST_TRANS.QA_ORDER_NUMBER) to the correct id.
+     * Receivers absent from the map are left untouched (no authoritative value available).
+     */
+    public static List<HostOrderCorrection> applyHostOrderReconciliation(
+            List<SrReceiver> srRows, List<GHostTrans> ghtRows, List<RiRecord> riRows,
+            Map<String, String> correctHostOrderByReceiver) {
+        List<HostOrderCorrection> corrections = new ArrayList<>();
+        if (correctHostOrderByReceiver == null) {
+            return corrections;
+        }
+        if (srRows != null) {
+            for (SrReceiver sr : srRows) {
+                String correct = correctHostOrderByReceiver.get(sr.getReceiverNum());
+                if (correct != null && !correct.equals(sr.getHostOrderNumber())) {
+                    corrections.add(new HostOrderCorrection("SR_RECEIVER", sr.getReceiverNum(),
+                            sr.getHostOrderNumber(), correct));
+                    sr.setHostOrderNumber(correct);
+                }
+            }
+        }
+        if (ghtRows != null) {
+            for (GHostTrans g : ghtRows) {
+                if ("MULTIPLE".equals(g.getHostOrderNumber())) {
+                    continue; // combined marker on the GHT side - not an individual id to correct
+                }
+                String correct = correctHostOrderByReceiver.get(g.getQaOrderNumber());
+                if (correct != null && !correct.equals(g.getHostOrderNumber())) {
+                    corrections.add(new HostOrderCorrection("G_HOST_TRANS", g.getQaOrderNumber(),
+                            g.getHostOrderNumber(), correct));
+                    g.setHostOrderNumber(correct);
+                }
+            }
+        }
+        if (riRows != null) {
+            for (RiRecord r : riRows) {
+                if ("MULTIPLE".equals(r.getHostOrderNumber())) {
+                    continue; // combined receiver - HOST_ORDER_NUMBER must stay "MULTIPLE"
+                }
+                String correct = correctHostOrderByReceiver.get(r.getReceiverNum());
+                if (correct != null && !correct.equals(r.getHostOrderNumber())) {
+                    corrections.add(new HostOrderCorrection("RI_RECORD", r.getReceiverNum(),
+                            r.getHostOrderNumber(), correct));
+                    r.setHostOrderNumber(correct);
+                }
+            }
+        }
+        return corrections;
+    }
 
     private void processTransactionTypeReturnToReceiving(StgReceiver stgReceiver, AgentInfoDTO agentInfo,
                                                          long logId, List<AgentLogDTO> logs) throws Exception {
