@@ -4335,6 +4335,39 @@ public class ShopFloorDAO extends BaseDAO {
         return queryList(SfeBatchRecords.class, conditions, session);
     }
 
+    // Bug 2676970 (Cause B): bulk variants of getWorkOrderGroupBySnsnAndBu / getBatchRecordBySnsnAndBatchNumber
+    // / getSerialNumbersListPerBatch so the callboard batch-record enrichment can fetch everything in three
+    // queries (IN-lists) instead of N+1 per displayed operation/group/batch.
+    public List<SfeWorkOrderGroups> getWorkOrderGroupsBySnsnList(List<Long> snsnList, List<String> businessUnitList) {
+        if (snsnList == null || snsnList.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snsn", snsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SfeWorkOrderGroups.class, conditions);
+    }
+
+    public List<SfeBatchRecords> getBatchRecordsBySnsnList(List<Long> snsnList, List<String> businessUnitList) {
+        if (snsnList == null || snsnList.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snsn", snsnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(SfeBatchRecords.class, conditions);
+    }
+
+    public List<SfeBatchToSerialNums> getSerialNumbersByBatchPks(List<Long> batchPks) {
+        if (batchPks == null || batchPks.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "sfeBatchRecordsPk", batchPks));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        return queryList(SfeBatchToSerialNums.class, conditions);
+    }
+
     public void updateOrSaveSfeBatchRecords(Session session, SfeBatchRecords sfeBatchRecord, boolean isNew, List<SfeBatchToSerialNums> relationsToSave, OpTimeLapseBatchRel timeLapsebatchRelToSave) throws  Exception {
         if(isNew) {
             session.save(sfeBatchRecord);
