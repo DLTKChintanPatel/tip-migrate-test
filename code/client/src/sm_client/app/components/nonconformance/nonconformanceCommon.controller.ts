@@ -55,6 +55,7 @@ import { NcBaseDTO } from "../../common/dataservice/dto/ncBaseDTO.model";
 import { NcCreateAndUpdateRequestDTO } from "../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
 import { GDispCodes } from "../../common/dataservice/domain/gDispCodes.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
 import { NclineD } from "../../common/dataservice/domain/nclineD.model";
 import { NclineCls } from "../../common/dataservice/domain/nclineCls.model";
 import { NclineC } from "../../common/dataservice/domain/nclineC.model";
@@ -92,7 +93,7 @@ export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
     ncCauseCodes?: GCauseCodesExtended[];
     correctCodeList?:  GCaCodeExtended[];
     ncDefectCodes?:  GDefectCodesExtended[];
-    ncDefectLocations?:  ExtendedStringCodes[];
+    ncDefectLocations?:  GDefectLocationExtended[];
     ncProcessCodes?:  GProcessCodesExtended[];
     subtierSupplierList?: ExtendedStringCodes[];
     serials?: string[];
@@ -115,6 +116,10 @@ export type GDispCodesExtended = GDispCodes & {
 }
 
 export type GCauseCodesExtended = GCauseCodes & {
+    isItemDeleted?: boolean;
+}
+
+export type GDefectLocationExtended = GDefectLocation & {
     isItemDeleted?: boolean;
 }
 

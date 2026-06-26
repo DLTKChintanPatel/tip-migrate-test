@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
+import { GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -876,15 +876,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             },
             {
                 "id":                      "defectLocation",
-                "elementType":             "dropdown",
+                "elementType":             "codeWithDescription",
                 "displayLabelID":          "DEFECT_LOCATION",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.ncLineItem,
                 "dataSourceName":          "ncLineItem",
-                "bindValue":               "defectLocation",
-                "ngChangeEvent":           this.defectLocationChanged.bind(this),
                 "dropdownselection":       "ncDefectLocations",
+                "bindValue":               "defectLocation",
+                "codePropertyName":        "defectLocation",
+                "descriptionPropertyName": "defectLocDesc",
+                "ngChangeEvent":           this.defectLocationChanged.bind(this),
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1415,19 +1417,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
-                let defectLocationData : ExtendedStringCodes[] = [];
-                let obj : ExtendedStringCodes = {};
-                for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
-                    obj.name = obj.id = this.ncData.ncDefectLocation[i].defectLocation;
-                    defectLocationData.push(lodash.cloneDeep(obj));
-                }
-                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
-                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.name > b.name) ? 1 : -1);
-                obj.name = obj.id = "";
-                this.ncLineItem.ncDefectLocations.unshift(obj);
+                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(this.ncData.ncDefectLocation);
+                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1);
+                this.ncLineItem.ncDefectLocations.unshift({"defectLocation": ""});
             }
 
-            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id']);
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['defectLocation']);
 
             // Trigger OnPush change detection after populating dropdown data
             this.refreshDataSource.update(v => v + 1);
