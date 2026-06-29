@@ -250,6 +250,9 @@ public class ShopFloorService {
     private BusinessUnitService businessUnitService;
 
     @Autowired
+    private WarehouseDAO warehouseDAO;
+
+    @Autowired
     private CustomerDAO customerDAO;
 
     @Autowired
@@ -9655,6 +9658,56 @@ public class ShopFloorService {
                                             List<String> serialNumbers, Session session) throws Exception {
         setMrpObject(mrpObject, opStep, request, true);
         doMrbUploadCreate(session, mrpObject, serialNumbers);
+    }
+
+    // Bug 2722304: Create the inspection (IP) operation-completion record for a host INSPECTION
+    // operation step (Operation Method=S) that was completed through Nonconformance (NC) closure.
+    // The Operation Outbound Agent only sends a step completion when there is an IP/SN record with
+    // OP_CONTROL_INSPECTION='T' and a quantity (QTY_ACCEPTED>0 OR QTY_SCRAP>0). An SFE record (the
+    // manufacturing vehicle) is never picked up for an inspection-controlled (MFG=F) step - proven
+    // by the outbound agent run on 2026-06-25. So on NC-scrap closure we create the IP record
+    // carrying the scrap quantity, which the operation/inspection fetch sends via insertOperationInspection.
+    public void createInspectionOutboundRecordForNcClosedStep(GWorkOrders gWorkOrders, GWorkOrderOperationSteps step) throws Exception {
+        if (isNull(gWorkOrders) || isNull(step)) {
+            return;
+        }
+        // Only host (Costpoint-originated) steps are reported back to the host.
+        if (!"T".equals(step.getFromHost())) {
+            return;
+        }
+        // Only inspection-controlled steps are sent via the inspection (IP/SN) outbound fetch.
+        if (!"T".equals(step.getOpControlInspection())) {
+            return;
+        }
+        // The operation/inspection fetch requires a quantity (QTY_ACCEPTED>0 OR QTY_SCRAP>0).
+        BigDecimal acceptedQty = step.getQtyAccepted() != null ? step.getQtyAccepted() : BigDecimal.ZERO;
+        BigDecimal scrapQty = step.getQtyScrap() != null ? step.getQtyScrap() : BigDecimal.ZERO;
+        if (acceptedQty.add(scrapQty).compareTo(BigDecimal.ZERO) <= 0) {
+            return;
+        }
+        // Idempotency: the completion can reach this method through more than one path. Do not create
+        // a second unsent IP/SN record for this step.
+        if (shopFloorDAO.hasUnsentInspectionOutboundRecord(gWorkOrders.getWorkOrder(), step.getBusinessUnit(),
+                step.getOperationCode(), step.getStepOrder(), step.getStepOrderSub())) {
+            return;
+        }
+        String loginId = userInfo.getLoginId();
+        // Costpoint's insertOperationInspection requires REJ_RSN_CD (<- REASON_CD_SCRAP) when scrap>0.
+        // The reject/scrap reason codes are configured on the WO's warehouse (same source the normal
+        // inspection flow uses - InspectionService.saveGHostTrans).
+        String reasonCdScrap = null;
+        String reasonCdReject = null;
+        String warehouse = gWorkOrders.getWarehouse();
+        if (!isNullorEmpty(warehouse)) {
+            List<String> buList = businessUnitService.getBusinessUnitList(step.getBusinessUnit());
+            List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, warehouse, null, null, null, null);
+            if (!warehouses.isEmpty()) {
+                GWarehouse wh = warehouses.get(0);
+                reasonCdReject = wh.getReasonCdReject() == null ? null : wh.getReasonCdReject().toUpperCase();
+                reasonCdScrap = wh.getReasonCdScrap() == null ? null : wh.getReasonCdScrap().toUpperCase();
+            }
+        }
+        shopFloorDAO.createInspectionGHostTransForNcClosedStep(gWorkOrders, step, loginId, userDAO.getPersonnelId(loginId), reasonCdScrap, reasonCdReject);
     }
 
     public ExternalClockResponseDTO sendDataToExternalAPI(List<Long> current) throws Exception {

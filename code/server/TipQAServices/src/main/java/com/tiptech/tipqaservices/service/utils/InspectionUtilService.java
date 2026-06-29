@@ -315,6 +315,16 @@ public class InspectionUtilService {
                 sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
                 sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
                 shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+
+                // Bug 2722304: This is the actual point where a host operation step completed through
+                // inspection / NC closure transitions to "C" (e.g. an Operation Method=S step that was
+                // failed and dispositioned). The normal SFE completion flow that creates the "SFE"
+                // outbound record is never invoked on this path, so create it here. Gated to the UI flow
+                // (!isFromInterface); the call is idempotent so it cannot duplicate a record created by
+                // the NC-closure qty-update path. (wo != null means the status just transitioned to "C".)
+                if (!isFromInterface && "T".equals(gWorkOrderOperationSteps.getFromHost())) {
+                    shopFloorService.createInspectionOutboundRecordForNcClosedStep(wo, gWorkOrderOperationSteps);
+                }
             }
         }
         if("C".equals(gWorkOrderOperationSteps.getOperationStatus())) {
@@ -454,6 +464,7 @@ public class InspectionUtilService {
             }
         }
 
+        String previousOperationStatus = gWorkOrderOperationSteps.getOperationStatus();
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty, isFromInterface, BigDecimal.ZERO, BigDecimal.ZERO);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);
@@ -468,6 +479,16 @@ public class InspectionUtilService {
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+
+        // Bug 2722304: When NC closure completes a host operation step (e.g. an Operation Method=S
+        // inspection step that was failed and dispositioned), the normal SFE completion flow that
+        // creates the "SFE" outbound record is never invoked. Create that record here on the
+        // transition into "C" so the Operation Outbound Agent sends the completion back to Costpoint.
+        // Gated to the SFE UI flow (!isFromInterface); inbound-interface processing creates its own
+        // outbound records and runs without an interactive user context.
+        if (!isFromInterface && "C".equals(gWorkOrderOperationSteps.getOperationStatus()) && !"C".equals(previousOperationStatus)) {
+            shopFloorService.createInspectionOutboundRecordForNcClosedStep(gWorkOrders, gWorkOrderOperationSteps);
+        }
     }
 
     public void updateWOAndWOOperationStepRecordsForNonSerializedIP(String businessUnit, String masterBusinessUnit, Long ncsn,IpRecord ipInspection, String loginId)throws Exception{

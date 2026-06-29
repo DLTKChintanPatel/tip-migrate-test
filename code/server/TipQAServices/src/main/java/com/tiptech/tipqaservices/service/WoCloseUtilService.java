@@ -243,6 +243,16 @@ public class WoCloseUtilService {
             sfeToolUsageDTO.setPartNumber(wo.getPartNumber());
             sfeToolUsageDTO.setOperation(gWorkOrderOperationSteps.getOperationCode());
             shopFloorService.saveToolUsageOnOperationStepCompletion(sfeToolUsageDTO);
+
+            // Bug 2722304: This is the path that completes a host operation step relieved through NC
+            // closure (e.g. an Operation Method=S step failed and dispositioned -> NC closed). It sets
+            // status "C" but never creates the "SFE" outbound completion record, so the Operation
+            // Outbound Agent has nothing to send to Costpoint. Create it here. Idempotent (won't
+            // duplicate a record made by another completion path); gated to the UI flow (!isFromInterface)
+            // and host steps. (wo != null => status just transitioned to "C".)
+            if (!isFromInterface && "T".equals(gWorkOrderOperationSteps.getFromHost())) {
+                shopFloorService.createInspectionOutboundRecordForNcClosedStep(wo, gWorkOrderOperationSteps);
+            }
         }
 
         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
