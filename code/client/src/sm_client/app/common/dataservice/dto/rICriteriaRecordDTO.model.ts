@@ -98,4 +98,5 @@ export interface RICriteriaRecordDTO {
     inspectionImage?: any;
     instructionsText?: string;
     rowOrder?: number;
+    crit3dPartName?: string;
 }

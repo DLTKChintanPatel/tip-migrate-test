@@ -804,4 +804,14 @@ public class RICriteriaRecordDTO {
     public void setPercentQty(Long percentQty) {
         this.percentQty = percentQty;
     }
+
+    private String crit3dPartName;
+
+    public String getCrit3dPartName() {
+        return crit3dPartName;
+    }
+
+    public void setCrit3dPartName(String crit3dPartName) {
+        this.crit3dPartName = crit3dPartName;
+    }
 }

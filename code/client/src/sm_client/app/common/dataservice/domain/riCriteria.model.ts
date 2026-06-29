@@ -82,4 +82,5 @@ export interface RiCriteria extends DomainBase {
     machineDataTestName?: string;
     charDimensionProperties?: string;
     method?: string;
+    crit3dPartName?: string;
 }

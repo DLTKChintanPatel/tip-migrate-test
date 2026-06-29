@@ -1160,11 +1160,12 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RES.STDDEV  \n"); //115
         if (!"S".equals(inspOrigin)) {
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append(",  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 115
+                sql.append(",  TO_CHAR(RES.CHAR_DIMENSION_PROPERTIES) AS CHAR_DIMENSION_PROPERTIES \n"); // 116
             } else {
-                sql.append(",  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 115
+                sql.append(",  RES.CHAR_DIMENSION_PROPERTIES AS CHAR_DIMENSION_PROPERTIES \n"); // 116
             }
         }
+        sql.append(",  RI_CRITERIA.CRIT_3D_PART_NAME \n"); // 116 (S) or 117 (non-S)
 
         sql.append(String.format("FROM %s RES \n", resultTable));
         joinPortionOfGetCritariaListSQL(sql, riCommCritTable, snField);
@@ -1409,6 +1410,10 @@ public class ReceivingDAO extends BaseDAO {
                 if (!isNull(item[116])) {
                     dto.setCharDimensionProperties((String) item[116]);
                 }
+            }
+            int crit3dIdx = "S".equals(inspOrigin) ? 116 : 117;
+            if (item.length > crit3dIdx && !isNull(item[crit3dIdx])) {
+                dto.setCrit3dPartName((String) item[crit3dIdx]);
             }
 
             response.add(dto);

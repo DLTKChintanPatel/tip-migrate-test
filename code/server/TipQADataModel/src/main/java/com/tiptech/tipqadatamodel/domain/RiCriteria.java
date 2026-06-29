@@ -119,6 +119,7 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String hostOrganization;
      private String defectLocation;
      private Long minimumDecimalPrecision;
+     private String crit3dPartName;
      @JsonIgnore
      @Lob
      @Basic(fetch = FetchType.EAGER)
@@ -772,9 +773,17 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
     public String getDefectLocation() {
         return this.defectLocation;
     }
-    
+
     public void setDefectLocation(String defectLocation) {
         this.defectLocation = defectLocation;
+    }
+
+    public String getCrit3dPartName() {
+        return crit3dPartName;
+    }
+
+    public void setCrit3dPartName(String crit3dPartName) {
+        this.crit3dPartName = crit3dPartName;
     }
 
     public String getMachineCapable() {

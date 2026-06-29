@@ -387,6 +387,9 @@
           <comment>Characteristics Dimensions Properties: the characteristic dimension specific values for the criteria. </comment>
       </column>
     </property>
+    <property name="crit3dPartName" type="string">
+      <column length="100" name="CRIT_3D_PART_NAME"/>
+    </property>
   </class>
 
   <database-object>
