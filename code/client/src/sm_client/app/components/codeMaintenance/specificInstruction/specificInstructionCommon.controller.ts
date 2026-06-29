@@ -368,11 +368,20 @@ export class SpecificInstructionCommonController extends BaseComponentController
     }
 
     refreshInstructionRecord(isInstructionChanged: boolean = false) {
+        // specInstSn is unique only within a BU, so re-select by identity, not list[0].
+        const selected = this.domain.currentSelectedSpecificInstructionRecord();
+        const selectedPk = selected?.snSpecInstructionsPk;
+        const selectedBu = selected?.businessUnit;
+        const selectedSn = selected?.specInstSn;
+        const matches = (rec) =>
+            (selectedPk != null && rec.snSpecInstructionsPk === selectedPk)
+            || (rec.specInstSn === selectedSn && rec.businessUnit === selectedBu);
+
         let params = {
-            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord().RStatus,
+            "rStatus":       selected.RStatus,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren(),
-            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord().specInstSn
+            "specInstSn":    selectedSn
         };
 
         this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
@@ -380,18 +389,19 @@ export class SpecificInstructionCommonController extends BaseComponentController
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.specificInstructionList) {
-                    this.domain.currentSelectedSpecificInstructionRecord.set(data.specificInstructionList[0]);
-                    let rowIndex = this.domain.specificInstructionGridData().findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord().specInstSn);
+                const refreshed = data.specificInstructionList?.find(matches);
+                if (refreshed) {
+                    this.domain.currentSelectedSpecificInstructionRecord.set(refreshed);
+                    let rowIndex = this.domain.specificInstructionGridData().findIndex(matches);
                     if ( rowIndex > -1 ) {
                         const updatedData = [...this.domain.specificInstructionGridData()];
-                        updatedData[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord();
+                        updatedData[rowIndex] = refreshed;
                         this.domain.specificInstructionGridData.set(updatedData);
                     }
-                    rowIndex = this.domain.currentSpecificInstructionGridResults().findIndex(rec => rec.specInstSn == this.domain.currentSelectedSpecificInstructionRecord().specInstSn);
+                    rowIndex = this.domain.currentSpecificInstructionGridResults().findIndex(matches);
                     if ( rowIndex > -1 ) {
                         const updatedResults = [...this.domain.currentSpecificInstructionGridResults()];
-                        updatedResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord();
+                        updatedResults[rowIndex] = refreshed;
                         this.domain.currentSpecificInstructionGridResults.set(updatedResults);
                     }
                 }
