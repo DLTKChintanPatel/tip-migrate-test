@@ -84,7 +84,6 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
-import { CadViewerComponent } from "src/sm_client/app/components/common/cadViewer/cad-viewer.component";
 
 @Component({
     selector: 'dmParentDocument',
@@ -116,17 +115,10 @@ import { CadViewerComponent } from "src/sm_client/app/components/common/cadViewe
         DataSegmentFindFormComponent,
         TipLinkedNcCreationPromptComponent,
         TipDownloadFileComponent,
-        FileFormComponent,
-        CadViewerComponent
+        FileFormComponent
     ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-
-    readonly showCadViewer = signal(false);
-
-    toggleCadViewer(): void {
-        this.showCadViewer.update(v => !v);
-    }
 
     keyWordDmGrid = viewChild.required<GridComponent>('keyWordDmGrid');
     treeListComponent = viewChild.required<TipTreeListComponent>(TipTreeListComponent);
