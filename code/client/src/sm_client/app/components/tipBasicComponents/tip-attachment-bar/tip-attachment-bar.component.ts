@@ -6,6 +6,7 @@ import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhere
 import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
 import { CommonModule } from '@angular/common';
+import { CadAttachmentViewerComponent } from 'src/sm_client/app/components/common/cadViewer/cadAttachmentViewer.component';
 
 export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;
 export interface TipAttachmentCoreSetting {
@@ -165,6 +166,12 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
    * Revision counter used to force Angular change detection when navigating between items with same attachment groups
    */
   revision?: number,
+  /**
+   * File extensions that should trigger `fileOpenRequested` instead of the normal download.
+   * Example: ['glb', 'gltf'] — clicking a matching file emits the attachment object
+   * so the consumer can open it in a custom viewer.
+   */
+  fileOpenOverrideExtensions?: string[],
 }
 
 // This component is a wrapper to support changes in the reference of attachment settings
@@ -174,7 +181,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
-        CommonModule, TipAttachmentBarCoreComponent
+        CommonModule, TipAttachmentBarCoreComponent, CadAttachmentViewerComponent
     ]
 })
 export class TipAttachmentBarComponent {
@@ -186,12 +193,18 @@ export class TipAttachmentBarComponent {
     settingsChange = output<TipAttachmentSettings>();
     saveAttachmentGrp = output<TipAttachmentBarSaveAttachmentGrpEvent>();
     attachmentsChanged = output<any[]>();
+    fileOpenRequested = output<any>();
 
     // ✨ Signal ViewChild
     coreComponent = viewChild<TipAttachmentBarCoreComponent>(TipAttachmentBarCoreComponent);
 
     // ✨ Internal state as signal
     refreshCount = signal(0);
+    // Parameters driving the shared <cad-attachment-viewer> overlay (it owns the
+    // download + cache; we just hand it the attachment group / BU to render).
+    cadViewerOpen = signal(false);
+    cadViewerGrp  = signal<number>(0);
+    cadViewerBu   = signal<string>('');
     private isFirstChange = true;
 
     angularDataService: AngularDataService;
@@ -232,6 +245,21 @@ export class TipAttachmentBarComponent {
     // ✨ Propagate attachmentsChanged event from core to parent
     onAttachmentsChanged(attachments: any[]) {
       this.attachmentsChanged.emit(attachments);
+    }
+
+    openInCadViewer(attachment: any) {
+      this.fileOpenRequested.emit(attachment);
+      const settings = this.settings();
+      // Hand the shared <cad-attachment-viewer> the parameters it needs — it does the
+      // metadata lookup, download and (cached) blob handling itself.
+      this.cadViewerBu.set(String(attachment.businessUnit ?? settings?.businessUnit ?? ''));
+      this.cadViewerGrp.set(Number(settings?.attachmentGrp ?? attachment.attachmentGrp ?? 0));
+      this.cadViewerOpen.set(true);
+    }
+
+    closeCadViewer() {
+      this.cadViewerOpen.set(false);
+      this.cadViewerGrp.set(0);
     }
 
     static async saveAttachmentBars(attachmentBars: TipAttachmentBarComponent[]) {

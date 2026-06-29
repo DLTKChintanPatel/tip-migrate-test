@@ -47,7 +47,11 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
+import { CadGlbService } from 'src/sm_client/app/components/common/cadViewer/cadGlb.service';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
@@ -62,6 +66,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         DxHtmlEditorModule,
         DxTextBoxModule,
+        DxSelectBoxModule,
         TipAttachmentBarComponent,
         GridComponent,
         AssetNumberFindFormComponent,
@@ -103,6 +108,14 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     instructionAttachSettings: TipAttachmentSettings;
     visibleAttachmentSettings: TipAttachmentSettings;
     dmTemplateAttachSettings: TipAttachmentSettings;
+
+    glbParts    = signal<string[]>([]);
+    glbPartEnabled = signal(false);
+    selectedGlbPart = signal<string | null>(null);
+
+    get threeDModelEnabled(): boolean {
+        return this.featureFlagService.isEnabled(FeatureFlagKeys.THREE_D_MODEL_VIEWER);
+    }
     auditTextAttachSettings: TipAttachmentSettings;
     gdtPrimaryList: string[];
     frequencyTypeList: string[];
@@ -168,7 +181,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     isRequired: boolean;
     dataLoading: boolean;
     onContentReady = output<{ childScope: any }>();
-    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router, private featureFlagService: FeatureFlagService, private cadGlbService: CadGlbService) {
         super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService, router)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
         this.domain = riSpecificCriteriaDomain;
@@ -324,6 +337,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.dmTemplateAttachSettings.isViewOnly = this.readOnly;
         this.visibleAttachmentSettings.attachmentGrp = lodash.get(this.domain.record(), 'attachmentGrpViewable', 0);
         this.visibleAttachmentSettings.isViewOnly = this.readOnly;
+        this.selectedGlbPart.set(this.domain.record()?.crit3dPartName ?? null);
         this.loadInstructionMemoText();
     }
 
@@ -341,7 +355,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             attachmentGrp:          lodash.get(this.domain.record(), 'attachmentGrpViewable', 0),
             viewingDoc:             false,
             maxNumberOfAttachments: 1,
-            allowedFileTypes:       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
+            allowedFileTypes:           [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp", ...(this.threeDModelEnabled ? [ "glb" ] : []) ],
+            fileOpenOverrideExtensions: this.threeDModelEnabled ? [ "glb" ] : [],
             insertFileOnly:         true,
         };
         this.instructionAttachSettings = {
@@ -944,6 +959,37 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             attachmentGrpViewable: event
         }));
         this.dataChanged();
+    }
+
+    onGlbPartSelected(value: string | null) {
+        this.selectedGlbPart.set(value);
+        this.domain.record.update(r => ({ ...r, crit3dPartName: value }));
+        this.dataChanged();
+    }
+
+    onVisibleAttachmentsChanged(attachments: any[]) {
+        if (!this.threeDModelEnabled) {
+            this.glbParts.set([]);
+            this.glbPartEnabled.set(false);
+            return;
+        }
+        const glb = attachments.find(a =>
+            (a.filename || a.filenameShort || '').toLowerCase().endsWith('.glb')
+        );
+        if (glb) {
+            this.loadGlbParts(glb);
+        } else {
+            this.glbParts.set([]);
+            this.glbPartEnabled.set(false);
+            this.selectedGlbPart.set(null);
+        }
+    }
+
+    private async loadGlbParts(attachment: any) {
+        const moduleType = this.visibleAttachmentSettings?.moduleType ?? 'RI';
+        const parts = await this.cadGlbService.getPartNames(moduleType, attachment);
+        this.glbParts.set(parts);
+        this.glbPartEnabled.set(parts.length > 0);
     }
 
     dmTemplateAttachmentSaveEvent (event: number) {

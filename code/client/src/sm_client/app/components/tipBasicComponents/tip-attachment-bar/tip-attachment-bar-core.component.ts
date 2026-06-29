@@ -79,11 +79,13 @@ export class TipAttachmentBarCoreComponent {
   lang = input<any>();
   validateAttachmentDimension = input<TipAttachmentSettings["validateAttachmentDimension"]>();
   viewingDoc = input<TipAttachmentSettings["viewingDoc"]>();
+  fileOpenOverrideExtensions = input<TipAttachmentSettings["fileOpenOverrideExtensions"]>();
 
   // ✨ Signal outputs (backward compatible)
   saveAttachmentGrp = output<number>();
   updateViewingDoc = output<boolean>();
   attachmentsChanged = output<ExtendedTipAttachment[]>();
+  fileOpenRequested = output<ExtendedTipAttachment>();
 
   // ✨ Signal ViewChildren
   maintenanceComponent = viewChild<TipAttachmentBarMaintenanceComponent>(TipAttachmentBarMaintenanceComponent);
@@ -154,6 +156,7 @@ export class TipAttachmentBarCoreComponent {
       this.useDmTemplate();
       this.validateAttachmentDimension();
       this.viewingDoc();
+      this.fileOpenOverrideExtensions();
 
       // Update local settings object (use untracked to prevent circular dependencies)
       untracked(() => {
@@ -186,6 +189,7 @@ export class TipAttachmentBarCoreComponent {
       useDmTemplate: this.useDmTemplate(),
       validateAttachmentDimension: this.validateAttachmentDimension(),
       viewingDoc: this.viewingDoc(),
+      fileOpenOverrideExtensions: this.fileOpenOverrideExtensions(),
     });
   }
 
@@ -328,6 +332,15 @@ export class TipAttachmentBarCoreComponent {
   }
 
   async downloadAttachment(attachment: ExtendedTipAttachment) {
+    const overrideExts = this.fileOpenOverrideExtensions();
+    if (overrideExts?.length) {
+      const ext = attachment.filename?.split('.').pop()?.toLowerCase() ?? '';
+      if (overrideExts.map(e => e.toLowerCase()).includes(ext)) {
+        this.fileOpenRequested.emit(attachment);
+        return;
+      }
+    }
+
     let att = lodash.cloneDeep(attachment);
     const maintenance = this.maintenanceComponent();
     maintenance?.closeMaintenanceMenu();

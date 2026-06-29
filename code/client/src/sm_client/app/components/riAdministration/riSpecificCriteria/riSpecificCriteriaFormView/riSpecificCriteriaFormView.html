@@ -183,15 +183,31 @@
                         @if (isRequired) {
                             <span class="required">*</span>
                         }
-                        <tip-attachment-bar 
+                        <tip-attachment-bar
                             #visibleAttachment
                             [lang]="lang()"
                             [(settings)]="visibleAttachmentSettings"
                             (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
+                            (attachmentsChanged)="onVisibleAttachmentsChanged($event)"
                             (focus)="helpModalListener(lang().VISIBLE_ATTACHMENT, 'Visible_Attachment', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:18')"
                         ></tip-attachment-bar>
                     </div>
                 </div>
+                @if (threeDModelEnabled && glbPartEnabled()) {
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <label>3D Part</label>
+                            <dx-select-box
+                                [items]="glbParts()"
+                                [value]="selectedGlbPart()"
+                                (onValueChanged)="onGlbPartSelected($event.value)"
+                                placeholder="Select a part..."
+                                [searchEnabled]="true"
+                                [showClearButton]="true"
+                            ></dx-select-box>
+                        </div>
+                    </div>
+                }
             </div>
         </div>
         <div class="row margin-btn-rows">
