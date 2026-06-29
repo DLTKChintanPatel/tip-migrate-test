@@ -3273,7 +3273,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     "traceCode":         row.traceCode,
                     "quantity":          row.quantity ? row.quantity : 1,
                     "modLinkTransactSn": transactSN.ipTransactSn,
-                    "modLinkFrom":       "IP"
+                    "modLinkFrom":       "IP",
+                    "isSerialNumberTraceable": !!row.serialNum
                 } );
             }
         } );
