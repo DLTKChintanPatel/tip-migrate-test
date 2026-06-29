@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light"/>
+<title>Feature Flags in TIP — On-Prem Developer Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css"/>
+<style>
+  :root {
+    --ff-bg: #f7f8fa;
+    --ff-surface: #ffffff;
+    --ff-border: rgba(0,0,0,0.1);
+    --ff-text: #1a1d23;
+    --ff-muted: #6b7280;
+    --ff-accent: #185FA5;
+    --ff-accent-bg: #E6F1FB;
+    --ff-green: #3B6D11;
+    --ff-green-bg: #EAF3DE;
+    --ff-amber: #854F0B;
+    --ff-amber-bg: #FAEEDA;
+    --ff-red: #A32D2D;
+    --ff-red-bg: #FCEBEB;
+    --ff-purple: #3C3489;
+    --ff-purple-bg: #EEEDFE;
+    --ff-teal: #0F6E56;
+    --ff-teal-bg: #E1F5EE;
+    --ff-radius: 10px;
+    --ff-mono: 'Fira Mono', 'Cascadia Code', 'Menlo', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--ff-bg); color: var(--ff-text); font-family: system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.6; }
+
+  /* Layout */
+  .shell { display: flex; min-height: 100vh; }
+  .sidebar { width: 240px; flex-shrink: 0; background: var(--ff-surface); border-right: 0.5px solid var(--ff-border); padding: 1.5rem 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .content { flex: 1; min-width: 0; padding: 2.5rem 2rem; max-width: 860px; }
+
+  /* Sidebar */
+  .sidebar-logo { padding: 0 1.25rem 1.25rem; border-bottom: 0.5px solid var(--ff-border); margin-bottom: 0.75rem; }
+  .sidebar-logo .product { font-size: 11px; font-weight: 500; color: var(--ff-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .sidebar-logo .title { font-size: 14px; font-weight: 500; color: var(--ff-text); margin-top: 2px; }
+  .nav-section { font-size: 11px; font-weight: 500; color: var(--ff-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.75rem 1.25rem 0.25rem; }
+  .nav-item { display: flex; align-items: center; gap: 8px; padding: 0.45rem 1.25rem; font-size: 13px; cursor: pointer; color: var(--ff-muted); border-left: 2px solid transparent; transition: all 0.15s; text-decoration: none; }
+  .nav-item:hover { color: var(--ff-text); background: var(--ff-bg); }
+  .nav-item.active { color: var(--ff-accent); border-left-color: var(--ff-accent); background: var(--ff-accent-bg); font-weight: 500; }
+  .nav-item i { font-size: 15px; }
+
+  /* Sections */
+  .section { display: none; animation: fadeIn 0.2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .section-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 0.5px solid var(--ff-border); }
+  .section-header h1 { font-size: 22px; font-weight: 500; }
+  .section-header p { color: var(--ff-muted); margin-top: 4px; font-size: 14px; }
+
+  /* Cards */
+  .card { background: var(--ff-surface); border: 0.5px solid var(--ff-border); border-radius: var(--ff-radius); padding: 1.25rem; margin-bottom: 1rem; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--ff-muted); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px; }
+  .card-title i { font-size: 15px; }
+
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .badge-blue { background: var(--ff-accent-bg); color: var(--ff-accent); }
+  .badge-green { background: var(--ff-green-bg); color: var(--ff-green); }
+  .badge-amber { background: var(--ff-amber-bg); color: var(--ff-amber); }
+  .badge-red { background: var(--ff-red-bg); color: var(--ff-red); }
+  .badge-purple { background: var(--ff-purple-bg); color: var(--ff-purple); }
+  .badge-teal { background: var(--ff-teal-bg); color: var(--ff-teal); }
+
+  /* Code */
+  pre, code { font-family: var(--ff-mono); font-size: 12.5px; }
+  .code-block { background: var(--ff-bg); border: 0.5px solid var(--ff-border); border-radius: 8px; padding: 1rem 1.25rem; overflow-x: auto; line-height: 1.7; position: relative; }
+  .code-block pre { margin: 0; padding: 0; white-space: pre; font-family: var(--ff-mono); font-size: 12.5px; line-height: 1.7; background: transparent; border: none; border-radius: 0; }
+  .code-block .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--ff-surface); border: 0.5px solid var(--ff-border); border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; color: var(--ff-muted); display: flex; align-items: center; gap: 4px; }
+  .code-block .copy-btn:hover { color: var(--ff-text); }
+  code { background: var(--ff-bg); border: 0.5px solid var(--ff-border); border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+
+  /* Tables */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ff-muted); padding: 0.5rem 0.75rem; border-bottom: 0.5px solid var(--ff-border); }
+  .data-table td { padding: 0.6rem 0.75rem; border-bottom: 0.5px solid var(--ff-border); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--ff-bg); }
+
+  /* Steps */
+  .step-list { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--ff-border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--ff-accent-bg); color: var(--ff-accent); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-body h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .step-body p { font-size: 14px; color: var(--ff-muted); }
+
+  /* Arch diagram */
+  .arch-box { background: var(--ff-surface); border: 0.5px solid var(--ff-border); border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; }
+  .arch-arrow { text-align: center; color: var(--ff-muted); font-size: 18px; padding: 2px 0; }
+  .arch-layer { display: grid; gap: 8px; margin-bottom: 4px; }
+
+  /* Env tabs */
+  .tabs { display: flex; gap: 2px; border-bottom: 0.5px solid var(--ff-border); margin-bottom: 1.25rem; }
+  .tab { padding: 0.5rem 1rem; font-size: 13px; cursor: pointer; color: var(--ff-muted); border-bottom: 2px solid transparent; margin-bottom: -0.5px; }
+  .tab:hover { color: var(--ff-text); }
+  .tab.active { color: var(--ff-accent); border-bottom-color: var(--ff-accent); font-weight: 500; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Toggle simulator */
+  .flag-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 0.5px solid var(--ff-border); }
+  .flag-row:last-child { border-bottom: none; }
+  .flag-key { font-family: var(--ff-mono); font-size: 12px; color: var(--ff-accent); }
+  .flag-desc { font-size: 12px; color: var(--ff-muted); margin-top: 2px; }
+  .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider { position: absolute; inset: 0; background: var(--ff-border); border-radius: 20px; cursor: pointer; transition: 0.2s; border: 0.5px solid var(--ff-border); }
+  .toggle-slider:before { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; bottom: 2px; left: 2px; transition: 0.2s; }
+  input:checked + .toggle-slider { background: var(--ff-accent); }
+  input:checked + .toggle-slider:before { transform: translateX(18px); }
+  .flag-result { font-size: 12px; margin-top: 6px; padding: 6px 10px; border-radius: 6px; }
+  .flag-result.on { background: var(--ff-green-bg); color: var(--ff-green); }
+  .flag-result.off { background: var(--ff-amber-bg); color: var(--ff-amber); }
+
+  /* Troubleshoot accordion */
+  .accordion-item { border-bottom: 0.5px solid var(--ff-border); }
+  .accordion-item:first-child { border-top: 0.5px solid var(--ff-border); }
+  .accordion-trigger { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; cursor: pointer; font-size: 14px; font-weight: 500; gap: 1rem; }
+  .accordion-trigger:hover { color: var(--ff-accent); }
+  .accordion-trigger i.chevron { font-size: 16px; color: var(--ff-muted); flex-shrink: 0; transition: transform 0.2s; }
+  .accordion-body { display: none; padding: 0 0 1rem; }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-item.open .chevron { transform: rotate(180deg); }
+
+  /* Tip callout */
+  .callout { border-left: 3px solid; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 13.5px; }
+  .callout-warn { border-color: var(--ff-amber); background: var(--ff-amber-bg); color: var(--ff-amber); }
+  .callout-info { border-color: var(--ff-accent); background: var(--ff-accent-bg); color: var(--ff-accent); }
+  .callout-success { border-color: var(--ff-green); background: var(--ff-green-bg); color: var(--ff-green); }
+  .callout strong { font-weight: 500; }
+
+  /* Key name builder */
+  .builder-row { display: flex; gap: 8px; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+  .builder-row label { font-size: 12px; color: var(--ff-muted); }
+  .builder-row input, .builder-row select { background: var(--ff-bg); border: 0.5px solid var(--ff-border); border-radius: 6px; padding: 6px 10px; font-size: 13px; color: var(--ff-text); font-family: inherit; }
+  .builder-out { font-family: var(--ff-mono); font-size: 13px; background: var(--ff-bg); border: 0.5px solid var(--ff-border); border-radius: 8px; padding: 0.75rem 1rem; color: var(--ff-accent); display: flex; justify-content: space-between; align-items: center; }
+
+  /* Propagation timeline */
+  .timeline { display: flex; align-items: center; gap: 0; margin: 1rem 0; }
+  .tl-node { flex-shrink: 0; text-align: center; }
+  .tl-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; margin: 0 auto 4px; }
+  .tl-label { font-size: 11px; color: var(--ff-muted); max-width: 70px; }
+  .tl-line { flex: 1; height: 2px; background: var(--ff-border); position: relative; min-width: 24px; }
+  .tl-line-label { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--ff-muted); white-space: nowrap; }
+  .delay-slider-wrap { margin-top: 1.25rem; }
+  .delay-slider-wrap label { font-size: 13px; color: var(--ff-muted); }
+  .delay-bar { height: 8px; border-radius: 4px; background: var(--ff-border); margin-top: 6px; overflow: hidden; }
+  .delay-fill { height: 100%; border-radius: 4px; background: var(--ff-accent); transition: width 0.3s; }
+  .delay-result { font-size: 13px; margin-top: 6px; color: var(--ff-text); }
+
+
+  @media (max-width: 680px) {
+    .shell { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .content { padding: 1.25rem 1rem; }
+    .timeline { flex-wrap: wrap; gap: 8px; }
+    .tl-line { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" aria-label="Feature flag guide sections">
+    <div class="sidebar-logo">
+      <div class="product">TIP · On-Prem</div>
+      <div class="title">Feature Flag Guide</div>
+    </div>
+    <div class="nav-section">Reference</div>
+    <a class="nav-item active" data-section="overview" href="#overview"><i class="ti ti-flag" aria-hidden="true"></i> Overview</a>
+    <a class="nav-item" data-section="howworks" href="#howworks"><i class="ti ti-cpu" aria-hidden="true"></i> How it works</a>
+    <a class="nav-item" data-section="propsfile" href="#propsfile"><i class="ti ti-file-text" aria-hidden="true"></i> Properties file</a>
+    <div class="nav-section">Guides</div>
+    <a class="nav-item" data-section="developer" href="#developer"><i class="ti ti-code" aria-hidden="true"></i> Developer guide</a>
+    <a class="nav-item" data-section="releaseowner" href="#releaseowner"><i class="ti ti-package" aria-hidden="true"></i> Release owner guide</a>
+    <div class="nav-section">Support</div>
+    <a class="nav-item" data-section="troubleshoot" href="#troubleshoot"><i class="ti ti-bug" aria-hidden="true"></i> Troubleshooting</a>
+    <a class="nav-item" data-section="quickref" href="#quickref"><i class="ti ti-list-check" aria-hidden="true"></i> Quick reference</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- OVERVIEW -->
+    <section class="section active" id="overview">
+      <div class="section-header">
+        <h1>Feature flags in TIP — On-Prem</h1>
+        <p>On-prem mode uses a properties file instead of the SST/LaunchDarkly cloud service. No HTTP, no tokens, no targeting.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-file-text" aria-hidden="true"></i> Properties file</div>
+          <div style="font-size:13px;color:var(--ff-muted);">Flag values are read from <code>featureflag.properties</code> on the classpath.</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-database" aria-hidden="true"></i> One-time load</div>
+          <div style="font-size:13px;color:var(--ff-muted);">The file is read once at startup and cached for the JVM's. A restart is required to pick up any changes.</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-shield-check" aria-hidden="true"></i> Safe fallback</div>
+          <div style="font-size:13px;color:var(--ff-muted);">A flag not listed in the file resolves to the default passed in code — <code>isEnabled(key)</code>.</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-toggle-left" aria-hidden="true"></i> Mode trigger</div>
+          <div style="font-size:13px;color:var(--ff-muted);"><code>featureflag.uri</code> blank → on-prem mode. Set → cloud/SST mode. The same <code>FeatureFlagService</code> handles both.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title"><i class="ti ti-tag" aria-hidden="true"></i> Naming convention</div>
+        <div class="code-block"><code>com.deltek.tip.&lt;ModuleName&gt;.&lt;TFSID&gt;</code>
+<span style="color:var(--ff-muted);">e.g.</span> <code>com.deltek.tip.nc.2577001</code>  <span style="color:var(--ff-muted);">— module <strong>nc</strong>, work-item <strong>2577001</strong></span>
+<span style="color:var(--ff-muted);">other modules: inspection, dm, …</span></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="howworks">
+      <div class="section-header">
+        <h1>How on-prem mode works</h1>
+        <p>The same <code>FeatureFlagService</code> runs in both cloud and on-prem — it picks its source automatically from <code>featureflag.uri</code>.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;">
+        <div class="card" style="border-left:3px solid var(--ff-accent);">
+          <div class="card-title"><i class="ti ti-cloud" aria-hidden="true"></i> Cloud / SST mode</div>
+          <div style="font-size:13px;color:var(--ff-muted);"><code>featureflag.uri</code> <strong>is set</strong> → talks to SST/LaunchDarkly.</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--ff-teal);">
+          <div class="card-title"><i class="ti ti-server" aria-hidden="true"></i> On-prem mode (this guide)</div>
+          <div style="font-size:13px;color:var(--ff-muted);"><code>featureflag.uri</code> <strong>blank</strong> → reads <code>featureflag.properties</code> from classpath.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i> On-prem behaviour summary</div>
+        <table class="data-table">
+          <thead><tr><th>Aspect</th><th>On-prem behaviour</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:13px;">Value source</td><td style="font-size:13px;color:var(--ff-muted);"><code>featureflag.properties</code> on classpath, else code default</td></tr>
+            <tr><td style="font-size:13px;">SST / LaunchDarkly</td><td style="font-size:13px;color:var(--ff-muted);">Not used</td></tr>
+            <tr><td style="font-size:13px;">OAuth2 token</td><td style="font-size:13px;color:var(--ff-muted);">Not used</td></tr>
+            <tr><td style="font-size:13px;">Scheduled refresh</td><td style="font-size:13px;color:var(--ff-muted);">None — file read once at JVM startup</td></tr>
+            <tr><td style="font-size:13px;">Tenant / targeting</td><td style="font-size:13px;color:var(--ff-muted);">Not applicable</td></tr>
+            <tr><td style="font-size:13px;">Missing key</td><td style="font-size:13px;color:var(--ff-muted);">Resolves to the caller-supplied default</td></tr>
+            <tr><td style="font-size:13px;">To change a value</td><td style="font-size:13px;color:var(--ff-muted);">Edit the file → restart server → reload browser</td></tr>
+            <tr><td style="font-size:13px;">Boolean only</td><td style="font-size:13px;color:var(--ff-muted);"><code>true</code> / <code>false</code> (case-insensitive).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROPERTIES FILE -->
+    <section class="section" id="propsfile">
+      <div class="section-header">
+        <h1>The properties file</h1>
+        <p>Where to find it, how to edit it, and what happens on redeploy.</p>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-files" aria-hidden="true"></i> File locations</div>
+        <table class="data-table">
+          <thead><tr><th>Purpose</th><th>Path</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:13px;font-weight:500;">Edit here (source)</td><td><code style="font-size:11px;">code/server/TipQAWeb/src/main/resources/featureflag.properties</code></td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Production values</td><td><code style="font-size:11px;">code/server/TipQAWeb/src/main/resources/featureflag.properties.prod</code></td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Runtime (deployed)</td><td><code style="font-size:11px;">WEB-INF/classes/featureflag.properties</code> inside the exploded WAR</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:12.5px;color:var(--ff-muted);margin-top:0.75rem;">It's a <strong>classpath resource</strong> — loaded via <code>getResourceAsStream("/featureflag.properties")</code>. Maven puts <code>src/main/resources</code> content onto the classpath (<code>WEB-INF/classes</code>), which is the classpath root.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i> Two files — who edits which</div>
+        <table class="data-table">
+          <thead><tr><th>File</th><th>Edited by</th><th>Holds</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code style="font-size:11px;">featureflag.properties</code></td>
+              <td><span class="badge badge-blue">Developers</span></td>
+              <td style="font-size:13px;color:var(--ff-muted);">Dev / local testing values</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:11px;">featureflag.properties.prod</code></td>
+              <td><span class="badge badge-purple">Release owner</span></td>
+              <td style="font-size:13px;color:var(--ff-muted);">Production values — what ships to customers</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:13px;color:var(--ff-muted);margin-top:0.75rem;line-height:1.7;">At build time the build <strong>copies <code>.prod</code> over <code>featureflag.properties</code></strong>, so customers always get the release owner's production values. Keep the <strong>same flag keys in both files</strong> — only the values differ.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-code" aria-hidden="true"></i> Format</div>
+        <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.75rem;">One line per flag — <code>&lt;flagKey&gt;=true|false</code></div>
+        <div class="code-block"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre><span style="color:#888;"># featureflag.properties (on-prem)</span>
+com.deltek.tip.nc.2577001=true
+com.deltek.tip.sample.123456=false</pre></div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Developers:</strong> only commit dev values to <code>featureflag.properties</code>. If you run a full build locally it overwrites <code>featureflag.properties</code> with prod values — don't commit that (<code>git checkout featureflag.properties</code> to revert).
+      </div>
+      <div class="callout callout-warn" style="margin-top:0.75rem;">
+        <strong>Redeploy warning:</strong> a rebuild/redeploy <strong>overwrites</strong> the deployed copy from the source file. If you hand-edit <code>WEB-INF/classes/featureflag.properties</code> directly, also change <code>src/main/resources/featureflag.properties</code> — or your edit is lost on the next redeploy.
+      </div>
+    </section>
+
+    <!-- DEVELOPER GUIDE -->
+    <section class="section" id="developer">
+      <div class="section-header">
+        <h1>Developer guide</h1>
+        <p>Register the key, gate your code, set the value in the properties file, and retire cleanly.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-wand" aria-hidden="true"></i> Flag key builder</div>
+        <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.75rem;">Generate the key string for a new flag:</div>
+        <div class="builder-row">
+          <label>Module</label>
+          <select id="bldr-module">
+            <option value="nc">nc</option>
+            <option value="inspection">inspection</option>
+            <option value="dm">dm</option>
+            <option value="custom">custom…</option>
+          </select>
+          <input id="bldr-module-custom" placeholder="module name" style="display:none;width:100px;">
+          <label>TFS ID</label>
+          <input id="bldr-tfs" placeholder="e.g. 2577001" style="width:110px;">
+        </div>
+        <div class="builder-out" id="bldr-out">
+          <span>com.deltek.tip.nc.</span>
+          <button onclick="copyBuilderKey()" style="background:var(--ff-bg);border:0.5px solid var(--ff-border);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;color:var(--ff-muted);display:flex;align-items:center;gap:4px;"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button>
+        </div>
+      </div>
+
+      <div class="step-list" style="margin-bottom:1rem;">
+        <div class="step"><div class="step-num">1</div><div class="step-body">
+          <h3>Register the key constant</h3>
+          <p>Add to <code>FeatureFlagKeys.java</code> and (if UI uses it) <code>feature-flag-keys.ts</code>. Keep the string identical in both.</p>
+          <div class="code-block" style="margin-top:8px;"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre><span style="color:#888;">// FeatureFlagKeys.java</span>
+<span style="color:#0F6E56;">/** TFS 2577001 — remove after GA. */</span>
+public static final String NC_LINKED_REDESIGN =
+    <span style="color:#185FA5;">"com.deltek.tip.nc.2577001"</span>;
+
+<span style="color:#888;">// feature-flag-keys.ts (same string)</span>
+export const FeatureFlagKeys = {
+  NC_LINKED_REDESIGN: <span style="color:#185FA5;">'com.deltek.tip.nc.2577001'</span>,
+} as const;</pre></div>
+        </div></div>
+        <div class="step"><div class="step-num">2a</div><div class="step-body">
+          <h3>Gate backend code</h3>
+          <div class="code-block" style="margin-top:8px;"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre>@Autowired private FeatureFlagService featureFlagService;
+...
+if (featureFlagService.isEnabled(
+        FeatureFlagKeys.NC_LINKED_REDESIGN)) {
+    <span style="color:#0F6E56;">// new behavior</span>
+} else {
+    <span style="color:#888;">// existing behavior</span>
+}</pre></div>
+        </div></div>
+        <div class="step"><div class="step-num">2b</div><div class="step-body">
+          <h3>Gate frontend code</h3>
+          <div class="code-block" style="margin-top:8px;"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre><span style="color:#888;">// component.ts</span>
+constructor(private flags: FeatureFlagService) {}
+
+ngOnInit() {
+  this.showNewThing = this.flags.isEnabled(
+    FeatureFlagKeys.NC_LINKED_REDESIGN);
+}
+
+<span style="color:#888;">&lt;!-- template.html --&gt;</span>
+&lt;div *ngIf="showNewThing"&gt; … new UI … &lt;/div&gt;</pre></div>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-body">
+          <h3>Set the value in <code>featureflag.properties</code></h3>
+          <p>Add the flag to the source file. A flag you never add just keeps its code default — which is fine for features that should stay off.</p>
+          <div class="code-block" style="margin-top:8px;"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre><span style="color:#888;"># src/main/resources/featureflag.properties</span>
+com.deltek.tip.nc.2577001=<span style="color:#0F6E56;">true</span>   <span style="color:#888;"># enable the feature</span>
+com.deltek.tip.nc.2577001=<span style="color:#854F0B;">false</span>  <span style="color:#888;"># keep it off</span></pre></div>
+          <div class="callout callout-warn" style="margin-top:8px;">Values are cached once at JVM startup. After editing the file — <strong>restart the server</strong>, then <strong>reload the browser</strong>.</div>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Retire the flag (Will be handled later)</h3><p>Remove <code>isEnabled</code> calls and the constant from both <code>FeatureFlagKeys.java</code> and <code>feature-flag-keys.ts</code>, remove the line from <code>featureflag.properties</code>, then redeploy. Avoid flag debt.</p></div></div>
+      </div>
+    </section>
+
+    <!-- RELEASE OWNER GUIDE -->
+    <section class="section" id="releaseowner">
+      <div class="section-header">
+        <h1>Release owner guide</h1>
+        <p>Managing <code>featureflag.properties.prod</code> — the production values that ship to customers.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Your role</div>
+        <div style="font-size:13px;color:var(--ff-muted);line-height:1.8;">You own <code>featureflag.properties.prod</code>. This file holds the flag values that customers actually receive. Developers own <code>featureflag.properties</code> for local/dev testing — at build time, <strong>the build copies <code>.prod</code> over <code>featureflag.properties</code></strong>, so whatever you commit in <code>.prod</code> is what ships.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-git-compare" aria-hidden="true"></i> The two-file model</div>
+        <table class="data-table">
+          <thead><tr><th>File</th><th>Owner</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code style="font-size:11px;">featureflag.properties</code></td>
+              <td><span class="badge badge-blue">Developers</span></td>
+              <td style="font-size:13px;color:var(--ff-muted);">Dev/test values — never shipped to customers as-is</td>
+            </tr>
+            <tr>
+              <td><code style="font-size:11px;">featureflag.properties.prod</code></td>
+              <td><span class="badge badge-purple">Release owner</span></td>
+              <td style="font-size:13px;color:var(--ff-muted);">Production values — copied over at build time, shipped to customers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i> Steps for each release</div>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Review new flags from the dev team</h3>
+              <p>For every new flag added to <code>featureflag.properties</code> by developers, decide its production default — typically <code>false</code> for new features not yet ready for customers.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Add the key to <code>featureflag.properties.prod</code></h3>
+              <p>Keep the same flag keys as in <code>featureflag.properties</code> — only the values differ. Missing keys fall back to the code default.</p>
+              <div class="code-block" style="margin-top:8px;"><button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button><pre><span style="color:#888;"># featureflag.properties.prod</span>
+com.deltek.tip.nc.2577001=<span style="color:#854F0B;">false</span>   <span style="color:#888;"># not yet ready for customers</span>
+com.deltek.tip.sample.123456=<span style="color:#0F6E56;">true</span>  <span style="color:#888;"># GA — ship it</span></pre></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Commit and include in the release build</h3>
+              <p>The build automatically copies <code>.prod</code> over <code>featureflag.properties</code> before packaging the WAR. No manual copy needed — just commit the file.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h3>Enabling a flag for customers</h3>
+              <p>Set the key to <code>true</code> in <code>featureflag.properties.prod</code>, commit, and include in the next release build. Customers pick it up after they upgrade — <strong>no changes needed on the customer's server</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h3>Retiring a flag</h3>
+              <p>Once the dev team removes the flag from code, remove the key from <code>featureflag.properties.prod</code> in the same release. Leftover keys in the file are harmless but add noise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TROUBLESHOOT -->
+    <section class="section" id="troubleshoot">
+      <div class="section-header">
+        <h1>Troubleshooting</h1>
+        <p>Common on-prem symptoms with their likely causes and fixes.</p>
+      </div>
+      <div id="trouble-accordion">
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-amber" style="margin-right:8px;vertical-align:middle;">Symptom</span>Edited <code>featureflag.properties</code> but value didn't change</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> Values are cached once at JVM startup — the file is not re-read at runtime.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> Restart the server. Also confirm you edited the file the running server actually serves — <code>WEB-INF/classes/featureflag.properties</code> for an already-running instance, or <code>src/main/resources/featureflag.properties</code> for the next redeploy.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-red" style="margin-right:8px;vertical-align:middle;">Symptom</span>Flag always returns its default</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> Key not in the file, or a typo in the key string.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> Add <code>&lt;flagKey&gt;=true|false</code> to <code>featureflag.properties</code>. Verify the key matches <code>FeatureFlagKeys.java</code> exactly — the strings must be byte-identical.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-amber" style="margin-right:8px;vertical-align:middle;">Symptom</span>Edit lost after redeploy</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> You edited <code>WEB-INF/classes/featureflag.properties</code> but not the source file — redeploy overwrites it.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> Always edit <code>src/main/resources/featureflag.properties</code> as the source of truth. The deployed copy is regenerated on every redeploy.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-amber" style="margin-right:8px;vertical-align:middle;">Symptom</span>Frontend doesn't reflect the change after restart</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> The Angular app caches <code>/featureflag/all</code> once per session at bootstrap.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> Reload the browser (or re-login) after the server picks up the new value. An already-open session keeps the old snapshot until refreshed.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-amber" style="margin-right:8px;vertical-align:middle;">Symptom</span>No feature-flag log lines appearing</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> Root appenders are ERROR-threshold only — WARN lines are suppressed without a dedicated logger.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> Ensure the <code>com.tiptech.tipqaservices.service.featureflag</code> logger is present in the <strong>deployed</strong> <code>log4j2.xml</code>. It auto-reloads within ~120s — no restart needed for logging changes. Only WARN+ is emitted.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span><span class="badge badge-red" style="margin-right:8px;vertical-align:middle;">Symptom</span>Can't find the file in the WAR</span>
+            <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+          </div>
+          <div class="accordion-body">
+            <div style="font-size:13px;color:var(--ff-muted);margin-bottom:0.5rem;"><strong>Likely cause:</strong> Looking in <code>WEB-INF/</code> instead of <code>WEB-INF/classes/</code>.</div>
+            <div class="callout callout-success"><strong>Fix:</strong> It's a classpath resource at <code>WEB-INF/classes/featureflag.properties</code> — not in <code>WEB-INF/</code> directly.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK REFERENCE -->
+    <section class="section" id="quickref">
+      <div class="section-header">
+        <h1>Quick reference</h1>
+        <p>Everything you need at a glance for on-prem feature flags.</p>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead><tr><th>What</th><th>Value / Location</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:13px;font-weight:500;">Mode trigger</td><td style="font-size:13px;color:var(--ff-muted);"><code>featureflag.uri</code> blank → on-prem</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Value source</td><td style="font-size:13px;color:var(--ff-muted);"><code>featureflag.properties</code> (<code>WEB-INF/classes/</code>), else the code default</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Edit here (source)</td><td style="font-size:13px;color:var(--ff-muted);"><code>code/server/TipQAWeb/src/main/resources/featureflag.properties</code></td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Production values</td><td style="font-size:13px;color:var(--ff-muted);"><code>featureflag.properties.prod</code> — owned by release owner, copied over at build time</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Change takes effect</td><td style="font-size:13px;color:var(--ff-muted);">After a <strong>server restart</strong> + browser reload</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Gate code</td><td style="font-size:13px;color:var(--ff-muted);"><code>featureFlagService.isEnabled(FeatureFlagKeys.X, default)</code> — boolean only</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Keys live in</td><td style="font-size:13px;color:var(--ff-muted);"><code>FeatureFlagKeys.java</code> (backend) and <code>feature-flag-keys.ts</code> (frontend) — same string</td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Naming convention</td><td style="font-size:13px;color:var(--ff-muted);"><code>com.deltek.tip.&lt;ModuleName&gt;.&lt;TFSID&gt;</code></td></tr>
+            <tr><td style="font-size:13px;font-weight:500;">Logger name</td><td style="font-size:13px;color:var(--ff-muted);"><code>com.tiptech.tipqaservices.service.featureflag</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('.section');
+
+  navItems.forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const target = item.dataset.section;
+      navItems.forEach(n => n.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      item.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo(0, 0);
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const panel = tab.dataset.tab;
+      tab.closest('section').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.closest('section').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(panel).classList.add('active');
+    });
+  });
+
+  function toggleAccordion(trigger) {
+    const item = trigger.closest('.accordion-item');
+    item.classList.toggle('open');
+  }
+
+  function copyCode(btn) {
+    const block = btn.closest('.code-block');
+    const el = block.querySelector('pre') || block.querySelector('code');
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      btn.innerHTML = '<i class="ti ti-check"></i> Copied';
+      setTimeout(() => { btn.innerHTML = '<i class="ti ti-copy"></i> Copy'; }, 2000);
+    });
+  }
+
+  const bldrModule = document.getElementById('bldr-module');
+  const bldrCustom = document.getElementById('bldr-module-custom');
+  const bldrTfs = document.getElementById('bldr-tfs');
+  const bldrOut = document.getElementById('bldr-out');
+
+  function updateBuilder() {
+    const mod = bldrModule.value === 'custom' ? bldrCustom.value.trim() || 'module' : bldrModule.value;
+    const tfs = bldrTfs.value.trim() || '';
+    const key = 'com.deltek.tip.' + mod + (tfs ? '.' + tfs : '.');
+    bldrOut.querySelector('span').textContent = key;
+  }
+  bldrModule.addEventListener('change', () => {
+    bldrCustom.style.display = bldrModule.value === 'custom' ? '' : 'none';
+    updateBuilder();
+  });
+  bldrCustom.addEventListener('input', updateBuilder);
+  bldrTfs.addEventListener('input', updateBuilder);
+
+  function copyBuilderKey() {
+    const key = bldrOut.querySelector('span').textContent;
+    navigator.clipboard.writeText(key);
+  }
+
+  function renderSimOutput() {
+    const rows = document.querySelectorAll('#flags-list .flag-row');
+    let lines = [];
+    rows.forEach(row => {
+      const key = row.dataset.key;
+      const checked = row.querySelector('input[type=checkbox]').checked;
+      const shortKey = key.split('.').slice(-2).join('.');
+      const val = checked ? 'true' : 'false';
+      const color = checked ? '#0F6E56' : '#854F0B';
+      lines.push(`<span style="color:var(--ff-muted);">isEnabled("${shortKey}", false)</span> → <strong style="color:${color};">${val}</strong>`);
+    });
+    document.getElementById('sim-output').innerHTML = lines.join('\n');
+  }
+
+  function updateFlagResult(cb) { renderSimOutput(); }
+  renderSimOutput();
+
+</script>
+</body>
+</html>
