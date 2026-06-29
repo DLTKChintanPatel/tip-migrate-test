@@ -25,7 +25,7 @@ public class InterfaceSAPService extends InterfaceERPService {
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
     private Map<String, InterfaceRestService> restServiceMap = new HashMap<>();
-    private Map<String, Long> sapClientIDMap = new HashMap<>();
+    private Map<String, String> sapClientIDMap = new HashMap<>();
 
     public InterfaceRestService getSAPRestService(AgentInfoDTO agentInfo) throws Exception{
         if(!restServiceMap.containsKey(agentInfo.getBusinessUnit())) {
@@ -36,13 +36,16 @@ public class InterfaceSAPService extends InterfaceERPService {
         InterfaceRestService restService = restServiceMap.get(agentInfo.getBusinessUnit());
         JsonNode properties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
 
-        long _SAPClientID = Long.MIN_VALUE;
+        String _SAPClientID = null;
         if(sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
             _SAPClientID = sapClientIDMap.get(agentInfo.getBusinessUnit());
         }
-        if(properties != null && properties.has("sapClientId") && _SAPClientID != properties.get("sapClientId").asLong()) {
-            _SAPClientID = properties.get("sapClientId").asLong();
-            sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
+        if(properties != null && properties.has("sapClientId")) {
+            String sapClientIdValue = properties.get("sapClientId").asText();
+            if(!sapClientIdValue.equals(_SAPClientID)) {
+                _SAPClientID = sapClientIdValue;
+                sapClientIDMap.put(agentInfo.getBusinessUnit(), _SAPClientID);
+            }
         }
         String url = interfaceProfile.getDbConnUrl();
         if(properties != null) {
