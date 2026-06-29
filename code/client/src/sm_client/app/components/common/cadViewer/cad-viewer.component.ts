@@ -18,20 +18,8 @@ export interface CadPart {
     originalColor: { r: number; g: number; b: number };
 }
 
-// Formats handled by Babylon.js built-in loaders vs occt-import-js WASM
+// Formats handled by Babylon.js built-in loaders
 const NATIVE_EXTS = ['stl', 'glb', 'gltf'];
-const OCCT_EXTS   = ['stp', 'step', 'iges', 'igs'];
-
-// WASM compiles once per browser session, not per file load
-let occtPromise: Promise<any> | null = null;
-function getOcct(): Promise<any> {
-    if (!occtPromise) {
-        occtPromise = import('occt-import-js').then(mod =>
-            mod.default({ locateFile: () => 'assets/cad/occt-import-js.wasm' })
-        );
-    }
-    return occtPromise;
-}
 
 @Component({
     selector: 'cad-viewer',
@@ -43,7 +31,7 @@ function getOcct(): Promise<any> {
 })
 export class CadViewerComponent implements AfterViewInit, OnDestroy {
 
-    fileUrl          = input<string>('assets/cad/wheel_assembly.glb');
+    fileUrl          = input<string>('');
     fileNameOverride = input<string>('');
     autoSelectPart   = input<string>('');
     showClose        = input<boolean>(true);   // hide the X when embedded inline
@@ -108,8 +96,6 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
     private autoSelectedName = '';
 
     ngAfterViewInit(): void {
-        // Pre-warm OCCT WASM in parallel for STEP/IGES
-        if (OCCT_EXTS.some(ext => this.fileUrl().endsWith(ext))) getOcct();
         this.initViewer();
     }
 
@@ -277,9 +263,8 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
             });
 
             const ext = this.fileName().split('.').pop()?.toLowerCase() ?? '';
-            if (NATIVE_EXTS.includes(ext))    await this.loadNative(url, ext);
-            else if (OCCT_EXTS.includes(ext)) await this.loadOcct(url, ext);
-            else                              this.setError(`Unsupported format: .${ext}`);
+            if (NATIVE_EXTS.includes(ext)) await this.loadNative(url, ext);
+            else                           this.setError(`Unsupported format: .${ext}`);
 
         } catch (e: any) {
             this.setError('Failed to initialise viewer: ' + e?.message);
@@ -386,69 +371,6 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
             });
         } catch { /* silently ignore — fallback grouping handles it */ }
         return map;
-    }
-
-    /** STEP / IGES — parsed by Open CASCADE WASM, tessellated into PBR meshes */
-    private async loadOcct(url: string, ext: string): Promise<void> {
-        try {
-            const { Mesh, VertexData, PBRMaterial, Color3 } = await import('@babylonjs/core');
-
-            // WASM init and file fetch run in parallel — biggest load time saving
-            const [occt, response] = await Promise.all([getOcct(), fetch(url)]);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const uint8 = new Uint8Array(await response.arrayBuffer());
-
-            const result = (ext === 'iges' || ext === 'igs')
-                ? occt.ReadIgesFile(uint8, null)
-                : occt.ReadStepFile(uint8, null);
-            if (!result?.success) throw new Error('OCCT failed to parse file');
-
-            const loadedParts: CadPart[] = [];
-
-            result.meshes.forEach((m: any, idx: number) => {
-                if (!m?.attributes?.position?.array) return;
-
-                const bMesh  = new Mesh(m.name || `Part_${idx + 1}`, this.scene);
-                const vd     = new VertexData();
-                // Typed arrays passed directly — no copy, preserves GPU upload efficiency
-                vd.positions = m.attributes.position.array as Float32Array;
-                vd.normals   = m.attributes.normal?.array  as Float32Array ?? null;
-                vd.indices   = m.index?.array              as Uint32Array  ?? null;
-                vd.applyToMesh(bMesh);
-
-                // Use file color if non-black; IGES may return 0-100 percentage — normalize if so
-                const raw     = m.color;
-                const c       = raw && (raw.r > 1 || raw.g > 1 || raw.b > 1)
-                    ? { r: raw.r / 100, g: raw.g / 100, b: raw.b / 100 }
-                    : raw;
-                const baseCol = (c && (c.r > 0.02 || c.g > 0.02 || c.b > 0.02))
-                    ? c : this.METAL_PALETTE[idx % this.METAL_PALETTE.length];
-
-                const mat                = new PBRMaterial(`mat_${idx}`, this.scene);
-                mat.albedoColor          = new Color3(baseCol.r, baseCol.g, baseCol.b);
-                mat.metallic             = 0.35;
-                mat.roughness            = 0.55;
-                mat.environmentIntensity = 0.6;
-                bMesh.material           = mat;
-
-                const part: CadPart = {
-                    name:          bMesh.name,
-                    meshRef:       bMesh,
-                    originalColor: { r: baseCol.r, g: baseCol.g, b: baseCol.b },
-                };
-                this.partByMesh.set(bMesh, part);
-                loadedParts.push(part);
-            });
-
-            if (!loadedParts.length) throw new Error('No geometry found in file');
-
-            this.parts.set(loadedParts);
-            this.loading.set(false);
-            this.fitCameraToScene();
-
-        } catch (e: any) {
-            this.setError('Failed to parse file: ' + e?.message);
-        }
     }
 
     /** Fits camera to the bounding box of all meshes.
