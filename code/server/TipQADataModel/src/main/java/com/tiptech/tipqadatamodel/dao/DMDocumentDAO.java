@@ -1484,8 +1484,12 @@ public class DMDocumentDAO extends BaseDAO {
             sb.append(" FROM DM_DOCUMENT_HIST hist \n");
             sb.append("WHERE     DMSN = :DMSN \n");
             sb.append("AND BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) \n");
-            sb.append("AND DM_STATUS = 'REL' \n");
-            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n");
+            //Bug 2478663: include obsoleted revisions so the Released Document tab stays in sync with
+            //the DM viewer (red = obsolete). Obsoleting a released revision keeps the same DOC_REV but
+            //writes a higher-REVISION hist row with DM_STATUS='OBS', so select the latest REL/OBS hist
+            //row per DOC_REV and let its DM_STATUS drive the shading.
+            sb.append("AND DM_STATUS IN ('REL', 'OBS') \n");
+            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT AND hist2.DM_STATUS IN ('REL', 'OBS')) \n");
             sb.append("ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
 
             NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1634,8 +1638,12 @@ public class DMDocumentDAO extends BaseDAO {
             sb.append(" FROM DM_DOCUMENT_HIST hist \n");
             sb.append("WHERE     DMSN = :DMSN \n");
             sb.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
-            sb.append("AND DM_STATUS = 'REL' \n");
-            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n");
+            //Bug 2478663: include obsoleted revisions so the Released Document tab stays in sync with
+            //the DM viewer (red = obsolete). Obsoleting a released revision keeps the same DOC_REV but
+            //writes a higher-REVISION hist row with DM_STATUS='OBS', so select the latest REL/OBS hist
+            //row per DOC_REV and let its DM_STATUS drive the shading.
+            sb.append("AND DM_STATUS IN ('REL', 'OBS') \n");
+            sb.append("AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT AND hist2.DM_STATUS IN ('REL', 'OBS')) \n");
             sb.append("ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
 
             if (session == null) {

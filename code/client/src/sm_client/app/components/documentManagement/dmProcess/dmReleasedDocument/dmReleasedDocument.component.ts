@@ -149,8 +149,14 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             }
         };
         gridConfig.onCellPrepared = (e) =>{
+            //Bug 2478663: keep shading in sync with the DM viewer. Yellow = superseded,
+            //red = obsolete only; released and child documents are left uncolored.
             if (e.rowType == "data" && e.column.dataField === 'docRev') {
-                e.cellElement.classList.add(e.data.docSuperseded == 'T' ? 'tip-yellow-background' : 'tip-red-background');
+                if (e.data.docSuperseded == 'T') {
+                    e.cellElement.classList.add('tip-yellow-background');
+                } else if (e.data.dmStatus == 'OBS') {
+                    e.cellElement.classList.add('tip-red-background');
+                }
             }
         };
 
