@@ -9,7 +9,7 @@
             <button class="btn btn-xs btn-default" title="Reset View" (click)="resetView()">
                 <i class="fa fa-refresh"></i> Reset View
             </button>
-            <button class="btn btn-xs btn-default cad-close-btn" title="Close" (click)="closeViewer()">
+            <button *ngIf="showClose()" class="btn btn-xs btn-default cad-close-btn" title="Close" (click)="closeViewer()">
                 <i class="fa fa-times"></i>
             </button>
         </div>

@@ -1,14 +1,20 @@
 import {
     Component, ElementRef, viewChild,
-    signal, computed, input, output,
-    AfterViewInit, OnDestroy,
+    signal, computed, input, output, effect, untracked,
+    AfterViewInit, OnDestroy, NgZone, inject,
     ChangeDetectionStrategy
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+export interface CadMeshEntry {
+    mesh:  any;
+    color: { r: number; g: number; b: number };
+}
+
 export interface CadPart {
     name:          string;
-    meshRef:       any;
+    meshRef?:      any;          // single mesh — STL / STEP / IGES
+    meshRefs?:     CadMeshEntry[]; // grouped primitives with per-mesh colors — GLB / glTF
     originalColor: { r: number; g: number; b: number };
 }
 
@@ -37,12 +43,17 @@ function getOcct(): Promise<any> {
 })
 export class CadViewerComponent implements AfterViewInit, OnDestroy {
 
-    fileUrl = input<string>('assets/cad/wheel_assembly.glb');
-    closed  = output<void>();
+    fileUrl          = input<string>('assets/cad/wheel_assembly.glb');
+    fileNameOverride = input<string>('');
+    autoSelectPart   = input<string>('');
+    showClose        = input<boolean>(true);   // hide the X when embedded inline
+    closed           = output<void>();
 
-    readonly loading          = signal(true);
-    readonly error            = signal<string | null>(null);
-    readonly fileName         = computed(() => this.fileUrl().split('/').pop() ?? this.fileUrl());
+    readonly loading  = signal(true);
+    readonly error    = signal<string | null>(null);
+    readonly fileName = computed(() =>
+        this.fileNameOverride() || (this.fileUrl().split('/').pop() ?? this.fileUrl())
+    );
     readonly parts            = signal<CadPart[]>([]);
     readonly selectedPartName = signal<string | null>(null);
     readonly hoveredPartName  = signal<string | null>(null);
@@ -54,6 +65,7 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
     private scene:   any = null;
     private Vector3: any = null;
     private Color3:  any = null;
+    private ngZone = inject(NgZone);
 
     // Stored on load so resetView() can return to the fitted position, not world origin
     private initialCamRadius = 10;
@@ -78,8 +90,25 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
     private downX = 0;
     private downY = 0;
 
+    constructor() {
+        // Auto-select a part by name once parts are loaded. selectPart() reads/writes
+        // signals, so it MUST run untracked — otherwise this effect re-triggers itself
+        // infinitely. The guard ensures we only select once per part name.
+        effect(() => {
+            const name  = this.autoSelectPart();
+            const parts = this.parts();
+            if (!name || !parts.length) return;
+            if (this.autoSelectedName === name) return;
+            const match = parts.find(p => p.name === name);
+            if (!match) return;
+            this.autoSelectedName = name;
+            untracked(() => this.selectPart(match));
+        });
+    }
+    private autoSelectedName = '';
+
     ngAfterViewInit(): void {
-        // Kick off WASM compilation in parallel with viewer init
+        // Pre-warm OCCT WASM in parallel for STEP/IGES
         if (OCCT_EXTS.some(ext => this.fileUrl().endsWith(ext))) getOcct();
         this.initViewer();
     }
@@ -90,6 +119,7 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
         if (!this.scene) return;
         const cam = this.scene.activeCamera;
         if (!cam) return;
+        //this.scene.stopAnimation(cam);
         cam.alpha  = -Math.PI / 2;
         cam.beta   = Math.PI / 3;
         cam.radius = this.initialCamRadius;
@@ -101,15 +131,16 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
 
         if (prev) {
             const p = this.parts().find(x => x.name === prev);
-            if (p) this.setMeshColor(p.meshRef, p.originalColor);
+            if (p) this.applyColor(p, null); // null = restore each mesh's own original color
         }
 
         this.hoveredPartName.set(null);
 
         if (prev === part.name) { this.selectedPartName.set(null); return; }
 
-        this.setMeshColor(part.meshRef, this.COL_SELECTED);
+        this.applyColor(part, this.COL_SELECTED);
         this.selectedPartName.set(part.name);
+        //this.focusCameraOnPart(part.meshRef);
 
         // Scroll sidebar to the selected item by index after Angular updates the DOM
         const idx = this.parts().findIndex(p => p.name === part.name);
@@ -121,11 +152,41 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
 
     closeViewer(): void { this.closed.emit(); }
 
+    private async focusCameraOnPart(mesh: any): Promise<void> {
+        const cam = this.scene?.activeCamera;
+        if (!cam) return;
+
+        mesh.computeWorldMatrix(true);
+        const bi = mesh.getBoundingInfo?.();
+        if (!bi) return;
+
+        const center = bi.boundingBox.centerWorld;
+        const extend = bi.boundingBox.extendSizeWorld;
+        const size   = Math.max(extend.x, extend.y, extend.z) * 2;
+        if (size === 0) return;
+
+        const { Animation } = await import('@babylonjs/core');
+
+        this.scene.stopAnimation(cam);
+        Animation.CreateAndStartAnimation('focusTarget', cam, 'target', 60, 25, cam.target.clone(), center, 0);
+        Animation.CreateAndStartAnimation('focusRadius', cam, 'radius', 60, 25, cam.radius, size * 2.5, 0);
+    }
+
     // ── private ───────────────────────────────────────────────────────────────
 
     private setError(msg: string): void {
         this.error.set(msg);
         this.loading.set(false);
+    }
+
+    /** Apply color to all meshes in a part.
+     *  Pass col=null to restore each primitive's own original color. */
+    private applyColor(part: CadPart, col: { r: number; g: number; b: number } | null): void {
+        if (part.meshRefs) {
+            part.meshRefs.forEach(entry => this.setMeshColor(entry.mesh, col ?? entry.color));
+        } else if (part.meshRef) {
+            this.setMeshColor(part.meshRef, col ?? part.originalColor);
+        }
     }
 
     /** Handles both PBRMaterial (albedoColor) and StandardMaterial (diffuseColor) */
@@ -208,7 +269,12 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
             canvas.addEventListener('wheel',       this.onWheel, { passive: false });
             window.addEventListener('resize',      this.onResize);
 
-            this.engine.runRenderLoop(() => this.scene.render());
+            // Run Babylon's render loop OUTSIDE Angular's zone. Otherwise every rAF frame
+            // (~60/sec) triggers a full app change-detection cycle — which, on top of the
+            // heavy RI criteria grid, saturates the main thread and freezes the tab.
+            this.ngZone.runOutsideAngular(() => {
+                this.engine.runRenderLoop(() => this.scene.render());
+            });
 
             const ext = this.fileName().split('.').pop()?.toLowerCase() ?? '';
             if (NATIVE_EXTS.includes(ext))    await this.loadNative(url, ext);
@@ -227,31 +293,99 @@ export class CadViewerComponent implements AfterViewInit, OnDestroy {
             if (ext === 'stl') await import('@babylonjs/loaders/STL');
             else               await import('@babylonjs/loaders/glTF');
 
-            const dir  = url.substring(0, url.lastIndexOf('/') + 1);
-            const file = url.substring(url.lastIndexOf('/') + 1);
-            await SceneLoader.AppendAsync(dir, file, this.scene);
+            // For GLB/GLTF: parse the file spec ourselves to build a reliable
+            // meshIndex → nodeName map. Babylon's internal naming/parent chain
+            // varies by version and cannot be relied on for grouping.
+            const meshIndexToNodeName = (ext === 'glb' || ext === 'gltf')
+                ? await this.buildGltfMeshNodeMap(url, ext)
+                : null;
 
-            const loaded: CadPart[] = (this.scene.meshes as any[])
+            // Blob URLs must not be split — Babylon can't reconstruct them from dir+UUID.
+            const isBlob = url.startsWith('blob:');
+            const dir    = isBlob ? '' : url.substring(0, url.lastIndexOf('/') + 1);
+            const file   = isBlob ? url : url.substring(url.lastIndexOf('/') + 1);
+            await SceneLoader.AppendAsync(dir, file, this.scene, undefined, '.' + ext);
+
+            const groupMap  = meshIndexToNodeName ? new Map<string, CadPart>() : null;
+            const nodeNames = meshIndexToNodeName ? new Set(meshIndexToNodeName.values()) : null;
+            const loaded: CadPart[] = [];
+            let paletteIdx = 0;
+
+            (this.scene.meshes as any[])
                 .filter(m => m.getTotalVertices() > 0)
-                .map((m, i) => {
-                    m.isPickable = true; // glTF files sometimes load with isPickable = false
-                    // Clone material so each part has its own instance — required for per-part color highlight
+                .forEach((m, i) => {
+                    m.isPickable = true;
+                    // Clone per mesh so each primitive keeps its own colour and highlighting
+                    // is isolated. (The freeze that prompted merging was the auto-select loop,
+                    // not material cloning — so per-mesh colours are safe to keep.)
                     if (m.material) m.material = m.material.clone(`mat_clone_${i}`);
-                    const dc  = m.material?.albedoColor ?? m.material?.diffuseColor;
-                    const col = dc
+
+                    const dc = m.material?.albedoColor ?? m.material?.diffuseColor;
+                    const meshColor = dc
                         ? { r: dc.r, g: dc.g, b: dc.b }
-                        : { ...this.METAL_PALETTE[i % this.METAL_PALETTE.length] };
-                    const part: CadPart = { name: m.name || m.id, meshRef: m, originalColor: col };
-                    this.partByMesh.set(m, part);
-                    return part;
+                        : { ...this.METAL_PALETTE[paletteIdx % this.METAL_PALETTE.length] };
+
+                    if (groupMap && meshIndexToNodeName) {
+                        const stripped  = m.name.replace(/_primitive\d+$/, '');
+                        const groupName = nodeNames!.has(stripped) ? stripped : (m.parent?.name || m.name || m.id);
+
+                        if (!groupMap.has(groupName)) {
+                            paletteIdx++;
+                            groupMap.set(groupName, { name: groupName, meshRefs: [], originalColor: meshColor });
+                            loaded.push(groupMap.get(groupName)!);
+                        }
+                        const part = groupMap.get(groupName)!;
+                        part.meshRefs!.push({ mesh: m, color: meshColor });
+                        this.partByMesh.set(m, part);
+                    } else {
+                        paletteIdx++;
+                        const part: CadPart = { name: m.name || m.id, meshRefs: [{ mesh: m, color: meshColor }], originalColor: meshColor };
+                        this.partByMesh.set(m, part);
+                        loaded.push(part);
+                    }
                 });
 
             this.parts.set(loaded);
-            this.loading.set(false);
+            this.loading.set(false);   // signal write auto-triggers change detection (Angular 20)
             this.fitCameraToScene();
         } catch (e: any) {
             this.setError('Failed to load model: ' + e?.message);
         }
+    }
+
+    /** Fetch the GLB/GLTF file and return a map of nodeIndex → nodeName
+     *  for every GLTF node that has a mesh (i.e. is a real part, not a group). */
+    private async buildGltfMeshNodeMap(url: string, ext: string): Promise<Map<number, string>> {
+        const map = new Map<number, string>();
+        try {
+            let buf: ArrayBuffer;
+            if (url.startsWith('data:')) {
+                // Data URI — decode base64 directly, no fetch needed
+                const base64 = url.split(',')[1];
+                const binary = atob(base64);
+                const bytes  = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                buf = bytes.buffer;
+            } else {
+                const res = await fetch(url);
+                if (!res.ok) return map;
+                buf = await res.arrayBuffer();
+            }
+
+            let gltf: any;
+            if (ext === 'glb') {
+                const view = new DataView(buf);
+                const jsonLen = view.getUint32(12, true);
+                gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)));
+            } else {
+                gltf = JSON.parse(new TextDecoder().decode(buf));
+            }
+
+            (gltf.nodes ?? []).forEach((node: any, idx: number) => {
+                if (node.mesh !== undefined) map.set(idx, node.name ?? `Node_${idx}`);
+            });
+        } catch { /* silently ignore — fallback grouping handles it */ }
+        return map;
     }
 
     /** STEP / IGES — parsed by Open CASCADE WASM, tessellated into PBR meshes */
