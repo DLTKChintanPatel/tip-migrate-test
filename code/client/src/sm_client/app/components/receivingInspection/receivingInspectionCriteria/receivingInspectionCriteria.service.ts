@@ -157,6 +157,16 @@ export  class ReceivingInspectionCriteriaService {
         {
             "alignment":    'center',
             "minWidth":     100,
+            "dataField":    'crit3dPartName',
+            "caption":      "3D Part",
+            "allowEditing": false,
+            "cssClass":     'readonly',
+            "visible":      true,
+            "showInColumnChooser": true,
+        },
+        {
+            "alignment":    'center',
+            "minWidth":     100,
             "dataField":    'sampleSize',
             "caption":      lang['SAMPLE_SIZE'],
             "allowEditing": false,
@@ -1048,7 +1058,8 @@ export  class ReceivingInspectionCriteriaService {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
                 "caption":   lang['CUSTOMER_OVERSIGHT_REQUIRED']
-            }];
+            },
+            ];
         return columns;
     }
 

@@ -33,6 +33,9 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
+import { CadAttachmentViewerComponent } from 'src/sm_client/app/components/common/cadViewer/cadAttachmentViewer.component';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionProcessDomain } from '../receivingInspectionProcess.domain';
 import { ReceivingInspectionCriteriaService } from './receivingInspectionCriteria.service';
@@ -85,13 +88,23 @@ let inputElem = null;
         TipSkillValidationComponent,
         AssetNumberFindFormComponent,
         TipCritRecMeasurementPopUpComponent,
-        CritAssetUsageEntryComponent
+        CritAssetUsageEntryComponent,
+        CadAttachmentViewerComponent,
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultAttachSettings: TipAttachmentSettings;
     instructionAttachSettings: TipAttachmentSettings;
     faiAttachSettings: TipAttachmentSettings;
+    // Stable inputs for the 3D viewer — set ONCE per row selection (not from a
+    // volatile template expression that flickers during the grid's change detection).
+    selected3dGrp  = signal<number>(0);
+    selected3dPart = signal<string>('');
+    selected3dBu   = signal<string>('');
+
+    get threeDModelEnabled(): boolean {
+        return this.featureFlagService.isEnabled(FeatureFlagKeys.THREE_D_MODEL_VIEWER);
+    }
     instructionEditAttachSettings: TipAttachmentSettings;
     resultsCommentsAttachSettings: TipAttachmentSettings;
     receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -194,7 +207,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     receivingInspectionCriteriaImageDiv = viewChild.required<ElementRef>('receivingInspectionCriteriaImageDiv');
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router ) {
+                  public domain: ReceivingInspectionProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router, private featureFlagService: FeatureFlagService ) {
         super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.sanitizer = snaitizer;
 
@@ -437,6 +450,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.loadActionCodes();
         this.isUpDownOrEnterKeyPressed = false;
     }
+
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -1838,6 +1852,19 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     // Attachment
     getAttachmentImage(attachmentGrpSignature) {
+        // 3D criteria: the visible attachment is a GLB handled by <cad-attachment-viewer>.
+        // Set its inputs ONCE here (on selection) so they stay stable through the grid's
+        // change-detection — and skip the image fetch (the GLB isn't an image).
+        if (this.threeDModelEnabled && this.domain.selectedCriteria?.crit3dPartName) {
+            this.selected3dBu.set(this.domain.selectedCriteria.originatingBusinessUnit ?? '');
+            this.selected3dPart.set(this.domain.selectedCriteria.crit3dPartName);
+            this.selected3dGrp.set(this.domain.selectedCriteria.attachmentGrpViewable ?? 0);
+            this.domain.selectedCriteria.inspectionImage = this.transparentImage;
+            this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, ' + this.transparentImage);
+            return;
+        }
+        // Not a 3D criteria → hide the viewer.
+        this.selected3dGrp.set(0);
         if (attachmentGrpSignature) {
             let params: AttachmentRequestDTO = {
                 "moduleType":    'RI',
@@ -1847,7 +1874,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 "atRev":         0,
                 "attachmentGrp": attachmentGrpSignature
             };
-
             this.receivingInspectionCriteriaService.getAdhocAttachment(params).subscribe(result => {
                 if (result.attachment) {
                     this.domain.selectedCriteria.inspectionImage = result.attachment;
