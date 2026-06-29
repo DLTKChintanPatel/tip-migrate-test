@@ -97,6 +97,24 @@ public class AttachmentController {
         return response;
     }
 
+    /** Lightweight metadata-only attachment list (filename, atSn, atRev) with NO binary.
+     *  No @LoggableAttachment aspect (which can stall on large attachments) and forces
+     *  definitionOnly so the server never streams the file. Used by the CAD viewer to
+     *  discover the GLB's atSn before downloading it as a raw binary stream. */
+    @RequestMapping(value = "/getAttachmentMeta", method = RequestMethod.PUT)
+    public @ResponseBody
+    List<AttachmentResponseDTO> getAttachmentMeta(@RequestBody AttachmentRequestDTO req) {
+        try {
+            if (req != null && req.validate()) {
+                req.setDefinitionOnly(true);
+                return attachmentsService.getAttachmentList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+        }
+        return new ArrayList<>();
+    }
+
     @RequestMapping(value = "/getAttachment", method = RequestMethod.PUT)
     public @ResponseBody
     AttachmentResponseDTO getAttachment(@RequestBody AttachmentRequestDTO req) {

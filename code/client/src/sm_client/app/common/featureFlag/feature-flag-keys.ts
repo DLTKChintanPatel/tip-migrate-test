@@ -12,4 +12,6 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  THREE_D_MODEL_VIEWER: 'com.deltek.tip.3dmodel.2070341',
+
 } as const;

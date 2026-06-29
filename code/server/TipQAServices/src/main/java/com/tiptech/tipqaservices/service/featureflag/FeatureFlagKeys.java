@@ -11,4 +11,6 @@ public final class FeatureFlagKeys {
     //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
 
+    public static final String THREE_D_MODEL_VIEWER = "com.deltek.tip.3dmodel.2070341";
+
 }
