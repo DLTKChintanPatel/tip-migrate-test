@@ -2733,11 +2733,20 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     getAndInitializeRecord() {
+        // specInstSn is unique only within a BU, so re-select by identity, not list[0].
+        const selected = this.domain.currentSelectedSpecificInstructionRecord();
+        const selectedPk = selected?.snSpecInstructionsPk;
+        const selectedBu = selected?.businessUnit;
+        const selectedSn = selected?.specInstSn;
+        const matches = (rec) =>
+            (selectedPk != null && rec.snSpecInstructionsPk === selectedPk)
+            || (rec.specInstSn === selectedSn && rec.businessUnit === selectedBu);
+
         let params = {
-            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord().RStatus,
+            "rStatus":       selected.RStatus,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren(),
-            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord().specInstSn
+            "specInstSn":    selectedSn
         };
 
         this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
@@ -2745,8 +2754,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.warningMessage.set(data.message);
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage()), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.specificInstructionList) {
-                    this.domain.currentSelectedSpecificInstructionRecord.set(data.specificInstructionList[0]);
+                const refreshed = data.specificInstructionList?.find(matches);
+                if (refreshed) {
+                    this.domain.currentSelectedSpecificInstructionRecord.set(refreshed);
                 }
             }
             this.initializeVariables();
