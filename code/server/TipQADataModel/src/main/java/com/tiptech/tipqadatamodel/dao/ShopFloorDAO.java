@@ -604,12 +604,19 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.OPERATION_STATUS <> 'C' \n");
         sql.append(" 	AND gwoos.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
-        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
-        // work orders that are actually on the call board for this approval group, up front. This is
-        // logically implied by the INNER JOIN to G_WORK_ORDER_CALL_BOARD below (a row only survives if its
-        // work order is on the call board), so it does NOT change the result set — but it lets the optimizer
-        // SEEK the ~page-worth of work orders via index G_WORK_ORDER_OPERATION_STEPS9 instead of scanning and
-        // aggregating the whole business unit. On a 15M-row BU this took the base query from ~155s to ~0.4s.
+        // Bug 2676970 (page-then-decorate): restrict the driving table to the work orders that are actually on
+        // the call board for this approval group, up front. We reference G_WORK_ORDERS.WORK_ORDER because it is
+        // the one work-order column bound in BOTH query paths that share this helper: the WO-list path
+        // (buildPaginatedSfeWorkOrderCte, FROM G_WORK_ORDERS) and the operations path
+        // (buildPaginatedSfeWorkOrderOperationCte, FROM G_WORK_ORDER_OPERATION_STEPS INNER JOIN G_WORK_ORDERS
+        // ON WORK_ORDER + BUSINESS_UNIT). The op-step rows are still restricted transitively — via that INNER
+        // JOIN in the operations path, and via the correlated OUTER APPLY (gwoos2.WORK_ORDER =
+        // G_WORK_ORDERS.WORK_ORDER) in the WO-list path. (An earlier version referenced
+        // G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER directly, which is unbound in the WO-list path -> JDBC
+        // exception, all records disappear; Qarbon C-GA[200].) This is logically implied by the INNER JOIN to
+        // G_WORK_ORDER_CALL_BOARD below (a row only survives if its work order is on the call board), so it does
+        // NOT change the result set — but it lets the optimizer SEEK the ~page-worth of work orders instead of
+        // scanning and aggregating the whole business unit. On a 15M-row BU this took the base query ~155s -> ~0.4s.
         sql.append(" 	AND G_WORK_ORDERS.WORK_ORDER IN ( \n");
         sql.append(" 		SELECT gwocb_f.WORK_ORDER FROM G_WORK_ORDER_CALL_BOARD gwocb_f " + getNolockString() + "\n");
         sql.append(" 		WHERE gwocb_f.BUSINESS_UNIT IN (:buList) \n");
@@ -693,12 +700,17 @@ public class ShopFloorDAO extends BaseDAO {
          } else {
              sb.append("AND ai.ASSIGNED_TO = :loginId \n");
          }
-         // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table to the
-         // work orders that actually have a matching open action item, up front. This is logically implied by
-         // the "ai.ACTION_ITEM_NUMBER IS NOT NULL" + open/assigned conditions above (the LEFT JOIN to ACTION_ITEM
-         // only survives for those work orders), so it does NOT change the result set — but it lets the optimizer
-         // SEEK that small set of work orders (index G_WORK_ORDER_OPERATION_STEPS9) instead of scanning and
-         // aggregating the whole business unit, the same way the inspection call board is fixed.
+         // Bug 2676970 (page-then-decorate): restrict the driving table to the work orders that actually have a
+         // matching open action item, up front. We reference G_WORK_ORDERS.WORK_ORDER because it is the one
+         // work-order column bound in BOTH query paths that share this helper (WO-list path FROM G_WORK_ORDERS;
+         // operations path FROM G_WORK_ORDER_OPERATION_STEPS INNER JOIN G_WORK_ORDERS ON WORK_ORDER + BUSINESS_UNIT).
+         // The op-step rows are still restricted transitively — via that INNER JOIN in the operations path, and via
+         // the correlated OUTER APPLY (gwoos2.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER) in the WO-list path. (An earlier
+         // version referenced G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER directly, which is unbound in the WO-list path
+         // -> JDBC exception; Qarbon C-GA[200].) This is logically implied by the "ai.ACTION_ITEM_NUMBER IS NOT NULL"
+         // + open/assigned conditions above (the LEFT JOIN to ACTION_ITEM only survives for those work orders), so it
+         // does NOT change the result set — but it lets the optimizer SEEK that small set of work orders instead of
+         // scanning and aggregating the whole business unit, the same way the inspection call board is fixed.
          sb.append("AND G_WORK_ORDERS.WORK_ORDER IN ( \n");
          sb.append("    SELECT ai_f.WORK_ORDER FROM ACTION_ITEM ai_f " + getNolockString() + "\n");
          sb.append("    WHERE ai_f.BUSINESS_UNIT IN (:buList) \n");
@@ -746,9 +758,15 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" 	AND gwoos.R_STATUS = 'A' \n");
         sql.append(" 	AND (G_WORK_ORDERS.ORDER_QTY > c.SUM_QUANTITY \n");
         sql.append("         OR c.SUM_QUANTITY IS NULL) \n");
-        // Bug 2676970 (page-then-decorate): restrict the driving G_WORK_ORDER_OPERATION_STEPS table, up front,
-        // to work orders that have a witness-pending ('S') step whose operation actually REQUIRES witness for
-        // this approval group. Witness selectivity is driven by the operation's witness config (G_OPERATION_EXT
+        // Bug 2676970 (page-then-decorate): restrict the driving table, up front, to work orders that have a
+        // witness-pending ('S') step whose operation actually REQUIRES witness for this approval group. We
+        // reference G_WORK_ORDERS.WORK_ORDER because it is the one work-order column bound in BOTH query paths
+        // that share this helper (WO-list path FROM G_WORK_ORDERS; operations path FROM G_WORK_ORDER_OPERATION_STEPS
+        // INNER JOIN G_WORK_ORDERS ON WORK_ORDER + BUSINESS_UNIT). The op-step rows are still restricted transitively
+        // — via that INNER JOIN in the operations path, and via the correlated OUTER APPLY (gwoos2.WORK_ORDER =
+        // G_WORK_ORDERS.WORK_ORDER) in the WO-list path. (An earlier version referenced
+        // G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER directly, which is unbound in the WO-list path -> JDBC exception;
+        // Qarbon C-GA[200].) Witness selectivity is driven by the operation's witness config (G_OPERATION_EXT
         // APPROVAL_GROUP / REQ_SFE_WITNESS) — NOT by 'S' status alone (many work orders have 'S' steps). Every
         // displayed work order's latest-approved step (gwoos) is such a step (the goe + 'S' conditions above),
         // so this is a proven SUPERSET — it does NOT change the result set, but it lets the optimizer seek the
