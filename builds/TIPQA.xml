@@ -614,28 +614,29 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
             </ruleList>
         </setInstallerVariable>
         <showText>
-            <title>Prerequisite: Python Runtime for the Dela Feature</title>
-            <text>The Dela feature requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP if Dela will be used.
+            <title>Prerequisite: Python Runtime (for use with the Ask Dela Feature)</title>
+            <text>The Ask Dela feature requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP.
 
 Required steps (perform on each TIP web server):
 
 1. Install Python 3.10 or higher.
    - Download from https://www.python.org/downloads/ (or use your organization's approved package source).
    - During installation on Windows, select "Add Python to PATH".
+   - Click "Customize installation" and ensure all checkboxes are checked
+   - On the installer, check "Install for all users"
    - Verify the installation by opening a command prompt and running:
        python --version
    - The output must show version 3.10 or higher.
 
-2. Install the required packages using pip. Run the following command in a command prompt:
-       pip install numpy vectorlite-py
-   - If multiple Python versions are present, ensure you use the pip associated with Python 3.10+
-     (for example, python -m pip install numpy vectorlite-py).
+2. Install the required packages, open PowerShell as an administrator and run the following command in order:
+       py -m pip install --upgrade pip
+       py -m pip install numpy vectorlite-py (If this gives an error, try using: py -m pip install --only-binary :all: numpy vecotlite-py) . 
    - Verify the packages installed successfully:
        pip show numpy vectorlite-py
 
 3. Restart the TIPWEBAppServer service on each web server after Python and the packages are installed, so TIP can detect the runtime.
 
-NOTE: These steps must be repeated on all TIP web servers in the environment. If any web server is missing Python or the required packages, the Dela feature will not function on that server.</text>
+NOTE: These steps must be repeated on all TIP web servers in the environment. If any web server is missing Python or the required packages, the Apache Tomcat TIPWEBAppServer will not run on that server.</text>
         </showText>
     </preInstallationActionList>
     <readyToInstallActionList>
