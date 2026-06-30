@@ -75,14 +75,6 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
 
-// NC query-builder column IDs (sourced from Q_FIELD seed data; stable across releases).
-// Used by loadSfeQuery() to build the conditions array sent to nc/queryNCList.
-const NC_Q_FIELD_WORK_ORDER     = 121;
-const NC_Q_FIELD_NC_STATUS      = 132;
-const NC_Q_FIELD_OPERATION_CODE = 218;
-const NC_Q_FIELD_STEP_ORDER     = 232;
-const NC_Q_FIELD_SUB_STEP_ORDER = 235;
-
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
 export type NcLineItem = Ncline & NclineD & NclineC & NclineCls & {
@@ -2452,69 +2444,24 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
-        // Bug 2706514 (second reopen): the SFE Nonconformance tab was showing every NCR on
-        // the WO regardless of the operator's selected op step, because (a) the query only
-        // filtered by WORK_ORDER + non-Void and (b) the rebuild gate only triggered on WO
-        // change. Scope the query to the current op step (OpCode + StepOrder + SubStepOrder)
-        // and extend the rebuild gate to react when the step changes within the same WO.
-        const stepRecord = lodash.get(
-            this.domain.externalDomain,
-            'currentOperationInfo.woOperationStepRecord'
-        );
-        const opCode       = stepRecord ? stepRecord.operationCode : null;
-        const stepOrder    = stepRecord && stepRecord.stepOrder    != null ? String(stepRecord.stepOrder)    : null;
-        const subStepOrder = stepRecord && stepRecord.stepOrderSub != null ? String(stepRecord.stepOrderSub) : null;
-
-        const priorStep    = lodash.get(this.domain, 'sfeOperation.woOperationStepRecord');
-        const priorOpCode       = priorStep ? priorStep.operationCode : null;
-        const priorStepOrder    = priorStep && priorStep.stepOrder    != null ? String(priorStep.stepOrder)    : null;
-        const priorSubStepOrder = priorStep && priorStep.stepOrderSub != null ? String(priorStep.stepOrderSub) : null;
-
-        const stepChanged = opCode !== priorOpCode
-            || stepOrder !== priorStepOrder
-            || subStepOrder !== priorSubStepOrder;
-
-        if (this.domain.sfeWorkOrder != workOrder || stepChanged) {
+        if (this.domain.sfeWorkOrder != workOrder) {
             this.domain.sfeWorkOrder = workOrder;
             let params: QueryBuilderQueryType = {};
-            const conditions: any[] = [
-                {
-                    "columnValue":    NC_Q_FIELD_WORK_ORDER,
-                    "operationValue": "1",
-                    "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
-                },
-                {
-                    "columnValue":    NC_Q_FIELD_NC_STATUS,
-                    "operationValue": "20",
-                    "criteriaValue":  [ "VD" ]
-                }
-            ];
-
-            // Only scope to the op step when one is actually selected; otherwise fall back
-            // to WO-wide listing (e.g. user lands on NC tab before picking a step).
-            if (stepRecord && opCode) {
-                conditions.push({
-                    "columnValue":    NC_Q_FIELD_OPERATION_CODE,
-                    "operationValue": "1",
-                    "criteriaValue":  [ opCode ]
-                });
-                if (stepOrder !== null) {
-                    conditions.push({
-                        "columnValue":    NC_Q_FIELD_STEP_ORDER,
+            let tempCondition = {
+                "relation":   "AND",
+                "conditions": [
+                    {
+                        "columnValue":    121,
                         "operationValue": "1",
-                        "criteriaValue":  [ stepOrder ]
-                    });
-                }
-                if (subStepOrder !== null) {
-                    conditions.push({
-                        "columnValue":    NC_Q_FIELD_SUB_STEP_ORDER,
-                        "operationValue": "1",
-                        "criteriaValue":  [ subStepOrder ]
-                    });
-                }
-            }
-
-            const tempCondition = { "relation": "AND", "conditions": conditions };
+                        "criteriaValue":  [ this.domain.sfeWorkOrder.workOrder ]
+                    },
+                    {
+                        "columnValue":    132,
+                        "operationValue": "20",
+                        "criteriaValue":  [ "VD" ]
+                    }
+                ]
+            };
 
             params.queryType = "NC";
             params.conditions = JSON.stringify(tempCondition);
