@@ -1838,7 +1838,7 @@ public class NonconformanceService {
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This is a case of bad setup
         //  in NC Type.
-        if (resultPair.isSuccessful && (fromInterface || userInfo.isActivateSupplierBySiteCode())) {
+        if (resultPair.isSuccessful && (fromInterface || (!fromInterface && userInfo.isActivateSupplierBySiteCode()))) {
             resultPair = validationService.validateSupplierSite(aNonconformance.getSiteCode(), aNonconformance.getBusinessUnit(), validation, aNonconformance.getNcSupplier());
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.put("siteCode", validation.getText());
