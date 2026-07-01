@@ -175,6 +175,8 @@ import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateAgentStatusViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateHostOrganizationRequestDTO;
 import com.tiptech.tipqaservices.interfaces.DeltekRestInterface;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.service.utils.DeltekRestServiceFactory;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.commons.lang3.StringUtils;
@@ -332,6 +334,9 @@ public class InterfaceService {
     @Autowired
     private StgGtCalResultDAO stgGtCalResultDAO;
     private StgGtCalStdUsedDAO stgGtCalStdUsedDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
 
     public InterfaceProfileToBuDTO getInterfaceProfile(String profileName, String businessUnit) throws SQLException {
@@ -3632,6 +3637,41 @@ public class InterfaceService {
         List<GAgentOptions> agentOptionsToSave = new ArrayList<>();
         List<AgentAdministrationDTO> agentAdminInfoList = request.getAgentAdministrationInfoList();
         List<Long> gAgentStatusPkListForUpdatingScheduler = new ArrayList<>();
+
+        // Validate: For DELTEK MRP, WorkOrder and SNAssign agents cannot both be enabled.
+        // Running both simultaneously causes duplicate key violations on G_WORK_ORDER_OPERATION_STEPS
+        // and SN_BOM_UPPER because both agents call processAgentWorkOrderPriorToSnAssign() which
+        // processes Work Orders and Serial Assignments. Use one or the other, not both.
+        if (featureFlagService.isEnabled(FeatureFlagKeys.INTERFACE_DUPLICATE_KEY_ISSUE)) {
+            for (AgentAdministrationDTO agentAdminInfo : agentAdminInfoList) {
+                String agentType = agentAdminInfo.getAgentType();
+                boolean isConflictCandidate = "T".equals(agentAdminInfo.getEnableAgent()) &&
+                        (EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(agentType) ||
+                                EnumTypes.BACKGROUND_AGENT.SN_ASSIGN.getValue().equals(agentType));
+                if (isConflictCandidate) {
+                    List<AgentInfoDTO> fullAgentInfo = interfaceDAO.getAgentsInfoByStatusPk(
+                            Collections.singletonList(agentAdminInfo.getAgentStatusPk()));
+                    if (!fullAgentInfo.isEmpty() &&
+                            EnumTypes.MRP_TYPE.DELTEK.getValue().equals(fullAgentInfo.get(0).getMrpType())) {
+                        String conflictingType = EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(agentType) ?
+                                EnumTypes.BACKGROUND_AGENT.SN_ASSIGN.getValue() :
+                                EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue();
+                        String businessUnit = fullAgentInfo.get(0).getBusinessUnit();
+                        String interfaceType = fullAgentInfo.get(0).getMrpType();
+                        List<AgentAdministrationDTO> allBuAgents = interfaceDAO.getAgentsAdministrationInfo(businessUnit, interfaceType);
+                        boolean conflictExists = allBuAgents.stream()
+                                .anyMatch(a -> conflictingType.equals(a.getAgentType()) && "T".equals(a.getEnableAgent()));
+                        if (conflictExists) {
+                            throw new Exception("Cannot enable " + agentType + " agent: " + conflictingType
+                                    + " agent is already enabled for DELTEK MRP in business unit [" + businessUnit
+                                    + "]. Both agents process Work Orders and Serial Assignments simultaneously, "
+                                    + "causing duplicate key violations. Disable " + conflictingType + " before enabling " + agentType + ".");
+                        }
+                    }
+                }
+            }
+        }
+
         for (AgentAdministrationDTO agentAdminInfo : agentAdminInfoList) {
             GAgentOptions gAgentOptions = agentOptionsList.stream()
             .filter(obj -> agentAdminInfo.getAgentOptionsPk().equals(obj.getAgentOptionsPk()))
