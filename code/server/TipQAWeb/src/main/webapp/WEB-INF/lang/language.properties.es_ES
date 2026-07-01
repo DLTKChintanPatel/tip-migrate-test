@@ -3165,6 +3165,7 @@ DISMISS=Despedir
 DISPLAY=EL SIGUIENTE MENSAJE EN CHECK_TRANSFER OUT \= Mostrar el siguiente mensaje en Check/ Transfer Out
 DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED=Mostrar mensaje de aviso si la fecha de vencimiento de la calibración se vuelve a calcular durante las transacciones de salida
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL=Mostrar mensaje de aviso al retirar material consumible si la cantidad disponible es menor que la cantidad que se retira
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL=Mostrar mensaje de aviso al retirar material consumible si la cantidad disponible es menor que la cantidad que se retira
 DISPLAY_DOC_PAST_DUE_DATE=Permitir que DM Viewer muestre un documento con una fecha de revisión periódica vencida
 DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU=Muestra el historial de IP, el historial de NC o ambos para comenzar/continuar y editar los elementos del menú de inspección completada
 DISPLAY_LABEL_SUPPLIER_BEFORE=Mostrar la etiqueta "Proveedor" antes de mostrar el nombre del proveedor
