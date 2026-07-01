@@ -636,7 +636,7 @@ public class NonconformanceClosureService {
         }
         GInterfaceProfile gInterfaceProfile = interfaceDAO.getInterfaceProfileByMrp(
                 masterBusinessUnit, EnumTypes.MRP_TYPE.TIPQA, EnumTypes.MRP_VERSION.GENERIC);
-        
+
         if (gInterfaceProfile != null){
             SnTransHist snTransHist = snProcDAO.getSnTransHistWithoutFailChain(nonconform.getModLinkSn(), nonconform.getBusinessUnit());
             if (!isNull(snTransHist) && !"".equals(snTransHist.getWorkOrder())){
@@ -666,7 +666,7 @@ public class NonconformanceClosureService {
             gHostTrans.setOpControlInspection(snTransHist.getOpControlInspection());
             gHostTrans.setOpControlManufacturing(snTransHist.getOpControlManufacturing());
             gHostTrans.setOpControlOsp(snTransHist.getOpControlOsp());
-
+    
             gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
             gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
 

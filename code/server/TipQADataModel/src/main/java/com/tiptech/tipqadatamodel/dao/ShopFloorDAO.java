@@ -3741,6 +3741,59 @@ public class ShopFloorDAO extends BaseDAO {
 //        updateGHostTransDisp(aNonconformance, transId, masterBusinessUnit);
     }
 
+    // Bug 2722304: true if an unsent ("R") IP/SN inspection-completion record already exists for this
+    // operation step (idempotency guard for the inspection-outbound creation on NC closure).
+    public boolean hasUnsentInspectionOutboundRecord(String workOrder, String businessUnit, String operationCode, long stepOrder, long stepOrderSub) {
+        Session session = sessionFactory.getCurrentSession();
+        String sql = "SELECT COUNT(*) FROM G_HOST_TRANS WHERE QA_ORDER_NUMBER = :workOrder "
+                + "AND BUSINESS_UNIT = :businessUnit AND OPERATION_CODE = :operationCode "
+                + "AND STEP_ORDER = :stepOrder AND STEP_ORDER_SUB = :stepOrderSub "
+                + "AND MODULE_CODE IN ('IP','SN') AND TRANSTAT = 'R'";
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+        Object count = query.uniqueResult();
+        return count != null && ((Number) count).longValue() > 0;
+    }
+
+    // Bug 2722304: Build and save the inspection (IP) operation-completion G_HOST_TRANS record for a
+    // host inspection step completed via NC-scrap closure. This is the record the Operation Outbound
+    // Agent's operation/inspection fetch sends (MODULE in IP/SN, OP_CONTROL_INSPECTION='T', qty>0).
+    public void createInspectionGHostTransForNcClosedStep(GWorkOrders workOrder, GWorkOrderOperationSteps step, String loginId, String personnelId, String reasonCdScrap, String reasonCdReject) throws Exception {
+        GHostTrans gHostTrans = new GHostTrans();
+        gHostTrans.setModuleCode("IP");
+        gHostTrans.setTranstat("R");
+        gHostTrans.setQaOrderNumber(step.getWorkOrder());
+        gHostTrans.setBusinessUnit(step.getBusinessUnit());
+        gHostTrans.setOperationCode(step.getOperationCode());
+        gHostTrans.setStepOrder(step.getStepOrder());
+        gHostTrans.setStepOrderSub(step.getStepOrderSub());
+        gHostTrans.setOperationStatus("C");
+        gHostTrans.setHoldStatus("F");
+        gHostTrans.setOpControlInspection("T");
+        gHostTrans.setOpControlManufacturing(step.getOpControlManufacturing());
+        gHostTrans.setOpControlOsp(step.getOpControlOsp());
+        gHostTrans.setHostOrganization(workOrder.getHostOrganization());
+        gHostTrans.setWarehouse(workOrder.getWarehouse());
+        gHostTrans.setPartNumber(workOrder.getPartNumber());
+        gHostTrans.setQtyAccepted(step.getQtyAccepted() != null ? step.getQtyAccepted() : BigDecimal.ZERO);
+        gHostTrans.setQtyScrap(step.getQtyScrap() != null ? step.getQtyScrap() : BigDecimal.ZERO);
+        gHostTrans.setQtyRejected(BigDecimal.ZERO);
+        gHostTrans.setQtyMrb(BigDecimal.ZERO);
+        gHostTrans.setQtyDestroyed(BigDecimal.ZERO);
+        // Costpoint maps REJ_RSN_CD <- REASON_CD_SCRAP (required when scrap>0); sourced from the WO warehouse.
+        gHostTrans.setReasonCdScrap(reasonCdScrap);
+        gHostTrans.setReasonCdReject(reasonCdReject);
+        gHostTrans.setInspBy(loginId);
+        gHostTrans.setPersonnelId(personnelId);
+        gHostTrans.setDateCompleted(dateUtils.getCurrentUTCDate());
+        gHostTrans.setDateModified(dateUtils.getCurrentUTCDate());
+        inspectionDao.saveGHostTrans(gHostTrans);
+    }
+
     private void updateGHostTrans(Session session, UpdateWorkOrderOperationStepsRequestDTO operationStepsReq, List<String> serialNums, String loginId, String personnelId) throws SQLException, Exception {
         GWorkOrders workOrder = session != null ?
                 workOrderDao.getGWorkOrder(session, operationStepsReq.getWorkOrder(), operationStepsReq.getBusinessUnit())
@@ -3748,7 +3801,7 @@ public class ShopFloorDAO extends BaseDAO {
         GWorkOrderOperationSteps steps = session != null ?
                 workOrderOperationStepsDao.getWOOperationStepsRecord(session, operationStepsReq.getWorkOrder(), operationStepsReq.getAuditTrailRevision(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit())
                 : workOrderOperationStepsDao.getWOOperationStepsRecord(operationStepsReq.getWorkOrder(), operationStepsReq.getAuditTrailRevision(), operationStepsReq.getOperationCode(), operationStepsReq.getStepOrder(), operationStepsReq.getStepOrderSub(), operationStepsReq.getBusinessUnit());
-        if("T".equals(steps.getFromHost())) {
+        if(steps != null && "T".equals(steps.getFromHost())) {
             GHostTrans gHostTrans = new GHostTrans();
             gHostTrans.setModuleCode("SFE");
             gHostTrans.setWarehouse(workOrder.getWarehouse());
