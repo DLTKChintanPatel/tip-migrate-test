@@ -524,6 +524,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
                     this.instructionReadOnly.set(this.disableTextArea(true));
                     this.resultReadOnly.set(this.disableTextArea(false));
+                    // Bug 2732505: push the freshly computed isViewOnly/attachmentGrp to the
+                    // attachment bars (new reference) so the paperclip refreshes and re-applies the
+                    // completed/security-restricted state when switching tasks/operations.
+                    this.propagateAttachmentSettings();
                 }, 0);
             });
         };
@@ -767,6 +771,20 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.dispoTaskInsAttachSettings.isViewOnly = true;
             this.resultsAttachSettings.isViewOnly = true;
         }
+        this.propagateAttachmentSettings();
+    }
+
+    // Bug 2732505: The Disposition Task Instructions / Results attachment bars are signal-input +
+    // OnPush components that only re-evaluate (refresh content and re-apply the view-only state that
+    // disables the paperclip) when they receive a NEW settings object reference. This screen updates
+    // those settings (attachmentGrp / isViewOnly) by mutating the existing objects in place when the
+    // user switches tasks/operations or a task completes, so the changes never reach the bars - the
+    // attachments don't refresh and the paperclip stays enabled even when the task is complete or the
+    // security role should restrict it. Reassigning fresh references forces the bars to re-evaluate.
+    // (Safe to call repeatedly: the bar only re-loads from the server when attachmentGrp changes.)
+    private propagateAttachmentSettings(): void {
+        this.dispoTaskInsAttachSettings = { ...this.dispoTaskInsAttachSettings };
+        this.resultsAttachSettings = { ...this.resultsAttachSettings };
     }
 
     saveButtonClick(isSaveButtonClicked: boolean = false): void {
@@ -839,6 +857,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.resultsAttachSettings.isViewOnly = true;
             this.ncTaskPlanCodeAttachSettings.isViewOnly = true;
             this.ncTaskTemplateCodeAttachSettings.isViewOnly = true;
+            // Bug 2732505: push the view-only state to the attachment bars (new reference) so the
+            // paperclip is actually disabled when the screen is set read-only.
+            this.propagateAttachmentSettings();
         });
     }
 
@@ -1281,6 +1302,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             this.canAddResultsComments = false;
             this.resultsAttachSettings.isViewOnly = true;
             this.dispoTaskInsAttachSettings.isViewOnly = true;
+            // Bug 2732505: new reference so the attachment bars re-apply the view-only state.
+            this.propagateAttachmentSettings();
         }
     }
 
