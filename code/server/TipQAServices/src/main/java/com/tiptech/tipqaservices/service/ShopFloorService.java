@@ -680,33 +680,79 @@ public class ShopFloorService {
         // LinkedHashMap preserves insertion order so WOs and their steps appear in the same
         // sequence as operationList (already sorted by STEP_ORDER, STEP_ORDER_SUB from the DB query).
         LinkedHashMap<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new LinkedHashMap<>();
+        if (operationList == null || operationList.isEmpty()) {
+            return new ArrayList<>(woBatchMap.values());
+        }
+
+        // Bug 2676970 (Cause B): bulk-fetch the group / batch-record / serial data up front in three
+        // IN-list queries instead of issuing them per displayed operation, per group and per batch
+        // (the previous N+1 ran on every callboard load). The result is assembled in memory below,
+        // identical to the original per-row version.
+        Set<Long> minStepSns = new HashSet<>();
+        Set<String> businessUnits = new HashSet<>();
+        for (SFEWorkOrderDTO op : operationList) {
+            minStepSns.add(op.getMinStepSn());
+            businessUnits.add(op.getBusinessUnit());
+        }
+        List<String> buList = new ArrayList<>(businessUnits);
+
+        // groups keyed by snsn|businessUnit (mirrors getWorkOrderGroupBySnsnAndBu(minStepSn, bu))
+        Map<String, List<SfeWorkOrderGroups>> groupsByKey = new HashMap<>();
+        List<SfeWorkOrderGroups> allGroups = shopFloorDAO.getWorkOrderGroupsBySnsnList(new ArrayList<>(minStepSns), buList);
+        for (SfeWorkOrderGroups g : allGroups) {
+            groupsByKey.computeIfAbsent(g.getSnsn() + "|" + g.getBusinessUnit(), k -> new ArrayList<>()).add(g);
+        }
+
+        // batch records keyed by snsn|batchNumber|businessUnit (first wins, mirrors querySingle)
+        Set<Long> batchSnsns = new HashSet<>();
+        for (SfeWorkOrderGroups g : allGroups) {
+            if (g.getBatchNumber() != null) {
+                batchSnsns.add(g.getSnsn());
+            }
+        }
+        Map<String, SfeBatchRecords> batchByKey = new HashMap<>();
+        List<Long> batchPks = new ArrayList<>();
+        if (!batchSnsns.isEmpty()) {
+            for (SfeBatchRecords b : shopFloorDAO.getBatchRecordsBySnsnList(new ArrayList<>(batchSnsns), buList)) {
+                String bk = b.getSnsn() + "|" + b.getBatchNumber() + "|" + b.getBusinessUnit();
+                if (!batchByKey.containsKey(bk)) {
+                    batchByKey.put(bk, b);
+                    batchPks.add(b.getSfeBatchRecordsPk());
+                }
+            }
+        }
+
+        // serials keyed by batch pk (mirrors getSerialNumbersListPerBatch, rStatus='A')
+        Map<Long, List<SfeBatchToSerialNums>> serialsByPk = new HashMap<>();
+        for (SfeBatchToSerialNums s : shopFloorDAO.getSerialNumbersByBatchPks(batchPks)) {
+            serialsByPk.computeIfAbsent(s.getSfeBatchRecordsPk(), k -> new ArrayList<>()).add(s);
+        }
 
         for (SFEWorkOrderDTO operationData : operationList) {
             Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
 
-            List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
+            List<SfeWorkOrderGroups> groupInfo = groupsByKey.getOrDefault(
+                    operationData.getMinStepSn() + "|" + operationData.getBusinessUnit(), Collections.emptyList());
             operationData.setAssociatedToGroup(!groupInfo.isEmpty());
 
             List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
-            if (!groupInfo.isEmpty()) {
-                for (SfeWorkOrderGroups group : groupInfo) {
-                    OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
-                    BeanUtils.copyProperties(group, groupDto);
-                    BeanUtils.copyProperties(operationData, groupDto);
-                    groupDto.setgOperationPk(operationData.getGOperationPk());
-                    if (group.getBatchNumber() != null) {
-                        SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
-                        if (opBatchRecord != null) {
-                            groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
-                            String[] propertiesToSkip = {"quantity"};
-                            BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
-                            groupDto.setBatchRevision(opBatchRecord.getRevision());
-                            List<SfeBatchToSerialNums> serialNumsPerBatch = shopFloorDAO.getSerialNumbersListPerBatch(opBatchRecord.getSfeBatchRecordsPk());
-                            groupDto.setSerialNumbersAssociatedToBatch(serialNumsPerBatch);
-                        }
+            for (SfeWorkOrderGroups group : groupInfo) {
+                OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
+                BeanUtils.copyProperties(group, groupDto);
+                BeanUtils.copyProperties(operationData, groupDto);
+                groupDto.setgOperationPk(operationData.getGOperationPk());
+                if (group.getBatchNumber() != null) {
+                    SfeBatchRecords opBatchRecord = batchByKey.get(group.getSnsn() + "|" + group.getBatchNumber() + "|" + group.getBusinessUnit());
+                    if (opBatchRecord != null) {
+                        groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
+                        String[] propertiesToSkip = {"quantity"};
+                        BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
+                        groupDto.setBatchRevision(opBatchRecord.getRevision());
+                        groupDto.setSerialNumbersAssociatedToBatch(
+                                serialsByPk.getOrDefault(opBatchRecord.getSfeBatchRecordsPk(), new ArrayList<>()));
                     }
-                    operationBatches.add(groupDto);
                 }
+                operationBatches.add(groupDto);
             }
 
             WorkOrderOperationStepBatchDTO dto = woBatchMap.computeIfAbsent(key, k -> {

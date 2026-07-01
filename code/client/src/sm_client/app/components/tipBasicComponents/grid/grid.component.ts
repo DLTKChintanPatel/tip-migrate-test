@@ -327,14 +327,12 @@ export class GridComponent implements OnInit, OnChanges {
 				"scrollByThumb": true
 			},
 			"onInitialized": (e) => {
-				if(gridHelper) {
-					gridHelper.getGridLayout().then((state) => {
-						if (!isNullOrUndefined(state)) {
-							e.component?.state(state);
-						}
-					});
-				}
-
+				// Bug 2676970: do NOT re-apply the saved layout here. stateStoring (customLoad,
+				// initGridStateStoringForPagination) already loads and applies the same layout
+				// (filters/sort/paging) on init. Applying it a second time via component.state(...)
+				// forced an extra remote reload of the data source — on the SFE callboard that meant
+				// the heavy query ran an extra time (the "3x loading" / ~30s). stateStoring still
+				// restores the layout, so removing this duplicate only drops the redundant reload.
 				const state = e.component?.state();
 				if (!state.pageSize) {
 					e.component?.pageSize(20);

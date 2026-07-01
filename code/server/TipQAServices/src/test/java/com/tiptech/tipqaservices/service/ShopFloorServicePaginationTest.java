@@ -669,26 +669,30 @@ class ShopFloorServicePaginationTest extends BaseServiceTest {
             // Arrange
             List<SFEWorkOrderDTO> operationList = createMockWorkOrders();
 
+            // Bug 2676970 (Cause B): enrichment now bulk-fetches groups/batches/serials via IN-list
+            // queries and assembles in memory. Mocked records carry their own key fields so the
+            // in-memory lookups resolve; the produced result matches the old per-row implementation.
             SfeWorkOrderGroups group1 = new SfeWorkOrderGroups();
             group1.setSnsn(1L);
             group1.setBatchNumber("BATCH-001");
             group1.setBusinessUnit("TEST_BU");
-
-            when(shopFloorDAO.getWorkOrderGroupBySnsnAndBu(1L, "TEST_BU"))
+            when(shopFloorDAO.getWorkOrderGroupsBySnsnList(anyList(), anyList()))
                 .thenReturn(Arrays.asList(group1));
-            when(shopFloorDAO.getWorkOrderGroupBySnsnAndBu(2L, "TEST_BU"))
-                .thenReturn(new ArrayList<>());
 
             SfeBatchRecords batchRecord = new SfeBatchRecords();
             batchRecord.setSfeBatchRecordsPk(100L);
+            batchRecord.setSnsn(1L);
+            batchRecord.setBatchNumber("BATCH-001");
+            batchRecord.setBusinessUnit("TEST_BU");
             batchRecord.setQuantity(new java.math.BigDecimal("10.0"));
             batchRecord.setRevision(1L);
-            when(shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(1L, "BATCH-001", "TEST_BU"))
-                .thenReturn(batchRecord);
+            when(shopFloorDAO.getBatchRecordsBySnsnList(anyList(), anyList()))
+                .thenReturn(Arrays.asList(batchRecord));
 
-            List<SfeBatchToSerialNums> serialNums = Arrays.asList(new SfeBatchToSerialNums());
-            when(shopFloorDAO.getSerialNumbersListPerBatch(100L))
-                .thenReturn(serialNums);
+            SfeBatchToSerialNums serial = new SfeBatchToSerialNums();
+            serial.setSfeBatchRecordsPk(100L);
+            when(shopFloorDAO.getSerialNumbersByBatchPks(anyList()))
+                .thenReturn(Arrays.asList(serial));
 
             // Act
             List<WorkOrderOperationStepBatchDTO> result = shopFloorService.buildWorkOrderBatchRecords(operationList);
@@ -696,10 +700,15 @@ class ShopFloorServicePaginationTest extends BaseServiceTest {
             // Assert
             assertThat(result).isNotNull();
             assertThat(result).hasSize(2); // Two unique work orders
+            WorkOrderOperationStepBatchDTO wo1Result = result.stream()
+                .filter(r -> "WO-001".equals(r.getWorkOrder())).findFirst().orElse(null);
+            assertThat(wo1Result).isNotNull();
+            assertThat(wo1Result.getBatchesUnderWo()).hasSize(1);
+            assertThat(wo1Result.getBatchesUnderWo().get(0).getSerialNumbersAssociatedToBatch()).hasSize(1);
 
-            verify(shopFloorDAO).getWorkOrderGroupBySnsnAndBu(1L, "TEST_BU");
-            verify(shopFloorDAO).getBatchRecordBySnsnAndBatchNumber(1L, "BATCH-001", "TEST_BU");
-            verify(shopFloorDAO).getSerialNumbersListPerBatch(100L);
+            verify(shopFloorDAO).getWorkOrderGroupsBySnsnList(anyList(), anyList());
+            verify(shopFloorDAO).getBatchRecordsBySnsnList(anyList(), anyList());
+            verify(shopFloorDAO).getSerialNumbersByBatchPks(anyList());
         }
 
         @Test
@@ -708,7 +717,7 @@ class ShopFloorServicePaginationTest extends BaseServiceTest {
             // Arrange
             List<SFEWorkOrderDTO> operationList = createMockWorkOrders();
 
-            when(shopFloorDAO.getWorkOrderGroupBySnsnAndBu(anyLong(), anyString()))
+            when(shopFloorDAO.getWorkOrderGroupsBySnsnList(anyList(), anyList()))
                 .thenReturn(new ArrayList<>());
 
             // Act
