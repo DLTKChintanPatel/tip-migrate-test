@@ -27,12 +27,14 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     vari: any[];
 
     // Batch job control inputs (from parent DelaStatus component)
-    @Input() indexingEnabled: boolean = false;
+    @Input() indexingEnabled: boolean = false;   // master toggle state (DELA on/off)
+    @Input() schedulerEnabled: boolean = false;  // scheduled indexing on/off (independent of toggle)
     @Input() isRunOnce: boolean = false;
     @Input() screenIsViewOnly: boolean = false;
 
     // Batch job control outputs (to parent DelaStatus component)
-    @Output() onToggleBatchStatus = new EventEmitter<void>();
+    @Output() onToggleBatchStatus = new EventEmitter<void>();  // master toggle
+    @Output() onToggleScheduler = new EventEmitter<void>();    // Enable/Disable Indexing button
     @Output() onTriggerRunOnce = new EventEmitter<void>();
 
     // API Key visibility toggles
@@ -66,6 +68,10 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     // Auto-close timer — shared by both connection dialogs (only one can be open at a time)
     private autoCloseTimer: any = null;
+
+    get formDisabled(): boolean {
+        return !this.indexingEnabled || this.domain.viewOnly;
+    }
 
     constructor(
         globalProductParametersDomain: GlobalProductParametersDomain,

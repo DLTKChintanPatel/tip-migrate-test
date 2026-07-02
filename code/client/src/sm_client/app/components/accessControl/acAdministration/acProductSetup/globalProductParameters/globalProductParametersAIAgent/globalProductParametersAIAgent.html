@@ -61,6 +61,23 @@
     </div>
     <div class="conn-failure-backdrop" *ngIf="showConnectionFailure" (click)="closeConnectionFailure()"></div>
 
+    <!-- DELA master on/off toggle (replaces installer prompt) -->
+    <div class="row dela-master-toggle-row">
+        <div class="col-sm-12 col-md-12 col-lg-10 col-xl-8">
+            <div class="dela-toggle-container">
+                <span class="dela-toggle-label">{{lang().DELA_ENABLE_DISABLE || 'DELA Enable/Disable'}}</span>
+                <label class="dela-toggle-switch">
+                    <input type="checkbox"
+                           [checked]="indexingEnabled"
+                           [disabled]="screenIsViewOnly"
+                           (change)="onToggleBatchStatus.emit()">
+                    <span class="dela-toggle-slider"></span>
+                </label>
+                <span class="dela-toggle-state">{{indexingEnabled ? 'ON' : 'OFF'}}</span>
+            </div>
+        </div>
+    </div>
+
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-10 col-xl-8">
 
@@ -86,7 +103,7 @@
                                 type="url"
                                 class="form-control"
                                 [class.is-invalid]="embeddingValidated && isEmbeddingUrlInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.embeddingApiUrl"
                                 placeholder="https://api.anthropic.com"
@@ -106,7 +123,7 @@
                                         [type]="showEmbeddingApiKey ? 'text' : 'password'"
                                         class="form-control"
                                         [class.is-invalid]="embeddingValidated && isEmbeddingKeyInvalid()"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (ngModelChange)="onFieldChange()"
                                         (paste)="onApiKeyPaste($event, 'embeddingApiKey')"
                                         [(ngModel)]="domain.currentSelectedRecord.embeddingApiKey"
@@ -114,7 +131,7 @@
                                         required
                                         maxlength="500">
                                     <span class="input-group-btn">
-                                        <button class="btn btn-default eye-btn" type="button" (click)="toggleEmbeddingApiKeyVisibility()" [disabled]="domain.viewOnly" tabindex="-1">
+                                        <button class="btn btn-default eye-btn" type="button" (click)="toggleEmbeddingApiKeyVisibility()" [disabled]="formDisabled" tabindex="-1">
                                             <i class="fa fa-eye" [class.eye-slash-override]="showEmbeddingApiKey"></i>
                                         </button>
                                     </span>
@@ -125,7 +142,7 @@
                                     class="btn test-connection-btn"
                                     [class.btn-primary]="embeddingValidationErrors.length === 0"
                                     [class.btn-default]="embeddingValidationErrors.length > 0"
-                                    [disabled]="!canTestEmbeddingConnection()"
+                                    [disabled]="formDisabled || !canTestEmbeddingConnection()"
                                     (click)="testEmbeddingConnection()">
                                     <i class="fa fa-spinner fa-spin" *ngIf="testEmbeddingConnectionInProgress"></i>
                                     {{lang().AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
@@ -144,7 +161,7 @@
                                 type="text"
                                 class="form-control"
                                 [class.is-invalid]="embeddingValidated && isEmbeddingModelInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingModel"
                                 placeholder="text-embedding-ada-002"
@@ -160,7 +177,7 @@
                                 type="number"
                                 class="form-control"
                                 [class.is-invalid]="embeddingValidated && isRateLimitInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentEmbeddingRateLimit"
                                 placeholder=""
@@ -193,7 +210,7 @@
                                 type="url"
                                 class="form-control"
                                 [class.is-invalid]="completionValidated && isCompletionUrlInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.completionApiUrl"
                                 placeholder="https://api.anthropic.com"
@@ -213,7 +230,7 @@
                                         [type]="showCompletionApiKey ? 'text' : 'password'"
                                         class="form-control"
                                         [class.is-invalid]="completionValidated && isCompletionKeyInvalid()"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (ngModelChange)="onFieldChange()"
                                         (paste)="onApiKeyPaste($event, 'completionApiKey')"
                                         [(ngModel)]="domain.currentSelectedRecord.completionApiKey"
@@ -221,7 +238,7 @@
                                         required
                                         maxlength="500">
                                     <span class="input-group-btn">
-                                        <button class="btn btn-default eye-btn" type="button" (click)="toggleCompletionApiKeyVisibility()" [disabled]="domain.viewOnly" tabindex="-1">
+                                        <button class="btn btn-default eye-btn" type="button" (click)="toggleCompletionApiKeyVisibility()" [disabled]="formDisabled" tabindex="-1">
                                             <i class="fa fa-eye" [class.eye-slash-override]="showCompletionApiKey"></i>
                                         </button>
                                     </span>
@@ -232,7 +249,7 @@
                                     class="btn test-connection-btn"
                                     [class.btn-primary]="completionValidationErrors.length === 0"
                                     [class.btn-default]="completionValidationErrors.length > 0"
-                                    [disabled]="!canTestCompletionConnection()"
+                                    [disabled]="formDisabled || !canTestCompletionConnection()"
                                     (click)="testCompletionConnection()">
                                     <i class="fa fa-spinner fa-spin" *ngIf="testCompletionConnectionInProgress"></i>
                                     {{lang().AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
@@ -251,7 +268,7 @@
                                 type="text"
                                 class="form-control"
                                 [class.is-invalid]="completionValidated && isCompletionModelInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentCompletionModel"
                                 placeholder="text-gpt-4"
@@ -267,7 +284,7 @@
                                 type="number"
                                 class="form-control"
                                 [class.is-invalid]="completionValidated && isMaxTokensInvalid()"
-                                [disabled]="domain.viewOnly"
+                                [disabled]="formDisabled"
                                 (ngModelChange)="onFieldChange()"
                                 [(ngModel)]="domain.currentSelectedRecord.aiAgentMaxTokens"
                                 placeholder=""
@@ -298,7 +315,7 @@
                                         type="radio"
                                         name="indexingOption"
                                         value="all"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
                                     {{lang().AI_AGENT_INDEX_ALL || 'Index All Historical & Future Documents'}}
@@ -308,7 +325,7 @@
                                         type="radio"
                                         name="indexingOption"
                                         value="fromDate"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
                                     {{lang().AI_AGENT_INDEX_FROM_DATE || 'Index From Date'}}
@@ -329,7 +346,7 @@
                                         type="radio"
                                         name="indexingOption"
                                         value="newOnly"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
                                     {{lang().AI_AGENT_INDEX_NEW_ONLY || 'Index Only New Documents'}}
@@ -346,12 +363,12 @@
                                 <div class="selected-tags" [class.is-invalid]="completionValidated && isDocumentTypesInvalid()">
                                     <span class="tag" *ngFor="let type of getSelectedDocumentTypes()">
                                         {{getDocumentTypeLabel(type)}}
-                                        <span class="tag-close" (click)="removeDocumentType(type)" *ngIf="!domain.viewOnly">×</span>
+                                        <span class="tag-close" (click)="removeDocumentType(type)" *ngIf="!formDisabled">×</span>
                                     </span>
                                     <select
                                         id="gppDocumentTypes"
                                         class="form-control tag-dropdown"
-                                        [disabled]="domain.viewOnly"
+                                        [disabled]="formDisabled"
                                         (change)="onDocumentTypeSelect($event)"
                                         [value]="''">
                                         <option value="" disabled selected>Select types...</option>
@@ -372,21 +389,22 @@
                             <div class="batch-control-buttons">
                                 <span class="info-tooltip-wrapper">
                                     <button class="btn btn-default"
-                                            (click)="onToggleBatchStatus.emit()"
-                                            attr.title="{{indexingEnabled ? lang().DISABLE : lang().ENABLE}}"
-                                            [disabled]="screenIsViewOnly || isRunOnce">
-                                        {{indexingEnabled ? (lang().DISABLE || 'Disable') : (lang().ENABLE || 'Enable')}}
+                                            (click)="onToggleScheduler.emit()"
+                                            attr.title="{{schedulerEnabled ? lang().DISABLE_INDEXING : lang().ENABLE_INDEXING}}"
+                                            [disabled]="screenIsViewOnly || isRunOnce || !indexingEnabled">
+                                        {{schedulerEnabled ? (lang().DISABLE_INDEXING || 'Disable Indexing') : (lang().ENABLE_INDEXING || 'Enable Indexing')}}
                                     </button>
-                                    <span class="tooltip-text" *ngIf="!indexingEnabled">When enabled, indexing runs automatically every 12 hours.</span>
-                                    <span class="tooltip-text" *ngIf="indexingEnabled">When disabled, automatic indexing stops. Dela will no longer process new documents.</span>
+                                    <span class="tooltip-text" *ngIf="!schedulerEnabled">When enabled, indexing runs automatically every 12 hours.</span>
+                                    <span class="tooltip-text" *ngIf="schedulerEnabled">When disabled, automatic indexing stops. Dela will no longer process new documents.</span>
                                 </span>
                                 <button class="btn btn-default"
-                                        [disabled]="screenIsViewOnly || !indexingEnabled"
+                                        [disabled]="screenIsViewOnly || !indexingEnabled || !schedulerEnabled"
                                         attr.title="{{lang().RUN_ONCE || 'Run Once'}}"
                                         (click)="onTriggerRunOnce.emit()">
                                     {{lang().RUN_ONCE || 'Run Once'}}
                                 </button>
                             </div>
+                            <label class="wrap-lablel" style="color:red;">A one-time installation of Python 3.10 or higher is required for the Dela feature to function. Please ensure Python is installed on all TIP web servers and the TIPWEBAppServer service is restarted.</label>
                         </div>
                     </div>
                 </div>

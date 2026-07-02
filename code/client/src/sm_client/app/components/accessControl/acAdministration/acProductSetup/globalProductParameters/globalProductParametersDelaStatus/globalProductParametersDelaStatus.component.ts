@@ -71,7 +71,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     isLoadingErrorDocuments = false; // Loading state for error documents
 
     // Button states for Enable/Disable toggle
-    indexingEnabled = false;  // false = Stopped (show "Enable"), true = Active (show "Disable")
+    indexingEnabled = false;  // master toggle: DELA on/off (controls icon + overall access)
+    schedulerEnabled = false; // indexing button: scheduled batch on/off (independent of master toggle)
     isRunOnce = false;        // true when Run Once is active (disables Enable button)
     screenIsViewOnly = false; // View-only mode (disables all buttons)
 
@@ -286,8 +287,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             next: (response: any) => {
                 console.log('[DEBUG] Scheduler status response received:', response);
 
-                // Set button state based on DELA_ENABLED flag
                 this.indexingEnabled = response.enabled === true;
+                this.schedulerEnabled = response.enabled === true;
 
                 console.log('[DEBUG] Scheduler enabled status:', this.indexingEnabled);
 
@@ -296,8 +297,8 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             },
             error: (error) => {
                 console.error('[ERROR] Error loading scheduler status:', error);
-                // Default to disabled on error
                 this.indexingEnabled = false;
+                this.schedulerEnabled = false;
                 this.cdr.detectChanges();
             }
         });
@@ -525,6 +526,46 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             // Currently disabled - call enable (start)
             console.log('[DEBUG] Enabling (starting) DMS Vector Sync batch job...');
             this.enableBatchJob();
+        }
+    }
+
+    /**
+     * Toggle scheduled indexing on/off — controlled by "Enable/Disable Indexing" button.
+     * Does NOT update indexingEnabled so the master toggle visual stays unchanged.
+     * Dispatches dela-status-changed to hide/show the sidebar icon.
+     */
+    toggleScheduler(): void {
+        if (this.schedulerEnabled) {
+            this.schedulerEnabled = false;
+            this.cdr.detectChanges();
+            this.globalProductParametersService.disableDelaScheduler().subscribe({
+                next: () => {
+                    this.schedulerEnabled = false;
+                    this.cdr.detectChanges();
+                    window.dispatchEvent(new CustomEvent('dela-status-changed', { detail: { enabled: false } }));
+                },
+                error: () => {
+                    this.schedulerEnabled = true; // revert on error
+                    this.cdr.detectChanges();
+                }
+            });
+        } else {
+            if (this.domain.validateDelaSetupForEnable && !this.domain.validateDelaSetupForEnable()) {
+                return;
+            }
+            this.schedulerEnabled = true;
+            this.cdr.detectChanges();
+            this.globalProductParametersService.enableDelaScheduler().subscribe({
+                next: () => {
+                    this.schedulerEnabled = true;
+                    this.cdr.detectChanges();
+                    window.dispatchEvent(new CustomEvent('dela-status-changed', { detail: { enabled: true } }));
+                },
+                error: () => {
+                    this.schedulerEnabled = false; // revert on error
+                    this.cdr.detectChanges();
+                }
+            });
         }
     }
 

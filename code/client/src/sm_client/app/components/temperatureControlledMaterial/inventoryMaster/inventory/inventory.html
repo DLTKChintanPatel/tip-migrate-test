@@ -216,7 +216,7 @@
                         [elementId]="'dateOfInventoryElementId'"
                         [inputId]="'dateOfInventoryInputId'"
                         [value]="record().dateOfInventory"
-                        (onValueChanged)="updateRecordField('dateOfInventory', $event.value)"
+                        (valueChange)="updateRecordField('dateOfInventory', $event)"
                         [readOnly]="disableFldBasedOnCondition() || !domain.newRecord()"
                         min="1900-01-01"
                         max="9999-12-31"
@@ -459,7 +459,7 @@
                     inputId="inventory25"
                     className="form-control"
                     [value]="record().shelfLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('shelfLifeExpirationDate', $event.value); dataChanged()"
+                    (valueChange)="updateRecordField('shelfLifeExpirationDate', $event); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
@@ -500,7 +500,7 @@
                     inputId="inventory28"
                     className="form-control"
                     [value]="record().manufactureDate"
-                    (onValueChanged)="updateRecordField('manufactureDate', $event.value); dataChanged(); updateExpirationDate()"
+                    (valueChange)="updateRecordField('manufactureDate', $event); dataChanged(); updateExpirationDate()"
                     [readOnly]="disableEditRecord()"
                     [cssClassMap]="{'required-field': domain.newRecord() && record().requireManufactureDate == 'T'}"
                     width="80%"
@@ -583,7 +583,7 @@
                     inputId="storageLifeExpirationDate"
                     className="form-control"
                     [value]="record().storageLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('storageLifeExpirationDate', $event.value); dataChanged()"
+                    (valueChange)="updateRecordField('storageLifeExpirationDate', $event); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%">
                 </tip-date-field>
