@@ -405,6 +405,10 @@ ngOnInit() {
             </div>
           </div>
         </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-body">
+          <h3>Update the flag details in TFS</h3>
+          <p>Add a comment under the respective work item in TFS with the flag key and its default value, so QE and the release owner know what to look for.</p>
+        </div></div>
       </div>
       <div class="callout callout-info">
         <strong>One method, boolean only.</strong> Single <code>isEnabled(flagKey)</code> — no default to pass. Returns <code>true</code> only when the flag is explicitly ON; <code>false</code> otherwise (off, missing, or not in either file).
@@ -451,6 +455,7 @@ ngOnInit() {
             <ul style="font-size:13px;color:var(--ff-muted);padding-left:1.2rem;line-height:1.9;">
               <li>Edit the working <code>featureflag.properties</code> locally — set the flag <code>true</code> or <code>false</code> and test both paths.</li>
               <li><strong>Do not commit <code>featureflag.properties</code></strong> — only the code and key constant are pushed.</li>
+              <li>Update the flag details in the TFS comment under the respective work item.</li>
             </ul>
           </div>
         </div>
