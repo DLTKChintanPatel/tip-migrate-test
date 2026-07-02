@@ -126,7 +126,7 @@ The lifecycle of a flag, and who touches which file:
    **`featureflag.properties`** from the deployed tomcat location **`<install dir>\TIPWEB\apache-tomcat\webapps\TipQAWeb\WEB-INF\classes\featureflag.properties`** , toggle the flag to true and restart the tomcat to verify the behavior.
 
 4. **Certify → record in `.prod`.** Once a flag passes QE and is approved for a release, its
-   production value is written into **`featureflag.properties.prod`** — the release-owned
+   production value is written into **`featureflag.properties.prod`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties.prod)` — the release-owned
    "what ships" file, which **is** committed. (The dev `featureflag.properties` stays
    uncommitted.)
 
