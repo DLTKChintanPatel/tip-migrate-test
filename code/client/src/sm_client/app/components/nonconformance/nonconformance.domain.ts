@@ -281,6 +281,10 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
 		this.initGridStateInfo();
         this.isFromChildNc.set(false);
         this.readOnlyForSupplierRestrictedUser.set(false);
+        // Reset NC query criteria so they do not leak across Business Unit switches.
+        // lastQuery auto-loads the list grid; qfQuery is bound to the query-builder UI.
+        this.lastQuery = null;
+        this.qfQuery = null;
     }
 
 	initGridStateInfo() {

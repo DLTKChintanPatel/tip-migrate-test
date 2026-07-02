@@ -258,6 +258,16 @@ export class NonconformanceCommonController extends BaseComponentController {
 
 			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
+			// Seed the domain's BU context so the standard BU-change reset works for the NC
+			// process/list flow. BaseComponentController (super) compares domain.userData (the
+			// BU from the previous visit) against the current user's BU and calls domain.clear()
+			// when they differ. The NC process flow never seeded domain.userData, so shouldClear()
+			// always returned false and stale NC query criteria (lastQuery/qfQuery) leaked across
+			// Business Unit switches. super() has already run its shouldClear()/clear() check above,
+			// so re-arming here records the current BU for the next construction to detect a change.
+			if (this.userData) {
+				this.domain.setUserData(this.userData);
+			}
 	}
 
     onInit() {
