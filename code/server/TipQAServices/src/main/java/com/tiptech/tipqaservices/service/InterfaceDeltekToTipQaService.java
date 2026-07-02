@@ -92,8 +92,6 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
-import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -239,9 +237,6 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     UtilDAO utilDAO;
-
-    @Autowired
-    private FeatureFlagService featureFlagService;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -715,24 +710,19 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Override
     public Boolean processAgentSnAssign(InterfaceAgentLogDTO interfaceAgentLogDTO) throws Exception {
-        if (featureFlagService.isEnabled(FeatureFlagKeys.INTERFACE_DUPLICATE_KEY_ISSUE)) {
-            AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
-            List<AgentAdministrationDTO> buAgents = interfaceDAO.getAgentsAdministrationInfo(
-                    agentInfo.getBusinessUnit(), agentInfo.getMrpType());
-            boolean workOrderAlsoEnabled = buAgents.stream()
-                    .anyMatch(a -> EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(a.getAgentType())
-                            && "T".equals(a.getEnableAgent()));
-            if (workOrderAlsoEnabled) {
-                // WorkOrder agent is enabled and will run WO+SN via processAgentWorkOrderPriorToSnAssign.
-                // SNAssign must skip WO processing to prevent duplicate key violations on
-                // G_WORK_ORDER_OPERATION_STEPS and SN_BOM_UPPER when both agents run concurrently.
-                agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                        "WARNING: WorkOrder and SNAssign both enabled for DELTEK MRP in BU ["
-                                + agentInfo.getBusinessUnit() + "]. SNAssign skips WO processing (WorkOrder handles it)."
-                                + " Running both causes duplicate key violations. Disable one.");
-                return processAgentSnAssignHost(interfaceAgentLogDTO);
-            }
+        AgentInfoDTO agentInfo = interfaceAgentLogDTO.getAgentInfo();
+        List<AgentAdministrationDTO> buAgents = interfaceDAO.getAgentsAdministrationInfo(
+                agentInfo.getBusinessUnit(), agentInfo.getMrpType());
+        boolean workOrderAlsoEnabled = buAgents.stream()
+                .anyMatch(a -> EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(a.getAgentType())
+                        && "T".equals(a.getEnableAgent()));
+        if (workOrderAlsoEnabled) {
+            agentLog.pushNextAgentLog(interfaceAgentLogDTO.getLogId(), agentInfo,
+                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                    "WARNING: WorkOrder and SNAssign both enabled for DELTEK MRP in BU ["
+                            + agentInfo.getBusinessUnit() + "]. SNAssign skips WO processing (WorkOrder handles it)."
+                            + " Running both causes duplicate key violations. Disable one.");
+            return processAgentSnAssignHost(interfaceAgentLogDTO);
         }
         return processAgentWorkOrderPriorToSnAssign(interfaceAgentLogDTO, false);
     }

@@ -15,8 +15,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
-import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
-import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,9 +43,6 @@ public class InterfaceToTipQaService extends InterfaceERPService {
 
     @Autowired
     private InterfaceActiveDirectoryToTipQaService interfaceActiveDirectoryToTipQaService;
-
-    @Autowired
-    private FeatureFlagService featureFlagService;
 
     @Override
     public Boolean processSpecificAgent(AgentInfoDTO agentInfo, List<InterfaceAgentNotificationDTO> agentNotifications) throws Exception {
@@ -104,29 +99,23 @@ public class InterfaceToTipQaService extends InterfaceERPService {
                 response = processAgentPersonnel(agentInfo, agentNotifications);
                 break;
             case SN_ASSIGN:
-                if (featureFlagService.isEnabled(FeatureFlagKeys.INTERFACE_DUPLICATE_KEY_ISSUE)) {
-                    if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
-                        // For DELTEK MRP, WorkOrder agent already runs WO + SN_ASSIGN internally via
-                        // processAgentWorkOrderPriorToSnAssign. If both agents are enabled simultaneously,
-                        // SN_ASSIGN must skip WO processing to avoid duplicate key violations on
-                        // G_WORK_ORDER_OPERATION_STEPS and SN_BOM_UPPER.
-                        List<AgentAdministrationDTO> buAgents = interfaceDAO.getAgentsAdministrationInfo(
-                                agentInfo.getBusinessUnit(), agentInfo.getMrpType());
-                        boolean workOrderAlsoEnabled = buAgents.stream()
-                                .anyMatch(a -> EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(a.getAgentType())
-                                        && "T".equals(a.getEnableAgent()));
-                        if (workOrderAlsoEnabled) {
-                            agentLog.pushFirstAgentLog(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                    "WARNING: WorkOrder and SNAssign both enabled for DELTEK MRP in BU ["
-                                            + agentInfo.getBusinessUnit() + "]. SNAssign skips WO processing (WorkOrder handles it)."
-                                            + " Running both causes duplicate key violations. Disable one.");
-                            response = processAgentSnAssign(agentInfo, agentNotifications);
-                        } else {
-                            response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, false);
-                        }
-                    } else {
+                if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
+                    List<AgentAdministrationDTO> buAgents = interfaceDAO.getAgentsAdministrationInfo(
+                            agentInfo.getBusinessUnit(), agentInfo.getMrpType());
+                    boolean workOrderAlsoEnabled = buAgents.stream()
+                            .anyMatch(a -> EnumTypes.BACKGROUND_AGENT.WORK_ORDER.getValue().equals(a.getAgentType())
+                                    && "T".equals(a.getEnableAgent()));
+                    if (workOrderAlsoEnabled) {
+                        agentLog.pushFirstAgentLog(agentInfo, BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "WARNING: WorkOrder and SNAssign both enabled for DELTEK MRP in BU ["
+                                        + agentInfo.getBusinessUnit() + "]. SNAssign skips WO processing (WorkOrder handles it)."
+                                        + " Running both causes duplicate key violations. Disable one.");
                         response = processAgentSnAssign(agentInfo, agentNotifications);
+                    } else {
+                        response = processAgentWorkOrderPriorToSnAssign(agentInfo, agentNotifications, false);
                     }
+                } else {
+                    response = processAgentSnAssign(agentInfo, agentNotifications);
                 }
                 break;
             case NONCONFORMANCE:

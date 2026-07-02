@@ -10,6 +10,5 @@ public final class FeatureFlagKeys {
     }
     //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
-    public static final String INTERFACE_DUPLICATE_KEY_ISSUE = "com.deltek.tip.ac.2510390";
 
 }
