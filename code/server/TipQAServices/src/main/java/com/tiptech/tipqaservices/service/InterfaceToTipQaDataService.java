@@ -77,6 +77,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -576,6 +577,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private SupplierMasterService supplierMasterService;
+
+    @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
 
     private Map<Class, Map<String, Boolean> > timezoneConversionFieldMap = new HashMap();
 
@@ -2961,7 +2965,9 @@ public class InterfaceToTipQaDataService {
                     // through so a Work Order Change event can be generated for the Completed order.
                     // Previously the early-continue skipped workOrderUpdateList.add() below, causing
                     // processSubAgentWoOrderRouting to treat the WO as not-updating and skip routing too.
-                    workOrderUpdateList.add(workOrder.getWorkOrder());
+                    if (featureFlagService.isEnabled(FeatureFlagKeys.WO_SUPPRESSED_RECORD_ROUTING_FIX)) {
+                        workOrderUpdateList.add(workOrder.getWorkOrder());
+                    }
                     agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, getLogOfSuppressionWORecord(workOrder.getWorkOrderStatus(), stgWorkOrder.getWorkOrder()), logs);
                     stgWorkOrder.setrStatus("C");
                     stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
