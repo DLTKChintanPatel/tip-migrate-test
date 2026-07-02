@@ -106,6 +106,9 @@ this.showNewThing = this.flags.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN);
 > **One method, boolean only.** There is a single `isEnabled(flagKey)` — no default to pass. Returns
 > `true` only when the flag is ON; `false` otherwise.
 
+### 5. Update TFS comment
+Update the flag details in the TFS comment under the respective work item.
+
 ---
 
 ## Feature flag process (develop → release)
@@ -117,7 +120,7 @@ The lifecycle of a flag, and who touches which file:
 
 2. **Test locally — do NOT commit the flag file.** To try the feature, the developer edits the
    working **`featureflag.properties`** locally (flag `true`/`false`) and tests both paths. They
-   **do not commit `featureflag.properties`** — only the code and the key constant are pushed.
+   **do not commit `featureflag.properties`** — only the code and the key constant are pushed.Update the flag details in the TFS comment under the respective work item.
 
 3. **QE verifies on the server.** QE gets the list of flags from TFS and deploys the build to a test server and edits
    **`featureflag.properties`** from the deployed tomcat location **`<install dir>\TIPWEB\apache-tomcat\webapps\TipQAWeb\WEB-INF\classes\featureflag.properties`** , toggle the flag to true and restart the tomcat to verify the behavior.
