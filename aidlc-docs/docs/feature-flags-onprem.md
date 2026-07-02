@@ -120,14 +120,14 @@ The lifecycle of a flag, and who touches which file:
    **do not commit `featureflag.properties`** — only the code and the key constant are pushed.
 
 3. **QE verifies on the server.** QE gets the list of flags from TFS and deploys the build to a test server and edits
-   **`featureflag.properties`** there to toggle the flag to true and restart the tomcat to verify the behavior.
+   **`featureflag.properties`** from the deployed tomcat location **`<install dir>\TIPWEB\apache-tomcat\webapps\TipQAWeb\WEB-INF\classes\featureflag.properties`** , toggle the flag to true and restart the tomcat to verify the behavior.
 
 4. **Certify → record in `.prod`.** Once a flag passes QE and is approved for a release, its
    production value is written into **`featureflag.properties.prod`** — the release-owned
    "what ships" file, which **is** committed. (The dev `featureflag.properties` stays
    uncommitted.)
 
-5. **Build ships** `tip-build.bat` swaps `featureflag.properties.prod` over
+5. **Build ships** Fresh install build swaps `featureflag.properties.prod` over
    `featureflag.properties`, so the WAR (`WEB-INF/classes/featureflag.properties`) is built with the
    approved production values. This is the sense in which **`.prod` wins over the working file** —
    the build *replaces* it (it is not a runtime override).
