@@ -486,6 +486,16 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/shopfloorexecution/sfenonconformance") && this.entryStateParams.ncsn) {
             this.componentDetails = this.domain.currentTestInspection.componentDetails;
             this.dataObject = this.domain.currentTestInspection.dataObject;
+            // Bug 2722304: restore the inspected operation step snapshot taken in saveCurrentState()
+            // so the completion (doTestInspectComplete below) is recorded against the step the NC was
+            // raised on (e.g. FINAL TEST/40) rather than the serial's drifted current step (e.g.
+            // CABLE/10). setBaseParams() builds the payload from currentOperationInfo.woOperationStepRecord.
+            if (this.domain.currentTestInspection.woOperationStepRecord) {
+                this.domain.currentOperationInfo.woOperationStepRecord = this.domain.currentTestInspection.woOperationStepRecord;
+            }
+            if (this.domain.currentTestInspection.operation) {
+                this.domain.currentOperationInfo.operation = this.domain.currentTestInspection.operation;
+            }
             this.isMultiple.set(this.dataObject.isSingleOrMultipleDefect !== 'single');
             this.isRetest.set(this.dataObject.isRetest);
             if (this.dataObject && objectIsEmpty(this.dataObject.serialNumberList)) {
@@ -826,7 +836,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let dataObj = lodash.cloneDeep(this.dataObject);
         let param = {
             "componentDetails": this.componentDetails,
-            "dataObject":       dataObj
+            "dataObject":       dataObj,
+            // Bug 2722304: snapshot the operation step being inspected when the NC is raised. While
+            // the user is in the NC create/close flow, domain.currentOperationInfo.woOperationStepRecord
+            // can drift to the serial's CURRENT step (e.g. an earlier manufacturing step). Without
+            // this snapshot, the auto-fired completion on return submits against the wrong step.
+            "woOperationStepRecord": lodash.cloneDeep(this.domain.currentOperationInfo.woOperationStepRecord),
+            "operation":             lodash.cloneDeep(this.domain.currentOperationInfo.operation)
         };
         this.domain.currentTestInspection = param;
     }

@@ -780,8 +780,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.opGridData.set([]);
         this.travelerReportGridHelper.set(new GridHelper(this.angularDataService, this.opGridContainer, this.sfeOperationsGenericName, this.travelerReportGrid().getGridInstance()));
         this.travelerReportGridConfig.set(this.getTravelerReportGridConfig(this));
+        // The modal is opened from inside getChangeInstReportData() once the step data
+        // has been loaded, so "Select All" can never run against a partially-loaded grid.
         this.getChangeInstReportData();
-        showModal( '#travelerReportModal' );
     }
 
     getTravelerReportGridConfig(self) {
@@ -921,8 +922,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 this.messageDialogBoxService().show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.opGridData.set(data.opSteps);
-                // let dataGrid = getGridInstance(this.opGridContainer);
-                // dataGrid.selectAll();
+                // Open the modal only after the grid data is bound so the header
+                // "Select All" operates on the fully-loaded step list.
+                showModal( '#travelerReportModal' );
             }
         } );
     }

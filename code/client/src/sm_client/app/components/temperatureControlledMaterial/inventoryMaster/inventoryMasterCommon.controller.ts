@@ -70,7 +70,9 @@ export class InventoryMasterCommonController extends BaseComponentController {
     }
     
     loadRecord(data: TcmInventoryRecordType): void {
+        this.domain.suppressDataChanged = true;
         this.record.set(data);
+        setTimeout(() => { this.domain.suppressDataChanged = false; }, 0);
     }
 
     getRecordValue(): TcmInventoryRecordType {
