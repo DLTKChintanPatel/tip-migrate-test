@@ -1,4 +1,4 @@
-# Feature Flags in TIP — On-Prem Developer Guide
+# Feature Flags in TIP — On-Prem Guide
 
 A self-contained guide for **on-prem** TIP installs. On-prem normally runs in **local (file) mode**:
 feature-flag values come from `featureflag.properties`.
