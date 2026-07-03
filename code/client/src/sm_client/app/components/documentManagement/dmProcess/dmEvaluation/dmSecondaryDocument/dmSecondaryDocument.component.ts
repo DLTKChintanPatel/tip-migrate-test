@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, OnDestroy, viewChild, signal, effect, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -38,22 +38,26 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.angularDataService = angularDataService;
+
+        // Recompute read-only state reactively: dmData is a signal, so reading it once in
+        // ngOnInit left the Insert/Delete buttons stale when the record loaded/changed later.
+        effect(() => {
+            const dmData = this.domain.dmData();
+            // DM_STATUS is CHAR(3) so Oracle returns padded values ("WE " instead of "WE") while SQL Server returns "WE".
+            // Strict === "WE" was failing on Oracle and disabling the Insert button. Trim before comparing.
+            if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
+                dmData && dmData.dmRecord && dmData.dmRecord.dmStatus?.trim() === "WE" &&
+                dmData.dmType && dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
+                this.relationIsScreenReadOnly.set(false);
+            } else {
+                this.relationIsScreenReadOnly.set(true);
+            }
+        });
     }
 
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-
-        const dmData = this.domain.dmData();
-        // DM_STATUS is CHAR(3) so Oracle returns padded values ("WE " instead of "WE") while SQL Server returns "WE".
-        // Strict === "WE" was failing on Oracle and disabling the Insert button. Trim before comparing.
-        if (this.userData.menuAccessMap.DMtsEvaluation659 && this.userData.menuAccessMap.DMtsEvaluation659.accessType == 'E' &&
-            dmData && dmData.dmRecord && dmData.dmRecord.dmStatus?.trim() === "WE" &&
-            dmData.dmType.activateSecdDocManagement === "T" && this.domain.screenViewOnly() == false && this.hasTypeEditAccess()) {
-            this.relationIsScreenReadOnly.set(false);
-        } else {
-            this.relationIsScreenReadOnly.set(true);
-        }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});

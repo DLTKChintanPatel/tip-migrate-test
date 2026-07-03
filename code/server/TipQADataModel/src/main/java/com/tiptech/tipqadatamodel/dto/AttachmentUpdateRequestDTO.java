@@ -3,6 +3,8 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 
+import java.io.InputStream;
+
 /**
  *
  * @author rjw
@@ -13,6 +15,8 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
     private String filename;
     private String storeFile;
     private byte[] attachment;
+    private transient InputStream attachmentStream;
+    private long attachmentStreamSize;
     private String storeDoc;
     private String proprietary;
     private String docViewed;
@@ -57,6 +61,22 @@ public class AttachmentUpdateRequestDTO extends AttachmentRequestDTO {
 
     public void setAttachment(byte[] attachment) {
         this.attachment = attachment;
+    }
+
+    public InputStream getAttachmentStream() {
+        return attachmentStream;
+    }
+
+    public void setAttachmentStream(InputStream attachmentStream) {
+        this.attachmentStream = attachmentStream;
+    }
+
+    public long getAttachmentStreamSize() {
+        return attachmentStreamSize;
+    }
+
+    public void setAttachmentStreamSize(long attachmentStreamSize) {
+        this.attachmentStreamSize = attachmentStreamSize;
     }
 
 //    public void setAttachment(Blob attachment) throws SQLException {

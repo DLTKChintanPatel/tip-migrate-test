@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.DMRepositoryResultDTO;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.engine.jdbc.BlobProxy;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -22,7 +23,9 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -112,6 +115,29 @@ public class DMRepositoryDAO extends BaseDAO {
         return isSuccess;
     }
     
+    public Long saveDmRepositoryRecFromStream(String filename, String businessUnit, String documentStoredAs,
+                                               InputStream inputStream, long fileSize) throws Exception {
+        ZNextId zNextId = getNext("DM_REPOSITORY", businessUnit, "DMRSN");
+        DmRepository repository = new DmRepository(zNextId.getNextId(), filename, new Date(),
+                BlobProxy.generateProxy(inputStream, fileSize), businessUnit, documentStoredAs);
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(repository);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return zNextId.getNextId();
+    }
+
     public Long saveDmRepositoryRec ( DmRepository smRecord ) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdDmDocument = null;
