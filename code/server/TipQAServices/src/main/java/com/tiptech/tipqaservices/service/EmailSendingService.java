@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -44,6 +46,9 @@ public class EmailSendingService implements Callable<Boolean> {
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     final static Logger logger = LogManager.getLogger(EmailSendingService.class);
 
@@ -226,7 +231,9 @@ public class EmailSendingService implements Callable<Boolean> {
             sendEmail(emailSession, emailMsg.getFromEmail(), emailOptions.smtpUserName,
                     toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), isHtmlContent);
             emailMsg.setBothMessageText(successMessage);
-            emailMsg.setrStatus("D");
+            if (featureFlagService.isEnabled(FeatureFlagKeys.RESEND_FAILED_EMAIL_ISSUE)) {
+                emailMsg.setrStatus("D");
+            }
             response = true;
         } catch (Exception ex) {
             ex.printStackTrace();
