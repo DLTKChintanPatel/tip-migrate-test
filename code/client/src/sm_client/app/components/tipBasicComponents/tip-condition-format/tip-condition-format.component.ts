@@ -14,6 +14,8 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_OPERATION_GROUPS } fr
 import moment from 'moment';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
   selector: 'tip-condition-format',
@@ -42,7 +44,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
     @ViewChild(TipConditionFormatListComponent) conditionFormatListComponent: TipConditionFormatListComponent;
 
-    constructor(private tipSharedService: TipSharedService) {
+    constructor(private tipSharedService: TipSharedService, private featureFlagService: FeatureFlagService) {
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
     }
 
@@ -240,6 +242,9 @@ export class TipConditionFormatComponent implements AfterViewInit {
     }
     
     doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
+        if (!this.featureFlagService.isEnabled(FeatureFlagKeys.CONDITIONFORMAT_TCM_SFE_DATE_CRITERIA)) {
+            return this.doesTcmDateCriteriaMatchPreFix(crit, value);
+        }
         let arr = crit.criteriaValue;
         let operation = crit.operationValue;
 
@@ -317,7 +322,29 @@ export class TipConditionFormatComponent implements AfterViewInit {
         }
         return false;
     }
-    
+
+    /** Bug 2303907: pre-fix behavior, kept for feature-flag rollback. Only DAYREMAIN was supported. */
+    private doesTcmDateCriteriaMatchPreFix(crit: ConditionFormatConditionType, value: any): boolean {
+        let arr = crit.criteriaValue;
+        if (value && crit.criteriaValue) {
+            for (let i = 0; i < arr.length; i++) {
+                let val = arr[i];
+                if (crit.operationValue == "DAYREMAIN") {
+                    let currentDbDate = moment(this.currentDate).startOf('day');
+                    let expirationDate = moment(frmtDateToDate(value)).startOf('day');
+                    let dayRemain = expirationDate.diff(currentDbDate, 'days');
+
+                    if (val == 0) {
+                        return dayRemain < (val as number);
+                    } else {
+                        return dayRemain <= (val as number);
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     doesFmSegmentTypeMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
