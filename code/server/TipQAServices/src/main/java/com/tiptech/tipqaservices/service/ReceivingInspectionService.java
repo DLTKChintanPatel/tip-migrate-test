@@ -5734,6 +5734,13 @@ public class ReceivingInspectionService {
                 }
             }
             for(RiTransactDTO dto : tlist) {
+                // Bug 2718017: do not deactivate traceability rows that are owned by a TCM Inventory Master.
+                // Those rows are created/maintained by the Inventory Master association (they carry an
+                // INVENTORY_ITEM_NUMBER), not by the host/serial set this clean-up manages, so an RI
+                // Initiate/Save must not reap them when they are absent from the saved transact list.
+                if (!isNullorEmpty(dto.getInventoryItemNumber())) {
+                    continue;
+                }
                 RiTransact rt = new RiTransact();
                 copyProperties(dto, rt);
                 rt.setRStatus("I");

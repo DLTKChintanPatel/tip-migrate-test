@@ -119,6 +119,9 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeX
 del .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 copy /B .\TipQAWeb\src\main\webapp\WEB-INF\web.xml.prod .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 
+del .\TipQAWeb\src\main\resources\featureflag.properties
+copy /B .\TipQAWeb\src\main\resources\featureflag.properties.prod .\TipQAWeb\src\main\resources\featureflag.properties
+
 IF "%~1" == ""  (call :Hashes %date%%time% %date%%time% "Custom") else (call :Hashes %~1 %~2 %~3)
 goto :EOF
 
@@ -197,7 +200,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat10\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.20"
+call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.20.C-GA"
 
 del .\build_root\apache-tomcat.zip
 
