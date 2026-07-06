@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2193780 — remove after GA. */
+  INBOUND_AGENT_ALPHA_SORT: 'com.deltek.tip.ac.2193780',
+
 } as const;
