@@ -342,9 +342,11 @@ public class GSerialAssignDAO extends BaseDAO {
         if(!isNull(subStepOrder)) {
             query.setParameter("subStepOrder", subStepOrder);
         }
-        if(!isNullorEmpty(workOrder)) {
-            query.setParameter("workOrder", workOrder);
-        }
+        // Bug 2722304: the WHERE clause above always references :workOrder (G_SERIAL_ASSIGN.WORK_ORDER,
+        // line ~311), so it must always be bound. Binding it only when non-empty caused
+        // QueryParameterException ("No argument for named parameter ':workOrder'") when workOrder
+        // arrived empty/null.
+        query.setParameter("workOrder", workOrder);
         if(!isNullorEmpty(controlMfg)) {
             query.setParameter("controlMfg", controlMfg);
         }

@@ -289,6 +289,15 @@
     <drop></drop>
   </database-object>
 
+  <!-- Bug 2676970: covering index for the latest SN_TRANS_CURR row per work order (OUTER APPLY top-1).
+       Trailing key columns (no SQL Server INCLUDE) so the DDL is valid on both Oracle and SQL Server. -->
+  <database-object>
+    <create>
+      CREATE INDEX "SN_TRANS_CURR007" ON "SN_TRANS_CURR" ("WORK_ORDER", "BUSINESS_UNIT", "OPDATETIME" DESC, "LAST_OPERATION", "STEP_ORDER", "STEP_ORDER_SUB", "NEXT_OPERATION_STEP_ORDER", "NEXT_OPERATION_STEP_ORDER_SUB", "NEXT_WORK_CENTER", "NEXT_OPERATION")
+    </create>
+    <drop></drop>
+  </database-object>
+
 
 
   <database-object>
