@@ -1380,6 +1380,33 @@ NOTE: These steps must be repeated on all TIP web servers in the environment. If
             </ruleList>
         </createDirectory>
         <writeFile>
+            <path>${installdir}\TipQAWebMisc\featureflag.properties</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <fileExists>
+                    <negate>1</negate>
+                    <path>${installdir}\TipQAWebMisc\featureflag.properties</path>
+                </fileExists>
+            </ruleList>
+        </writeFile>
+        <writeFile>
             <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
 LOGIN_ID_PREFIX_TO_SKIP = 0
