@@ -3165,6 +3165,7 @@ DISMISS=Rejeter
 DISPLAY=THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT \= Afficher le message suivant lors du contrôle/transfert sortant
 DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED=Afficher un message d'avertissement si la date d'échéance de l'étalonnage est recalculée pendant les transactions sortantes
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL=Afficher un message d'avertissement lors de la sortie d'un consommable si la quantité en stock est inférieure à la quantité en cours de sortie
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL=Afficher un message d'avertissement lors de la sortie d'un consommable si la quantité en stock est inférieure à la quantité en cours de sortie
 DISPLAY_DOC_PAST_DUE_DATE=Autoriser DM Viewer à afficher le document avec une date d'examen périodique dépassée
 DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU=Afficher l'historique IP, l'historique NC ou les deux pour commencer/continuer et modifier les éléments du menu d'inspection terminée
 DISPLAY_LABEL_SUPPLIER_BEFORE=Afficher l'étiquette "Fournisseur" avant d'afficher le nom du fournisseur
