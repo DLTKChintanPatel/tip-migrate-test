@@ -1336,9 +1336,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
             promiseList.push(promise);
         }
-        let chEvaluations: ChEvaluationDTO[] = [];
-        chEvaluations.push(currentChEvaluation);
         let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
+        let chEvaluations: ChEvaluationDTO[] = [];
+        // Complaint Code is captured on the Product Complaint record (CH_COMPLAINT), not the Evaluation record.
+        // Copy it onto the letter passed to NC creation so it flows to the NC Discrepancy line (Bug 2528974).
+        chEvaluations.push({
+            ...currentChEvaluation,
+            "complaintCode": chProductComplaint?.complaint?.complaintCode || currentChEvaluation.complaintCode || ''
+        });
         let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMapObject: any = {

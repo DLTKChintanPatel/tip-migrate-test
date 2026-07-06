@@ -977,6 +977,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id":             "complaintCode",
+                "elementType":    "input",
+                "displayLabelID": "COMPLAINT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "complaintCode",
+                "helpdoc_key":    "COMPLAINT_CODE"
             }
     ]);
 

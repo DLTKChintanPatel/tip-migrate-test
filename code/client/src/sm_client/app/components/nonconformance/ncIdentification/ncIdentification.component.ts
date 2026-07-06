@@ -8158,6 +8158,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "canumber":                   "",
             "causeCode":                  this.ncType.forceCcPre || "",
             "childDocNcsn":               0,
+            "complaintCode":              parentLine.complaintCode || '',
             "defectCode":                 parentLine.defectCode || '',
             "defectLocation":             parentLine.defectLocation || '',
             "defectQty":                  defectQty ?? 0,
