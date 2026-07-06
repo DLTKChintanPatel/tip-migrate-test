@@ -22,6 +22,8 @@ import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmTyp
 import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import lodash from "lodash";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
@@ -213,7 +215,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
-	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain, public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService, protected router: Router) {
+	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain, public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService, protected router: Router, private featureFlagService: FeatureFlagService) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.notificationService = notificationService;
@@ -1242,6 +1244,20 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     recordEdited(): void {
+        // Bug 2677044: do not mark the record dirty when the field-level handler
+        // (e.g. locationCodeOrFactoryCodeChanged via ngBlurEvent) fires without a
+        // real value change — the prior behavior treated focus-then-blur on a
+        // free-text selection field as an edit, so just copying a value popped
+        // the "You have not saved your data yet" prompt on tab change. Compare
+        // the live dmRecord against the persisted copyDmData snapshot and only
+        // mark dirty + acquire the record lock when something actually changed.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE)) {
+            const current = this.domain.dmData();
+            const saved = this.domain.copyDmData();
+            if (current?.dmRecord && saved?.dmRecord && lodash.isEqual(current.dmRecord, saved.dmRecord)) {
+                return;
+            }
+        }
         this.domain.saveDataDisable.set(false);
         //Lock the record
         const dmsn = this.domain.dmData().dmRecord.dmsn;
