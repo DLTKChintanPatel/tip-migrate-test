@@ -265,7 +265,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 			// always returned false and stale NC query criteria (lastQuery/qfQuery) leaked across
 			// Business Unit switches. super() has already run its shouldClear()/clear() check above,
 			// so re-arming here records the current BU for the next construction to detect a change.
-			if (this.userData) {
+			// Gated by TFS 2536684 feature flag; when off, the pre-fix behavior is preserved.
+			if (this.domain.isBuSwitchQueryResetEnabled() && this.userData) {
 				this.domain.setUserData(this.userData);
 			}
 	}

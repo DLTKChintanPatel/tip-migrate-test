@@ -1,5 +1,7 @@
 'use strict';
-import { Injectable, signal, computed } from "@angular/core";
+import { Injectable, signal, computed, inject } from "@angular/core";
+import { FeatureFlagService } from "../../common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "../../common/featureFlag/feature-flag-keys";
 import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
@@ -47,6 +49,17 @@ export type CreateTcModalRecord = {
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
     private readonly KEY_NAME = 'compositeKey';
+
+    private readonly featureFlagService = inject(FeatureFlagService);
+
+    /**
+     * TFS 2536684 — feature flag gating the "reset NC query on Business Unit switch" fix.
+     * When disabled, the pre-fix behavior is preserved (query criteria are not cleared and
+     * the domain BU context is not seeded). Read synchronously from the bootstrap snapshot.
+     */
+    isBuSwitchQueryResetEnabled(): boolean {
+        return this.featureFlagService.isEnabled(FeatureFlagKeys.NC_BU_SWITCH_QUERY_RESET);
+    }
 
     // Signal-based reactive properties
     ncResults = signal<NcSQMListDTO[]>([]);
@@ -283,8 +296,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.readOnlyForSupplierRestrictedUser.set(false);
         // Reset NC query criteria so they do not leak across Business Unit switches.
         // lastQuery auto-loads the list grid; qfQuery is bound to the query-builder UI.
-        this.lastQuery = null;
-        this.qfQuery = null;
+        // Gated by TFS 2536684 feature flag; when off, the pre-fix behavior is preserved.
+        if (this.isBuSwitchQueryResetEnabled()) {
+            this.lastQuery = null;
+            this.qfQuery = null;
+        }
     }
 
 	initGridStateInfo() {

@@ -12,4 +12,7 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  /** TFS 2536684 — reset NC query criteria on Business Unit switch. Remove after GA. */
+  NC_BU_SWITCH_QUERY_RESET: 'com.deltek.tip.nc.2536684',
+
 } as const;
