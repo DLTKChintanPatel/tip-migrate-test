@@ -2612,7 +2612,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             const status = dmData.dmRecord.dmStatus;
             const isPastWeEditable = (status === "WA" || status === "WR" || status === "REL")
                 && this.userData?.menuAccessMap?.DMtsEvaluation659?.accessType === "E"
-                && this.domain.pwAdmin()?.alwEditWoRev === "T";
+                && this.domain.pwAdmin()?.alwEditWoRev === "T"
+                && this.featureFlagService.isEnabled(FeatureFlagKeys.DM_PAST_WE_FIELD_VALIDATE_FIX);
             if (status === "WE") {
                 if (this.lookUpUIElementById.get("docTitle")) {
                     this.lookUpUIElementById.get("docTitle").isRequired = false;
