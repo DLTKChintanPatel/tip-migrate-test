@@ -107,13 +107,8 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
         });
-
-        // Bug 2600543: recalc the next cal due unless the user typed it (Bug 2255699/2192907), and only
-        // when warranted - field empty (auto-fill) or a completion date entered (calibration recorded).
-        const calDueEmpty = isNullOrUndefined(this.domain.currentSelectedRecord.calDueDate);
-        const completionEntered = !isNullOrUndefined(this.domain.currentSelectedRecord.inDateCompleted);
-        if(!this.domain.currentSelectedRecord.calDueDateManuallyEdited && this.shouldAttemptCalibrationDueDateCalculation()
-                && (calDueEmpty || completionEntered)) {
+        
+        if(isNullOrUndefined(this.domain.currentSelectedRecord.calDueDate) && this.shouldAttemptCalibrationDueDateCalculation()) {
             if(this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'T')) {
                 this.angularDataService.getCurrentDBTime().subscribe(result => {
                     if (result.message) {
@@ -122,13 +117,12 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
                         this.calculateCalDueDate(gridRow, new Date(result.currentDate));
                     }
                 });
-            } else if(this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C') && this.domain.currentSelectedRecord.calDueDate) {
+            } else if(this.domain.currentSelectedRecord.calDueDate && this.domain.gtSetup.calDueConfig && lodash.isEqual(this.domain.gtSetup.calDueConfig, 'C')) {
                 this.calculateCalDueDate(gridRow, this.domain.currentSelectedRecord.calDueDate);
             } else if(this.domain.currentSelectedRecord.inDateCompleted) {
                 this.calculateCalDueDate(gridRow, this.domain.currentSelectedRecord.inDateCompleted);
             }
         }
-        gridRow.calDueDateManuallyEdited = this.domain.currentSelectedRecord.calDueDateManuallyEdited;
 
         super.cancelChanges();
     }
@@ -162,19 +156,11 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
         this.treeListComponent.getTreeListInstance().clearSelection();
     }
 
-    /** Bug 2255699/2192907: flag a user-typed due date so saveChanges() won't overwrite it. */
-    calDueDateManuallyChanged(): void {
-        this.domain.currentSelectedRecord.calDueDateManuallyEdited = true;
-        this.valueChanged();
-    }
-
     calculateCalDueDate(gridRow: GridRecordInterface, dateParam: Date): void {
-        const freq = this.domain.currentSelectedRecord.frequency;
-        const freqType = this.domain.currentSelectedRecord.frequencyType as DurationInputArg2;
-        const computed = this.getEndOfMonthIfConfigured(moment(dateParam)
-            .add(freq, freqType)
+        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam)
+            .add(this.domain.currentSelectedRecord.frequency, 
+                 this.domain.currentSelectedRecord.frequencyType as DurationInputArg2)
             .toDate());
-        gridRow.calDueDate = computed;
         this.domain.currentSelectedRecord.calDueDate = gridRow.calDueDate;
     }
 }
