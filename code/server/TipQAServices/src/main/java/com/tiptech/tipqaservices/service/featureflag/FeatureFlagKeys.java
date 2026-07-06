@@ -11,4 +11,12 @@ public final class FeatureFlagKeys {
     //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
 
+    /**
+     * TFS 2513281 — stream large DM / attachment uploads to the database instead of buffering
+     * the whole file in JVM heap, and enforce the server-side MAX_ATTACHMENT_SIZE check.
+     * When disabled, the upload path falls back to the prior in-memory byte[] behavior.
+     * Remove after GA.
+     */
+    public static final String DM_STREAM_LARGE_UPLOADS = "com.deltek.tip.dm.2513281";
+
 }

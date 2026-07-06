@@ -95,6 +95,8 @@ import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentWithoutContentDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dto.DmCreateMultipleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmCustomersDTO;
@@ -365,6 +367,9 @@ public class DMDocumentService {
 
     @Autowired
     private ProgramAccess programAccess;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private DmTaskCodeDAO dmTaskCodeDAO;
@@ -1572,28 +1577,45 @@ public class DMDocumentService {
             documentStoredAs = "P";
         }
 
-        GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        if (gSetup.getMaxAttachmentSize() != null && gSetup.getMaxAttachmentSize() > 0) {
-            long maxSizeBytes = gSetup.getMaxAttachmentSize() * 1048576L;
-            if (file.getSize() > maxSizeBytes) {
-                long fileSizeMB = (long) Math.ceil((double) file.getSize() / 1048576L);
-                throw new IllegalStateException(
-                    PropertyUtil.getString("FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE")
-                        .replace("%1%", String.valueOf(fileSizeMB))
-                        .replace("%2%", String.valueOf(gSetup.getMaxAttachmentSize())));
+        if (featureFlagService.isEnabled(FeatureFlagKeys.DM_STREAM_LARGE_UPLOADS)) {
+            // TFS 2513281 enabled: stream the file straight to the DB and enforce MAX_ATTACHMENT_SIZE.
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+            if (gSetup.getMaxAttachmentSize() != null && gSetup.getMaxAttachmentSize() > 0) {
+                long maxSizeBytes = gSetup.getMaxAttachmentSize() * 1048576L;
+                if (file.getSize() > maxSizeBytes) {
+                    long fileSizeMB = (long) Math.ceil((double) file.getSize() / 1048576L);
+                    throw new IllegalStateException(
+                        PropertyUtil.getString("FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE")
+                            .replace("%1%", String.valueOf(fileSizeMB))
+                            .replace("%2%", String.valueOf(gSetup.getMaxAttachmentSize())));
+                }
             }
+
+            String resolvedBusinessUnit = !isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit();
+
+            DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
+            response.setFilename(file.getOriginalFilename());
+            response.setDmrsn(dmRepositoryDAO.saveDmRepositoryRecFromStream(
+                    file.getOriginalFilename(), resolvedBusinessUnit, documentStoredAs,
+                    file.getInputStream(), file.getSize()));
+            response.setBusinessUnit(resolvedBusinessUnit);
+            response.setDocumentStoredAs(documentStoredAs);
+            return response;
+        } else {
+            // Prior behavior (TFS 2513281 disabled): buffer the whole file into a byte[] in JVM heap.
+            DmCreateAttachmentDTO request = new DmCreateAttachmentDTO();
+            request.setFilename(file.getOriginalFilename());
+            request.setBusinessUnit(!isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit());
+            request.setDocumentStoredAs(documentStoredAs);
+            request.setDocument(file.getBytes());
+
+            DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
+            response.setFilename(file.getOriginalFilename());
+            response.setDmrsn(saveDmDocumentAttach(request));
+            response.setBusinessUnit(!isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit());
+            response.setDocumentStoredAs(documentStoredAs);
+            return response;
         }
-
-        String resolvedBusinessUnit = !isNullorEmpty(businessUnit) ? businessUnit : userInfo.getBusinessUnit();
-
-        DmCreateAttachmentWithoutContentDTO response = new DmCreateAttachmentWithoutContentDTO();
-        response.setFilename(file.getOriginalFilename());
-        response.setDmrsn(dmRepositoryDAO.saveDmRepositoryRecFromStream(
-                file.getOriginalFilename(), resolvedBusinessUnit, documentStoredAs,
-                file.getInputStream(), file.getSize()));
-        response.setBusinessUnit(resolvedBusinessUnit);
-        response.setDocumentStoredAs(documentStoredAs);
-        return response;
     }
 
      public Long saveDmDocumentAttach(DmCreateAttachmentDTO attach) throws SQLException, Exception{

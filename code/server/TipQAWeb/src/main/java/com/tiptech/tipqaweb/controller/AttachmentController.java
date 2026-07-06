@@ -14,6 +14,8 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +75,9 @@ public class AttachmentController {
 
     @Autowired
     private GSetupDAO gSetupDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
@@ -357,8 +362,14 @@ public class AttachmentController {
                         }
                     }
 
-                    req.setAttachmentStream(attachmentFile.getInputStream());
-                    req.setAttachmentStreamSize(attachmentFile.getSize());
+                    if (featureFlagService.isEnabled(FeatureFlagKeys.DM_STREAM_LARGE_UPLOADS)) {
+                        req.setAttachmentStream(attachmentFile.getInputStream());
+                        req.setAttachmentStreamSize(attachmentFile.getSize());
+                    } else {
+                        // Prior behavior (TFS 2513281 disabled): buffer the whole file into a byte[].
+                        // AttachmentsDAO then follows its original getAttachment() binding path.
+                        req.setAttachment(attachmentFile.getBytes());
+                    }
                 }
                 return attachmentsService.updateAttachment(req);
             }
