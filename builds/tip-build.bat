@@ -119,6 +119,9 @@ call mvn install:install-file -Dfile=.\TipQAServices\lib\com\habarisoft\ScroogeX
 del .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 copy /B .\TipQAWeb\src\main\webapp\WEB-INF\web.xml.prod .\TipQAWeb\src\main\webapp\WEB-INF\web.xml
 
+del .\TipQAWeb\src\main\resources\featureflag.properties
+copy /B .\TipQAWeb\src\main\resources\featureflag.properties.prod .\TipQAWeb\src\main\resources\featureflag.properties
+
 IF "%~1" == ""  (call :Hashes %date%%time% %date%%time% "Custom") else (call :Hashes %~1 %~2 %~3)
 goto :EOF
 
