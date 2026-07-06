@@ -697,6 +697,13 @@ public class ManufacturingPlanService {
         Map<String, GOperation> updatedOperationByStep = new HashMap<>();
         List<GRouteOperationSteps> operationStepsToSave = new ArrayList<>();
 
+        // Bug 2298887 (Lever 1): cache the plan-zero lookup per op code across this loop's steps (same pattern as
+        // copyPlanRouteSteps) so the whole-BU MAX(SPEC_INST_REV) scan runs once per op code, not once per step.
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
+        // Bug 2298887 (Lever 1b): also cache the per-instruction memo/element reads across steps (deterministic reads,
+        // keyed by instruction identity) so the plan-zero clone loop stops re-reading the same 500 memos/elements each step.
+        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
             String stepKey = step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode();
@@ -728,7 +735,8 @@ public class ManufacturingPlanService {
                             businessUnitList,
                             req.getRouteCode().getRouteCode(),
                             req.getRouteCode().getRouteNumber(),
-                            prevSpecInstPkToUpdatedSpecInstSn
+                            prevSpecInstPkToUpdatedSpecInstSn,
+                            planZeroMemoCache, planZeroElementCache, planZeroInstructionCache
 //                            ,
 //                            step.getStepOrder(),
 //                            step.getStepOrderSub()
@@ -936,6 +944,13 @@ public class ManufacturingPlanService {
         Map<String, GOperation> updatedOperationByStep = new HashMap<>();
         List<GRouteOperationSteps> operationStepsToSave = new ArrayList<>();
 
+        // Bug 2298887 (Lever 1): cache the plan-zero lookup per op code across this loop's steps (same pattern as
+        // copyPlanRouteSteps) so the whole-BU MAX(SPEC_INST_REV) scan runs once per op code, not once per step.
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
+        // Bug 2298887 (Lever 1b): also cache the per-instruction memo/element reads across steps (deterministic reads,
+        // keyed by instruction identity) so the plan-zero clone loop stops re-reading the same 500 memos/elements each step.
+        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
         for (GRouteOperationSteps step : steps) {
             if("N/A".equals(step.getOperationCode())) {
                 continue;
@@ -969,7 +984,8 @@ public class ManufacturingPlanService {
                         businessUnitList,
                         routeCode.getRouteCode(),
                         routeCode.getRouteNumber(),
-                        prevSpecInstPkToUpdatedSpecInstSn
+                        prevSpecInstPkToUpdatedSpecInstSn,
+                        planZeroMemoCache, planZeroElementCache, planZeroInstructionCache
                 );
             }
 
@@ -1438,6 +1454,12 @@ public class ManufacturingPlanService {
         // Optimization 7: Fetch operations for quick lookup
         Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
 
+        // Bug 2298887: per-copy memoization of plan-zero clone memo/element reads (deterministic; reused across steps)
+        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
+        // Bug 2298887 (Lever 1): cache the plan-zero specific-instruction lookup per op code so the whole-BU
+        // MAX(SPEC_INST_REV) scan runs once per copy instead of once per step (dominant cost for common op codes).
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
         List<GRouteOperationSteps> newStepsList = new ArrayList<>();
 
         //copy new step/substep
@@ -1468,7 +1490,7 @@ public class ManufacturingPlanService {
                 //TODO: Time Lapse clone: Parameter passing
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero( addstep.getOperationCode(), addstep.getStepOrder(), addstep.getStepOrderSub(), plan.getPartNumber(), plan.getPartRevision(),
                         plan.getPlanNumber(), plan.getPlanRevision(), plan.getRoutingRevision(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,  // TFS-2506384: Changed from getMrpRouteRev()
-                        routeCode.getRouteCode(), routeCode.getRouteNumber(), prevSpecInstPkToUpdatedSpecInstSn
+                        routeCode.getRouteCode(), routeCode.getRouteNumber(), prevSpecInstPkToUpdatedSpecInstSn, planZeroMemoCache, planZeroElementCache, planZeroInstructionCache
                 );
             }
 
@@ -6197,7 +6219,10 @@ public class ManufacturingPlanService {
                                     step.getRouteNumber(),
                                     prevSpecInstPkToUpdatedSpecInstSn,
                                     filterInsList,
-                                    true
+                                    true,
+                                    null,
+                                    null,
+                                    null
                             );
                             snSpecInstructionsListOfNonPlan.addAll(instructionList);
                         } else {

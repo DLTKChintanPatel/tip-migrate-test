@@ -31,6 +31,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -191,7 +192,21 @@ public class SpecInstructionService {
                 routeCode,
                 routeNumber,
                 prevSpecInstPkToUpdatedSpecInstSn,
-                null, false);
+                null, false, null, null, null);
+    }
+
+    // Bug 2298887: cache-aware overload. memo/element results in the plan-zero clone are deterministic reads;
+    // memoizing them across the per-step calls within one copy turns K*N processings into N (K = OPTEXT steps).
+    public void cloneSpecicInstForOpStepWithPlanZero(
+            String operationCode, Long stepOrder, Long subStepOrder, String partNumber, String partRevision,
+            Long planNumber, Long planRevision, String routingRevision, String alternate, String currentBU,
+            List<SnSpecInstructions> instructionsList, Map<Long, List<ElementSpecificDataDTO>> dataSegmentsOfPlanZeroInsts,
+            List<String> businessUnitList, String routeCode, Long routeNumber, Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn,
+            Map<String, MemoResponseDTO> memoCache, Map<String, CustomElementGetResponseDTO> elementCache,
+            Map<String, List<SnSpecInstructions>> instructionCache) throws Exception {
+        cloneSpecicInstForOpStepWithPlanZero(operationCode, stepOrder, subStepOrder, partNumber, partRevision,
+                planNumber, planRevision, routingRevision, alternate, currentBU, instructionsList, dataSegmentsOfPlanZeroInsts,
+                businessUnitList, routeCode, routeNumber, prevSpecInstPkToUpdatedSpecInstSn, null, false, memoCache, elementCache, instructionCache);
     }
 
     public void cloneSpecicInstForOpStepWithPlanZero(
@@ -214,8 +229,10 @@ public class SpecInstructionService {
                                                      Long routeNumber,
                                                      Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn,
                                                     List<SnSpecInstructions> instructionsToBeCopied,
-                                                    boolean fromReportPrinting) throws Exception {
-
+                                                    boolean fromReportPrinting,
+                                                    Map<String, MemoResponseDTO> memoCache,
+                                                    Map<String, CustomElementGetResponseDTO> elementCache,
+                                                    Map<String, List<SnSpecInstructions>> instructionCache) throws Exception {
 
         String memoTextConcatenated = "";
         List<Long> attachmentSns  = new ArrayList<>();
@@ -227,18 +244,40 @@ public class SpecInstructionService {
         long concatenatedAttachmentGrpViewable = 0;
 
         if (isNull(instructionsToBeCopied)) {
-            instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
-                    operationCode,
-                    null,
-                    null,
-                    0,
-                    0,
-                    null,
-                    null,
-                    null,
-                    null,
-                    businessUnitList,
-                    snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+            // Bug 2298887 (Lever 1): the plan-zero lookup depends only on (operationCode, businessUnitList,
+            // substWorkOrder), all constant within one copy. It was being re-run once per copied step, so for K
+            // steps sharing a common op code (e.g. OPTEXT) the whole-BU MAX(SPEC_INST_REV) scan ran K times.
+            // Cache the result per op code so it runs once per copy instead. The loop below still applies its
+            // per-step filters (stepOrder/part) to the shared list, and only reads the entities (never mutates
+            // them), so reuse across steps is safe. Assumption-free: same SQL, just not repeated.
+            String instrCacheKey = operationCode + "|" + (isNull(businessUnitList) ? "" : String.join(",", businessUnitList));
+            if (instructionCache != null && instructionCache.containsKey(instrCacheKey)) {
+                instructionsToBeCopied = instructionCache.get(instrCacheKey);
+            } else {
+                instructionsToBeCopied = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
+                        operationCode,
+                        null,
+                        null,
+                        0,
+                        0,
+                        null,
+                        null,
+                        null,
+                        null,
+                        businessUnitList,
+                        snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+                // Bug 2298887: this query has no ORDER BY, so its row order is engine-dependent and varies between
+                // executions. The memo/attachment concatenation below is order-sensitive, and the list is now fetched
+                // once and reused across every step of the copy, so impose the intended deterministic order here
+                // (SPEC_INST_ORDER = "display order preference", SPEC_INST_SN as a unique tiebreaker). This makes the
+                // concatenation repeatable for op codes that have more than one plan-zero instruction.
+                instructionsToBeCopied.sort(
+                        Comparator.comparing(SnSpecInstructions::getSpecInstOrder, Comparator.nullsLast(Comparator.naturalOrder()))
+                                .thenComparing(SnSpecInstructions::getSpecInstSn));
+                if (instructionCache != null) {
+                    instructionCache.put(instrCacheKey, instructionsToBeCopied);
+                }
+            }
         }
 
         List<Long> instructionPkListThatHasTimeLapseSegment = new ArrayList<>();
@@ -263,15 +302,30 @@ public class SpecInstructionService {
             }
 
             MemoRequestDTO memoRequestDTO = new MemoRequestDTO("SN", instruction.getRStatus(), instruction.getSpecInstMtsn(), instruction.getBusinessUnit());
-            MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, instruction.getBusinessUnit());
+            String memoCacheKey = instruction.getSpecInstMtsn() + "|" + instruction.getRStatus() + "|" + instruction.getBusinessUnit();
+            MemoResponseDTO memoResponseDTO;
+            if (memoCache != null && memoCache.containsKey(memoCacheKey)) {
+                memoResponseDTO = memoCache.get(memoCacheKey);
+            } else {
+                memoResponseDTO = memoService.getMemoText(memoRequestDTO, instruction.getBusinessUnit());
+                if (memoCache != null) { memoCache.put(memoCacheKey, memoResponseDTO); }
+            }
             String currentInstMemoText = memoResponseDTO.getMemoHtml();
 
-            CustomElementGetResponseDTO allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(
+            String elementCacheKey = instruction.getSnSpecInstructionsPk() + "|" + instruction.getSpecInstRev() + "|" + instruction.getBusinessUnit();
+            CustomElementGetResponseDTO allElements;
+            if (elementCache != null && elementCache.containsKey(elementCacheKey)) {
+                allElements = elementCache.get(elementCacheKey);
+            } else {
+                allElements = customDataCaptureService.getElementsByCustomRecord(new CustomElementGetRequestDTO(
                     instruction.getSnSpecInstructionsPk(),
                     instruction.getSpecInstRev(),
                     instruction.getBusinessUnit(),
                     "SNS",
                     "specificInstructions"));
+
+                if (elementCache != null) { elementCache.put(elementCacheKey, allElements); }
+            }
             for (CustomElementDTO element : allElements.getElements()) {
                 if (dataSegmentAlreadyAdded.contains(element.getElementId())) {
                     String htmlToRemove = getHtmlToRemove(element.getElementId());

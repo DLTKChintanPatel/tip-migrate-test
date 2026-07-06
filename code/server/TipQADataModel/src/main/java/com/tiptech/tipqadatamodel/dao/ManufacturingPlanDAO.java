@@ -1987,8 +1987,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
-        sql.append("        INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV)SPEC_INST_REV");
-        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B ");
+       sql.append("        INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV)SPEC_INST_REV");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS WHERE BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B ");
         sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
         sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
         sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
@@ -2143,8 +2144,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       boolean shouldIncludeNullStep) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        // Bug 2298887: the MAX(SPEC_INST_REV) derived table is filtered by BUSINESS_UNIT so it aggregates only the
+        // current unit's slice instead of the whole table on every per-step call. It is intentionally NOT filtered by
+        // OPERATION_CODE: that would only be equivalent if a spec instruction's OPERATION_CODE never changes across its
+        // revisions, which is not schema-enforced. See Lever 1 (per-copy query cache) for the assumption-free fix.
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
-        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS WHERE BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
         sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
         sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
         sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
