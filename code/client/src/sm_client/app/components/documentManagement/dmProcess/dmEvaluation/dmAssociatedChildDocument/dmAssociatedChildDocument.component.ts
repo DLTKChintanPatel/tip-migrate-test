@@ -30,6 +30,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { DxTextBoxModule } from 'devextreme-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     selector: 'dm-associated-child-document',
@@ -104,7 +106,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     auditTrailComponentRef = viewChild<TipAuditTrailComponent>(TipAuditTrailComponent);
 
-    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain, DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain, DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router, private featureFlagService: FeatureFlagService) {
         super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
@@ -136,7 +138,9 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this._gridData.set([]);
         this._selectedRelation.set({});
         this.gridContainer = "dmAssociatedChildDocument";
-        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_CHILD_DOC_GRID_GENERIC_NAME;
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.DM_ASSOCIATED_GRID_SAVE_FIX)) {
+            this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_CHILD_DOC_GRID_GENERIC_NAME;
+        }
         this._selectedRelationIndex.set(0);
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);

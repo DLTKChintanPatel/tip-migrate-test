@@ -25,6 +25,8 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     selector: 'dm-associated-suppliers',
@@ -94,7 +96,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
     userData: any;
     angularDataService: AngularDataService;
 
-    constructor(angularDataService: AngularDataService, relationService: DmAssociatedSuppliersService, DmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+    constructor(angularDataService: AngularDataService, relationService: DmAssociatedSuppliersService, DmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router, private featureFlagService: FeatureFlagService) {
         super("dmAssociatedSuppliers", DmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
@@ -123,7 +125,9 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         this._gridData.set([]);
         this._selectedRelation.set({});
         this.gridContainer = "dmAssociatedSuppliers";
-        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_SUPPLIERS_GRID_GENERIC_NAME;
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.DM_ASSOCIATED_GRID_SAVE_FIX)) {
+            this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_SUPPLIERS_GRID_GENERIC_NAME;
+        }
         this._selectedRelationIndex.set(0);
         this._isCreatingNewRelation.set(false);
         this.domain.updateRelationDataEditFlag(false);

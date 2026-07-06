@@ -31,6 +31,8 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     selector: 'dm-associated-part-numbers',
@@ -105,7 +107,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
     partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     isDeletingAssociatedPN = signal<boolean>(false);
 
-    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+    constructor(relationService: DmAssociatedPartNumbersService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router, private featureFlagService: FeatureFlagService) {
         super("dmAssociatedPartNumbers", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.relationService = relationService;
         this.domain = dmProcessDomain;
@@ -138,7 +140,9 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
         this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
-        this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_PART_NUMBERS_GRID_GENERIC_NAME;
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.DM_ASSOCIATED_GRID_SAVE_FIX)) {
+            this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_ASSOCIATED_PART_NUMBERS_GRID_GENERIC_NAME;
+        }
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this._gridConfig.set(this.getGridConfig());
