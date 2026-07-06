@@ -266,15 +266,17 @@ public class SpecInstructionService {
                         null,
                         businessUnitList,
                         snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
-                // Bug 2298887: this query has no ORDER BY, so its row order is engine-dependent and varies between
-                // executions. The memo/attachment concatenation below is order-sensitive, and the list is now fetched
-                // once and reused across every step of the copy, so impose the intended deterministic order here
-                // (SPEC_INST_ORDER = "display order preference", SPEC_INST_SN as a unique tiebreaker). This makes the
-                // concatenation repeatable for op codes that have more than one plan-zero instruction.
-                instructionsToBeCopied.sort(
-                        Comparator.comparing(SnSpecInstructions::getSpecInstOrder, Comparator.nullsLast(Comparator.naturalOrder()))
-                                .thenComparing(SnSpecInstructions::getSpecInstSn));
+                // Bug 2298887: when the per-copy cache is active (feature flag ON) this list is fetched once and
+                // reused across every step, so impose a deterministic order before caching it. The query has no
+                // ORDER BY and the memo/attachment concatenation is order-sensitive; ordering by SPEC_INST_ORDER
+                // ("display order preference") with SPEC_INST_SN as a unique tiebreaker makes the concatenation
+                // repeatable for op codes with more than one plan-zero instruction. When the flag is OFF
+                // (instructionCache == null) the list is left in its original order and re-fetched per step -
+                // behavior unchanged from before the fix.
                 if (instructionCache != null) {
+                    instructionsToBeCopied.sort(
+                            Comparator.comparing(SnSpecInstructions::getSpecInstOrder, Comparator.nullsLast(Comparator.naturalOrder()))
+                                    .thenComparing(SnSpecInstructions::getSpecInstSn));
                     instructionCache.put(instrCacheKey, instructionsToBeCopied);
                 }
             }

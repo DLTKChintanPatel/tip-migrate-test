@@ -180,6 +180,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -220,7 +221,10 @@ public class ManufacturingPlanService {
 
     @Autowired
     private GdProgramToLoginDAO gdProgramToLoginDAO;
-    
+
+    @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
     @Autowired
     private BusinessUnitService businessUnitService;
     
@@ -697,13 +701,14 @@ public class ManufacturingPlanService {
         Map<String, GOperation> updatedOperationByStep = new HashMap<>();
         List<GRouteOperationSteps> operationStepsToSave = new ArrayList<>();
 
-        // Bug 2298887 (Lever 1): cache the plan-zero lookup per op code across this loop's steps (same pattern as
-        // copyPlanRouteSteps) so the whole-BU MAX(SPEC_INST_REV) scan runs once per op code, not once per step.
-        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
-        // Bug 2298887 (Lever 1b): also cache the per-instruction memo/element reads across steps (deterministic reads,
-        // keyed by instruction identity) so the plan-zero clone loop stops re-reading the same 500 memos/elements each step.
-        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
-        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
+        // Bug 2298887: per-copy caching of the plan-zero clone lookup (so the whole-BU MAX(SPEC_INST_REV) scan runs
+        // once per op code instead of once per step) plus the per-instruction memo/element reads. Gated by the feature
+        // flag: when OFF, all three caches are null and the original per-step behavior (fresh query, unsorted, per-step
+        // reads) is used unchanged.
+        boolean useCopyPerfCache = featureFlagService.isEnabled(FeatureFlagKeys.COPY_MFG_PLAN_STEPS_PERF);
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, MemoResponseDTO> planZeroMemoCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = useCopyPerfCache ? new HashMap<>() : null;
         for (GRouteOperationSteps step : opSteps) {
             List<GUiCustomRecords> customRecords = new ArrayList<>();
             String stepKey = step.getStepOrder() + "#" + step.getStepOrderSub() + "#" + step.getOperationCode();
@@ -944,13 +949,14 @@ public class ManufacturingPlanService {
         Map<String, GOperation> updatedOperationByStep = new HashMap<>();
         List<GRouteOperationSteps> operationStepsToSave = new ArrayList<>();
 
-        // Bug 2298887 (Lever 1): cache the plan-zero lookup per op code across this loop's steps (same pattern as
-        // copyPlanRouteSteps) so the whole-BU MAX(SPEC_INST_REV) scan runs once per op code, not once per step.
-        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
-        // Bug 2298887 (Lever 1b): also cache the per-instruction memo/element reads across steps (deterministic reads,
-        // keyed by instruction identity) so the plan-zero clone loop stops re-reading the same 500 memos/elements each step.
-        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
-        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
+        // Bug 2298887: per-copy caching of the plan-zero clone lookup (so the whole-BU MAX(SPEC_INST_REV) scan runs
+        // once per op code instead of once per step) plus the per-instruction memo/element reads. Gated by the feature
+        // flag: when OFF, all three caches are null and the original per-step behavior (fresh query, unsorted, per-step
+        // reads) is used unchanged.
+        boolean useCopyPerfCache = featureFlagService.isEnabled(FeatureFlagKeys.COPY_MFG_PLAN_STEPS_PERF);
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, MemoResponseDTO> planZeroMemoCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = useCopyPerfCache ? new HashMap<>() : null;
         for (GRouteOperationSteps step : steps) {
             if("N/A".equals(step.getOperationCode())) {
                 continue;
@@ -1454,12 +1460,13 @@ public class ManufacturingPlanService {
         // Optimization 7: Fetch operations for quick lookup
         Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
 
-        // Bug 2298887: per-copy memoization of plan-zero clone memo/element reads (deterministic; reused across steps)
-        Map<String, MemoResponseDTO> planZeroMemoCache = new HashMap<>();
-        Map<String, CustomElementGetResponseDTO> planZeroElementCache = new HashMap<>();
-        // Bug 2298887 (Lever 1): cache the plan-zero specific-instruction lookup per op code so the whole-BU
-        // MAX(SPEC_INST_REV) scan runs once per copy instead of once per step (dominant cost for common op codes).
-        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = new HashMap<>();
+        // Bug 2298887: per-copy caching of the plan-zero clone lookup (so the whole-BU MAX(SPEC_INST_REV) scan runs
+        // once per op code instead of once per step) plus the per-instruction memo/element reads. Gated by the feature
+        // flag: when OFF, all three caches are null and the original per-step behavior is used unchanged.
+        boolean useCopyPerfCache = featureFlagService.isEnabled(FeatureFlagKeys.COPY_MFG_PLAN_STEPS_PERF);
+        Map<String, MemoResponseDTO> planZeroMemoCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, CustomElementGetResponseDTO> planZeroElementCache = useCopyPerfCache ? new HashMap<>() : null;
+        Map<String, List<SnSpecInstructions>> planZeroInstructionCache = useCopyPerfCache ? new HashMap<>() : null;
         List<GRouteOperationSteps> newStepsList = new ArrayList<>();
 
         //copy new step/substep
