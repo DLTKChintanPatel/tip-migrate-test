@@ -615,7 +615,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <showText>
             <title>Prerequisite: Python Runtime (for use with the Ask Dela Feature)</title>
-            <text>The Ask Dela feature requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP.
+            <text>This version of TIPQA requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP.
 
 Required steps (perform on each TIP web server):
 
@@ -628,7 +628,7 @@ Required steps (perform on each TIP web server):
        python --version
    - The output must show version 3.10 or higher.
 
-2. Install the required packages, open PowerShell as an administrator and run the following command in order:
+2. Install the required packages, open PowerShell as an administrator and run the following commands in order:
        py -m pip install --upgrade pip
        py -m pip install numpy vectorlite-py (If this gives an error, try using: py -m pip install --only-binary :all: numpy vecotlite-py) . 
    - Verify the packages installed successfully:
