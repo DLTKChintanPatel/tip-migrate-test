@@ -1126,11 +1126,11 @@ export class LoginIdCommonController extends BaseComponentController {
         const reEnterPin = this.resetPin.reEnterPin || '';
         if (!this.isNullOrEmpty(newPin) && (newPin.length < this.minPinLength || newPin.length > this.maxPinLength)) {
             this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_LENGTH_INVALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 400);
+                setTimeout(() => document.getElementById('newPin')?.focus({ preventScroll: true }), 400);
             });
         } else if (!this.isNullOrEmpty(newPin) && this.enforcePinComplexity && !this.isPinComplexityValid(newPin)) {
             this.tipSharedService.messageDialogBoxService.show(this.lang().PIN_COMPLEXITY_INVALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => document.getElementById('reEnterPin')?.focus({ preventScroll: true }), 400);
+                setTimeout(() => document.getElementById('newPin')?.focus({ preventScroll: true }), 400);
             });
         } else if (!this.isNullOrEmpty(this.resetPin.password) && !this.isNullOrEmpty(newPin) && !this.isNullOrEmpty(reEnterPin)) {
             this.loginIdService.checkPinHistory({ loginIdToChangePin: this.resetPin.loginIdToChangePin, newPin }).subscribe(historyResult => {

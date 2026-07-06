@@ -746,6 +746,44 @@
 <business-unit *ngIf="userData && lang()"[scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
 <ng-template #changePasswordModal><password-mgmt [scope]="context"></password-mgmt></ng-template>
+<!-- Force password/PIN change and voluntary reset from login — uses isolated PwPinContext scope -->
+<ng-template #forcePwPinModal><password-mgmt [scope]="forcePwPinContext"></password-mgmt></ng-template>
+<!-- Global success/fail modals — permanent DOM, shared by header modal and force modal -->
+<div class="modal" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px; width: 400px; margin-left: auto; margin-right: auto;" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 10px 20px 30px;">
+                <p style="font-size: 16px; margin-bottom: 20px;">
+                    {{activeModalScope?.hdrSuccessTabType === 'pin' ? activeModalScope?.lang()?.PIN_CHANGE_SUCCESS_HDR : activeModalScope?.lang()?.PW_CHANGE_SUCCESS}}
+                </p>
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 70px; background-color: #28a745; border-radius: 50%;">
+                    <span class="glyphicon glyphicon-ok" style="color: white; font-size: 36px;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="pwChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{activeModalScope?.lang()?.PW_CHANGE_FAILED}}
+                <br/> {{activeModalScope?.error}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal"
+                    attr.title="{{activeModalScope?.lang()?.OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{activeModalScope?.lang()?.OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Session timeout / logout message and redirect to home.html -->
 <!-- <session-timeout-and-logout *ngIf="userData && lang()" [scope]="context"></session-timeout-and-logout> -->
 <!--About Modal-->

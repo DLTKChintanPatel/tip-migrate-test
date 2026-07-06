@@ -68,6 +68,7 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     private String passPhrase;
     private String requirePinCreation;
+    private String forcePinChange;
     private Integer pinMinLength;
     private String enforcePinComplexity;
     private Integer pinNumToRemember;
@@ -495,6 +496,14 @@ public class UserLoginResponseDTO extends BaseDTO {
 
     public void setRequirePinCreation(String requirePinCreation) {
         this.requirePinCreation = requirePinCreation;
+    }
+
+    public String getForcePinChange() {
+        return forcePinChange;
+    }
+
+    public void setForcePinChange(String forcePinChange) {
+        this.forcePinChange = forcePinChange;
     }
 
     public Integer getPinMinLength() {
