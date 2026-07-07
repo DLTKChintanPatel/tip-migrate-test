@@ -1546,7 +1546,7 @@ public class ValidationService {
             resultPair.isSuccessful = true;
         } else {
             GCustomer aRecord = customerDAO.getCustomerRecord(customerNumber, aBusinessUnits);
-            resultPair.isSuccessful = (!isNull(aRecord) && customerName.equals(aRecord.getCustomerName()) && "A".equals(aRecord.getRStatus()));
+            resultPair.isSuccessful = (!isNull(aRecord) && !isNull(customerName) && customerName.equals(aRecord.getCustomerName()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Customer Name", customerName);
             }
