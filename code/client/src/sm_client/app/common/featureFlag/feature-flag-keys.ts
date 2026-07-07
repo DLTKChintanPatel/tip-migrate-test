@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
+  GT_2640113: 'com.deltek.tip.gt.2640113',
+
 } as const;
