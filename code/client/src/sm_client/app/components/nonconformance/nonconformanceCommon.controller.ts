@@ -2718,8 +2718,15 @@ export class NonconformanceCommonController extends BaseComponentController {
         // This fixes the issue where selecting a different record in the list and then
         // navigating to a detail tab would show the previous record's data
         const selectedListRow = this.domain.getSelectedListRow();
+        // BUG 2744655: The NC List lazy-load optimization (listGridSelect, navigateToPage=false)
+        // clears ncData.nclines/nclinesD and nulls ncData.ncTypeObject in memory while staying on the
+        // List tab, expecting the detail tab to reload the full record. An ncsn-only match here would
+        // skip that reload, leaving nclines = [] so a subsequent saveDiscrepancy deletes every NCLINE.
+        // Require ncTypeObject (always set by getNcRecord, nulled by listGridSelect) so a cleared record
+        // is reloaded from the server before any detail tab can save it.
         const hasCorrectRecordLoaded = ncData && ncData.ncRecord && ncData.ncRecord.ncsn &&
-            ncData.ncRecord.ncsn === (selectedListRow?.ncsn || this.domain.headerInfo().ncsn);
+            ncData.ncRecord.ncsn === (selectedListRow?.ncsn || this.domain.headerInfo().ncsn) &&
+            !!ncData.ncTypeObject;
 
         if (hasCorrectRecordLoaded) {
             // Correct data already exists
