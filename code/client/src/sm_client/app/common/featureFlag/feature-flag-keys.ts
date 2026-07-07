@@ -12,4 +12,7 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  // TFS 2635208 — Mechanical Life Warning Minutes & Shelf Life Warning Days on the TCM Inventory Master screen.
+  TCM_INV_MASTER_LIFE_WARNING_FIELDS: 'com.deltek.tip.tcm.2635208',
+
 } as const;
