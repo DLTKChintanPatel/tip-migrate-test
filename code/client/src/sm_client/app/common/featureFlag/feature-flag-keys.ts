@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2642523 — TCM Inventory Master inactive-record guards (reactivate confirm prompt + disable New on inactive). Remove after GA. */
+  TCM_INV_MASTER_INACTIVE_GUARDS: 'com.deltek.tip.tcm.2642523',
+
 } as const;

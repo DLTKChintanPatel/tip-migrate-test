@@ -46,7 +46,7 @@
                     <i class="fa fa-history"></i></button>
                 @if (domain.currentSelectedIM().rStatus === 'I') {
                     <button id='inventoryMasterButton14' class="btn btn-primary" [disabled]="domain.isScreenReadOnly()"
-                            (click)="deleteOrReactivateSelectedRecord()">{{ lang().REACTIVATE }}</button>
+                            (click)="reactivateWarning()">{{ lang().REACTIVATE }}</button>
                 }
             </div>
         </h4>
