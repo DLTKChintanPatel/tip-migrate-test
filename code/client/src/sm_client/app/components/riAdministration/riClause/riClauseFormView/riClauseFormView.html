@@ -40,7 +40,8 @@
         <div class="row equal-margin">
             <div class="col-sm-12">
                 <dx-html-editor id='riClauseFormViewHTMLEditor1' #clauseHtmlEditor
-                                [(value)]="clauseText"
+                                [value]="clauseText()"
+                                (valueChange)="clauseText.set($event)"
                                 [readOnly]="isFieldReadOnly()"
                                 (onFocusIn)="helpModalListener(lang().COMMENTS_GLOBAL, 'Comments_Global')"
                 ></dx-html-editor>

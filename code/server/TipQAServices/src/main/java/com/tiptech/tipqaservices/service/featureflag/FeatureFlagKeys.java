@@ -12,4 +12,7 @@ public final class FeatureFlagKeys {
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
     public static final String SHOP_DATA_LABEL_MISSING_SEGMENTS_FIX = "com.deltek.tip.ac.2403085";
 
+    /** TFS 2703807 — RI clause comments memo load feedback. Remove after GA. */
+    public static final String RI_2703807 = "com.deltek.tip.ri.2703807";
+
 }

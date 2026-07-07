@@ -17,6 +17,8 @@ import { Enums } from "src/sm_client/app/components/common/enums-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import * as lodash from 'lodash';
 import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
@@ -51,7 +53,11 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     clauseEdited: boolean;
     memoLoading: boolean;
-    clauseText: string;
+    // Bug 2703807: must be a signal. This component is OnPush; clauseText is set from an async getMemoText()
+    // subscribe, and a plain field mutated inside an RxJS callback does not mark the view for check, so the
+    // dx-html-editor kept rendering the previous record's comments until a focus event triggered change
+    // detection. A signal .set() marks the OnPush view dirty so the editor repaints immediately.
+    clauseText = signal<string>('');
     clauseAttachSettings?: TipAttachmentSettings;
     codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
     clauseAttachmentBar = viewChild<TipAttachmentBarComponent>("clauseAttachment");
@@ -73,7 +79,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     constructor(riClauseFormViewService: RiClauseFormViewService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
+        private featureFlagService: FeatureFlagService) {
         super("riClauseFormView", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
 
         this.riClauseFormViewService = riClauseFormViewService;
@@ -175,6 +182,12 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
         };
 
         if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
+            // Bug 2703807: when the flag is ON, blank the editor immediately so the previously selected
+            // record's comments do not linger on screen while this record's memo is being fetched (the
+            // fetch shows the load panel). Flag OFF => original behavior (no pre-blank).
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.RI_2703807)) {
+                this.setClauseElement('');
+            }
             this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto )
                 .subscribe(data => {
                     if (data.message) {
@@ -190,7 +203,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     setClauseElement(memoHtml) {
         this.memoLoading = true;
-        this.clauseText = memoHtml;
+        this.clauseText.set(memoHtml);
         setTimeout(() => {
             this.memoLoading = false;
         }, 300);
@@ -262,7 +275,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             "clauseCode":       record,
             "isNew":            this.domain.newRecord,
             "textUpdated":      this.clauseEdited,
-            "memoText":         this.clauseText,
+            "memoText":         this.clauseText(),
             "businessUnit":     this.userData.businessUnit,
         };
         this.riClauseFormViewService.saveOrUpdateClauseCode(params)

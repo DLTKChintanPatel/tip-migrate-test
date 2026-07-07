@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2703807 — RI clause comments memo load feedback. Remove after GA. */
+  RI_2703807: 'com.deltek.tip.ri.2703807',
+
 } as const;
