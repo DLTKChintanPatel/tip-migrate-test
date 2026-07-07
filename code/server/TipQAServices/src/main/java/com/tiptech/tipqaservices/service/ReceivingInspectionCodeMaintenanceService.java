@@ -7,6 +7,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -201,6 +203,9 @@ import org.apache.commons.lang3.tuple.Pair;
 @Transactional
 @Scope("singleton")
 public class ReceivingInspectionCodeMaintenanceService {
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -1490,8 +1495,21 @@ public class ReceivingInspectionCodeMaintenanceService {
                 RiPgrpToCrit critRelRecord = new RiPgrpToCrit();
                 copyProperties(request.getPartGrpToCommCritList().get(i), critRelRecord);
                 List<RiPgrpToCrit> existingCriteria = criteriaDAO.getRiPartGroupToCritList(critRelRecord.getPartGroup(), critRelRecord.getCritCode(), critRelRecord.getWarehouse(), businessUnitList);
+                // Bug 2720355: a duplicate exists when ANOTHER row (different PK) already has the same
+                // unique key (PART_GROUP, CRIT_CODE, CRIT_CODE_ORDER, BUSINESS_UNIT) as the row being saved.
+                // The prior conditions only handled new rows / warehouse-specific records / size > 1, so
+                // editing an existing row's criteria to a value already present slipped through and hit the
+                // RI_PGRP_TO_CRIT001 unique-index violation. Comparing PKs blocks insert AND edit duplicates
+                // while still allowing an unchanged row to be re-saved (it matches only itself).
+                // Bug 2720355: flag ON => block insert AND edit duplicates on Save by comparing PKs;
+                // flag OFF => duplicateExists stays false so the original condition below is unchanged.
+                boolean duplicateExists = featureFlagService.isEnabled(FeatureFlagKeys.RI_2720355)
+                        && existingCriteria.stream().anyMatch(existing ->
+                        !java.util.Objects.equals(existing.getRiPgrpToCritPk(), critRelRecord.getRiPgrpToCritPk())
+                        && java.util.Objects.equals(existing.getCritCodeOrder(), critRelRecord.getCritCodeOrder()));
                 if(!request.getPartGrpToCommCritList().get(i).isIsDeleting()
-                        && ((request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
+                        && (duplicateExists
+                        || (request.getPartGrpToCommCritList().get(i).isIsCreating() && existingCriteria.size() > 0 )
                         || (existingCriteria.size() > 0 && !isNullorEmpty(existingCriteria.get(0).getWarehouse()))
                         || existingCriteria.size() > 1 )){
                     response.setMessage(PropertyUtil.getString("DUPLICATE_CRITERIA_EXISTS"));

@@ -20,6 +20,8 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 @Component({
     selector: 'ri-part-group-to-common-crit',
@@ -70,7 +72,8 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
-                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router,
+                private featureFlagService: FeatureFlagService) {
         super('riPartGroupToCommonCrit', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService,
                                                            ripartgrouptocommonrelationdomain, tipSharedService, router);
         super.activate();
@@ -225,14 +228,22 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "critCode") {
                 e.editorOptions.onValueChanged = (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
-                    const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
-                    if (currentCritCodes.includes(args.value)) {
-                        this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
-                        this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
+                    if (this.featureFlagService.isEnabled(FeatureFlagKeys.RI_2720355)) {
+                        // Bug 2720355: flag ON => do NOT run a duplicate check here. It fired prematurely during
+                        // Find Form selection / cell editing (before Save) and did not reliably block the duplicate
+                        // anyway. The duplicate is now validated and blocked on Save (backend
+                        // riPartGrpToCommonCritSaveOrUpdate returns DUPLICATE_CRITERIA_EXISTS).
                         e.row.data.critCode = args.value;
                         self.relationDataEdited = true;
+                    } else {
+                        const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
+                        if (currentCritCodes.includes(args.value)) {
+                            this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
+                            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            e.row.data.critCode = args.value;
+                            self.relationDataEdited = true;
+                        }
                     }
                 };
             }
@@ -461,14 +472,23 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     focusOutOfCriteCode(e:any, options:any ){
         let value = e.component.option('value').toUpperCase();
-        const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
-        if (currentCritCodes.includes(value)) {
-            this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
-            this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.RI_2720355)) {
+            // Bug 2720355: flag ON => removed the premature duplicate check here. Duplicates are validated
+            // and blocked on Save (backend), not during Find Form selection / cell focus-out.
             if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
                 options.data.critCode = value;
                 this.relationDataEdited = true;
+            }
+        } else {
+            const currentCritCodes = this.originalGridData.map(crit => crit.critCode);
+            if (currentCritCodes.includes(value)) {
+                this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
+                this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (options.data.critCode != value && (options.data.critCode != null && value != "")) {
+                    options.data.critCode = value;
+                    this.relationDataEdited = true;
+                }
             }
         }
     }

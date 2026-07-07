@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2720355 — RI part-group criteria duplicate check moved to Save. Remove after GA. */
+  RI_2720355: 'com.deltek.tip.ri.2720355',
+
 } as const;
