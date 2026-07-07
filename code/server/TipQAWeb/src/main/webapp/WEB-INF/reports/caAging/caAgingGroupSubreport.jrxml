@@ -195,7 +195,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[com.tiptech.tipqadatamodel.util.DelayTimeFormatter.format($F{totalDelayTime})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[com.tiptech.tipqadatamodel.util.DelayTimeFormatter.formatAgingDelay($F{totalDelayTime})]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

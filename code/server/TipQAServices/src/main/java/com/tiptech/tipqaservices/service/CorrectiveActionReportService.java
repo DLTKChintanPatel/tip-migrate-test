@@ -92,6 +92,7 @@ import com.tiptech.tipqadatamodel.dto.WhyPopUpDTO;
 import com.tiptech.tipqadatamodel.dto.CaGenericPop2ReportDTO;
 import com.tiptech.tipqadatamodel.interfaces.PopupReportData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.DelayTimeFormatter;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -110,6 +111,8 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -133,6 +136,7 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.imageio.ImageIO;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -230,6 +234,18 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private CommonCodeMaintService commonCodeMaintService;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
+
+    // TFS 2537816 (com.deltek.tip.ca.2537816): the CA Aging and CA Process Report delay columns
+    // render "D days, H hrs, M min" only when this flag is on; otherwise the legacy display is kept.
+    // Jasper expressions call DelayTimeFormatter (which cannot be Spring-injected), so the flag value
+    // is primed once at startup — the "read once at startup" contract shared by all TIP feature flags.
+    @PostConstruct
+    private void primeDelayTimeFormatFlag() {
+        DelayTimeFormatter.setNewFormatEnabled(featureFlagService.isEnabled(FeatureFlagKeys.CA_DELAY_TIME_FORMAT));
+    }
 
     // Bug 2653885 (reopened): "Print all CAs in current query" used to generate every CA inside a
     // single @Transactional. For large result sets that one transaction stayed open for several
