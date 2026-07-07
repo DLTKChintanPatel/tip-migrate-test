@@ -2,6 +2,8 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -381,6 +383,9 @@ import static java.util.stream.Collectors.toMap;
 public class ReceivingInspectionService {
 
     final static Logger logger = LogManager.getLogger(ReceivingInspectionService.class);
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -8174,7 +8179,11 @@ public class ReceivingInspectionService {
                 //gHostTransDisp.setInspId(riRecord.getRisn());
                 gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
-                    if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
+                    // Bug 2599355: flag ON => on a Delete action use the Costpoint DIT payment disposition;
+                    // flag OFF => skip this branch so the original disposition logic below is unchanged.
+                    if(featureFlagService.isEnabled(FeatureFlagKeys.RI_2599355) && "D".equals(riTransact.getAction()) && !isNullorEmpty(bu.getCostpointDitPaymentDisp())) {
+                        gHostTransDisp.setPaymentDisp(bu.getCostpointDitPaymentDisp());
+                    } else if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                         gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                     } else {
                         gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
@@ -8577,7 +8586,11 @@ public class ReceivingInspectionService {
                 //gHostTransDisp.setInspId(riRecord.getRisn());
                 //gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
                 if(isDeltekInterface) {
-                    if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
+                    // Bug 2599355: flag ON => on a Delete action use the Costpoint DIT payment disposition;
+                    // flag OFF => skip this branch so the original disposition logic below is unchanged.
+                    if(featureFlagService.isEnabled(FeatureFlagKeys.RI_2599355) && "D".equals(riTransact.getAction()) && !isNullorEmpty(bu.getCostpointDitPaymentDisp())) {
+                            gHostTransDisp.setPaymentDisp(bu.getCostpointDitPaymentDisp());
+                    } else if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
                             gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
                     } else {
                             gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
