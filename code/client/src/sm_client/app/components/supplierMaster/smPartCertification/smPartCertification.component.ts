@@ -36,6 +36,8 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 @Component({
     selector: 'sm-part-certification',
@@ -62,6 +64,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     buRecord: GBusinessUnit;
     commentAttachSettings: TipAttachmentSettings;
     commentText = signal<string>('');
+    // Bug 2641012: monotonically increasing token so only the latest memo fetch is applied.
+    private memoRequestSeq = 0;
     targetRow: SupplierPartCertificationDTO;
     selectedRowIndex: number;
     stateName: string;
@@ -88,8 +92,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     commentEditor = viewChild.required<DxHtmlEditorComponent>("commentEditor");
     smPartCertificationGrid = viewChild.required<GridComponent>('smPartCertificationGrid');
     partListGrid = viewChild.required<GridComponent>('partListGrid');
-    
-    constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+
+    constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router, private featureFlagService: FeatureFlagService) {
         super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService, router);
 
         // Effect for LazyLoadedChildHelper initialization
@@ -246,7 +250,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
-        
+
         this.smPartCertificationService.getSMPartCertificationData(params).subscribe(data => {
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -275,7 +279,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
-        
+
         this.smPartCertificationService.getPnCertParams(request).subscribe(data => {
             if (data.message) {
                 this.navigate(['/error'], { "data": this.getVariMessage(data.message) });
@@ -380,7 +384,17 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                         promise.then(() => {
                             this.targetRow = null;
                             this.selectedRowIndex = currentRow;
-                            this.savePartCertification(true).then(() => {
+                            // Bug 2641012: flag ON => a plain row selection must NOT POST the entire
+                            // certification grid. For suppliers with thousands of parts that save
+                            // can fail on an invalid part and abort the chained memo fetch, leaving
+                            // the previously-selected part's comments shown for every part. Only save
+                            // when the user actually edited cert data / comments / attachments.
+                            // Flag OFF => original behavior (always save on selection).
+                            let saveComplete: Promise<void> =
+                                (!this.featureFlagService.isEnabled(FeatureFlagKeys.SM_2641012) || this.domain.dataEdited)
+                                    ? this.savePartCertification(true)
+                                    : Promise.resolve();
+                            saveComplete.then(() => {
                                 if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                                     e.component.selectRowsByIndexes([this.selectedRowIndex]);
                                 }
@@ -493,6 +507,10 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     updateMemoText(rowData: SupplierPartCertificationDTO): void {
+        // Bug 2641012: tag each memo fetch and only apply the most recent one. Under load/lag a
+        // slow getMemoText for a previously-selected part could otherwise resolve last and
+        // overwrite the currently-selected part's comment, so every part shows the same comment.
+        const seq = ++this.memoRequestSeq;
         let commentTextReqDto: MemoRequestDTO = {
             "moduleType":   "G",
             "rStatus":      "A",
@@ -501,7 +519,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto).subscribe(data => {
-                this.commentText.set(data.text);
+                // Bug 2641012: flag ON => only apply the most recent memo fetch (seq guard) so a slow
+                // fetch for a previously-selected part cannot overwrite the current part's comment.
+                // Flag OFF => original behavior (always apply the response).
+                if (!this.featureFlagService.isEnabled(FeatureFlagKeys.SM_2641012) || seq === this.memoRequestSeq) {
+                    this.commentText.set(data.text);
+                }
             });
         } else {
             this.commentText.set('');
@@ -634,7 +657,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         let dataGrid: dxDataGrid = this.smPartCertificationGrid().getGridInstance();
         if (this.multipleSelection()) {
             dataGrid.option('selection.allowSelectAll', true);
-            dataGrid.option('selection.mode', 'multiple');      
+            dataGrid.option('selection.mode', 'multiple');
             dataGrid.option('selection.showCheckBoxesMode', 'always');
         } else {
             dataGrid.option('selection.mode', 'single');

@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2641012 — SM part certification comment overlap on selection. Remove after GA. */
+  SM_2641012: 'com.deltek.tip.sm.2641012',
+
 } as const;
