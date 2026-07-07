@@ -12,4 +12,7 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  /** TFS 2677044 — remove after GA. */
+  DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
+
 } as const;
