@@ -27,6 +27,8 @@ import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGr
 import { FindFormNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormNcRequestDTO.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
   selector: 'tip-nonconformance-find-form',
@@ -94,7 +96,7 @@ export class NonconformanceFindFormComponent implements OnInit {
     workCenterMRUValues: string[];
     customerNumberMRUValues: string[];
     ncNumberMRUValues: string[];
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private featureFlagService: FeatureFlagService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
@@ -250,6 +252,13 @@ export class NonconformanceFindFormComponent implements OnInit {
                 caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
+
+        // Bug 2581759: NC PN Cost / Part Extended Cost were missing from the column
+        // chooser, making both columns impossible to hide. Gate the addition so it
+        // can be toggled off if the new columns cause issues post-release.
+        if (!this.featureFlagService.isEnabled(FeatureFlagKeys.NC_COLUMN_CHOOSER_PN_COST_COLUMNS)) {
+            columns = columns.filter(c => typeof c === 'string' || (c.dataField !== 'ncPnCost' && c.dataField !== 'partExtendedCost'));
+        }
 
         return columns;
     }

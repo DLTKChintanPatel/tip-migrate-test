@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2581759 — NC Column Chooser: NC PN Cost and Part Extended Cost columns. */
+  NC_COLUMN_CHOOSER_PN_COST_COLUMNS: 'com.deltek.tip.nc.2581759',
+
 } as const;
