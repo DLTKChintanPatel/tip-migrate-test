@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -79,6 +81,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
     @Autowired
     private VersionInfoService versionInfoService;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -248,7 +253,13 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
         if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()) || agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOSAP.getValue())) {
             JsonNode erpProperties = JsonHelper.stringToJSON(interfaceProfile.getErpPropertiesString());
-            restConnectionRequestDTO.setTestUrl("/sap/bc/ping?sap-client=" + erpProperties.get("sapClientId").asLong());
+            // Bug 2701716: same leading-zero trimming defect as InterfaceSAPService — asLong()
+            // silently drops leading zeros (e.g. "040" -> "40"), so the pre-flight connection
+            // test pings the wrong SAP client. Use the exact configured string when the flag is on.
+            String sapClientIdForPing = featureFlagService.isEnabled(FeatureFlagKeys.SAP_CLIENT_ID_LEADING_ZERO_FIX)
+                    ? erpProperties.get("sapClientId").asText()
+                    : String.valueOf(erpProperties.get("sapClientId").asLong());
+            restConnectionRequestDTO.setTestUrl("/sap/bc/ping?sap-client=" + sapClientIdForPing);
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
         if(!"Connection Success!".equals(response.getMessage())) {

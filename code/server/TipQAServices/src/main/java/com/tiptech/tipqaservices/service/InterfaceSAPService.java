@@ -8,8 +8,11 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.JsonHelper;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +24,9 @@ import java.util.Map;
 @Scope("singleton")
 public class InterfaceSAPService extends InterfaceERPService {
     final static Logger logger = LogManager.getLogger(InterfaceSAPService.class);
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     public SimpleDateFormat timeStampFormatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
     public SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
@@ -132,7 +138,18 @@ public class InterfaceSAPService extends InterfaceERPService {
                 break;
         }
         if(sapClientIDMap.containsKey(agentInfo.getBusinessUnit())) {
-            agentUrl = agentUrl.replace("%SAP_CLIENT_ID%", sapClientIDMap.get(agentInfo.getBusinessUnit()).toString());
+            // Bug 2701716: sapClientIDMap now stores the client ID as the exact configured
+            // string (e.g. "040"), preserving leading zeros. When the flag is off, reproduce
+            // the pre-fix behavior of round-tripping through a long, which drops them.
+            String sapClientIdForUrl = sapClientIDMap.get(agentInfo.getBusinessUnit());
+            if (!featureFlagService.isEnabled(FeatureFlagKeys.SAP_CLIENT_ID_LEADING_ZERO_FIX)) {
+                try {
+                    sapClientIdForUrl = String.valueOf(Long.parseLong(sapClientIdForUrl));
+                } catch (NumberFormatException e) {
+                    // non-numeric client id — nothing to trim, fall through with original value
+                }
+            }
+            agentUrl = agentUrl.replace("%SAP_CLIENT_ID%", sapClientIdForUrl);
         } else {
             agentUrl = agentUrl.replace("sap-client=%SAP_CLIENT_ID%&", "");
         }
