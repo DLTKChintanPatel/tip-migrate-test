@@ -4,6 +4,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -287,6 +289,9 @@ public class NonconformanceService {
 
     @Autowired
     private AgingDAO agingDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
@@ -1838,7 +1843,12 @@ public class NonconformanceService {
         //  If SiteCodeValidate = "D", SupplierValidate = "V", and ActivateBySiteCode = "T"
         //  we want validation to fail if it's not valid. This is a case of bad setup
         //  in NC Type.
-        if (resultPair.isSuccessful && (fromInterface || (!fromInterface && userInfo.isActivateSupplierBySiteCode()))) {
+        // Bug 2452664: guard the userInfo (session-scoped bean) access so interface processing
+        // running on a background thread (no HTTP session) never touches it.
+        boolean activateBySiteCode = featureFlagService.isEnabled(FeatureFlagKeys.NC_SESSION_SCOPED_USERINFO_FIX)
+                ? (fromInterface || (!fromInterface && userInfo.isActivateSupplierBySiteCode()))
+                : (fromInterface || userInfo.isActivateSupplierBySiteCode());
+        if (resultPair.isSuccessful && activateBySiteCode) {
             resultPair = validationService.validateSupplierSite(aNonconformance.getSiteCode(), aNonconformance.getBusinessUnit(), validation, aNonconformance.getNcSupplier());
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.put("siteCode", validation.getText());
