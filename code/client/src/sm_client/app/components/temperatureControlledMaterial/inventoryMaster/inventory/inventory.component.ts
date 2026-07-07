@@ -244,6 +244,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     handleInventoryRecordChange() {
+        this.domain.suppressDataChanged = true;
         this.poNumChanged.set(false);
         if (this.domain.newRecord() && !this.domain.copyRecordWIP()) {
             this.domain.partNumberOnly.set(false);
@@ -289,6 +290,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.findStorageLocationOnBlur();
         }
         this.setAttachmentConfig();
+        setTimeout(() => { this.domain.suppressDataChanged = false; }, 0);
     }
 
     disableField() {
@@ -443,6 +445,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     dataChanged() {
+        if (this.domain.suppressDataChanged) {
+            return;
+        }
         this.domain.recordEdited = true;
     }
 
@@ -1613,6 +1618,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     updateExpirationDate() {
+        if (this.domain.suppressDataChanged) {
+            return;
+        }
         const record = this.record();
         if (record.shelfLife != null && record.shelfLife != undefined) {
             if (record.manufactureDate) {

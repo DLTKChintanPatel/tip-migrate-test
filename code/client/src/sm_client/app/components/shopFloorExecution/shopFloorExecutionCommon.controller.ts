@@ -4506,15 +4506,12 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else {
                    /*The original code here only processed gLotTransactMaterialGridDataList, silently
                      dropping snTransactMaterialGridDataList for project-level BUs. This left serialized
-                     inventory invisible in the Transact Material modal even after the server fix at
-                     ShopFloorService.java:6876. Mirror the SN handling from the !checkCustomerCode
-                     branch so SN-traced lower-level records render their inventory; lot path preserved.*/
-                    if (filter.serialnum) {
-                        result.snTransactMaterialGridDataList = result.snTransactMaterialGridDataList.filter(material => material.serialnum === filter.serialnum);
-                    }
-                    if (filter.lotNumber) {
-                        result.gLotTransactMaterialGridDataList = result.gLotTransactMaterialGridDataList.filter(material => material.lotNumber === filter.lotNumber);
-                    }
+                     inventory invisible in the Transact Material modal after the server fix at
+                     ShopFloorService.java:6876. Added SN handling from the !checkCustomerCode branch
+                     so SN-traced lower-level records render their inventory; lot path preserved.
+                     Removed incorrect client-side filtering (filter.serialnum/lotNumber) that was
+                     erroneously added in Bug 2650789 fix - these filter params are not sent to backend,
+                     and filtering was hiding valid inventory. Restores correct 2022-2026 behavior.*/
                     if (this.currentLowerRecord().traceBySerialNumber == "T"
                         && result.snTransactMaterialGridDataList
                         && result.snTransactMaterialGridDataList.length > 0) {

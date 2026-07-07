@@ -1736,21 +1736,24 @@ public class DmsBatchController {
         logger.info("DELA enabled status requested by user: {}", userInfo.getLoginId());
 
         try {
-            // Get GSetup record (menuHeading is typically "Global Product Parameters")
-            //com.tiptech.tipqadatamodel.domain.GSetup gSetup = gSetupDAO.getGSetup("Global Product Parameters");
             GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
             Map<String, Object> response = new HashMap<>();
 
+            // "installed" reflects the install-time choice captured in dela.properties → dela.enabled.
+            // Tied to the WAR's bundled config; cannot change without re-running the installer.
+            // Drives Dela TAB visibility in Global Product Parameters.
+            response.put("installed", delaEnabledFromProperties);
+
+            // "enabled" reflects the runtime G_SETUP.DELA_ENABLED column (admin-toggleable via Enable/Disable).
+            // Drives Dela chat ICON visibility in the header.
             if (gSetup != null && gSetup.getDelaEnabled() != null) {
-                // Convert Integer (1 or 0) to boolean
                 boolean enabled = gSetup.getDelaEnabled() == 1;
                 response.put("enabled", enabled);
-                logger.info("DELA enabled status: {}", enabled);
+                logger.info("DELA status: installed={} enabled={}", delaEnabledFromProperties, enabled);
             } else {
-                // Default to true if column doesn't exist yet or is null
                 response.put("enabled", true);
-                logger.info("DELA enabled status: true (default - column not found or null)");
+                logger.info("DELA status: installed={} enabled=true (column null — default)", delaEnabledFromProperties);
             }
 
             response.put("timestamp", new java.util.Date());
@@ -1759,7 +1762,9 @@ public class DmsBatchController {
         } catch (Exception e) {
             logger.error("Failed to get DELA enabled status", e);
             // On error, default to enabled (fail-safe: don't break existing functionality)
+            // installed is reported from the @Value field, which always has a definite value
             Map<String, Object> response = new HashMap<>();
+            response.put("installed", delaEnabledFromProperties);
             response.put("enabled", true);
             response.put("error", "Failed to read configuration: " + e.getMessage());
             response.put("timestamp", new java.util.Date());
