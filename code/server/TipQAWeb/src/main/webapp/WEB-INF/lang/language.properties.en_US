@@ -540,7 +540,7 @@ ALLOW_USERS_TO_REVERSE_CALIBRATION=Allow Reverse /Revise for a Calibration with 
 ALLOW_USERS_TO_REVERSE_PREVENTIVE_MAINTENANCE=Allow Reverse /Revise for a Preventive Maintenance with a Status of 'S' Started
 ALLOW_USERS_TO_SUBSCRIBE_TO_DOCUMENTS=Allow Users to Subscribe to Documents
 ALLOW_USERS_TO_UNCHECK_FAI_COMPLETE_FLAG_ON_A_PREVIOUSLY_SATISFIED_PARTIAL_CRITERIA=Allow users to uncheck FAI Complete Flag on a previously satisfied (Partial) Criteria
-ALLOW_USERS_WITH_EDIT_CAPABILITY_ACCESS_TO_ALL_UNLOCKED_FIELDS_ELSE_EDITING_LIMITED_TO_CONTAINMENT_ONLY=Allow Users with Edit Capability Access to All Unlocked Fields, else editing limited to Containment Only
+ALLOW_USERS_WITH_EDIT_CAPABILITY_ACCESS_TO_ALL_UNLOCKED_FIELDS_ELSE_EDITING_LIMITED_TO_CONTAINMENT_ONLY=Allow Users with Edit Capability to Edit All Unlocked Fields (when unchecked, editing is restricted to Containment Action fields only, regardless of per-tab Edit access)
 ALLOW_USER_AUTO_ASSIGN_CUST_SERIAL_NUM=Allow User to Auto-Assign Customer Serial Numbers
 ALLOW_USER_HOLD_NC=Allow user to hold a NC
 ALLOW_USER_MANAGE_FREEFORM_DATASET=Allow user to  manage Freeform Datasets within the Data Manager
@@ -3167,6 +3167,7 @@ DISMISS=Dismiss
 DISPLAY=THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT \= Display The Following Message On Check/ Transfer Out
 DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED=Display Advisory Message if Calibration Due Date is Recalculated during Out Transactions
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL=Display Advisory Message When Check Out of Consumable Material if the Quantity On Hand is Less Than the Quantity Being Checked Out
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL=Display Advisory Message When Check Out of Consumable Material if the Quantity On Hand is Less Than the Quantity Being Checked Out
 DISPLAY_DOC_PAST_DUE_DATE=Allow DM Viewer to display document with a past due Periodic Review date
 DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU=Display IP History, NC History, or Both for Begin / Continue and Edit Completed Inspection Menu Items
 DISPLAY_LABEL_SUPPLIER_BEFORE=Display Label "Supplier" Before Displaying the Supplier Name

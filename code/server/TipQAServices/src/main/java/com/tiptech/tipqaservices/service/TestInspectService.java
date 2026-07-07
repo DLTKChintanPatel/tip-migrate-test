@@ -396,7 +396,9 @@ public class TestInspectService {
         }
         MemoRequestDTO memoReq = new MemoRequestDTO();
         memoReq.setModuleType("SN");
-        memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
+        if(snSpecInstructions.getSpecInstMtsn() != null) {
+            memoReq.setMtsn(snSpecInstructions.getSpecInstMtsn());
+        }
         memoReq.setrStatus("A");
         return memoReq;
     }
@@ -1255,7 +1257,9 @@ public class TestInspectService {
             memoReq.setBusinessUnit(request.getBusinessUnit());
             memoReq.setrStatus("A");
             memoReq.setModuleType("SN");
-            memoReq.setMtsn(record.getSpecInstMtsn());
+            if(record.getSpecInstMtsn() != null) {
+                memoReq.setMtsn(record.getSpecInstMtsn());
+            }
             MemoResponseDTO memResp = memoService.getMemoText(memoReq, record.getBusinessUnit());
             if(!isNullorEmpty(memResp.getMemoHtml())) {
                 snSpecTextHtml = snSpecTextHtml.concat(memResp.getMemoHtml());

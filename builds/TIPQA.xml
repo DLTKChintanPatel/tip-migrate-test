@@ -520,10 +520,6 @@
             <name>default_tomcat_directory</name>
             <value>apache-tomcat</value>
         </setInstallerVariable>
-        <setInstallerVariable>
-            <name>delaEnabled</name>
-            <value>true</value>
-        </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
@@ -578,63 +574,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
-        <propertiesFileGet>
-            <file>${pre_installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <variable>previousDelaEnabled</variable>
-            <ruleList>
-                <isTrue>
-                    <value>${previousInstallDetected}</value>
-                </isTrue>
-                <fileExists>
-                    <path>${pre_installdir}\TipQAWeb\WEB-INF\classes\dela.properties</path>
-                </fileExists>
-            </ruleList>
-        </propertiesFileGet>
-        <setInstallerVariable>
-            <name>delaEnabled</name>
-            <value>1</value>
-            <ruleList>
-                <isTrue>
-                    <value>${previousDelaEnabled}</value>
-                </isTrue>
-            </ruleList>
-        </setInstallerVariable>
-        <showQuestion>
-            <default>yes</default>
-            <text>Do you want to install the DELA AI Assistant feature?
-
-DELA enables AI-powered document search and chat. It requires Python 3.10 or higher on this server.
-
-Select Yes to include DELA, or No to skip it.</text>
-            <title>DELA AI Chat Assistant</title>
-            <variable>delaEnabled</variable>
-            <ruleList>
-                <isFalse>
-                    <value>${previousDelaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </showQuestion>
-        <showText>
-            <height>500</height>
-            <text>DELA AI Assistant requires Python 3.10 or higher.
-
-If Python is already installed: required the below packages to install for Dela.
-
-If Python is not yet installed on this server:
-  1. Download Python 3.10+ from python.org
-  2. Select "Add Python to PATH" and "Install for all users"
-  3. After installing Python, run: pip install numpy vectorlite-py</text>
-            <title>Python Required for DELA</title>
-            <ruleList>
-                <isTrue>
-                    <value>${delaEnabled}</value>
-                </isTrue>
-                <isFalse>
-                    <value>${previousDelaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </showText>
         <setInstallerVariable>
             <name>domainName</name>
             <value>${env(USERDNSDOMAIN)}</value>
@@ -674,6 +613,30 @@ If Python is not yet installed on this server:
                 </compareTextLength>
             </ruleList>
         </setInstallerVariable>
+        <showText>
+            <title>Prerequisite: Python Runtime for the Dela Feature</title>
+            <text>The Dela feature requires a one-time installation of Python and two Python packages on every TIP web server. This must be completed before installing or upgrading TIP if Dela will be used.
+
+Required steps (perform on each TIP web server):
+
+1. Install Python 3.10 or higher.
+   - Download from https://www.python.org/downloads/ (or use your organization's approved package source).
+   - During installation on Windows, select "Add Python to PATH".
+   - Verify the installation by opening a command prompt and running:
+       python --version
+   - The output must show version 3.10 or higher.
+
+2. Install the required packages using pip. Run the following command in a command prompt:
+       pip install numpy vectorlite-py
+   - If multiple Python versions are present, ensure you use the pip associated with Python 3.10+
+     (for example, python -m pip install numpy vectorlite-py).
+   - Verify the packages installed successfully:
+       pip show numpy vectorlite-py
+
+3. Restart the TIPWEBAppServer service on each web server after Python and the packages are installed, so TIP can detect the runtime.
+
+NOTE: These steps must be repeated on all TIP web servers in the environment. If any web server is missing Python or the required packages, the Dela feature will not function on that server.</text>
+        </showText>
     </preInstallationActionList>
     <readyToInstallActionList>
         <setInstallerVariable>
@@ -1027,41 +990,6 @@ If Python is not yet installed on this server:
                 </ruleGroup>
             </ruleList>
         </unzip>
-        <propertiesFileSet>
-            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <value>true</value>
-            <ruleList>
-                <isTrue>
-                    <value>${delaEnabled}</value>
-                </isTrue>
-            </ruleList>
-        </propertiesFileSet>
-        <propertiesFileSet>
-            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
-            <key>dela.enabled</key>
-            <value>false</value>
-            <ruleList>
-                <isFalse>
-                    <value>${delaEnabled}</value>
-                </isFalse>
-            </ruleList>
-        </propertiesFileSet>
-        <!--
-            Re-pack the WAR with the installer's dela.enabled choice baked in.
-            Tomcat reads dela.properties from inside the WAR (docBase="...TipQAWeb.war"),
-            so writing dela.enabled to the extracted-directory copy alone has no effect —
-            Tomcat never reads from the extracted dir. By re-zipping the modified extracted
-            directory back into TipQAWeb.war, the user's Yes/No choice from the install
-            prompt actually reaches runtime. Both the extracted copy AND the WAR-internal
-            copy now have the same value. Preserves Tomcat auto-extract behavior, no
-            deployment-model change, no docBase change required.
-        -->
-        <runProgram>
-            <explanation>Re-pack TipQAWeb.war with installer's dela.enabled choice</explanation>
-            <program>powershell.exe</program>
-            <programArguments>-NoProfile -ExecutionPolicy Bypass -Command "if (Test-Path '${installdir}\TipQAWeb.war') { Remove-Item -Force '${installdir}\TipQAWeb.war' }; Compress-Archive -Path '${installdir}\TipQAWeb\*' -DestinationPath '${installdir}\TipQAWeb.war' -Force"</programArguments>
-        </runProgram>
         <unzip>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
@@ -1451,6 +1379,33 @@ If Python is not yet installed on this server:
                 </fileExists>
             </ruleList>
         </createDirectory>
+        <writeFile>
+            <path>${installdir}\TipQAWebMisc\featureflag.properties</path>
+            <ruleList>
+                <ruleGroup>
+                    <ruleEvaluationLogic>or</ruleEvaluationLogic>
+                    <ruleList>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>tomcat</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                        <compareValues>
+                            <logic>equals</logic>
+                            <value1>complete</value1>
+                            <value2>${autoInstall}</value2>
+                        </compareValues>
+                    </ruleList>
+                </ruleGroup>
+                <isFalse>
+                    <value>${onlyReplaceWarfile}</value>
+                </isFalse>
+                <fileExists>
+                    <negate>1</negate>
+                    <path>${installdir}\TipQAWebMisc\featureflag.properties</path>
+                </fileExists>
+            </ruleList>
+        </writeFile>
         <writeFile>
             <path>${installdir}\TipQAWebMisc\system.properties</path>
             <text>
