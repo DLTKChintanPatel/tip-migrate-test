@@ -1,4 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, viewChild, viewChildren, effect, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -624,7 +626,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     private stopFocusTracking: (() => void) | null = null;
 
-    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router) {
+    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router, private featureFlagService: FeatureFlagService) {
         super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopfloorexecutiondomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -5660,7 +5662,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.partRevision = this.domain.selectedWorkOrderData.partRevision ? this.domain.selectedWorkOrderData.partRevision : "";
         params.project = this.domain.selectedWorkOrderData.project ? this.domain.selectedWorkOrderData.project : "";
         params.jobDate = this.domain.selectedWorkOrderData.jobdate ? this.domain.selectedWorkOrderData.jobdate : null;
-        params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
+        // Bug 2643516: The Work Order Traveler Report is a work-order-level report. When "Show Routing
+        // Steps" is enabled, selectedWorkOrderData is an operation-step row (WorkOrderOperationsResponseDTO)
+        // that carries a work center; leaking it here makes the server filter the traveler-detail query by
+        // that single work center (WorkOrderDAO.getWorkOrderTravelerDetailRepor), which returns zero rows and
+        // surfaces "No Routing exists for this Work Order". Step scoping is handled separately via
+        // selectedWorkOrderStepsSnList, so the report must never inherit a step's work center.
+        // Flag ON => never inherit the step's work center; flag OFF => original behavior.
+        params.workCenter = this.featureFlagService.isEnabled(FeatureFlagKeys.SFE_2643516)
+            ? ""
+            : (this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "");
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial() ? this.printOneReportForEachSerial() : false;
         params.workOrderTemplateUsed = this.domain.selectedWorkOrderData.workOrderTemplateUsed ? this.domain.selectedWorkOrderData.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate

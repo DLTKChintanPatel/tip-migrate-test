@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2643516 — SFE work order traveler report work-center leakage. Remove after GA. */
+  SFE_2643516: 'com.deltek.tip.sfe.2643516',
+
 } as const;

@@ -9,6 +9,8 @@ package com.tiptech.tipqaservices.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
@@ -250,6 +252,9 @@ import static java.util.Objects.isNull;
 @Service(value = "WorkOrderService")
 @Scope("singleton")
 public class WorkOrderService {
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -1770,8 +1775,16 @@ public class WorkOrderService {
         }
         List<WorkOrderQueryResult> workOrderTravelerReportList = workOrderDAO.getWorkOrderQueryList(request, buList, null, true, maxLimit);
         for (WorkOrderQueryResult workOrder : workOrderTravelerReportList) {
+            // Bug 2643516: The Work Order Traveler Report is work-order-level and must never be filtered by a
+            // single operation-step work center. With "Show Routing Steps" on, the client previously leaked the
+            // selected step's work center into request.getWorkCenter(), which collapsed the traveler-detail query
+            // (getWorkOrderTravelerDetailRepor adds AND GWOPS.WORK_CENTER = :workCenter) to zero rows and produced
+            // a spurious "No Routing exists for this Work Order". Flag ON => pass null so this report is never
+            // WC-scoped; flag OFF => original behavior (pass request.getWorkCenter()).
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailList = workOrderDAO.getWorkOrderTravelerDetailRepor(workOrder.getWorkOrder(),
-                    workOrder.getBusinessUnit(), request.getSerialNmber(), request.getWorkCenter(), workOrder.getAuditTrailRevision(), buList);
+                    workOrder.getBusinessUnit(), request.getSerialNmber(),
+                    featureFlagService.isEnabled(FeatureFlagKeys.SFE_2643516) ? null : request.getWorkCenter(),
+                    workOrder.getAuditTrailRevision(), buList);
             List<WorkOrderTravelerDetailReportDTO> workOrderTravelerDetailReportData = prepareWorkOrderTravelerDataForReport(workOrderTravelerDetailList,
                     workOrder.getWorkOrder(), workOrder.getBusinessUnit(), request.getSerialNmber(), request);
             List<GSerialAssign> gSerialAssignList = gSerialAssignDAO.getGSerialAssignRecords(workOrder.getWorkOrder(), workOrder.getBusinessUnit());
