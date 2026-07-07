@@ -16,5 +16,6 @@ public final class FeatureFlagKeys {
      * (frontend key mirror: FeatureFlagKeys.IP_CLEAR_STALE_SELECTION_ON_STEP_SWITCH). Remove after GA.
      */
     public static final String IP_CLEAR_STALE_SELECTION_ON_STEP_SWITCH = "com.deltek.tip.ip.2641094";
+    public static final String SHOP_DATA_LABEL_MISSING_SEGMENTS_FIX = "com.deltek.tip.ac.2403085";
 
 }

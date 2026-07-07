@@ -14,5 +14,7 @@ export const FeatureFlagKeys = {
 
   // TFS 2641094 — clear stale IP header/Result selection on SFE Step Order (operation) switch.
   IP_CLEAR_STALE_SELECTION_ON_STEP_SWITCH: 'com.deltek.tip.ip.2641094',
+  /** TFS 2677044 — remove after GA. */
+  DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
 } as const;

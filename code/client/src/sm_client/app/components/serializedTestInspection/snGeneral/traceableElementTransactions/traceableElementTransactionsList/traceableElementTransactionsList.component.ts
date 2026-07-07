@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Router } from '@angular/router';import { TraceableElementTransactionsListService } from './traceableElementTransactionsList.service';
 import {TraceableElementTransactionsDomain, TraceableElementTransactionsDomainEventTypes} from '../traceableElementTransactions.domain';
@@ -29,6 +29,9 @@ export class TraceableElementTransactionsList extends BaseComponentController im
     sfeDomain: ShopFloorExecutionDomain;
     angularDataService: AngularDataService;
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
+
+    // Bumped after the grid data is reloaded so the OnPush list re-renders (e.g. on OPERATION_CHANGED).
+    refreshDataSource = signal<number>(0);
 
     // ViewChild as signal
     codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
@@ -96,12 +99,14 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                     } else {
                         this.domain.originalGridData = data.snTransHist;
                         this.clearDomainSelectedRow();
+                        this.refreshDataSource.update(val => val + 1);
                         this.focusElementById("barCodeInput", 0);
                     }
                 });
         } else {
             this.domain.originalGridData = [];
             this.clearDomainSelectedRow();
+            this.refreshDataSource.update(val => val + 1);
             this.focusElementById("barCodeInput", 0);
         }
     }

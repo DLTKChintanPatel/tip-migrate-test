@@ -106,7 +106,8 @@ export function initializeApp(restService: RestService, angularDataService: Angu
             window.localStorage.removeItem('whoApproved');
             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
         }
-        // Load the feature-flag snapshot once, after the user/session is validated (loadAll never rejects).
+        // Load the feature-flag snapshot once, after the user/session is validated.
+        // loadAll() never rejects, so it cannot block bootstrap.
         return Promise.resolve(userService.validateUser(data)).then(() => featureFlagService.loadAll());
     });
   }
