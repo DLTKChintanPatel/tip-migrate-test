@@ -1,68 +1,70 @@
-# Feature Flags in TIP — On-Prem Developer Guide
+# Feature Flags in TIP — On-Prem Guide
 
-A self-contained guide for developers working on **on-prem / local** TIP installs, where feature
-flags are driven by a **properties file** rather than the SST/LaunchDarkly cloud service.
-
-> For the cloud/SST workflow (dashboard, tenants, targeting, scheduling/caching), see
-> [`feature-flags-cloud.md`](./feature-flags-cloud.md); for the full reference (infrastructure,
-> Terraform, QE), see [`feature-flags.md`](./feature-flags.md). This document covers **on-prem mode only**.
+A self-contained guide for **on-prem** TIP installs. On-prem normally runs in **local (file) mode**:
+feature-flag values come from `featureflag.properties`.
 
 ---
 
 ## Table of Contents
-1. [How on-prem mode works](#how-on-prem-mode-works)
-2. [The properties file](#the-properties-file)
-3. [Using a flag (step by step)](#using-a-flag-step-by-step)
-4. [Changing a flag value at runtime](#changing-a-flag-value-at-runtime)
-5. [Troubleshooting](#troubleshooting)
-6. [Quick reference](#quick-reference)
+1. [How on-prem (local) mode works](#how-on-prem-local-mode-works)
+2. [The two featureflag.properties copies](#the-two-featureflagproperties-copies)
+3. [Disabling a flag for one customer (override)](#disabling-a-flag-for-one-customer-override)
+4. [Using a flag (step by step)](#using-a-flag-step-by-step)
+5. [Feature flag process (develop → release)](#feature-flag-process-develop--release)
+6. [When changes take effect](#when-changes-take-effect)
+7. [Troubleshooting](#troubleshooting)
+8. [Quick reference](#quick-reference)
 
 ---
 
-## How on-prem mode works
+## How on-prem (local) mode works
 
-The **same `FeatureFlagService`** runs in both cloud and on-prem; it picks its source
-**automatically from `featureflag.uri`**:
-
-- `featureflag.uri` **is set** → cloud / SST mode (see `feature-flags.md`).
-- `featureflag.uri` is **blank** → **on-prem / local mode** (this guide).
-
-In on-prem mode:
-- Flag values are read from **`featureflag.properties`** on the classpath.
-- **No** SST, **no** token, **no** HTTP, **no** scheduled refresh, **no** tenant or targeting.
-- A flag **not listed** in the file resolves to the **default passed in code** (`isEnabled(key, default)`).
-
-That's the whole model: *the file (or the code default) is the value.*
+- Flag values are read from **`featureflag.properties`**.
+- `isEnabled(flagKey)` returns `true` only when the flag is set `true`; a flag **not listed** in
+  either file resolves to **false**.
 
 ---
 
-## The properties file
+## The two featureflag.properties copies
 
-| | |
-|---|---|
-| **Source (edit here)** | `code/server/TipQAWeb/src/main/resources/featureflag.properties` |
-| **Deployed (runtime)** | `WEB-INF/classes/featureflag.properties` inside the exploded WAR |
-| **Format** | one line per flag — `<flagKey>=true|false` |
+In local mode, flags are read from **two files**, and the external one **overrides** the bundled one
+per-flag (same layering as `system.properties`):
 
-```properties
-# featureflag.properties (on-prem)
-com.deltek.tip.nc.2577001=true
-com.deltek.tip.sample.123456=false
-```
+| Copy | Location | Shipped by | Purpose |
+|---|---|---|---|
+| **Base (bundled)** | `WEB-INF/classes/featureflag.properties` (inside the WAR) | build / release | Defaults for the release. A certified feature's flag is turned **on** here. **Overwritten by every upgrade.** |
+| **External (override)** | `<install dir>/TipQAWebMisc/featureflag.properties` | installer (blank) | **Blank by default. Survives restarts and MR upgrades.** Customer-specific overrides live here. |
 
-Why `WEB-INF/classes` and not `WEB-INF/`: it's a **classpath resource**, and the code loads it via
-`getResourceAsStream("/featureflag.properties")`. Maven puts `src/main/resources` content onto the
-classpath (`WEB-INF/classes`), which is exactly where the classpath root is.
+**Precedence:** base loads first, then the external copy is overlaid — **external keys win**. The
+external file is resolved via `TIPWEB_INSTALL_DIR` (`<TIPWEB_INSTALL_DIR>/TipQAWebMisc/featureflag.properties`),
+mirroring how `system.properties` is layered (`PropertyUtil`).
 
-> ⚠️ A rebuild/redeploy **overwrites** the deployed copy from the source file. If you hand-edit
-> `WEB-INF/classes/featureflag.properties` directly, also change `src/main/resources/...` or your
-> edit is lost on the next redeploy.
+Source of the base file (for developers): `code/server/TipQAWeb/src/main/resources/featureflag.properties`
+(the build swaps `.prod` over it for release). The external file is created **blank** by the
+installer and is never overwritten on upgrade.
+
+---
+
+## Disabling a flag for one customer (override)
+
+This is the reason the external copy exists. When a released feature (flag `true` in the bundled
+copy) causes problems for a specific customer:
+
+1. On that customer's server, edit **`<install dir>/TipQAWebMisc/featureflag.properties`**:
+   ```properties
+   com.deltek.tip.sample.123456=false
+   ```
+2. **Restart Tomcat**.
+
+The flag is now off **for that installation only**. The bundled WAR copy is untouched, and because
+the external file lives outside the WAR (and is backed up/restored by the installer), the override
+**survives the next MR upgrade** — the fix won't be silently undone.
 
 ---
 
 ## Using a flag (step by step)
 
-### 1. Register the key (constants only — never a raw string)
+### 1. Register the key (constant — never a raw string)
 Backend — `FeatureFlagKeys.java`:
 ```java
 /** TFS 2577001 — remove after GA. */
@@ -74,14 +76,13 @@ export const FeatureFlagKeys = {
   NC_LINKED_REDESIGN: 'com.deltek.tip.nc.2577001',
 } as const;
 ```
-> The two registries aren't linked — keep the key **string** byte-identical in both files.
-> **Naming convention:** `com.deltek.tip.<ModuleName>.<TFSID>` (e.g. `com.deltek.tip.nc.2577001`).
+> Naming convention: `com.deltek.tip.<ModuleName>.<TFSID>`.
 
 ### 2. Gate backend code
 ```java
 @Autowired private FeatureFlagService featureFlagService;
 ...
-if (featureFlagService.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN, false)) {
+if (featureFlagService.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN)) {
     // new behavior
 } else {
     // existing behavior
@@ -89,49 +90,68 @@ if (featureFlagService.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN, false)) {
 ```
 
 ### 3. Gate frontend code
-Inject the cached `FeatureFlagService` and read synchronously (loaded once at bootstrap):
 ```ts
 constructor(private flags: FeatureFlagService) {}
 ...
-this.showNewThing = this.flags.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN, false);
+this.showNewThing = this.flags.isEnabled(FeatureFlagKeys.NC_LINKED_REDESIGN);
 ```
 ```html
 <div *ngIf="showNewThing"> … new UI … </div>
 ```
 
-### 4. Choose the default deliberately
-The default is what runs when the flag is **absent from the file** — which, on-prem, is the common
-case. So the default **is** the shipped behavior for any site that never edits the file.
-- New feature → default **`false`** (off until enabled).
-- Hiding/altering an existing element → default **`true`** (stays as-is until disabled).
+### 4. Set / retire the value
+- **Set** (release default): add `flagKey=true|false` to the bundled `featureflag.properties`.
+- **Retire**: remove the `isEnabled` calls + the key constants, and drop the line from the file.
 
-### 5. Set the value
-Add the line to `featureflag.properties` (see [Changing a flag value](#changing-a-flag-value-at-runtime)).
-A flag you never add to the file just keeps its code default — which is fine.
+> **One method, boolean only.** There is a single `isEnabled(flagKey)` — no default to pass. Returns
+> `true` only when the flag is ON; `false` otherwise.
 
-### 6. Retire the flag
-Remove the `if/else` / `isEnabled` calls, delete the constant from **both** `FeatureFlagKeys.java`
-and `feature-flag-keys.ts`, remove the line from `featureflag.properties`, then redeploy.
-
-> **Boolean only.** Both `isEnabled(key, default)` and the frontend cache deal in booleans
-> (`true`/`false`, case-insensitive). String-valued flags aren't supported end to end.
+### 5. Update TFS comment
+Update the flag details in the TFS comment under the respective work item.
 
 ---
 
-## Changing a flag value at runtime
+## Feature flag process (develop → release)
 
-The file is read **once and cached for the JVM's lifetime** — this one-time load is the intended
-behavior and is **consistent across all environments** (there is no per-call re-read). To change a
-value:
+The lifecycle of a flag, and who touches which file:
 
-1. Edit `featureflag.properties` (the **source** for redeploys; the deployed `WEB-INF/classes`
-   copy for an already-running server).
-2. **Restart** the server (or reload the webapp context).
-3. **Reload the browser** — the frontend loads `/featureflag/all` once per session at bootstrap, so
-   an already-open session keeps the old values until you log in / refresh again.
+1. **Develop & gate the code.** The developer registers the flag key in `FeatureFlagKeys.java`
+   (and `feature-flag-keys.ts` if the UI uses it) and gates the code with `isEnabled(KEY)`.
 
-> A no-restart runtime-reload mechanism (re-read on change without a restart) may be added later —
-> see the team's notes. Until then, a restart is required for an on-prem flag change to take effect.
+2. **Test locally — do NOT commit the flag file.** To try the feature, the developer edits the
+   working **`featureflag.properties`** locally (flag `true`/`false`) and tests both paths. They
+   **do not commit `featureflag.properties`** — only the code and the key constant are pushed.Update the flag details in the TFS comment under the respective work item.
+
+3. **QE verifies on the server.** QE gets the list of flags from TFS and deploys the build to a test server and edits
+   **`featureflag.properties`** from the deployed tomcat location **`<install dir>\TIPWEB\apache-tomcat\webapps\TipQAWeb\WEB-INF\classes\featureflag.properties`** , toggle the flag to true and restart the tomcat to verify the behavior.
+
+4. **Certify → record in `.prod`.** Once a flag passes QE and is approved for a release, its
+   production value is written into **`featureflag.properties.prod`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties.prod)` and **`featureflag.properties`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties)` — the release-owned
+   "what ships" file, which **is** committed.
+
+5. **Build ships** Fresh install build swaps `featureflag.properties.prod` over
+   `featureflag.properties`, so the WAR (`WEB-INF/classes/featureflag.properties`) is built with the
+   approved production values. This is the sense in which **`.prod` wins over the working file** —
+   the build *replaces* it (it is not a runtime override).
+
+6. **Customer override (post-release).** If a shipped flag misbehaves for one customer, support
+   edits the external **`<install dir>/TipQAWebMisc/featureflag.properties`**, which overrides the
+   bundled copy per-flag and survives restarts and MR upgrades — see
+   [Disabling a flag for one customer](#disabling-a-flag-for-one-customer-override).
+
+
+---
+
+## When changes take effect
+
+Both copies are read **once at startup** and cached (identical to `system.properties`), so **any**
+flag-file change — bundled or external — takes effect only after a **Tomcat restart**.
+
+| Change | To see it |
+|---|---|
+| Edit bundled `featureflag.properties` (dev) | rebuild/redeploy + restart |
+| Edit external `TipQAWebMisc/featureflag.properties` (customer override) | **restart Tomcat** |
+| Front-end reflects it | browser **reload / re-login** (the UI caches the snapshot at bootstrap) |
 
 ---
 
@@ -139,20 +159,23 @@ value:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Edited `featureflag.properties`, value didn't change | Values cached once at startup | **Restart** the server. Confirm you edited the file the running server actually serves. |
-| Flag always returns its default | Key not in the file, or typo in the key string | Add `<flagKey>=true|false`; verify the key matches `FeatureFlagKeys.java` exactly. |
-| Edit lost after redeploy | You edited `WEB-INF/classes`, not the source | Edit `src/main/resources/featureflag.properties` too. |
-| Frontend doesn't reflect the change | Frontend caches the snapshot at bootstrap | **Reload the browser** / re-login after the server picks up the new value. |
-| No feature-flag log lines | Root appenders are ERROR-threshold; logger missing | Ensure the `com.tiptech.tipqaservices.service.featureflag` logger exists in the **deployed** `log4j2.xml` (auto-reloads ~120s). Only WARN+ is emitted. |
-| Can't find the file in the WAR | Looking in `WEB-INF/` | It's at `WEB-INF/classes/featureflag.properties` (classpath resource). |
+| Flag always returns false | Key not in either file (or typo), so it uses the code default | Add `flagKey=true` to the appropriate file; verify the key matches `FeatureFlagKeys` exactly |
+| External override didn't take effect | Values cached at startup; or `TIPWEB_INSTALL_DIR` not set | **Restart** Tomcat; confirm `TIPWEB_INSTALL_DIR` points at the install dir and `TipQAWebMisc/featureflag.properties` exists |
+| Override lost after MR upgrade | Edited the **bundled** copy instead of the external one | Edit `<install dir>/TipQAWebMisc/featureflag.properties` — only that copy survives upgrades |
+| Front-end doesn't reflect the change | UI caches the snapshot at bootstrap | **Reload / re-login** after the server restart |
+| No feature-flag log lines | Root appenders are ERROR-threshold | Ensure the `com.tiptech.tipqaservices.service.featureflag` logger exists in the deployed `log4j2.xml`; only WARN+ is emitted |
+
+### Verify what TIP sees
+From a **logged-in browser session**, open `http://<host>/TipQAWeb/featureflag/all` — it returns the
+full `{flagKey: value}` map (in local mode, the merged base + external result). Session-authenticated.
 
 ---
 
 ## Quick reference
 
-- **Mode trigger:** `featureflag.uri` blank → on-prem.
-- **Value source:** `featureflag.properties` (`WEB-INF/classes/`), else the code default.
-- **Edit here:** `code/server/TipQAWeb/src/main/resources/featureflag.properties`.
-- **Change takes effect:** after a **restart** + browser reload.
-- **Gate code:** `featureFlagService.isEnabled(FeatureFlagKeys.X, default)` (boolean only).
+- **Mode:** `featureflag.uri` blank → local (file) mode; set → SST (see `feature-flags-cloud.md`).
+- **Value source (local):** `WEB-INF/classes/featureflag.properties` (base) **+** `TipQAWebMisc/featureflag.properties` (external override, wins).
+- **Customer override:** edit `<install dir>/TipQAWebMisc/featureflag.properties` → **restart Tomcat**. Survives MR upgrades; bundled copy does not.
+- **Loaded:** once at startup (restart to apply) — same as `system.properties`.
+- **Gate code:** `featureFlagService.isEnabled(KEY)` — single method, false unless the flag is ON.
 - **Keys live in:** `FeatureFlagKeys.java` (backend) and `feature-flag-keys.ts` (frontend) — same string.
