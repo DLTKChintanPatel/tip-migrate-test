@@ -7308,6 +7308,10 @@ public class NonconformanceService {
         updateNc(session, ncRecord, req.getReassignComntText(), true, "REASSIGN", req.getCcLoginId(), false, false);
         Nonconform nonconform = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
         nonconform.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconform.getNcWhoResp(), req.getBusinessUnit()));
+        // ncPnDesc is a non-db field the DAO does not populate; set it so the Part Description is not
+        // blanked on the client when the reassigned record replaces the loaded one. Bug 2669857
+        GItemMaster part = getItemMaster(nonconform.getNcPn(), nonconform.getBusinessUnit());
+        nonconform.setNcPnDesc(nonNull(part) ? part.getPartDesc() : "");
         response.setNcRecord(nonconform);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit(), session);
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {
