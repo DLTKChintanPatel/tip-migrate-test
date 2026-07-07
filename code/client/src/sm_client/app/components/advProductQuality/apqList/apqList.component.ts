@@ -20,6 +20,8 @@ import lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
@@ -60,7 +62,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public router: Router) {
+        public advProductQualityService: AdvProductQualityService, public router: Router,
+        private featureFlagService: FeatureFlagService) {
         super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
       
         this.apqListService = apqListService;
@@ -85,11 +88,13 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                 "label":   'SHOW_TASK_PLANNING_DETAIL',
                 "val":     this.domain.showTaskPlanningDetail
             };
-            this.domain.addCol.activeNullOption = {
-                "display": false,
-                "label":   'ACTIVE',
-                "val":     null
-            };
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
+                this.domain.addCol.activeNullOption = {
+                    "display": false,
+                    "label":   'ACTIVE',
+                    "val":     null
+                };
+            }
         }
         this.addCol = this.domain.addCol;
 

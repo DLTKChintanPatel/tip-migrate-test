@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -143,6 +145,9 @@ public class FailureModeEffectsService extends BaseDAO {
     private FailureModeEffectsDAO failureModeEffectsDAO;
 
     @Autowired
+    private FeatureFlagService featureFlagService;
+
+    @Autowired
     private UserInfo userInfo;
 
     @Autowired
@@ -254,10 +259,12 @@ public class FailureModeEffectsService extends BaseDAO {
         String cond = projectAccess.createProjectSQL("FME_RECORD.FME_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        if ("A".equals(request.getrStatus())) {
-            qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS NOT IN ('CLS', 'VD') ");
-        } else if ("I".equals(request.getrStatus())) {
-            qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS IN ('CLS', 'VD') ");
+        if (featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
+            if ("A".equals(request.getrStatus())) {
+                qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS NOT IN ('CLS', 'VD') ");
+            } else if ("I".equals(request.getrStatus())) {
+                qOptions.getCriteria().add("AND FME_RECORD.FME_STATUS IN ('CLS', 'VD') ");
+            }
         }
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();

@@ -26,6 +26,8 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LoadResultObject } from 'devextreme/common/data';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     selector: 'dm-list',
@@ -69,7 +71,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
     dmListGridCustomStore = signal<CustomStore>(null);
     isGridContentReadyExecuted = signal<boolean>(false);
 
-    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router,
+            private featureFlagService: FeatureFlagService) {
             super("dmList", domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
@@ -93,7 +96,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         }
         this.autoload.set((this.domain.dmResults().length > 0 || this.passedQuery) ? false : true);
 
-        if (!this.domain.addCol) {
+        if (!this.domain.addCol && this.featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
             this.domain.addCol = {
                 "activeNullOption": {
                     "display": false,

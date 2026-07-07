@@ -24,6 +24,8 @@ import { isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     templateUrl: './rskList.html',
@@ -58,7 +60,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
     rskListGridData: any;
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
-        public notificationService: NotificationService, router: Router, public riskManagementService: RiskManagementService) {
+        public notificationService: NotificationService, router: Router, public riskManagementService: RiskManagementService,
+        private featureFlagService: FeatureFlagService) {
         super('rskList', domain, tipSharedService, notificationService, riskManagementService, router);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
 
@@ -68,13 +71,15 @@ export class RskListComponent extends RiskManagementCommonController implements 
                     "display": true,
                     "label":   'SHOW_TASK_PLANNING_DETAIL',
                     "val":     this.domain.showTaskPlanningDetail
-                },
-                "activeNullOption": {
+                }
+            };
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
+                this.domain.addCol.activeNullOption = {
                     "display": false,
                     "label":   'ACTIVE',
                     "val":     null
-                }
-            };
+                };
+            }
         }
         this.addCol = this.domain.addCol;
 

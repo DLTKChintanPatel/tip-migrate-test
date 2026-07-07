@@ -17,6 +17,8 @@ import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeLi
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 @Component({
     selector: 'fme-list',
@@ -49,7 +51,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             public domain: FailureModeEffectsDomain, 
             public failureModeEffectsService: FailureModeEffectsService,
             public tipSharedService: TipSharedService,
-            public notificationService: NotificationService, router: Router) {
+            public notificationService: NotificationService, router: Router,
+            private featureFlagService: FeatureFlagService) {
         super('fmeList', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
@@ -77,7 +80,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         if (!this.domain.addCol) {
             this.domain.addCol = {};
             this.domain.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_FMEA_DETAIL" };
-            this.domain.addCol.activeNullOption = { "display": false, "label": 'ACTIVE', "val": null };
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
+                this.domain.addCol.activeNullOption = { "display": false, "label": 'ACTIVE', "val": null };
+            }
         }
         this.addCol = this.domain.addCol;
         this.queryArg = {

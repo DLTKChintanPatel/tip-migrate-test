@@ -3,6 +3,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AdvProductQualityDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.ApqEscalationDAO;
@@ -145,6 +147,9 @@ public class AdvProductQualityService extends BaseDAO {
     private AdvProductQualityDAO advProductQualityDAO;
 
     @Autowired
+    private FeatureFlagService featureFlagService;
+
+    @Autowired
     private UserInfo userInfo;
 
     @Autowired
@@ -259,10 +264,12 @@ public class AdvProductQualityService extends BaseDAO {
         String cond = projectAccess.createProjectSQL("APQ_RECORD.APQ_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        if ("A".equals(request.getrStatus())) {
-            qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS NOT IN ('CLS', 'VD') ");
-        } else if ("I".equals(request.getrStatus())) {
-            qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS IN ('CLS', 'VD') ");
+        if (featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES)) {
+            if ("A".equals(request.getrStatus())) {
+                qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS NOT IN ('CLS', 'VD') ");
+            } else if ("I".equals(request.getrStatus())) {
+                qOptions.getCriteria().add("AND APQ_RECORD.APQ_STATUS IN ('CLS', 'VD') ");
+            }
         }
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();

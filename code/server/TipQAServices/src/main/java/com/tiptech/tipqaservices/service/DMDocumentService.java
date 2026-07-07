@@ -8,6 +8,8 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -236,6 +238,9 @@ public class DMDocumentService {
 
     @Autowired
     private AgingService agingService;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
@@ -3075,9 +3080,10 @@ public class DMDocumentService {
         if (!isNullorEmpty(programCodeAllowDenySql)) {
             qOptions.getCriteria().add(programCodeAllowDenySql);
         }
-        if ("A".equals(req.getrStatus())) {
+        boolean includeInactiveTypesEnabled = featureFlagService.isEnabled(FeatureFlagKeys.QUERYBUILDER_INCLUDE_INACTIVE_TYPES);
+        if (includeInactiveTypesEnabled && "A".equals(req.getrStatus())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ('OBS', 'VD') ");
-        } else if ("I".equals(req.getrStatus())) {
+        } else if (includeInactiveTypesEnabled && "I".equals(req.getrStatus())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS IN ('OBS', 'VD') ");
         } else if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
             qOptions.getCriteria().add("AND DM_DOCUMENT.DM_STATUS NOT IN ( 'OBS', 'VD' )");
