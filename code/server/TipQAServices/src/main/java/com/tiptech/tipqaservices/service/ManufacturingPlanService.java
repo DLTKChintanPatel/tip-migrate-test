@@ -181,6 +181,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
@@ -223,7 +224,7 @@ public class ManufacturingPlanService {
     private GdProgramToLoginDAO gdProgramToLoginDAO;
 
     @Autowired
-    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private BusinessUnitService businessUnitService;
