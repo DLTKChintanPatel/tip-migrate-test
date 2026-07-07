@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2618913 — Data Segment Query: expose all segment types regardless of Applies-To. Remove after GA. */
+  DATA_SEGMENT_QUERY_ALL_SEGMENT_TYPES: 'com.deltek.tip.dataSegment.2618913',
+
 } as const;

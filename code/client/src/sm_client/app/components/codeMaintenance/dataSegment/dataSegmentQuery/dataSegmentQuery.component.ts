@@ -14,6 +14,8 @@ import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 @Component({
     selector: 'data-segment-query',
@@ -57,7 +59,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     userData                : any;
     warningMessage          : string;
 
-    constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, protected router: Router, private featureFlagService: FeatureFlagService) {
         super('dataSegmentQuery', tipSharedService, datasegmentdomain, router);
         super.activate();
 
@@ -142,6 +144,21 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     }
 
     filterSegmentTypeList() {
+        // Bug 2618913 (flag: DATA_SEGMENT_QUERY_ALL_SEGMENT_TYPES): the Query tab is a SEARCH
+        // surface - the "Applies To" checkboxes are independent search filters, not properties of
+        // a record being created. The legacy logic hid customDataCalculation / spcDataEntry /
+        // timeLapseEvent / timeControlled / recordAsset whenever "Applies To Operation" wasn't
+        // checked, so those segments could not be queried by type (while the Find Data Segment
+        // dialog, which has no such gate, showed them). When the flag is ON, show all types for
+        // the selected data capture level, matching the Find Data Segment dialog.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.DATA_SEGMENT_QUERY_ALL_SEGMENT_TYPES)) {
+            let sortedSegmentTypeList = (this.dataCaptureLevel == 'P')
+                ? this.pieceSegmentTypeList.slice()
+                : this.segmentTypeList.slice();
+            return sortedSegmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
+        }
+
+        // Legacy behavior (flag OFF)
         let sortedSegmentTypeList = [];
         if (this.dataCaptureLevel == 'P') {
             sortedSegmentTypeList = this.pieceSegmentTypeList.slice();
