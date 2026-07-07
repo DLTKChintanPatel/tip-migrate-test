@@ -14,5 +14,7 @@ export const FeatureFlagKeys = {
 
   // TFS 2618951 — show Defect Location as "code - description" in the NC Discrepancy screen.
   NC_DEFECT_LOCATION_CODE_DESC: 'com.deltek.tip.nc.2618951',
+  /** TFS 2677044 — remove after GA. */
+  DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
 } as const;

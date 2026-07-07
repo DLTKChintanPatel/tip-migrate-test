@@ -3165,6 +3165,7 @@ DISMISS=해고하다
 DISPLAY=THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT \= 체크/이체 시 다음 메시지 표시
 DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED=아웃 트랜잭션 중에 보정 기한이 다시 계산되는 경우 주의 메시지 표시
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL=보유 수량이 체크아웃 중인 수량보다 적은 경우 소모성 자재를 체크아웃할 때 주의 메시지 표시
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL=보유 수량이 체크아웃 중인 수량보다 적은 경우 소모성 자재를 체크아웃할 때 주의 메시지 표시
 DISPLAY_DOC_PAST_DUE_DATE=DM Viewer가 기한이 지난 정기 검토 날짜가 있는 문서를 표시하도록 허용
 DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU=시작/계속 및 완료된 검사 메뉴 항목 편집을 위한 IP 기록, NC 기록 또는 둘 다 표시
 DISPLAY_LABEL_SUPPLIER_BEFORE=공급자 이름을 표시하기 전에 "공급자" 레이블 표시
