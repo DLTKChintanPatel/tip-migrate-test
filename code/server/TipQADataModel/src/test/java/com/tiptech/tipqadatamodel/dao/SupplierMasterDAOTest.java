@@ -84,7 +84,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -116,7 +116,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -139,7 +139,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -157,7 +157,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -179,7 +179,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -205,7 +205,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             Pair<Long, List<SupplierListResultDTO>> result = supplierMasterDAO.getSupplierList(
-                businessUnits, buInfo, qOptions, req);
+                businessUnits, buInfo, qOptions, req, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -229,7 +229,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             CteQueryResponseDTO result = supplierMasterDAO.getSupplierListCTE(
-                cteName, qOptions, siteCodeActivated, compositeKeyExpression);
+                cteName, qOptions, siteCodeActivated, compositeKeyExpression, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -254,7 +254,7 @@ class SupplierMasterDAOTest extends BaseDAOTest {
 
             // When
             CteQueryResponseDTO result = supplierMasterDAO.getSupplierListCTE(
-                cteName, qOptions, siteCodeActivated, compositeKeyExpression);
+                cteName, qOptions, siteCodeActivated, compositeKeyExpression, true);
 
             // Then
             assertThat(result).isNotNull();
@@ -264,6 +264,25 @@ class SupplierMasterDAOTest extends BaseDAOTest {
             assertThat(result.getQueryString()).contains("SITE_CODE");
             // When the BU IS managed by site code, one row per site is intended, so the
             // representative-site collapse must NOT be applied.
+            assertThat(result.getQueryString()).doesNotContain("SELECT MIN(GVS_REP.G_VENDOR_SITES_PK)");
+        }
+
+        @Test
+        @DisplayName("TFS 2555393 feature flag OFF: collapse absent even when BU not site-managed")
+        void shouldNotCollapseWhenFeatureFlagDisabled() {
+            // Given: BU not managed by site code, but the com.deltek.tip.sm.2555393 flag is OFF
+            String cteName = "supplierListCte";
+            QueryOptionsDTO qOptions = createQueryOptionsDTO();
+            boolean siteCodeActivated = false;
+            String compositeKeyExpression = "CONCAT(G_VENDOR.G_VENDOR_PK, '|', G_VENDOR_SITES.G_VENDOR_SITES_PK)";
+
+            // When: collapseNonSiteManagedSupplierRows = false (feature disabled)
+            CteQueryResponseDTO result = supplierMasterDAO.getSupplierListCTE(
+                cteName, qOptions, siteCodeActivated, compositeKeyExpression, false);
+
+            // Then: the pre-fix (unconditional) join is used — no representative-site collapse.
+            assertThat(result).isNotNull();
+            assertThat(result.getQueryString()).contains("LEFT JOIN G_VENDOR_SITES");
             assertThat(result.getQueryString()).doesNotContain("SELECT MIN(GVS_REP.G_VENDOR_SITES_PK)");
         }
     }

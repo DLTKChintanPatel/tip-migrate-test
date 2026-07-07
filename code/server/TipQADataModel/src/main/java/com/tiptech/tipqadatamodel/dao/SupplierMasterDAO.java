@@ -137,7 +137,8 @@ public class SupplierMasterDAO extends BaseDAO{
     }
 
     public Pair<Long, List<SupplierListResultDTO>> getSupplierList(List<String> businessUnits, SupplierBySiteCodeDTO buInfo,
-                                                                   QueryOptionsDTO qOptions, QueryRequestDTO req) {
+                                                                   QueryOptionsDTO qOptions, QueryRequestDTO req,
+                                                                   boolean collapseNonSiteManagedSupplierRows) {
         String compositeKeyExpression = getCompositeKeyExpression(qOptions.getJoins());
         boolean siteCodeActivated = "T".equals(buInfo.getActivateSupplierBySiteCode());
         List<String> buList = new ArrayList<>(businessUnits);
@@ -146,7 +147,7 @@ public class SupplierMasterDAO extends BaseDAO{
         }
 
         CteQueryResponseDTO supplierListCte = getSupplierListCTE("supplierListCte", qOptions, siteCodeActivated,
-                compositeKeyExpression);
+                compositeKeyExpression, collapseNonSiteManagedSupplierRows);
 
         modifySrStatCriteria(qOptions.getCriteria());
 
@@ -199,7 +200,7 @@ public class SupplierMasterDAO extends BaseDAO{
     }
 
     public CteQueryResponseDTO getSupplierListCTE(String cteName, QueryOptionsDTO qOptions, boolean siteCodeActivated,
-                                                  String compositeKeyExpression) {
+                                                  String compositeKeyExpression, boolean collapseNonSiteManagedSupplierRows) {
         StringBuilder sql = new StringBuilder(8192);
         sql.append(" ").append(cteName).append(" AS (\n");
         sql.append(getSelectQueryForSupplierList(qOptions.getSelects(), siteCodeActivated, compositeKeyExpression));
@@ -210,7 +211,8 @@ public class SupplierMasterDAO extends BaseDAO{
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
-        if (!siteCodeActivated) {
+        if (!siteCodeActivated && collapseNonSiteManagedSupplierRows) {
+            // TFS 2555393 (feature-flagged by com.deltek.tip.sm.2555393):
             // When the Business Unit is NOT managed by site code, no site column is shown in the
             // grid, yet this join still fans the result to one row per active site. That makes a
             // single supplier appear on multiple identical-looking rows (and inflates the paginated
@@ -1099,7 +1101,9 @@ public class SupplierMasterDAO extends BaseDAO{
         QueryRequestDTO req = new QueryRequestDTO();
         req.setrStatus("A");
 
-        Pair<Long, List<SupplierListResultDTO>> resultPair = getSupplierList(businessUnits, buInfo, qOptions, req);
+        // getVNumbers only needs the distinct set of supplier V_NUMBERs; the TFS 2555393 site-row
+        // collapse does not change that set, so this internal path always uses the collapsed form.
+        Pair<Long, List<SupplierListResultDTO>> resultPair = getSupplierList(businessUnits, buInfo, qOptions, req, true);
         return emptyIfNull(resultPair.getRight()).stream().map(SupplierListResultDTO::getSupplier).toList();
     }
 

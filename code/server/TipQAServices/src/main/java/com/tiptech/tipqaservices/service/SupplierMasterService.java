@@ -283,6 +283,9 @@ public class SupplierMasterService {
     private SupplierMasterDAO supplierMasterDAO;
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private GVendorDAO gVendorDAO;
 
     @Autowired
@@ -589,7 +592,11 @@ public class SupplierMasterService {
         if (Boolean.TRUE.equals(req.getQueryLbu())) {
             businessUnits.addAll(businessUnitService.getChildBusinessUnits(businessUnit));
         }
-        Pair<Long, List<SupplierListResultDTO>> resultPair = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req);
+        // TFS 2555393 — feature-flag gate for the Supplier Master duplicate-row collapse (BUs not
+        // managed by site code). When disabled, the DAO keeps the pre-fix (unconditional) join.
+        boolean collapseNonSiteManagedSupplierRows = featureFlagService.isEnabled(
+                com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.SUPPLIER_MASTER_SITE_ROW_COLLAPSE);
+        Pair<Long, List<SupplierListResultDTO>> resultPair = supplierMasterDAO.getSupplierList(businessUnits, buInfo, qOptions, req, collapseNonSiteManagedSupplierRows);
         List<SupplierListResultDTO> temp = resultPair.getRight();
         List<SupplierListResultDTO> supList = new ArrayList<>();
 

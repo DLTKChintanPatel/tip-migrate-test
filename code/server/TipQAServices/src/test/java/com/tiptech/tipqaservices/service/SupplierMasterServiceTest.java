@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -61,6 +62,9 @@ class SupplierMasterServiceTest extends BaseServiceTest {
     @Mock
     private UserInfo userInfo;
 
+    @Mock
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
     @InjectMocks
     private SupplierMasterService supplierMasterService;
 
@@ -86,7 +90,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
         lenient().when(queryService.processQuery(anyString(), anyString())).thenReturn(queryOptionsDTO);
         lenient().when(businessUnitService.getChildBusinessUnits(anyString())).thenReturn(Arrays.asList("BU002"));
         lenient().when(utilService.hasSupplierSiteCodeAccess(anyString(), anyString())).thenReturn(true);
-        lenient().when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, mockSupplierList));
+        lenient().when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(2L, mockSupplierList));
         logger.info("SupplierMasterServiceTest setup completed successfully");
     }
 
@@ -121,7 +125,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
 
             verify(supplierMasterDAO).getSupplierBySiteCode("BU001");
             verify(queryService).processQuery("SUPPLIER_SEARCH", "");
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -135,7 +139,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("REG001", "Regular Supplier 1", "F", "F"),
                 createSupplierListResultDTO("REG002", "Regular Supplier 2", "F", "F")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, nonCalibrationSuppliers));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(2L, nonCalibrationSuppliers));
 
             SupplierListResponseDTO result = supplierMasterService.getSupplierList(queryRequestDTO);
 
@@ -148,7 +152,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 .anyMatch(s -> "T".equals(s.getCalibrationSupplier()));
             assertThat(hasCalibrationSupplier).isFalse();
 
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -164,7 +168,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThat(result.getSupplierListResponseDTO()).isNotEmpty();
             
             verify(businessUnitService).getChildBusinessUnits("BU001");
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001", "BU002")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001", "BU002")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -180,7 +184,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThat(result.getSupplierListResponseDTO()).isNotEmpty();
             
             verify(businessUnitService, never()).getChildBusinessUnits(anyString());
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -200,7 +204,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThat(result.getSupplierListResponseDTO()).isNotEmpty();
             
             verify(userInfo).getSuppliers();
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), any(QueryOptionsDTO.class), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), any(QueryOptionsDTO.class), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -247,7 +251,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("CAL001", "Calibration Supplier 1", "T", "T", "BU001"),
                 createSupplierListResultDTO("REG001", "Regular Supplier 1", "F", "F", "BU002")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, mixedSuppliers));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(2L, mixedSuppliers));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -278,7 +282,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
         @Test
         @DisplayName("Should handle empty supplier list")
         void shouldHandleEmptySupplierList() throws Throwable {
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(0L, new ArrayList<SupplierListResultDTO>()));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(0L, new ArrayList<SupplierListResultDTO>()));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -290,7 +294,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThat(result.getSupplierListResponseDTO()).isEmpty();
             assertThat(result.getTotalCount()).isEqualTo(0L);
             
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(supplierBySiteCodeDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -326,7 +330,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("CAL001", "Calibration Supplier 1", "T", "T"),
                 createSupplierListResultDTO("CAL002", "Calibration Supplier 2", "T", "T")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, calibrationSuppliers));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(2L, calibrationSuppliers));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -351,7 +355,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("REG001", "Regular Supplier 1", "F", "F"),
                 createSupplierListResultDTO("REG002", "Regular Supplier 2", "F", "F")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(2L, regularSuppliers));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(2L, regularSuppliers));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -377,7 +381,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("REG001", "Regular Supplier 1", "F", "F"),
                 createSupplierListResultDTO("CAL002", "Calibration Supplier 2", "T", "F") // Calibration but no suppress escalation
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(3L, mixedSuppliers));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(3L, mixedSuppliers));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -427,7 +431,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             for (int i = 0; i < 10000; i++) {
                 largeSupplierList.add(createSupplierListResultDTO("SUP" + String.format("%05d", i), "Supplier " + i, "F", "F"));
             }
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any())).thenReturn(new Pair<>(10000L, largeSupplierList));
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean())).thenReturn(new Pair<>(10000L, largeSupplierList));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
             queryRequestDTO.setConditions("");
@@ -457,7 +461,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
 
             assertThat(result).isNotNull();
             
-            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(nullActivateDTO), eq(queryOptionsDTO), eq(queryRequestDTO));
+            verify(supplierMasterDAO).getSupplierList(eq(Arrays.asList("BU001")), eq(nullActivateDTO), eq(queryOptionsDTO), eq(queryRequestDTO), anyBoolean());
         }
 
         @Test
@@ -483,7 +487,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("SUP001", "Supplier 1", "F", "F"),
                 createSupplierListResultDTO("SUP002", "Supplier 2", "F", "F")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean()))
                 .thenReturn(new Pair<>(expectedTotalCount, mockSuppliers));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
@@ -498,14 +502,14 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             assertThat(result.getTotalCount()).isEqualTo(expectedTotalCount);
             assertThat(result.getSupplierListResponseDTO()).hasSize(2);
             
-            verify(supplierMasterDAO).getSupplierList(anyList(), any(), any(), any());
+            verify(supplierMasterDAO).getSupplierList(anyList(), any(), any(), any(), anyBoolean());
         }
 
         @Test
         @DisplayName("Should handle zero total count correctly")
         void shouldHandleZeroTotalCountCorrectly() throws Throwable {
             // Given
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean()))
                 .thenReturn(new Pair<>(0L, new ArrayList<>()));
             
             queryRequestDTO.setQueryType("SUPPLIER_SEARCH");
@@ -531,7 +535,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
                 createSupplierListResultDTO("SUP002", "Supplier 2", "F", "F"),
                 createSupplierListResultDTO("SUP003", "Supplier 3", "F", "F")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean()))
                 .thenReturn(new Pair<>(originalTotalCount, allSuppliers));
             
             // Simulate access control - only first two suppliers have access
@@ -560,7 +564,7 @@ class SupplierMasterServiceTest extends BaseServiceTest {
             List<SupplierListResultDTO> mockSuppliers = Arrays.asList(
                 createSupplierListResultDTO("SUP001", "Supplier 1", "F", "F")
             );
-            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any()))
+            when(supplierMasterDAO.getSupplierList(anyList(), any(), any(), any(), anyBoolean()))
                 .thenReturn(new Pair<>(totalCount, mockSuppliers));
             
             String expectedBusinessUnit = "TEST_BU";
