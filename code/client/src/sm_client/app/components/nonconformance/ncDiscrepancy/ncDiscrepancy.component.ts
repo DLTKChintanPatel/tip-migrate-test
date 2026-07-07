@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed, inject} from "@angular/core";
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -120,6 +122,8 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
     ]
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // TFS 2618951 — gates showing Defect Location as "code - description" in NC Discrepancy.
+    private readonly featureFlagService = inject(FeatureFlagService);
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 	serialAssignGrid = viewChild.required<GridComponent>('serialAssignGrid');
     llBomListGrid = viewChild.required<GridComponent>('llBomListGrid');
@@ -876,7 +880,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             },
             {
                 "id":                      "defectLocation",
-                "elementType":             "codeWithDescription",
+                // TFS 2618951 (feature-flagged): render Defect Location as "code - description"
+                // (codeWithDescription) when enabled; otherwise the original code-only dropdown.
+                "elementType":             this.featureFlagService.isEnabled(FeatureFlagKeys.NC_DEFECT_LOCATION_CODE_DESC) ? "codeWithDescription" : "dropdown",
                 "displayLabelID":          "DEFECT_LOCATION",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -884,8 +890,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName":          "ncLineItem",
                 "dropdownselection":       "ncDefectLocations",
                 "bindValue":               "defectLocation",
-                "codePropertyName":        "defectLocation",
-                "descriptionPropertyName": "defectLocDesc",
+                ...(this.featureFlagService.isEnabled(FeatureFlagKeys.NC_DEFECT_LOCATION_CODE_DESC)
+                    ? { "codePropertyName": "defectLocation", "descriptionPropertyName": "defectLocDesc" }
+                    : {}),
                 "ngChangeEvent":           this.defectLocationChanged.bind(this),
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
@@ -1417,12 +1424,29 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             this.ncLineItem.ncDefectLocations = [];
             if (this.ncData.ncDefectLocation) {
-                this.ncLineItem.ncDefectLocations = lodash.cloneDeep(this.ncData.ncDefectLocation);
-                this.ncLineItem.ncDefectLocations.sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1);
-                this.ncLineItem.ncDefectLocations.unshift({"defectLocation": ""});
+                if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_DEFECT_LOCATION_CODE_DESC)) {
+                    // TFS 2618951: keep the full record (code + description) so the UI can show
+                    // "code - description".
+                    this.ncLineItem.ncDefectLocations = lodash.cloneDeep(this.ncData.ncDefectLocation);
+                    this.ncLineItem.ncDefectLocations.sort((a, b) => (a.defectLocation > b.defectLocation) ? 1 : -1);
+                    this.ncLineItem.ncDefectLocations.unshift({"defectLocation": ""});
+                } else {
+                    // Original pre-fix behavior: flatten each record to name/id (code only).
+                    let defectLocationData: any[] = [];
+                    let obj: any = {};
+                    for (let i = 0; i < this.ncData.ncDefectLocation.length; i++) {
+                        obj.name = obj.id = this.ncData.ncDefectLocation[i].defectLocation;
+                        defectLocationData.push(lodash.cloneDeep(obj));
+                    }
+                    this.ncLineItem.ncDefectLocations = lodash.cloneDeep(defectLocationData);
+                    this.ncLineItem.ncDefectLocations.sort((a: any, b: any) => (a.name > b.name) ? 1 : -1);
+                    obj.name = obj.id = "";
+                    this.ncLineItem.ncDefectLocations.unshift(obj);
+                }
             }
 
-            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['defectLocation']);
+            this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation',
+                this.featureFlagService.isEnabled(FeatureFlagKeys.NC_DEFECT_LOCATION_CODE_DESC) ? ['defectLocation'] : ['name', 'id']);
 
             // Trigger OnPush change detection after populating dropdown data
             this.refreshDataSource.update(v => v + 1);

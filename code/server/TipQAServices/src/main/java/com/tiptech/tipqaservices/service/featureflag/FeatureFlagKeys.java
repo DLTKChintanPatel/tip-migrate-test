@@ -11,4 +11,10 @@ public final class FeatureFlagKeys {
     //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
 
+    /**
+     * TFS 2618951 — show Defect Location as "code - description" in the NC Discrepancy screen
+     * (frontend key mirror: FeatureFlagKeys.NC_DEFECT_LOCATION_CODE_DESC). Remove after GA.
+     */
+    public static final String NC_DEFECT_LOCATION_CODE_DESC = "com.deltek.tip.nc.2618951";
+
 }

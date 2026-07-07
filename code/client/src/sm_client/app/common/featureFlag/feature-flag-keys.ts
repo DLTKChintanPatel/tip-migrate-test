@@ -12,4 +12,7 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  // TFS 2618951 — show Defect Location as "code - description" in the NC Discrepancy screen.
+  NC_DEFECT_LOCATION_CODE_DESC: 'com.deltek.tip.nc.2618951',
+
 } as const;
