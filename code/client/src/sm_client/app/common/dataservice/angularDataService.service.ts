@@ -3247,6 +3247,15 @@ export class AngularDataService {
         });
     }
 
+    /**
+     * Fetches the cached feature-flag snapshot (flagKey -> value) from the server's
+     * read-only /featureflag/all endpoint. Called once at app bootstrap by FeatureFlagService.
+     * hideLoadPanel = true so the bootstrap fetch is invisible to the user.
+     */
+    getAllFeatureFlags(): Observable<HttpResponse<any>> {
+        return this.doGet<any>('featureflag/all', true);
+    }
+
     startApiTimer(): void {
         this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
     }

@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, inject } from '@angular/core';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -46,6 +48,8 @@ import { LoadResultObject } from 'devextreme/common/data';
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // TFS 2641094 — gates clearing stale IP header/Result selection on SFE Step Order switch.
+    private readonly featureFlagService = inject(FeatureFlagService);
     angularDataService: AngularDataService;
     ipListService: ipInspectListService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -414,8 +418,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (isNullOrUndefined(this.domain?.currentIpGridResults) || this.domain?.currentIpGridResults?.length == 0) {
             this.domain.ipSelectRow.set(null);
             this.domain.currentIpRecordIndex = 0;
-        } else if (this.domain.locus() === 'SFE') {
-            // Bug 2641094: IpInspectDomain is a root singleton, so ipSelectRow / inspectDetails persist
+        } else if (this.featureFlagService.isEnabled(FeatureFlagKeys.IP_CLEAR_STALE_SELECTION_ON_STEP_SWITCH) && this.domain.locus() === 'SFE') {
+            // Bug 2641094 (feature-flagged): IpInspectDomain is a root singleton, so ipSelectRow / inspectDetails persist
             // across SFE operation (Step Order) switches. After switching to another operation the list is
             // reloaded for the new step; if the previously selected inspection is not part of that list,
             // clear the stale selection so the "Inspection Seq #" header and the Result tab reset to blank
