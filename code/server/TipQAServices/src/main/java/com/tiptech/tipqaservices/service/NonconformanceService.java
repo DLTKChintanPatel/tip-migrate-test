@@ -4469,6 +4469,16 @@ public class NonconformanceService {
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
         List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+        // BUG 2744655: Defense-in-depth. Deletion is driven by "letter present in DB but absent from the
+        // request". An empty/null incoming list is never a legitimate save (letters are deleted individually
+        // by omitting a single letter, not by sending nothing); it only occurs when the client sends stale,
+        // uninitialized state. Refuse to mass-delete every NCLINE/NCLINE_C in that case and return the
+        // existing lines unchanged, so no data is silently lost.
+        if((isNull(nclineList) || nclineList.isEmpty()) && !isNull(nclineListFromDb) && !nclineListFromDb.isEmpty()){
+            response.setNcLineC(nonconformanceDAO.getNclinesCaCo(req.getNcsn(), req.getBusinessUnit()));
+            response.setNcLineList(nclineListFromDb);
+            return response;
+        }
         if(!isNull(nclineListFromDb)){
             nclineListFromDb.forEach((nclineFromDb) -> {
                 boolean found = false;
@@ -7680,6 +7690,12 @@ public class NonconformanceService {
         List<Ncline> nclineListResponse = new ArrayList<>();
         List<Ncline> nclineList = req.getNcLineList();
         List<Ncline> nclineListFromDb = nonconformanceDAO.getNclines(req.getNcsn(), req.getBusinessUnit());
+        // BUG 2744655: Defense-in-depth. Never mass-delete every NCLINE when the incoming list is
+        // empty/null (stale, uninitialized client state); return the existing lines unchanged instead.
+        if((isNull(nclineList) || nclineList.isEmpty()) && !isNull(nclineListFromDb) && !nclineListFromDb.isEmpty()){
+            response.setNcLineList(nclineListFromDb);
+            return response;
+        }
         if(!isNull(nclineListFromDb)){
             nclineListFromDb.forEach((nclineFromDb) -> {
                 boolean found = false;
