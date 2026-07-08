@@ -386,6 +386,9 @@ public class ReceivingInspectionService {
     private AttachmentsDAO attachmentsDAO;
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private AttachmentsService attachmentsService;
 
     @Autowired
@@ -2758,9 +2761,12 @@ public class ReceivingInspectionService {
                         // criteria grid. Only toleranceType was being copied, leaving the
                         // Tolerance -, Tolerance +, and Tolerance -/+ columns blank for both
                         // Specific and Common criteria. Mirrors addCritToInspection() below.
-                        critRec.setPositiveTolerance(dto.getPositiveTolerance());
-                        critRec.setNegativeTolerance(dto.getNegativeTolerance());
-                        critRec.setBilateralTolerance(dto.getBilateralTolerance());
+                        // TFS 2686480 (feature-flagged by com.deltek.tip.ri.2686480): disabled -> columns blank (original).
+                        if (featureFlagService.isEnabled(com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.RI_CRITERIA_TOLERANCE_ON_INITIATE)) {
+                            critRec.setPositiveTolerance(dto.getPositiveTolerance());
+                            critRec.setNegativeTolerance(dto.getNegativeTolerance());
+                            critRec.setBilateralTolerance(dto.getBilateralTolerance());
+                        }
                         recList.add(critRec);
                     }
                 }
