@@ -451,7 +451,12 @@ public class SupplierCategoryService {
     **/
     private void fillNotNullableFields(SrSetup srSetup){
         srSetup.setUseNcCcaCode("F");
-        srSetup.setCaAllowNegative("T");
+        // CA_ALLOW_NEGATIVE is now driven by the "Treat Negative True CA Rating as '0'" checkbox
+        // (bug 2683867). Only default it when the request did not supply a value, so the
+        // NOT-NULL constraint is still satisfied for any create path that omits it.
+        if (srSetup.getCaAllowNegative() == null) {
+            srSetup.setCaAllowNegative("T");
+        }
         srSetup.setQualUsesDateRec("F");
         srSetup.setCaStatusRate("CLS");
         srSetup.setUseWorkDays("T");

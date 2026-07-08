@@ -60,6 +60,7 @@ public class SrCategoryUpdateRequestDTO {
     private String includeLateTasks;
      private String caStatusRate;
      private String ncAllowNegative;
+     private String caAllowNegative;
      private String useCaCcaCode;
 
     //Receiving
@@ -970,6 +971,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setNcAllowNegative(String ncAllowNegative) {
         this.ncAllowNegative = ncAllowNegative;
+    }
+
+    public String getCaAllowNegative() {
+        return caAllowNegative;
+    }
+
+    public void setCaAllowNegative(String caAllowNegative) {
+        this.caAllowNegative = caAllowNegative;
     }
 
     public String getIntegrateSmPartStatusDm() {
