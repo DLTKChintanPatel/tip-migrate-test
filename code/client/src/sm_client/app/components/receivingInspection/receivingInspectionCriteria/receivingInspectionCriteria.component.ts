@@ -375,7 +375,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 timestamp: new Date().toISOString()
             });
             if (rows.length > 0) {
-                this.requirePassFailValidation(rows).then(() => {
+                // Only prompt Pass/Fail-vs-sample-size for criteria where pass/fail has been entered;
+                // a freshly-initiated record saved with no entries must not show the popup.
+                const rowsToValidate = rows.filter(r => ((r.passQty ?? 0) + (r.failQty ?? 0)) > 0);
+                this.requirePassFailValidation(rowsToValidate).then(() => {
                     this.lotQtyValidation(rows).then(() => {
                         this.saveMultiRow( rows, true)
                         .then((isSaved) => {
@@ -780,7 +783,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
@@ -1249,7 +1252,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         }
                     }
                     this.handlingSelection = true;
-                    this.requirePassFailValidation(rows).then(() => {
+                    // Only prompt Pass/Fail-vs-sample-size for criteria where pass/fail has been entered.
+                    const rowsToValidate = rows.filter(r => ((r.passQty ?? 0) + (r.failQty ?? 0)) > 0);
+                    this.requirePassFailValidation(rowsToValidate).then(() => {
                         return this.lotQtyValidation(rows);
                     }).then(() => {
                         this.saveMultiRow(rows, true).then(isSaved => {
@@ -1696,6 +1701,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getFaiTextArea(fai: RiFirstArticle) {
         this.faiAttachSettings.attachmentGrp = fai.faiScopeAttachGrp;
+        // Without this, the FAI attachment upload sends an empty businessUnit
+        // and Oracle rejects the Z_NEXT_ID insert with ORA-01400. fai may be {}
+        // before a save, so fall back to the user's BU.
+        this.faiAttachSettings.businessUnit = fai.businessUnit || this.userData.businessUnit;
 
         this.getMemoText(fai.faiScopeMtsn).then(data => {
             this.faiTextArea = data;

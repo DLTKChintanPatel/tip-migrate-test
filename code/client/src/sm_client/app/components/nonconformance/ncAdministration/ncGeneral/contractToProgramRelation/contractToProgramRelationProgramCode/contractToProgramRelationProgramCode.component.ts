@@ -198,6 +198,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             this.selectedRelation = this.contractToProgramRelationGridData[0];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
+        this.dataGrid.getGridInstance().refresh();
         this.relationDataEdited = false;
     }
 

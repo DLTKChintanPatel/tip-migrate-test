@@ -10,7 +10,8 @@ export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     "ROUTING_SAVE"|
     'SET_SCREEN_VIEW_ONLY' |
     'REFRESH_RECORD' |
-    'RECORD_REFRESHED'| 'ROUTING_REFRESH';
+    'RECORD_REFRESHED'| 'ROUTING_REFRESH' |
+    'ROUTING_LIST_NAVIGATE';
 import { RoutingListDTO } from 'src/sm_client/app/common/dataservice/dto/routingListDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
 import { DomainInterface } from 'src/sm_client/app/interfaces/domain.interface';
