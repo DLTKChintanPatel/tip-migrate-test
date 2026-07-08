@@ -18,5 +18,6 @@ public final class FeatureFlagKeys {
      * Remove after GA.
      */
     public static final String RI_CRITERIA_TOLERANCE_ON_INITIATE = "com.deltek.tip.ri.2686480";
+    public static final String SHOP_DATA_LABEL_MISSING_SEGMENTS_FIX = "com.deltek.tip.ac.2403085";
 
 }
