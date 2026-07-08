@@ -12,4 +12,7 @@ export const FeatureFlagKeys = {
   //example
   NEW_FEATURE_1: 'com.deltek.tip.sample.123456',
 
+  // TFS 2569696 — set isSerialNumberTraceable on traceable elements built in the IP → NC flow.
+  IP_NC_SERIAL_TRACEABLE: 'com.deltek.tip.ip.2569696',
+
 } as const;

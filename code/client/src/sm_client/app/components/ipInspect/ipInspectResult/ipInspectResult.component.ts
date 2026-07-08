@@ -1,5 +1,7 @@
 import lodash from 'lodash';
-import { AfterViewChecked, AfterViewInit, ChangeDetectionStrategy, Component, computed, effect, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -125,6 +127,8 @@ export interface NonconformanceListDto  {
     ]
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
+    // TFS 2569696 — gates carrying isSerialNumberTraceable from the IP flow into the NC flow.
+    private readonly featureFlagService = inject(FeatureFlagService);
     angularDataService: AngularDataService;
     ipListService: ipInspectResultService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -3274,7 +3278,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     "quantity":          row.quantity ? row.quantity : 1,
                     "modLinkTransactSn": transactSN.ipTransactSn,
                     "modLinkFrom":       "IP",
-                    "isSerialNumberTraceable": !!row.serialNum
+                    // TFS 2569696 (feature-flagged by com.deltek.tip.ip.2569696): carry the
+                    // serial-traceable flag from the IP path so serial-traceable NCs raised against
+                    // serialized work orders match correctly. When disabled the property is omitted
+                    // (arrives undefined), i.e. the original pre-fix behavior.
+                    ...(this.featureFlagService.isEnabled(FeatureFlagKeys.IP_NC_SERIAL_TRACEABLE)
+                        ? { "isSerialNumberTraceable": !!row.serialNum }
+                        : {})
                 } );
             }
         } );
