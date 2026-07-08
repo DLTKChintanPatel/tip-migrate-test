@@ -18,4 +18,7 @@ export const FeatureFlagKeys = {
   /** TFS 2591644 — remove after GA. */
   DM_PAST_WE_FIELD_VALIDATE_FIX: 'com.deltek.tip.dm.2591644',
 
+  // TFS 2635208 — Mechanical Life Warning Minutes & Shelf Life Warning Days on the TCM Inventory Master screen.
+  TCM_INV_MASTER_LIFE_WARNING_FIELDS: 'com.deltek.tip.tcm.2635208',
+
 } as const;
