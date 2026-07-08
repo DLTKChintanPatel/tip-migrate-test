@@ -3165,6 +3165,7 @@ DISMISS=Zurückweisen
 DISPLAY=THE FOLLOWING MESSAGE ON CHECK_TRANSFER OUT \= Zeigt die folgende Meldung beim Auschecken/Übertragen an
 DISPLAY_ADVISORY_MESSAGE_IF_CALIBRATION_DUE_DATE_IS_RECALCULATED=Hinweismeldung anzeigen, wenn das Fälligkeitsdatum der Kalibrierung während Out-Transaktionen neu berechnet wird
 DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_COMSUMABLE_MATERIAL=Hinweismeldung beim Ausleihen von Verbrauchsmaterial anzeigen, wenn die vorhandene Menge geringer ist als die ausgeliehene Menge
+DISPLAY_ADVISORY_MESSAGE_WHEN_CHECK_OUT_CONSUMABLE_MATERIAL=Hinweismeldung beim Ausleihen von Verbrauchsmaterial anzeigen, wenn die vorhandene Menge geringer ist als die ausgeliehene Menge
 DISPLAY_DOC_PAST_DUE_DATE=Erlauben Sie DM Viewer, Dokumente mit einem überfälligen Datum für die regelmäßige Überprüfung anzuzeigen
 DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU=Zeigen Sie den IP-Verlauf, den NC-Verlauf oder beides für die Menüelemente „Beginn/Fortfahren“ und „Abgeschlossene Inspektion bearbeiten“ an
 DISPLAY_LABEL_SUPPLIER_BEFORE=Zeigen Sie die Bezeichnung „Lieferant“ an, bevor Sie den Namen des Lieferanten anzeigen

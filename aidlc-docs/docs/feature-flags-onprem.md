@@ -1,4 +1,4 @@
-# Feature Flags in TIP — On-Prem Developer Guide
+# Feature Flags in TIP — On-Prem Guide
 
 A self-contained guide for **on-prem** TIP installs. On-prem normally runs in **local (file) mode**:
 feature-flag values come from `featureflag.properties`.
@@ -126,9 +126,8 @@ The lifecycle of a flag, and who touches which file:
    **`featureflag.properties`** from the deployed tomcat location **`<install dir>\TIPWEB\apache-tomcat\webapps\TipQAWeb\WEB-INF\classes\featureflag.properties`** , toggle the flag to true and restart the tomcat to verify the behavior.
 
 4. **Certify → record in `.prod`.** Once a flag passes QE and is approved for a release, its
-   production value is written into **`featureflag.properties.prod`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties.prod)` — the release-owned
-   "what ships" file, which **is** committed. (The dev `featureflag.properties` stays
-   uncommitted.)
+   production value is written into **`featureflag.properties.prod`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties.prod)` and **`featureflag.properties`** `(code/server/TipQAWeb/src/main/resources/featureflag.properties)` — the release-owned
+   "what ships" file, which **is** committed.
 
 5. **Build ships** Fresh install build swaps `featureflag.properties.prod` over
    `featureflag.properties`, so the WAR (`WEB-INF/classes/featureflag.properties`) is built with the
