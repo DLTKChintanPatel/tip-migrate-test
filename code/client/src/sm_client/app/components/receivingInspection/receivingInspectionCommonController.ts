@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import $log from 'hlog';
 import { signal } from '@angular/core';
 import { NotificationService } from '../../common/notification/notification.service';
+import { FeatureFlagKeys } from '../../common/featureFlag/feature-flag-keys';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain, SkipLotModalResultType } from './receivingInspection.domain';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -862,15 +863,18 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     }
 
     onNotificationArrived(data, topic?) {
-        // Defensive scope check: only act on lock events that belong to the RI record
-        // currently in context. If this controller has been destroyed (user navigated
-        // away, e.g. to the SFE dashboard) or the event is for a different/no record,
-        // ignore it so we never raise an RI lock popup outside the RI module.
-        if (this.isActive === false) { return; }
-        if (topic) {
-            const currentRisn = this.domain.currentSelectedRI?.risn;
-            const expectedTopic = currentRisn ? "RI" + currentRisn + this.userData.businessUnit : null;
-            if (!expectedTopic || topic !== expectedTopic) { return; }
+        // TFS 2630672 (feature-flagged): Defensive scope check — only act on lock events that belong
+        // to the RI record currently in context. If this controller has been destroyed (user
+        // navigated away, e.g. to the SFE dashboard) or the event is for a different/no record,
+        // ignore it so we never raise an RI lock popup outside the RI module. Disabled → original
+        // behavior (no guard; the handler processes every delivered event).
+        if (this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.RI_LOCK_CLEANUP_ON_DESTROY)) {
+            if (this.isActive === false) { return; }
+            if (topic) {
+                const currentRisn = this.domain.currentSelectedRI?.risn;
+                const expectedTopic = currentRisn ? "RI" + currentRisn + this.userData.businessUnit : null;
+                if (!expectedTopic || topic !== expectedTopic) { return; }
+            }
         }
 
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {

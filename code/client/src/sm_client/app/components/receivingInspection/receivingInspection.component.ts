@@ -5,7 +5,9 @@ import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionProcessDomain } from './receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect, inject } from '@angular/core';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
@@ -97,6 +99,8 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // TFS 2630672 — gates RI record-lock subscription cleanup on destroy.
+    private readonly featureFlagService = inject(FeatureFlagService);
     override domain: ReceivingInspectionProcessDomain;
     refreshDataSource = signal<number>(0);
     RIPurchasingDetailsGridContainer: string;
@@ -392,7 +396,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     ngOnDestroy(): void {
-        this.cleanupRecordLockSubscriptions();
+        // TFS 2630672 (feature-flagged): clean up RI record-lock subscriptions so a stale lock event
+        // cannot pop an RI dialog over another module. Disabled → original behavior (no cleanup here).
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.RI_LOCK_CLEANUP_ON_DESTROY)) {
+            this.cleanupRecordLockSubscriptions();
+        }
         super.onDestroy();
     }
 

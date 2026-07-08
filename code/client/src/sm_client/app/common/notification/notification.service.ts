@@ -1,5 +1,7 @@
 export var protocol = 'ws';
-import { Injectable, OnDestroy } from '@angular/core';
+import { Injectable, OnDestroy, inject } from '@angular/core';
+import { FeatureFlagService } from '../featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from '../featureFlag/feature-flag-keys';
 import { environment } from '../../../../environments/environment';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -12,6 +14,9 @@ export class NotificationService implements OnDestroy {
     connected: boolean;
     // Array to track all subscribers for proper cleanup
     TopicSubscibers: any[];
+    // TFS 2630672 — gates pruning destroyed-scope subscriptions on reconnect; also read by
+    // ReceivingInspectionCommonController (which has no injection context of its own).
+    readonly featureFlagService = inject(FeatureFlagService);
     private readonly mfgRoutingRoutes = [
         'MdManufacturingPlanRoutingRoute',
         'MdManufacturingPlanRoutingOpStep',
@@ -49,12 +54,15 @@ export class NotificationService implements OnDestroy {
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
-            // Prune subscriptions whose owning scope has been destroyed (isActive === false)
-            // so we don't re-arm stale topics on reconnect and leak notifications such as
-            // an RI record-lock popup surfacing while the user is on another module.
-            this.TopicSubscibers = this.TopicSubscibers.filter(
-                sub => !(sub.scope && sub.scope.isActive === false)
-            );
+            // TFS 2630672 (feature-flagged): Prune subscriptions whose owning scope has been
+            // destroyed (isActive === false) so we don't re-arm stale topics on reconnect and leak
+            // notifications such as an RI record-lock popup surfacing while the user is on another
+            // module. Disabled → original behavior (all tracked topics re-subscribed on reconnect).
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.RI_LOCK_CLEANUP_ON_DESTROY)) {
+                this.TopicSubscibers = this.TopicSubscibers.filter(
+                    sub => !(sub.scope && sub.scope.isActive === false)
+                );
+            }
             let length = this.TopicSubscibers.length;
             for (let i = 0; i < length; i++) {
                 this.topicSubscribe(this.TopicSubscibers[i].topic,
