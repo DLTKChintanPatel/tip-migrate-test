@@ -780,7 +780,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        "",
+            "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
@@ -1696,6 +1696,10 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getFaiTextArea(fai: RiFirstArticle) {
         this.faiAttachSettings.attachmentGrp = fai.faiScopeAttachGrp;
+        // Without this, the FAI attachment upload sends an empty businessUnit
+        // and Oracle rejects the Z_NEXT_ID insert with ORA-01400. fai may be {}
+        // before a save, so fall back to the user's BU.
+        this.faiAttachSettings.businessUnit = fai.businessUnit || this.userData.businessUnit;
 
         this.getMemoText(fai.faiScopeMtsn).then(data => {
             this.faiTextArea = data;
