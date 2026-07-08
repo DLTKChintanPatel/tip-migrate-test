@@ -17,6 +17,7 @@ type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
                              | "WORK_ORDER_CHANGED"
                              | "WO_RECORD_CHANGED"
+                             | "WO_LIST_NAVIGATE"
                              |"RELOAD_WO_LIST";
 @Injectable({
     providedIn: 'root'
