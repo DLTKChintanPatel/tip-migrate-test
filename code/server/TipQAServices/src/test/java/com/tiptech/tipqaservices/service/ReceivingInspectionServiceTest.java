@@ -160,6 +160,9 @@ class ReceivingInspectionServiceTest extends BaseServiceTest {
     @Mock
     private RiToolUsageDAO riToolUsageDAO;
 
+    @Mock
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
     @InjectMocks
     private ReceivingInspectionService receivingInspectionService;
 
