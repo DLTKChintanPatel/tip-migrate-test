@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.SendEmailInfoDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -44,6 +46,9 @@ public class EmailSendingService implements Callable<Boolean> {
 
     @Autowired
     EmailMsgWebDAO emailMsgWebDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     final static Logger logger = LogManager.getLogger(EmailSendingService.class);
 
@@ -225,18 +230,25 @@ public class EmailSendingService implements Callable<Boolean> {
         try {
             sendEmail(emailSession, emailMsg.getFromEmail(), emailOptions.smtpUserName,
                     toList, ccList, emailMsg.getSubject(), emailMsg.getContent(), isHtmlContent);
-            emailMsg.setSentDate(today);
             emailMsg.setBothMessageText(successMessage);
+            if (featureFlagService.isEnabled(FeatureFlagKeys.RESEND_FAILED_EMAIL_ISSUE)) {
+                emailMsg.setrStatus("D");
+            }
             response = true;
         } catch (Exception ex) {
             ex.printStackTrace();
             emailMsg.setrStatus("E");
-            emailMsg.setSentDate(today);
             String errorMessage = generateErrorMessageFromExceptionForGeneralEmailSending(ex.getMessage(), emailMsg);
             emailMsg.setBothMessageText(errorMsgHeader + errorMessage);
             response = false;
         } finally {
-            emailMsg.setrStatus("D");
+            // Bug 2700729: previously this finally block unconditionally set
+            // rStatus = "D", silently overwriting the "E" assigned in the catch
+            // branch. Result: every failed send was persisted as "D" (delivered),
+            // and the Email Integration Event Viewer's Resend button — gated on
+            // rStatus == "E" — could never enable for true failures. rStatus is
+            // now set per-branch (D on success, E on exception); finally only
+            // stamps the sent-date and persists the log row.
             emailMsg.setSentDate(today);
             insertEmailLog(session, emailMsg, updateEmailMsg);
         }
