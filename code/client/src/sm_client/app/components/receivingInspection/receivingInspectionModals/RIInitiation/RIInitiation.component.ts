@@ -1,6 +1,7 @@
 'use strict';
 import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
@@ -421,11 +422,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     // Update the transact list with server response
                     this.domain.modifiedRiIdentRec.transactList = res.transactList;
                     this.domain.initiationRecordsSavedLocally = false;
-                    // BUGFIX (Bug 2671218): the lot/trace rows were just persisted to the
+                    // TFS 2671218 (feature-flagged): the lot/trace rows were just persisted to the
                     // server but the riIdentRec cache snapshot still reflects the pre-initiation
                     // state. Invalidate it so the Results tab (and Modify Key Data) re-fetch the
-                    // fresh record that now contains the persisted RI_TRANSACT lot rows.
-                    this.domain.riIdentRecCacheInvalidated = true;
+                    // fresh record that now contains the persisted RI_TRANSACT lot rows. Disabled →
+                    // original behavior (cache not invalidated here).
+                    if (this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.RI_LOT_TRACE_PRESERVE_ON_NAV)) {
+                        this.domain.riIdentRecCacheInvalidated = true;
+                    }
 
                     resolve();
                 }).catch((error) => {

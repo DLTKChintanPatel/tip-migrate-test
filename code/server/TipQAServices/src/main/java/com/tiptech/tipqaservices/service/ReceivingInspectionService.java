@@ -386,6 +386,9 @@ public class ReceivingInspectionService {
     private AttachmentsDAO attachmentsDAO;
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private AttachmentsService attachmentsService;
 
     @Autowired
@@ -6765,12 +6768,15 @@ public class ReceivingInspectionService {
 
             Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, req, false, false);
 
-            // BUGFIX (Bug 2671218): enforce part traceability (lot/serial/date/heat code) on completion.
-            // validateRiResult does not check trace presence, which allowed a lot-controlled inspection to
-            // complete with no RI_TRANSACT lot rows. Mirror the existing trace-control pattern used when
-            // saving the transact list: honor riSetup.invokeTraceControl - 'N' = off, 'M' = acceptable
-            // warning, otherwise a hard validation that blocks completion.
-            if(!"N".equals(riSetup.getInvokeTraceControl())
+            // TFS 2671218 (feature-flagged by com.deltek.tip.ri.2671218): enforce part traceability
+            // (lot/serial/date/heat code) on completion. validateRiResult does not check trace
+            // presence, which allowed a lot-controlled inspection to complete with no RI_TRANSACT lot
+            // rows. Mirror the existing trace-control pattern used when saving the transact list:
+            // honor riSetup.invokeTraceControl - 'N' = off, 'M' = acceptable warning, otherwise a hard
+            // validation that blocks completion. When the flag is disabled this enforcement is skipped
+            // (original pre-fix behavior).
+            if(featureFlagService.isEnabled(com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.RI_LOT_TRACE_PRESERVE_ON_NAV)
+                    && !"N".equals(riSetup.getInvokeTraceControl())
                     && !"O".equals(riRecord.getIitype())
                     && (req.getUserAcceptedAllWarnings() == null || !req.getUserAcceptedAllWarnings())) {
                 GItemMaster tracePart = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);

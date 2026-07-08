@@ -3,6 +3,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import moment from 'moment';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -279,7 +280,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // in-progress 'S' status. Capture them so the clone below does not clobber them
         // with the stale identification snapshot, which reverted status S->W and dropped
         // the lot traceability on Criteria->Results navigation.
-        const initiationInProgress = this.domain.isInitiationStarted || this.domain.isPendingInitialization;
+        // TFS 2671218 (feature-flagged): only preserve the in-progress initiation state when the flag
+        // is enabled; disabled → initiationInProgress stays false and the original clone behavior runs.
+        const initiationInProgress = this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.RI_LOT_TRACE_PRESERVE_ON_NAV)
+            && (this.domain.isInitiationStarted || this.domain.isPendingInitialization);
         const preservedTransactList = initiationInProgress
             ? lodash.cloneDeep(this.domain.modifiedRiIdentRec?.transactList)
             : null;

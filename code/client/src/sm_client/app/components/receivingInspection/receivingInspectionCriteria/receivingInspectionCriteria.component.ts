@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { Router } from '@angular/router';
 import lodash from 'lodash';
 import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect} from "@angular/core";
@@ -1073,11 +1074,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     e.cancel = true;
                                 }
                                 e.row.data.attribute = args.value;
-                                // BUGFIX (Bug 2671218): flag the record dirty on every PASS/FAIL commit,
-                                // matching the sibling "measure" handler above. Previously this was gated on
-                                // args.value != args.previousValue, so calculatePassFailQty() could silently
-                                // recompute passQty/failQty without enabling Save until a later row click.
-                                this.dataModified();
+                                // TFS 2671218 (feature-flagged): flag the record dirty on every PASS/FAIL
+                                // commit (matching the sibling "measure" handler) so Save enables immediately.
+                                // Disabled → original behavior (only dirty when the value actually changed).
+                                if (this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.RI_LOT_TRACE_PRESERVE_ON_NAV)) {
+                                    this.dataModified();
+                                } else if (args.value != args.previousValue) {
+                                    this.dataModified();
+                                }
                                 this.calculatePassFailQty(e.row.data);
                             }
 

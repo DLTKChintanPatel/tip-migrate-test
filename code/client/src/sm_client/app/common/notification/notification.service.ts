@@ -1,5 +1,6 @@
 export var protocol = 'ws';
-import { Injectable, OnDestroy } from '@angular/core';
+import { Injectable, OnDestroy, inject } from '@angular/core';
+import { FeatureFlagService } from '../featureFlag/featureFlag.service';
 import { environment } from '../../../../environments/environment';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -12,6 +13,8 @@ export class NotificationService implements OnDestroy {
     connected: boolean;
     // Array to track all subscribers for proper cleanup
     TopicSubscibers: any[];
+    // TFS 2671218 — exposed so RI controllers (no injection context of their own) can read flags.
+    readonly featureFlagService = inject(FeatureFlagService);
     private readonly mfgRoutingRoutes = [
         'MdManufacturingPlanRoutingRoute',
         'MdManufacturingPlanRoutingOpStep',
