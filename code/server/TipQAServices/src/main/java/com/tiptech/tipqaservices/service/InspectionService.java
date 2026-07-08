@@ -338,6 +338,9 @@ import static java.util.stream.Collectors.toMap;
 public class InspectionService {
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private AttachmentsDAO attachmentsDAO;
 
     @Autowired
@@ -5279,8 +5282,19 @@ public class InspectionService {
                 critRequest.setCustomer(ipCritRecord.getCustomerNumber());
                 critRequest.setPartRevision(ipCritRecord.getPartRevision());
                 critRequest.setBusinessUnit(ipCritRecord.getBusinessUnit());
-                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true, null);
-                if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+                // BUG 2653403: The copy wizard duplicate check must look at the ACTIVE IP_CRITERIA table
+                // (useHistory=false), matching the working RI copy wizard (getRiSpecificCriteriaList queries
+                // active RI_CRITERIA). Previously this checked IP_CRITERIA_HIST (all historical revisions,
+                // including deleted/superseded records), so any header that ever existed blocked the copy,
+                // making users "no longer able to copy" once records had been created and deleted.
+                // Flag OFF => pre-fix behavior (history table); flag ON => active-table check.
+                boolean useActiveCritCheck = featureFlagService.isEnabled(
+                        com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.IP_2653403);
+                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, !useActiveCritCheck, null);
+                boolean critExists = useActiveCritCheck
+                        ? (!isNull(critList.getIpCriteriaList()) && critList.getIpCriteriaList().size() > 0)
+                        : (!isNull(critList.getIpCriteriaHistList()) && critList.getIpCriteriaHistList().size() > 0);
+                if(critExists){
                     ipCritRecord.setError("T");
                     duplicateFound = true;
                 }

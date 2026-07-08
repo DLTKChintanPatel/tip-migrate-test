@@ -7,6 +7,8 @@ import {SpecificCriteriaDomain} from './specificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { WorkInstructionDomain } from '../../workInstruction/workInstruction.domain';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import * as lodash from 'lodash';
@@ -91,6 +93,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     prevSpecCritGridConfig = signal<TipGridConfig<IpCriteria>>(null);
     selectedCritCopyFromList: IpCriteria[];
     prevSpecCritList = signal<IpCriteria[]>([]);
+    // BUG 2653403: show the Criteria Code field on the copy-from query only when the flag is ON. Remove after GA.
+    showCritCodeCopyField = false;
     showError = signal<boolean>(false);
     uploadedCritRecord: IpCriteria;
     tabUrlMap: Map<string, string> = new Map();
@@ -102,6 +106,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.specificCriteriaService = specificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
+        this.showCritCodeCopyField = tipSharedService.injector.get(FeatureFlagService).isEnabled(FeatureFlagKeys.IP_2653403);
         // Removed UI-Router reference - replaced with NavigationService
         this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
         this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
@@ -301,6 +306,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.copyWizQuery().partNumber);
         }
         let params: IpSpecificCriteriaRequestDTO = {
+            "critCode":      this.domain.copyWizQuery().critCode ? this.domain.copyWizQuery().critCode.toUpperCase() : "",
             "operationCode": this.domain.copyWizQuery().operationCode ? this.domain.copyWizQuery().operationCode.toUpperCase() : "",
             "stepOrderSub":  this.domain.copyWizQuery().stepOrderSub,
             "partNumber":    this.domain.copyWizQuery().partNumber ? this.domain.copyWizQuery().partNumber.toUpperCase() : "",
@@ -598,7 +604,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         reader.readAsText(file);
     }
-    
+
     openOperationFindForm(target: string) {
         this.findFormTarget.set(target);
         this.operationFindForm.loadComponent().then(component => {

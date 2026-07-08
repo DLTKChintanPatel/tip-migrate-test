@@ -15,4 +15,7 @@ export const FeatureFlagKeys = {
   /** TFS 2677044 — remove after GA. */
   DM_SKIP_DIRTY_ON_NO_VALUE_CHANGE: 'com.deltek.tip.dm.2677044',
 
+  /** TFS 2653403 — IP Specific Criteria copy: active-table dup check + Criteria Code query field. Remove after GA. */
+  IP_2653403: 'com.deltek.tip.inspection.2653403',
+
 } as const;

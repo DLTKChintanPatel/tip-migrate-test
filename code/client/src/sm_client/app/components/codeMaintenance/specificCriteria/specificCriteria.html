@@ -107,7 +107,7 @@
             </div>
         </div>
     </div>
-    
+
     <tip-code-maintenance-header-button-row headerButtonRow
 		[lang]="lang()" [domain]="domain"
         (onDelete)="deleteSelectedRecord()"
@@ -175,6 +175,17 @@
                             <button id='specificCriteriaButton7' type="button" class="btn btn-primary" (click)="queryCriteria()">{{lang().NEXT_ARROW }}</button>
                         </div>
                     </div>
+                    @if (showCritCodeCopyField) {
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{lang().CRITERIA_CODE }}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input id='specificCriteria16' type="text" class="form-control input-sm uppercase" [ngModel]="domain.copyWizQuery().critCode" (ngModelChange)="updateCopyWizQueryProperty('critCode', $event)" capitalize="true"  name="none" autocomplete="off"
+                            (focus)="helpModalListener(lang().CRITERIA_CODE, 'Criteria_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:20')" />
+                        </div>
+                    </div>
+                    }
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
                             <label>{{lang().OPERATION_CODE }}</label>

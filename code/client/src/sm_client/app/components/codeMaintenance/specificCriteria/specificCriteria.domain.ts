@@ -41,7 +41,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     originalGridDataSignal = signal<IpCriteria[]>([]); // Actual signal storage
     partNumberMRUValues = signal<string[]>([]);
     customerNumberMRUValues = signal<string[]>([]);
-    queryData = signal<SpecificCriteriaQueryData>({}); 
+    queryData = signal<SpecificCriteriaQueryData>({});
     siteCodeList = signal<string[]>([]);
     currentRecordIndex = signal<number>(0);
     currentGridResults = signal<IpCriteria[]>([]);
@@ -111,7 +111,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
                 name:   'usage',
             }]
     }
-    
+
     updateTabInfo() {
         if (this.fromWorkInstruction()) {
             if (this.fromWorkInstructionRouting()) {
@@ -123,7 +123,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         }
     }
-    
+
     getTabInfoForWorkInstruction(baseUrl: string): TabInfo[] {
         return [
             {
@@ -358,7 +358,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 }
 
 interface SpecificCriteriaQueryData {
-    active?: boolean; 
+    active?: boolean;
     usingChildren?: boolean;
     critCode?: string;
     criteriaStatus?: string;
@@ -388,6 +388,7 @@ interface SpecificCriteriaQueryData {
 }
 
 interface SpecificCriteriaCopyWizardData {
+    critCode?: string;
     operationCode?: string;
     stepOrder?: number;
     stepOrderSub?: number;
