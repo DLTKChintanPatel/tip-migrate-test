@@ -2,6 +2,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 import { Router } from '@angular/router';
 import { signal } from '@angular/core';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -1734,11 +1735,16 @@ export class IpInspectCommonController extends BaseComponentController {
                 if (this.domain.ipDto.ipRec.typeCode) {
                     this.angularDataService.addMRUEntry('ipTypeMRU', this.domain.ipDto.ipRec.typeCode);
                 }
-                if (this.isCreatingIpRecord) {
-                    // A create request is already in flight; ignore duplicate submission (double-click / rapid re-click).
-                    return;
+                // TFS 2661141 (feature-flagged by com.deltek.tip.ip.2661141): guard against a
+                // duplicate IP record from a rapid/double submit. Disabled → no guard (original
+                // behavior: every submission proceeds).
+                if (this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.IP_DUPLICATE_INITIATE_GUARD)) {
+                    if (this.isCreatingIpRecord) {
+                        // A create request is already in flight; ignore duplicate submission (double-click / rapid re-click).
+                        return;
+                    }
+                    this.isCreatingIpRecord = true;
                 }
-                this.isCreatingIpRecord = true;
                 this.createIpRecord( this.domain.ipDto ).then( data =>{
                     if ( data.message ) {
                         if ( data.message == "EXISTING_IP_AVAILABLE_TO_OPEN" ) {
@@ -1842,8 +1848,11 @@ export class IpInspectCommonController extends BaseComponentController {
                         }
                     }
                 } ).finally( () => {
-                    // Re-enable submission once the create request settles (success, warning, or error).
-                    this.isCreatingIpRecord = false;
+                    // TFS 2661141: re-enable submission once the create request settles (success,
+                    // warning, or error). No-op when the guard flag is disabled.
+                    if (this.notificationService?.featureFlagService?.isEnabled(FeatureFlagKeys.IP_DUPLICATE_INITIATE_GUARD)) {
+                        this.isCreatingIpRecord = false;
+                    }
                 } );
             } else {
                 this.doSkipLot();

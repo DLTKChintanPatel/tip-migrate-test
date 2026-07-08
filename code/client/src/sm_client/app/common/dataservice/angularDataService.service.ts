@@ -3247,6 +3247,13 @@ export class AngularDataService {
         });
     }
 
+    /**
+     * Loads the full feature-flag snapshot in one call (backs the cached FeatureFlagService).
+     */
+    getAllFeatureFlags() {
+        return this.doGet<{ [key: string]: any }>('featureflag/all');
+    }
+
     startApiTimer(): void {
         this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
     }
