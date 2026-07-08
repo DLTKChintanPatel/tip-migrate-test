@@ -1,5 +1,7 @@
 'use strict';
-import { Injectable, signal, computed } from "@angular/core";
+import { Injectable, signal, computed, inject } from "@angular/core";
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
@@ -46,6 +48,8 @@ export type CreateTcModalRecord = {
     providedIn: "root"
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
+    // TFS 2603931 — gates the spurious NC record-lock pop-up fix on BU switch.
+    private readonly featureFlagService = inject(FeatureFlagService);
     private readonly KEY_NAME = 'compositeKey';
 
     // Signal-based reactive properties
@@ -240,7 +244,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
     shouldClear(userData: any): boolean {
-        // Clear when the BU is unknown (singleton never initialized for this user) or
+        if (!this.featureFlagService.isEnabled(FeatureFlagKeys.NC_BU_SWITCH_LOCK_FIX)) {
+            // Original pre-fix behavior.
+            return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit);
+        }
+        // TFS 2603931: Clear when the BU is unknown (singleton never initialized for this user) or
         // differs from the one the cached state belongs to. This is what wipes the
         // stale NC list/index/selection on a CBU switch (e.g. OTH -> MSD) before the
         // auto lockStatusCheck in ncList.ngAfterViewInit can fire on a wrong-BU row.
@@ -274,10 +282,12 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         this.updateTcModalRecord = {};
         this.currentNcRecordIndex.set(0);
         this.currentGridResults.set([]);
-        // Reset the cached query so a stale query from the previous BU does not
-        // auto-execute on the next NC List load (ncList.loadListGridBasedOnPreviousActions),
+        // TFS 2603931 (feature-flagged): Reset the cached query so a stale query from the previous
+        // BU does not auto-execute on the next NC List load (ncList.loadListGridBasedOnPreviousActions),
         // which would lock-check the prior BU's first record after a CBU switch (Bug 2603931).
-        this.lastQuery = null;
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_BU_SWITCH_LOCK_FIX)) {
+            this.lastQuery = null;
+        }
         this.selectedListRow.set(null);
         this.processEnabled.set(false);
         this.reassignEnabled.set(false);

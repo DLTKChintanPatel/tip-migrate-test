@@ -1,6 +1,8 @@
 'use strict';
 
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect, signal, inject } from '@angular/core';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -142,6 +144,9 @@ type SplitLetterDataType = {
     ]
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
+
+	// TFS 2603931 — gates the spurious NC record-lock pop-up fix on BU switch.
+	private readonly featureFlagService = inject(FeatureFlagService);
 
 	purchasingDetailGridContainer: string;
 	purchasingDetailGenericName: string;
@@ -357,12 +362,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ngOnInit(): void {
 
-        // Record the current BU on the (singleton) domain so the next component
-        // construction's baseComponent.controller shouldClear()/clear() can detect a
+        // TFS 2603931 (feature-flagged): Record the current BU on the (singleton) domain so the next
+        // component construction's baseComponent.controller shouldClear()/clear() can detect a
         // CBU switch (e.g. OTH -> MSD) and wipe the cached NC list/index/selection
         // before ncList.ngAfterViewInit auto-runs lockStatusCheck on a wrong-BU row.
         // Mirrors the pattern every ncAdministration component already follows.
-        this.domain.onBusinessUnitUpdated(this.userData);
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_BU_SWITCH_LOCK_FIX)) {
+            this.domain.onBusinessUnitUpdated(this.userData);
+        }
 
         this.domain.isShopFloorNc.set(this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
