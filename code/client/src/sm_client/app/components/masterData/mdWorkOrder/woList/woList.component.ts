@@ -120,6 +120,26 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         this.subscribeToEventQueueService(this.domain,"RELOAD_WO_LIST", () => {
             this.loadData();
         })
+
+        // REL20: when the navigation bar (next/prev) is used on the List tab, move the grid's
+        // visual selection to the navigated record. selectGridPageRows highlights the row, updates
+        // the header row state and triggers listGridSelect to set the record (single update, guarded
+        // by isProgrammaticSelectionInProgress in the grid component).
+        this.subscribeToEventQueueService(this.domain,"WO_LIST_NAVIGATE", () => {
+            this.selectNavigatedListRow();
+        })
+    }
+
+    selectNavigatedListRow(): void {
+        const gridComp = this.woListGridComponent();
+        const selectedHeaderRow = this.domain.gridStateInfo?.selectedHeaderRow;
+        if (isNullOrUndefined(selectedHeaderRow) || isNullOrUndefined(gridComp)) {
+            return;
+        }
+        // Preserve an existing multi-selection (navigating between selected rows); otherwise
+        // replace the selection with the single navigated row.
+        const keepPreviousSelections = this.domain.gridStateInfo.allSelectedRows?.length > 1;
+        gridComp.selectGridPageRows([selectedHeaderRow], keepPreviousSelections, false, true);
     }
     ngAfterViewInit(): void {
        const gridComp = this.woListGridComponent();

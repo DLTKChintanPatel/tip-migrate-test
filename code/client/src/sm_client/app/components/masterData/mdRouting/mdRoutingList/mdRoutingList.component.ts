@@ -67,6 +67,14 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             this.setupGrid();
         });
 
+        // REL20: when the navigation bar (next/prev) is used on the List tab, move the grid's
+        // visual selection to the navigated record. selectGridPageRows highlights the row, updates
+        // the header row state and triggers listGridSelect to load the record (single load, guarded
+        // by isProgrammaticSelectionInProgress in the grid component).
+        this.subscribeToEventQueueService(this.domain, "ROUTING_LIST_NAVIGATE", () => {
+            self.selectNavigatedListRow();
+        });
+
         this.activate();
 
 
@@ -185,6 +193,17 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                 "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
           } as TipGridConfigPreparationParams;
       }
+
+    selectNavigatedListRow(): void {
+        const selectedHeaderRow = this.domain.gridStateInfo?.selectedHeaderRow;
+        if (isNullOrUndefined(selectedHeaderRow) || isNullOrUndefined(this.dataGrid)) {
+            return;
+        }
+        // Preserve an existing multi-selection (navigating between selected rows); otherwise
+        // replace the selection with the single navigated row.
+        const keepPreviousSelections = this.domain.gridStateInfo.allSelectedRows?.length > 1;
+        this.dataGrid.selectGridPageRows([selectedHeaderRow], keepPreviousSelections, false, true);
+    }
 
     listGridSelect(rowData: any, navigateToRecord: boolean): void {
         if (!isNullOrUndefined(rowData)) {

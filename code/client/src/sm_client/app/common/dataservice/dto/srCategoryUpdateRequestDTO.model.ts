@@ -106,6 +106,7 @@ export interface SrCategoryUpdateRequestDTO {
     alwNcpcsGtNcqty?: string;
     lockParentVNumberFld?: string;
     ncAllowNegative?: string;
+    caAllowNegative?: string;
     integrateSmPartStatusDm?: string;
     useCaCcaCode?: string;
     surveyByValidate?: string; 
