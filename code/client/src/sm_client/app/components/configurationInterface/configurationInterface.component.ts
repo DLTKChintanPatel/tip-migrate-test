@@ -9,6 +9,8 @@ import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationIn
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
 import * as lodash from 'lodash';
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 @Component({
     selector: 'configuration-interface',
@@ -24,9 +26,9 @@ import * as lodash from 'lodash';
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, router: Router) {
+        tipSharedService: TipSharedService, router: Router, private featureFlagService: FeatureFlagService) {
         super("configurationInterface",configurationInterfaceService,  domain, tipSharedService, router);
-        
+
     }
     ngOnInit(): void {
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/configurationinterface") && this.name == 'configurationInterface') {
@@ -48,9 +50,15 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     }
 
     filterOriginalGridData(interfaceType: string) {
-        return this.domain.originalGridData.filter(item => {
-            return item.interfaceType.includes(interfaceType)
-        });
+        // Bug 2193780: sort by the *displayed* text (via getAgentText) so renamed
+        // agentTypes (e.g. 'Contract' -> Project) appear in alphabetical position
+        // of the user-visible label, not of the internal code.
+        const filtered = this.domain.originalGridData
+            .filter(item => item.interfaceType.includes(interfaceType));
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.INBOUND_AGENT_ALPHA_SORT)) {
+            return filtered.sort((a, b) => this.getAgentText(a).localeCompare(this.getAgentText(b)));
+        }
+        return filtered;
     }
 
     cleanup(eventType, transitionInfo?) {

@@ -2373,12 +2373,12 @@ public class NotificationTemplateService {
             // Strip any <Record Link> token an admin accidentally placed in the subject.
             text = text.replace(generateKeyForFields(true, "Record Link"), "");
         }
-        text = text.replace(generateKeyForFields("CA Number"), caRecord.getCanumber());
-        text = text.replace(generateKeyForFields("CA Type"), caRecord.getCaType());
-        text = text.replace(generateKeyForFields("CA Status"), caRecord.getCaStatus());
-        text = text.replace(generateKeyForFields("Date Created"),
+        text = text.replace(generateKeyForFields(forSubject, "CA Number"), caRecord.getCanumber());
+        text = text.replace(generateKeyForFields(forSubject, "CA Type"), caRecord.getCaType());
+        text = text.replace(generateKeyForFields(forSubject, "CA Status"), caRecord.getCaStatus());
+        text = text.replace(generateKeyForFields(forSubject, "Date Created"),
                 sanitizeString(getDateString(caRecord.getCaDateCreat())));
-        text = text.replace(generateKeyForFields("Supplier Number"), sanitizeString(caRecord.getCaSupplier()));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Number"), sanitizeString(caRecord.getCaSupplier()));
         String supplierName = "";
         GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(caRecord.getBusinessUnit());
         GVendor vendor = supplierDAO.getSupplier(caRecord.getCaSupplier(), caRecord.getBusinessUnit(),
@@ -2386,36 +2386,37 @@ public class NotificationTemplateService {
         if (vendor != null) {
             supplierName = vendor.getVName();
         }
-        text = text.replace(generateKeyForFields("Supplier Name"), sanitizeString(supplierName));
-        text = text.replace(generateKeyForFields("Part Number"), sanitizeString(caRecord.getCaPn()));
-        text = text.replace(generateKeyForFields("Work Order"), sanitizeString(caRecord.getWorkOrder()));
-        text = text.replace(generateKeyForFields("PO Number"), sanitizeString(caRecord.getCaPo()));
-        text = text.replace(generateKeyForFields("Project"), sanitizeString(caRecord.getCaProject()));
-        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
-        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
+        text = text.replace(generateKeyForFields(forSubject, "Supplier Name"), sanitizeString(supplierName));
+        text = text.replace(generateKeyForFields(forSubject, "Part Number"), sanitizeString(caRecord.getCaPn()));
+        text = text.replace(generateKeyForFields(forSubject, "Work Order"), sanitizeString(caRecord.getWorkOrder()));
+        text = text.replace(generateKeyForFields(forSubject, "PO Number"), sanitizeString(caRecord.getCaPo()));
+        text = text.replace(generateKeyForFields(forSubject, "Project"), sanitizeString(caRecord.getCaProject()));
+        text = text.replace(generateKeyForFields(forSubject, "Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
+        text = text.replace(generateKeyForFields(forSubject, "Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
         if (!isNull(caTaskPlan)) {
             String memoText = "";
             if (caTaskPlan.getTaskPlanMtsn() != null && caTaskPlan.getTaskPlanMtsn() > 0) {
                 memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn()), caTaskPlan.getBusinessUnit()).getText();
             }
-            text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
-            text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
-            text = text.replace(generateKeyForFields("Task Assigned To"),
+            text = text.replace(generateKeyForFields(forSubject, "CA/PA Description"), sanitizeString(memoText));
+            text = text.replace(generateKeyForFields(forSubject, "Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
+            text = text.replace(generateKeyForFields(forSubject, "Task Assigned To"),
                     sanitizeString(caTaskPlan.getAssignTo()));
-            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+            text = text.replace(generateKeyForFields(forSubject, "Task Assigned to Details"),
                     getLoginIdDetailsString(caTaskPlan.getAssignTo()));
         } else {
-            text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(""));
-            text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(""));
-            text = text.replace(generateKeyForFields("Task Assigned To"),
+            text = text.replace(generateKeyForFields(forSubject, "CA/PA Description"), sanitizeString(""));
+            text = text.replace(generateKeyForFields(forSubject, "Task Sequence"), sanitizeString(""));
+            text = text.replace(generateKeyForFields(forSubject, "Task Assigned To"),
                     sanitizeString(""));
-            text = text.replace(generateKeyForFields("Task Assigned to Details"),
+            text = text.replace(generateKeyForFields(forSubject, "Task Assigned to Details"),
                     sanitizeString(""));
         }
+        // (CORRECT.CA_WHO_RESP is handled above so it also works in the subject)
+        text = text.replace(generateKeyForFields(forSubject, "CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
         
         if (!forSubject) {
             // Extra fields to support default Notifications
-            text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
             text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
             text = text.replace(generateKeyForFields("CORRECT.DATE_MODIFIED"),
                     getDateString(caRecord.getDateModified()));
