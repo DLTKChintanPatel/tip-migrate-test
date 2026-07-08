@@ -6268,7 +6268,11 @@ public class NonconformanceService {
 
         insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
         //ip closure will update operation steps. having both update was causing over allocation issues.
-        if (!"IP".equals(aNonconformance.getModLinkFrom())) {
+        if (!"IP".equals(aNonconformance.getModLinkFrom()) ||
+                ("IP".equals(aNonconformance.getModLinkFrom()) &&
+                        aNonconformance.getNcLotControlled() != null &&
+                        "T".equals(aNonconformance.getNcLotControlled()) &&
+                        (aNonconformance.getNcSerials()==null || "F".equals(aNonconformance.getNcSerials())))) {
             this.updateGWorkOrderOperationsSteps(aNonconformance, isFromInterface);
         }
         aNonconformance.setNcStatus("CLS");
@@ -7304,6 +7308,10 @@ public class NonconformanceService {
         updateNc(session, ncRecord, req.getReassignComntText(), true, "REASSIGN", req.getCcLoginId(), false, false);
         Nonconform nonconform = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
         nonconform.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconform.getNcWhoResp(), req.getBusinessUnit()));
+        // ncPnDesc is a non-db field the DAO does not populate; set it so the Part Description is not
+        // blanked on the client when the reassigned record replaces the loaded one. Bug 2669857
+        GItemMaster part = getItemMaster(nonconform.getNcPn(), nonconform.getBusinessUnit());
+        nonconform.setNcPnDesc(nonNull(part) ? part.getPartDesc() : "");
         response.setNcRecord(nonconform);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit(), session);
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {

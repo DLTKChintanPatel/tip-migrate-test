@@ -26,8 +26,9 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,        GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        TipInfoDrilldownComponent
+    ],
   })
 export class GenericHistory implements AfterViewInit {
     commentAttachmentSetting: TipAttachmentSettings;

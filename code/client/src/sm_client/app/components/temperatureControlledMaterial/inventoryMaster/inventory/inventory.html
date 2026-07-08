@@ -216,7 +216,7 @@
                         [elementId]="'dateOfInventoryElementId'"
                         [inputId]="'dateOfInventoryInputId'"
                         [value]="record().dateOfInventory"
-                        (onValueChanged)="updateRecordField('dateOfInventory', $event.value)"
+                        (valueChange)="updateRecordField('dateOfInventory', $event)"
                         [readOnly]="disableFldBasedOnCondition() || !domain.newRecord()"
                         min="1900-01-01"
                         max="9999-12-31"
@@ -365,6 +365,29 @@
                 </div>
             </div>
         </div>
+        <!-- TFS 2635208: Mechanical Life Warning Minutes & Shelf Life Warning Days (feature-flag gated) -->
+        @if (showTcmLifeWarningFields) {
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{lang().MECHANICAL_LIFE_WARNING_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input id='roomLifeWarningMinutes' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().roomLifeWarningMinutes" (ngModelChange)="updateRecordField('roomLifeWarningMinutes', $event)"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{lang().SHELF_LIFE_WARNING_DAYS}}</label>
+                </div>
+                <div class="row">
+                    <input id='shelfLifeWarningDays' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().shelfLifeWarningDays" (ngModelChange)="updateRecordField('shelfLifeWarningDays', $event)"
+                        style="width:80%">
+                </div>
+            </div>
+        </div>
+        }
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
@@ -459,7 +482,7 @@
                     inputId="inventory25"
                     className="form-control"
                     [value]="record().shelfLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('shelfLifeExpirationDate', $event.value); dataChanged()"
+                    (valueChange)="updateRecordField('shelfLifeExpirationDate', $event); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
@@ -500,7 +523,7 @@
                     inputId="inventory28"
                     className="form-control"
                     [value]="record().manufactureDate"
-                    (onValueChanged)="updateRecordField('manufactureDate', $event.value); dataChanged(); updateExpirationDate()"
+                    (valueChange)="updateRecordField('manufactureDate', $event); dataChanged(); updateExpirationDate()"
                     [readOnly]="disableEditRecord()"
                     [cssClassMap]="{'required-field': domain.newRecord() && record().requireManufactureDate == 'T'}"
                     width="80%"
@@ -583,7 +606,7 @@
                     inputId="storageLifeExpirationDate"
                     className="form-control"
                     [value]="record().storageLifeExpirationDate"
-                    (onValueChanged)="updateRecordField('storageLifeExpirationDate', $event.value); dataChanged()"
+                    (valueChange)="updateRecordField('storageLifeExpirationDate', $event); dataChanged()"
                     [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%">
                 </tip-date-field>
