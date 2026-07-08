@@ -134,8 +134,14 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         if (data.index > -1) {
             // this.unlockNc(this.domain.ncData.ncsn);
             this.domain.currentWoRecordIndex = data.index;
-            this.setCurrentRecord(this.domain.getListGridHeaderPageResults()[data.index]);
-            if (!this.tipSharedService.stateInfoService.getCurrentState().includes('wolist')) {
+            // REL20: the navigation bar is now also shown on the List tab. When navigating there,
+            // drive the list grid so the highlighted/selected row moves with navigation; the grid's
+            // selection handler (listGridSelect) sets the current record. On detail tabs there is no
+            // list grid, so set the record directly.
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes('wolist')) {
+                this.domain.dispatchEvent("WO_LIST_NAVIGATE");
+            } else {
+                this.setCurrentRecord(this.domain.getListGridHeaderPageResults()[data.index]);
                 this.domain.dispatchEvent("WO_RECORD_CHANGED");
             }
         }

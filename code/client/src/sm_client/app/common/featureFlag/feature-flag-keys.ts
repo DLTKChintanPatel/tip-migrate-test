@@ -18,4 +18,7 @@ export const FeatureFlagKeys = {
   /** TFS 2193780 — remove after GA. */
   INBOUND_AGENT_ALPHA_SORT: 'com.deltek.tip.interfaceconfig.2193780',
 
+  // TFS 2635208 — Mechanical Life Warning Minutes & Shelf Life Warning Days on the TCM Inventory Master screen.
+  TCM_INV_MASTER_LIFE_WARNING_FIELDS: 'com.deltek.tip.tcm.2635208',
+
 } as const;
