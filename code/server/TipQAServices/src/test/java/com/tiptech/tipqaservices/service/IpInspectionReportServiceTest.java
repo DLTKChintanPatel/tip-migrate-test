@@ -85,7 +85,10 @@ class IpInspectionReportServiceTest extends BaseServiceTest {
     
     @Mock
     private DateUtils dateUtils;
-    
+
+    @Mock
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
     @InjectMocks
     private IpInspectionReportService ipInspectionReportService;
     
