@@ -73,6 +73,9 @@ public class IpInspectionReportService {
     private AttachmentsDAO attachmentsDAO;
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private InspectionDAO inspectionDAO;
 
     @Autowired
@@ -294,12 +297,17 @@ public class IpInspectionReportService {
                 // (reportService.getPrintableMemoTextDtoFromMtsn), so comments render in the printout.
                 if ("X".equalsIgnoreCase(ipCriteria.getCritType())) {
                     ipCriteriaRecord.setInstructionsContent(ipCriteria.getBlankInstructionsContent());
-                } else {
+                } else if (featureFlagService.isEnabled(com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.IP_REPORT_CRITERIA_COMMENTS)) {
+                    // TFS 2709993: build the rich-text content from the memo MTSN so criteria
+                    // Instruction Comments render in the printout.
                     Long instructionsMtsn = ipCriteria.getInstructionsMTSN();
                     if (instructionsMtsn != null && instructionsMtsn > 0) {
                         ipCriteriaRecord.setInstructionsContent(reportService.getPrintableMemoTextDtoFromMtsn(
                                 "IP", ipRecord.getBusinessUnit(), instructionsMtsn));
                     }
+                } else {
+                    // Original pre-fix behavior (content came from transformIpResults, null in report mode).
+                    ipCriteriaRecord.setInstructionsContent(ipCriteria.getInstructionsContent());
                 }
 
                 // Result Remarks
@@ -307,10 +315,17 @@ public class IpInspectionReportService {
                         new AttachmentRequestDTO("IP", "A", ipCriteria.getResultAttachmentGrp(), ipRecord.getBusinessUnit()),
                         request.isPrintAttachment());
                 ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
-                Long resultMtsn = ipCriteria.getResultMtsn();
-                if (resultMtsn != null && resultMtsn > 0) {
-                    ipCriteriaRecord.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
-                            "IP", ipRecord.getBusinessUnit(), resultMtsn));
+                // TFS 2709993 (feature-flagged by com.deltek.tip.ip.2709993): build Result Remarks
+                // rich-text content from the memo MTSN so it renders in the printout. Disabled →
+                // original behavior (content from transformIpResults, null in report mode).
+                if (featureFlagService.isEnabled(com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.IP_REPORT_CRITERIA_COMMENTS)) {
+                    Long resultMtsn = ipCriteria.getResultMtsn();
+                    if (resultMtsn != null && resultMtsn > 0) {
+                        ipCriteriaRecord.setResultContent(reportService.getPrintableMemoTextDtoFromMtsn(
+                                "IP", ipRecord.getBusinessUnit(), resultMtsn));
+                    }
+                } else {
+                    ipCriteriaRecord.setResultContent(ipCriteria.getResultContent());
                 }
                 if ("A".equals(ipCriteria.getMeasurementType())) {
                     ipCriteriaRecord.setResult(ipCriteria.getAttribute());

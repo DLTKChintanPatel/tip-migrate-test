@@ -11,4 +11,10 @@ public final class FeatureFlagKeys {
     //example
     public static final String NEW_FEATURE_1 = "com.deltek.tip.sample.123456";
 
+    /**
+     * TFS 2709993 — render per-criteria Instruction Comments / Result Remarks in the IP inspection
+     * printout by building rich-text content from the memo MTSNs. Remove after GA.
+     */
+    public static final String IP_REPORT_CRITERIA_COMMENTS = "com.deltek.tip.ip.2709993";
+
 }
