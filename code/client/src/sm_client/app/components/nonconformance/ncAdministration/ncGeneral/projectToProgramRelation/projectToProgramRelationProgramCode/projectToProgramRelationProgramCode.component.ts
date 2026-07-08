@@ -212,6 +212,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             this.selectedRelation = this.projectToProgramRelationGridData[0];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
+        this.dataGrid.getGridInstance().refresh();
         this.relationDataEdited = false;
     }
 
