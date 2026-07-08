@@ -6193,7 +6193,8 @@ public class ManufacturingPlanService {
                             null,
                             businessUnitList,
                             substWorkOrder,
-                            true);
+                            true,    // shouldIncludeNullStep
+                            true);   // buScopedMax - keep the BU-scoped (result-equivalent) scan
 
                     if (snSpecList != null) {
                         if (isForReport) {

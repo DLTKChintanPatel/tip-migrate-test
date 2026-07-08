@@ -265,7 +265,9 @@ public class SpecInstructionService {
                         null,
                         null,
                         businessUnitList,
-                        snSetup.getSubstWorkOrder()); // to make thing consistent, though not needed as the filtering is happening below
+                        snSetup.getSubstWorkOrder(), // to make thing consistent, though not needed as the filtering is happening below
+                        false,                       // shouldIncludeNullStep - matches the previous 11-arg overload
+                        instructionCache != null);   // Bug 2298887: gate the BU-scoped MAX scan on the flag (cache active = ON); OFF = original SQL
                 // Bug 2298887: when the per-copy cache is active (feature flag ON) this list is fetched once and
                 // reused across every step, so impose a deterministic order before caching it. The query has no
                 // ORDER BY and the memo/attachment concatenation is order-sensitive; ordering by SPEC_INST_ORDER

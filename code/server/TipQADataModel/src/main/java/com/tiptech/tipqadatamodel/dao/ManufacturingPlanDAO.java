@@ -2127,7 +2127,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 alternate,
                 businessUnitList,
                 substituteWorkOrder,
-                        false);
+                false,   // shouldIncludeNullStep
+                true);   // buScopedMax - non-copy callers keep the BU-scoped (result-equivalent) scan
     }
 
     public List<SnSpecInstructions> getSpecificInstructionsForMfgPlan(String operationCode,
@@ -2141,7 +2142,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder,
-                                                                      boolean shouldIncludeNullStep) {
+                                                                      boolean shouldIncludeNullStep,
+                                                                      boolean buScopedMax) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
         // Bug 2298887: the MAX(SPEC_INST_REV) derived table is filtered by BUSINESS_UNIT so it aggregates only the
@@ -2149,7 +2151,14 @@ public class ManufacturingPlanDAO extends BaseDAO{
         // OPERATION_CODE: that would only be equivalent if a spec instruction's OPERATION_CODE never changes across its
         // revisions, which is not schema-enforced. See Lever 1 (per-copy query cache) for the assumption-free fix.
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
-        sql.append("        FROM SN_SPEC_INSTRUCTIONS WHERE BUSINESS_UNIT IN ( :businessUnitList )");
+        sql.append("        FROM SN_SPEC_INSTRUCTIONS");
+        if (buScopedMax) {
+            // Bug 2298887 (flag ON): restrict the MAX(SPEC_INST_REV) scan to the current BU slice. Result-equivalent
+            // to the unscoped scan - the derived table is grouped by BUSINESS_UNIT and the outer join keeps only
+            // businessUnitList rows - so this only reduces rows read, never the value returned. When the flag is OFF
+            // (buScopedMax == false) the original unscoped SQL runs unchanged.
+            sql.append("        WHERE BUSINESS_UNIT IN ( :businessUnitList )");
+        }
         sql.append("        GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
         sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
         sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
