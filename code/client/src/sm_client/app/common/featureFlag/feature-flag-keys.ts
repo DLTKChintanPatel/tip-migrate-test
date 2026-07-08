@@ -27,4 +27,7 @@ export const FeatureFlagKeys = {
   /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
   GT_2640113: 'com.deltek.tip.gt.2640113',
 
+  /** TFS 2642523 — TCM Inventory Master inactive-record guards (reactivate confirm prompt + disable New on inactive). Remove after GA. */
+  TCM_INV_MASTER_INACTIVE_GUARDS: 'com.deltek.tip.tcm.2642523',
+
 } as const;

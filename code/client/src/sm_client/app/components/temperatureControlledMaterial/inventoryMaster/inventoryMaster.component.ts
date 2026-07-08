@@ -50,6 +50,8 @@ import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDT
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -127,7 +129,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
     
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain,
-        public tipSharedService: TipSharedService, router: Router) {
+        public tipSharedService: TipSharedService, router: Router, private featureFlagService: FeatureFlagService) {
         super('inventorymaster', inventoryMasterService, domain, tipSharedService, router);
 
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -563,7 +565,12 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     canCreate() {
-        return !this.domain.isScreenReadOnly() && !this.domain.recordEdited;
+        let canCreate = !this.domain.isScreenReadOnly() && !this.domain.recordEdited;
+        // Feature ON: additionally block New while viewing an inactive record.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.TCM_INV_MASTER_INACTIVE_GUARDS)) {
+            canCreate = canCreate && this.domain.currentSelectedIM().rStatus !== 'I';
+        }
+        return canCreate;
     }
 
     canDelete() {
@@ -774,6 +781,21 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     deleteWarning() {
         let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord();
+                }
+            });
+    }
+
+    reactivateWarning() {
+        // Feature OFF must equal pre-feature behavior: reactivate directly with no confirmation prompt.
+        if (!this.featureFlagService.isEnabled(FeatureFlagKeys.TCM_INV_MASTER_INACTIVE_GUARDS)) {
+            this.deleteOrReactivateSelectedRecord();
+            return;
+        }
+        let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("INVENTORY_MASTER"));
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
