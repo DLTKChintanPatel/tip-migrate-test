@@ -244,6 +244,9 @@ public class ShopFloorService {
     private AttachmentsService attachmentsService;
 
     @Autowired
+    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+
+    @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
@@ -658,16 +661,22 @@ public class ShopFloorService {
 
                 if (!isNullorEmpty(elementId)) {
                     String tableAlias = "scds_" + elementId;
-                    DynamicColumnManager.addDynamicColumn(elementId,
-                            Map.of("dbName", tableAlias,
-                                    "columnName1", "ELEMENT_VALUE",
-                                    "aliasName1", "cd_" + elementId,
-                                    "dataType", customField.getDataType(),
-                                    // ELEMENT_VALUE is physically VARCHAR(255) regardless of the
-                                    // element's logical data type. Flag it so numeric filters are
-                                    // wrapped in a safe convert instead of forcing a per-row
-                                    // varchar->numeric conversion that crashes the page query.
-                                    "storedAsString", "true"));
+                    Map<String, String> columnDef = new HashMap<>();
+                    columnDef.put("dbName", tableAlias);
+                    columnDef.put("columnName1", "ELEMENT_VALUE");
+                    columnDef.put("aliasName1", "cd_" + elementId);
+                    columnDef.put("dataType", customField.getDataType());
+                    // TFS 2625740 (feature-flagged by com.deltek.tip.sfe.2625740):
+                    // ELEMENT_VALUE is physically VARCHAR(255) regardless of the element's logical
+                    // data type. Flag it so numeric filters are wrapped in a safe convert instead of
+                    // forcing a per-row varchar->numeric conversion that crashes the page query.
+                    // When the flag is disabled the column is registered exactly as before (no
+                    // storedAsString), so PaginationUtilDAO emits the original SQL.
+                    if (featureFlagService.isEnabled(
+                            com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys.SFE_CUSTOM_DATA_NUMERIC_CONVERT)) {
+                        columnDef.put("storedAsString", "true");
+                    }
+                    DynamicColumnManager.addDynamicColumn(elementId, columnDef);
                 }
             }
         }
