@@ -132,6 +132,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     caStatusRate: string;
     useCaCcaCode: string;
     ncAllowNegative: string;
+    caAllowNegative: string;
     activeOrCalendarMonths: Record<string, string>;
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
@@ -960,6 +961,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = this.srCategorySpecificData?.supplierCategory?.caStatusRate;
         this.useCaCcaCode = this.srCategorySpecificData?.supplierCategory?.useCaCcaCode;
         this.ncAllowNegative = this.srCategorySpecificData?.supplierCategory?.ncAllowNegative;
+        this.caAllowNegative = this.srCategorySpecificData?.supplierCategory?.caAllowNegative;
         this.integrateSmPartStatusDm = this.srCategorySpecificData?.supplierCategory?.integrateSmPartStatusDm ;
 
         // History
@@ -1097,6 +1099,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.caStatusRate = "CLS";
         this.includeLateTasks = "F";
         this.ncAllowNegative = "T";
+        this.caAllowNegative = "T";
         this.useCaCcaCode = "T";
 
         // Receiving
@@ -1450,6 +1453,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "useWorkDays":                      this.useWorkDays,
             "alwNcpcsGtNcqty":                  this.alwNcpcsGtNcqty,
             "ncAllowNegative":                  this.ncAllowNegative,
+            "caAllowNegative":                  this.caAllowNegative,
             "integrateSmPartStatusDm":          this.integrateSmPartStatusDm,
             "useCaCcaCode":                     this.useCaCcaCode,
             "parentVNumberValidate":            this.parentVNumberValidate,

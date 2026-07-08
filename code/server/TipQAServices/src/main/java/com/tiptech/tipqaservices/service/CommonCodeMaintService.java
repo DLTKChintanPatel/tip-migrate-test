@@ -6944,7 +6944,7 @@ public class CommonCodeMaintService {
                     } else {
                         gtMaster.setTestStationNum(toolNum);
                         if (req.isIsNew()) {
-                            gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
+                            gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, "I");
                             gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
                         } else {
                             gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
@@ -6953,6 +6953,7 @@ public class CommonCodeMaintService {
                             gtTstStation.setBusinessUnit(req.getBusinessUnit());
                             gtTstStation.setWhoModified(whoModified);
                             gtTstStation.setDateModified(dateModified);
+                            gtTstStation.setReasonModified("U");
                             gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
                         }
                         tstStationChanged = true;

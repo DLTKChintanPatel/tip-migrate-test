@@ -3247,7 +3247,7 @@ export class AngularDataService {
         });
     }
 
-    /**
+     /**
      * Loads the full feature-flag snapshot in one call (backs the cached FeatureFlagService).
      */
     getAllFeatureFlags() {
