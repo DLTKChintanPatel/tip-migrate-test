@@ -46,6 +46,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ListUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
@@ -131,6 +133,9 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private TCMInventoryStatusDAO tcmInventoryStatusDAO;
@@ -235,7 +240,8 @@ public class TemperatureControlledMaterialService {
                 workOrder = workOrderDAO.getGWorkOrder(record.getWorkOrder(), withParentBuList);
                 if (workOrder != null) {
                     inventoryRecordList.addAll(temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(
-                            record.getWorkOrder(), buList, withParentBuList, pwadmin, "IN"));
+                            record.getWorkOrder(), buList, withParentBuList, pwadmin, "IN",
+                            featureFlagService.isEnabled(FeatureFlagKeys.TCM_WO_CYCLE_DETECTION)));
                 } else {
                     response.setMessage("PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER");
                     return response;
@@ -672,7 +678,8 @@ public class TemperatureControlledMaterialService {
                 workOrder = workOrderDAO.getGWorkOrder(record.getWorkOrder(), withParentBuList);
                 if (workOrder != null) {
                     inventoryRecordList.addAll(temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(
-                            record.getWorkOrder(), buList, withParentBuList, pwadmin, "OUT"));
+                            record.getWorkOrder(), buList, withParentBuList, pwadmin, "OUT",
+                            featureFlagService.isEnabled(FeatureFlagKeys.TCM_WO_CYCLE_DETECTION)));
                 }
             }
         } else {

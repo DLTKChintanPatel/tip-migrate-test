@@ -33,8 +33,10 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Repository(value = "TemperatureControlledMaterialDAO")
@@ -159,10 +161,16 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
     }
     
-    public List<String> getAllChildWorkOrderList(String workOrder, List<String> buList) {
+    public List<String> getAllChildWorkOrderList(String workOrder, List<String> buList, boolean cycleDetectionEnabled) {
         List<String> result = new ArrayList<>();
+        // Bug 2700918: when cycle detection is enabled, track already-seen work orders so each
+        // is traversed only once. A cyclic parent-child relationship (e.g. WO1 -> WO2, WO2 -> WO1)
+        // would otherwise keep re-adding the same work orders to the frontier and loop forever
+        // (infinite loading); it also prevents duplicate accumulation in diamond relationships.
+        Set<String> visited = new HashSet<>();
         List<String> parentList = new ArrayList<>();
         result.add(workOrder);
+        visited.add(workOrder);
         parentList.add(workOrder);
         while(!parentList.isEmpty()) {
             List<QueryCondition> conditions = new ArrayList<>();
@@ -172,8 +180,13 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             parentList.clear();
             if(response != null) {
                 response.forEach(row -> {
-                    result.add(row.getChildName());
-                    parentList.add(row.getChildName());
+                    String childName = row.getChildName();
+                    // Flag OFF -> legacy behavior (add every child unconditionally).
+                    if (cycleDetectionEnabled && !visited.add(childName)) {
+                        return; // already visited - skip to break the cycle
+                    }
+                    result.add(childName);
+                    parentList.add(childName);
                 });
             }
         }
@@ -342,8 +355,8 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
     }
     
-    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin, String statusType) {
-        List<String> workOrderList = getAllChildWorkOrderList(workOrder, withParentBuList);
+    public List<IMInventoryTransactionRecordDTO> getInventoryRecordForTransactionOutWorkOrder(String workOrder, List<String> buList, List<String> withParentBuList, TcmPwadmin pwadmin, String statusType, boolean cycleDetectionEnabled) {
+        List<String> workOrderList = getAllChildWorkOrderList(workOrder, withParentBuList, cycleDetectionEnabled);
         List<IMInventoryTransactionRecordDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder();
 
