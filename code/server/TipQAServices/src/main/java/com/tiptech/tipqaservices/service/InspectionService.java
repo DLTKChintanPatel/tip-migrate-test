@@ -613,7 +613,8 @@ public class InspectionService {
         List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
         // Check if attachment loading should be restricted via DTO field (default: false = load attachments)
         boolean restrictAttachmentLoading = req.getRestrictAttachmentLoading() != null ? req.getRestrictAttachmentLoading() : false;
-        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn(), restrictAttachmentLoading, false));
+        boolean isFromReport = req.getForReport() != null ? req.getForReport() : false;
+        response.setSpecificCriteriaDTOList(transformIpResults(ipResultList, ipTypeDBObj, ipRec.getLotQty().longValue(), ipSetup, serialDTOList, ipRec.getIpsn(), restrictAttachmentLoading, isFromReport));
 
         if(response.getSpecificCriteriaDTOList() != null && !response.getSpecificCriteriaDTOList().isEmpty()) {
             List<IpCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList<>();

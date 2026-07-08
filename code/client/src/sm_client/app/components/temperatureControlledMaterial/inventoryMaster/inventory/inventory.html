@@ -365,6 +365,29 @@
                 </div>
             </div>
         </div>
+        <!-- TFS 2635208: Mechanical Life Warning Minutes & Shelf Life Warning Days (feature-flag gated) -->
+        @if (showTcmLifeWarningFields) {
+        <div class="row">
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{lang().MECHANICAL_LIFE_WARNING_MINUTES}}</label>
+                </div>
+                <div class="row">
+                    <input id='roomLifeWarningMinutes' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().roomLifeWarningMinutes" (ngModelChange)="updateRecordField('roomLifeWarningMinutes', $event)"
+                        style="width:80%">
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="row">
+                    <label>{{lang().SHELF_LIFE_WARNING_DAYS}}</label>
+                </div>
+                <div class="row">
+                    <input id='shelfLifeWarningDays' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().shelfLifeWarningDays" (ngModelChange)="updateRecordField('shelfLifeWarningDays', $event)"
+                        style="width:80%">
+                </div>
+            </div>
+        </div>
+        }
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
