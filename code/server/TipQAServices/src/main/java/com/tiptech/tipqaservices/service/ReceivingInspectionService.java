@@ -6780,6 +6780,19 @@ public class ReceivingInspectionService {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
 
+        // Auto-populate acceptance location from PN default, falling back to warehouse default
+        if (req.isCompleteInspection() && isNullorEmpty(riRecord.getLocationAccept())) {
+            GItemMaster itemMasterForLocation = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
+            if (!isNull(itemMasterForLocation) && !isNullorEmpty(itemMasterForLocation.getDfltLocationAccept())) {
+                riRecord.setLocationAccept(itemMasterForLocation.getDfltLocationAccept());
+            } else if (!isNullorEmpty(riRecord.getWarehouse())) {
+                List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), buList);
+                if (warehouseList != null && !warehouseList.isEmpty()) {
+                    riRecord.setLocationAccept(warehouseList.get(0).getLocationAccept());
+                }
+            }
+        }
+
         // validate
         if(req.isCompleteInspection()) {
 

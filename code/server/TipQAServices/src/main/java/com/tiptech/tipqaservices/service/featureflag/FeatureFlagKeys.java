@@ -20,4 +20,7 @@ public final class FeatureFlagKeys {
     public static final String RI_CRITERIA_TOLERANCE_ON_INITIATE = "com.deltek.tip.ri.2686480";
     public static final String SHOP_DATA_LABEL_MISSING_SEGMENTS_FIX = "com.deltek.tip.ac.2403085";
 
+    /** TFS 2635208 — Mechanical Life Warning Minutes & Shelf Life Warning Days on the TCM Inventory Master screen. */
+    public static final String TCM_INV_MASTER_LIFE_WARNING_FIELDS = "com.deltek.tip.tcm.2635208";
+
 }

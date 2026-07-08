@@ -56,6 +56,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -106,6 +108,9 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     updateRemQtyFromAdjustModal = signal<boolean>(false);
 	isCommentModified = signal<boolean>(false);
 
+    // TFS 2635208: gates the Mechanical Life Warning Minutes & Shelf Life Warning Days fields.
+    showTcmLifeWarningFields = false;
+
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -141,8 +146,11 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
 
     constructor(private inventoryService: InventoryService, public domain: InventoryMasterDomain,
-        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService, router: Router) {
+        public inventoryMasterService: InventoryMasterService, public tipSharedService: TipSharedService, router: Router,
+        private featureFlagService: FeatureFlagService) {
         super('inventory', inventoryMasterService, domain, tipSharedService, router);
+
+        this.showTcmLifeWarningFields = this.featureFlagService.isEnabled(FeatureFlagKeys.TCM_INV_MASTER_LIFE_WARNING_FIELDS);
 
         this.memoEdited.set(false);
         this.memoText.set('');
