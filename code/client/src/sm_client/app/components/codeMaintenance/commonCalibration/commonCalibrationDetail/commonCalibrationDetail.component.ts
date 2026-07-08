@@ -2,6 +2,7 @@
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component, AfterViewInit } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -55,6 +56,7 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         TipDateFieldModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
+        DxTextBoxModule,
         GridComponent,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
