@@ -3532,12 +3532,21 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     saveDispositionAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.ncLineItem.attachmentGrp = attachmentGrp;
         this.ncLineItem.isAttachmentRevised = 'T';
+        // Sync the bound settings' attachmentGrp so view/download doesn't reload with grp 0
+        // and wipe the not-yet-saved chip. (Bug 2700580)
+        this.dispositionAttachSettings = { ...this.dispositionAttachSettings, attachmentGrp };
+        const dispEl = this.lookUpUIElementById?.get("dispDescription");
+        if (dispEl) dispEl.attachmentSettings = this.dispositionAttachSettings;
         this.dataModified();
     }
 
     saveInvestigationAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
         this.ncLineItem.attachmentGrpInvestigation = attachmentGrp;
         this.ncLineItem.isInvestAttachmentRevised = 'T';
+        // Sync bound settings; see saveDispositionAttachments. (Bug 2700580)
+        this.investigationAttachSettings = { ...this.investigationAttachSettings, attachmentGrp };
+        const investEl = this.lookUpUIElementById?.get("ncInvestigation");
+        if (investEl) investEl.attachmentSettings = this.investigationAttachSettings;
         this.dataModified();
     }
 

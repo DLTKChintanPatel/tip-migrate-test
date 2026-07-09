@@ -4,7 +4,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -551,10 +550,6 @@ public class NonconformanceService {
 
     @Autowired
     private ReportService reportService;
-
-    @Autowired
-    private AttachmentsDAO attachmentsDAO;
-
 
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -2308,20 +2303,7 @@ public class NonconformanceService {
             if(!isNullorEmpty(ncTypeObject.getForceProcessPre())) {
                 ncline.setProcessCode(ncTypeObject.getForceProcessPre());
             }
-            long srcAttachGrp = defect.getAttachmentGrp();
-            if (srcAttachGrp != 0 && !isNullorEmpty(defect.getModLinkFrom())) {
-                // Copy the criteria's attachments from the source module (e.g. "IP")
-                // into a NEW attachment group in the NC module, then point the line at it.
-                long ncAttachGrp = attachmentsDAO.copyAttachmentGroup(
-                        defect.getModLinkFrom(),  // source module ("IP" for in-process)
-                        srcAttachGrp,             // the criteria's attachment group
-                        aBusinessUnit,            // source business unit
-                        "NC",                     // destination module
-                        aBusinessUnit);           // destination business unit
-                ncline.setAttachmentGrp(ncAttachGrp);
-            } else {
-                ncline.setAttachmentGrp(srcAttachGrp); // 0 / no attachments — unchanged behavior
-            }
+            ncline.setAttachmentGrp(defect.getAttachmentGrp());
             if (isNullorEmpty(ncline.getDescription()) && ncline.getAttachmentGrp() == 0 && !isNullorEmpty(ncTypeObject.getDiscrepancyDesc())) {
                 handleDefaultDiscrepancyDesc(ncline, ncTypeObject.getDiscrepancyDesc());
             }
@@ -6286,7 +6268,11 @@ public class NonconformanceService {
 
         insertDataInIntermediateStatses(aNonconformance, true, ncCauseCodes, ncTypeHistObj);
         //ip closure will update operation steps. having both update was causing over allocation issues.
-        if (!"IP".equals(aNonconformance.getModLinkFrom())) {
+        if (!"IP".equals(aNonconformance.getModLinkFrom()) ||
+                ("IP".equals(aNonconformance.getModLinkFrom()) &&
+                        aNonconformance.getNcLotControlled() != null &&
+                        "T".equals(aNonconformance.getNcLotControlled()) &&
+                        (aNonconformance.getNcSerials()==null || "F".equals(aNonconformance.getNcSerials())))) {
             this.updateGWorkOrderOperationsSteps(aNonconformance, isFromInterface);
         }
         aNonconformance.setNcStatus("CLS");
@@ -7322,6 +7308,10 @@ public class NonconformanceService {
         updateNc(session, ncRecord, req.getReassignComntText(), true, "REASSIGN", req.getCcLoginId(), false, false);
         Nonconform nonconform = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
         nonconform.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconform.getNcWhoResp(), req.getBusinessUnit()));
+        // ncPnDesc is a non-db field the DAO does not populate; set it so the Part Description is not
+        // blanked on the client when the reassigned record replaces the loaded one. Bug 2669857
+        GItemMaster part = getItemMaster(nonconform.getNcPn(), nonconform.getBusinessUnit());
+        nonconform.setNcPnDesc(nonNull(part) ? part.getPartDesc() : "");
         response.setNcRecord(nonconform);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(nonconform.getBusinessUnit(), session);
         if(ncTypeObj.getUseEmailForNc() == null || ncTypeObj.getUseEmailForNc().isEmpty()) {

@@ -4926,132 +4926,112 @@ public class WorkOrderDAO extends BaseDAO {
     }
 
     void addWoOpStepItemsSubQueries(StringBuilder sb, String lockString) {
-        sb.append("IpCompletedQty AS (\n" +
-                "    SELECT \n" +
-                "        OPERATION_CODE,\n" +
-                "        WORK_ORDER,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        SUM(QTY_ACCEPTED + QTY_SCRAP) as COMPLETED_QTY\n" +
-                "    FROM IP_RECORD " + lockString + "\n" +
-                "    WHERE INSP_STATUS = 'C'\n" +
-                "    AND REINSPECT = 'F'\n" +
-                "    GROUP BY \n" +
-                "        OPERATION_CODE,\n" +
-                "        WORK_ORDER,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        BUSINESS_UNIT\n" +
-                "),");
-        sb.append("PrevFailedCount AS (\n" +
-                "    SELECT \n" +
-                "        OPERATION as OPERATION_CODE,\n" +
-                "        WORK_ORDER,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        COUNT(*) as FAILED_COUNT\n" +
-                "    FROM SN_TRANS_HIST " + lockString + "\n" +
-                "    WHERE SERIALNUM IS NOT NULL\n" +
-                "    AND R_STATUS = 'A'\n" +
-                "    AND DEFECTNUM <> '0'\n" +
-                "    GROUP BY \n" +
-                "        OPERATION,\n" +
-                "        WORK_ORDER,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        BUSINESS_UNIT\n" +
-                "),");
-        sb.append("NonconformBase AS (\n" +
-                "    SELECT \n" +
-                "        nc.WORK_ORDER,\n" +
-                "        nc.BUSINESS_UNIT,\n" +
-                "        nc.OPERATION_CODE,\n" +
-                "        nc.STEP_ORDER,\n" +
-                "        nc.STEP_ORDER_SUB,\n" +
-                "        nc.NC_STATUS,\n" +
-                "        nc.MOD_LINK_FROM\n" +
-                "    FROM NONCONFORM nc " + lockString + "\n" +
-                "),");
-        sb.append("NonconformCounts AS (\n" +
-                "    SELECT \n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        OPERATION_CODE,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        SUM(CASE WHEN NC_STATUS = 'CLS' THEN 1 ELSE 0 END) as CLOSED_COUNT,\n" +
-                "        SUM(CASE WHEN NC_STATUS <> 'CLS' \n" +
-                "                 AND NC_STATUS <> 'VD'\n" +
-                "                 AND MOD_LINK_FROM = 'NC' THEN 1 ELSE 0 END) as OPEN_FAILCHAIN_COUNT\n" +
-                "    FROM NonconformBase\n" +
-                "    GROUP BY \n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        OPERATION_CODE,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB\n" +
-                "),");
-        sb.append("MinStepSN AS (\n" +
-                "    SELECT \n" +
-                "        OPERATION_CODE,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT,\n" +
-                "        MIN(STEP_SN) as MIN_SN\n" +
-                "    FROM G_WORK_ORDER_OPERATION_STEPS " + lockString + "\n" +
-                "    GROUP BY \n" +
-                "        OPERATION_CODE,\n" +
-                "        STEP_ORDER,\n" +
-                "        STEP_ORDER_SUB,\n" +
-                "        WORK_ORDER,\n" +
-                "        BUSINESS_UNIT\n" +
-                "),\n");
+        // Bug 2676970: IpCompletedQty (IP_RECORD), PrevFailedCount (SN_TRANS_HIST), NonconformCounts /
+        // OpenNcCountsStep (NONCONFORM) are no longer whole-table GROUP BY CTEs. They are attached as
+        // correlated OUTER APPLY inline views in addWoOpStepItemsSubQueriesJoin (correlated on the
+        // operation-step keys), so they are computed only for the operation-step rows on the page
+        // instead of scanning those large tables in full.
+        // Bug 2676970 (per-page): MinStepSN was also a whole-BU GROUP BY CTE — measured at ~6m39s over
+        // ~15.1M rows on a large business unit (Qarbon MVF). It is now a correlated OUTER APPLY in
+        // addWoOpStepItemsSubQueriesJoin (one MIN(STEP_SN) per displayed operation-step key), so only
+        // BatchRecords remains a CTE here (small table, BU-scoped, chained on MIN_SN).
         sb.append("BatchRecords AS (\n" +
                 "    SELECT \n" +
                 "        SNSN,\n" +
                 "        BUSINESS_UNIT,\n" +
                 "        COALESCE(SUM(quantity),0) AS totalQuantity\n" +
                 "    FROM SFE_BATCH_RECORDS " + lockString + "\n" +
+                "    WHERE BUSINESS_UNIT IN ( :buList )\n" +
                 "    GROUP BY \n" +
                 "        SNSN,\n" +
                 "        BUSINESS_UNIT\n" +
-                "),\n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsSubQuerySql(true, "OpenNcCountsStep"));
+                ")\n");
     }
 
     void addWoOpStepItemsSubQueriesJoin(StringBuilder sb) {
-        sb.append("LEFT JOIN IpCompletedQty ipq ON\n" +
-                "    ipq.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-                "    AND ipq.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "    AND ipq.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "    AND ipq.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-                "    AND ipq.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("LEFT JOIN PrevFailedCount pfc ON\n" +
-                "    pfc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-                "    AND pfc.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "    AND pfc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "    AND pfc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-                "    AND pfc.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("LEFT JOIN NonconformCounts nc ON\n" +
-                "    nc.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "    AND nc.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
-                "    AND nc.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-                "    AND nc.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "    AND nc.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append(codeMaintenanceUtilDAO.getNcCountsJoinSql(true, "OpenNcCountsStep"));
-        sb.append("LEFT JOIN MinStepSN msn ON\n" +
-                "    msn.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
-                "    AND msn.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
-                "    AND msn.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
-                "    AND msn.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
-                "    AND msn.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
-        sb.append("LEFT JOIN BatchRecords br ON\n" +
-                "    msn.MIN_SN = br.SNSN\n" +
-                "    AND msn.BUSINESS_UNIT IN (:buList)\n");
+        boolean mssql = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL);
+        String lock = mssql ? " WITH (NOLOCK) " : "";
+        String hint = mssql ? "" : "/*+ NO_MERGE */ ";
 
+        // Bug 2676970 (per-page): MinStepSN is a correlated OUTER APPLY keyed on the operation-step
+        // (OPERATION_CODE, STEP_ORDER, STEP_ORDER_SUB, WORK_ORDER, BUSINESS_UNIT) instead of a
+        // whole-BU GROUP BY CTE. Because those five columns are exactly the previous CTE's GROUP BY /
+        // join key, MIN(STEP_SN) is identical for every displayed row — but it is now evaluated only
+        // for the rows on the page and served by index G_WORK_ORDER_OPERATION_STEPS8, rather than
+        // grouping every operation step in the business unit (~15.1M rows / ~6m39s on Qarbon MVF).
+        // HAVING COUNT(*) > 0 reproduces the LEFT JOIN-to-GROUP BY NULL-when-no-rows result; alias and
+        // exposed column (msn.MIN_SN) are unchanged so positional DTO mapping is preserved.
+        sb.append(" OUTER APPLY (\n" +
+                "   SELECT " + hint + "MIN(msn_b.STEP_SN) AS MIN_SN\n" +
+                "   FROM G_WORK_ORDER_OPERATION_STEPS msn_b" + lock + "\n" +
+                "   WHERE msn_b.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n" +
+                "     AND msn_b.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n" +
+                "     AND msn_b.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n" +
+                "     AND msn_b.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                "     AND msn_b.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n" +
+                "   HAVING COUNT(*) > 0\n" +
+                " ) msn\n");
+        sb.append("LEFT JOIN BatchRecords br ON\n" +
+                "    br.SNSN = msn.MIN_SN\n" +
+                "    AND br.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+
+        // Bug 2676970: the heavy operation-step aggregations are correlated OUTER APPLY inline views
+        // (one evaluation per operation-step row) instead of whole-table GROUP BY CTEs. Aliases
+        // (ipq, pfc, nc, onc) and exposed columns are unchanged so the positional DTO mapping is
+        // preserved; HAVING COUNT(*) > 0 reproduces the LEFT JOIN-to-GROUP BY NULL-when-no-rows result.
+        // OUTER APPLY works on Oracle 12c+ and SQL Server; Oracle gets /*+ NO_MERGE */ to resist
+        // decorrelation. Verify with DBMS_XPLAN on heavy data.
+
+        // IpCompletedQty -> ipq.COMPLETED_QTY (IP_RECORD)
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("SUM(ir.QTY_ACCEPTED + ir.QTY_SCRAP) AS COMPLETED_QTY \n");
+        sb.append("   FROM IP_RECORD ir").append(lock).append("\n");
+        sb.append("   WHERE ir.INSP_STATUS = 'C' AND ir.REINSPECT = 'F' \n");
+        sb.append("     AND ir.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("     AND ir.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("     AND ir.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("     AND ir.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("     AND ir.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) ipq \n");
+
+        // PrevFailedCount -> pfc.FAILED_COUNT (SN_TRANS_HIST; OPERATION maps to OPERATION_CODE)
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("COUNT(*) AS FAILED_COUNT \n");
+        sb.append("   FROM SN_TRANS_HIST sth").append(lock).append("\n");
+        sb.append("   WHERE sth.SERIALNUM IS NOT NULL AND sth.R_STATUS = 'A' AND sth.DEFECTNUM <> '0' \n");
+        sb.append("     AND sth.OPERATION = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("     AND sth.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("     AND sth.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("     AND sth.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("     AND sth.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) pfc \n");
+
+        // NonconformCounts -> nc.CLOSED_COUNT, nc.OPEN_FAILCHAIN_COUNT (NONCONFORM)
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("SUM(CASE WHEN ncb.NC_STATUS = 'CLS' THEN 1 ELSE 0 END) AS CLOSED_COUNT, \n");
+        sb.append("          SUM(CASE WHEN ncb.NC_STATUS <> 'CLS' AND ncb.NC_STATUS <> 'VD' AND ncb.MOD_LINK_FROM = 'NC' THEN 1 ELSE 0 END) AS OPEN_FAILCHAIN_COUNT \n");
+        sb.append("   FROM NONCONFORM ncb").append(lock).append("\n");
+        sb.append("   WHERE ncb.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("     AND ncb.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("     AND ncb.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("     AND ncb.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("     AND ncb.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) nc \n");
+
+        // OpenNcCountsStep -> onc.OPEN_COUNT (NONCONFORM, open NCs at the step)
+        sb.append(" OUTER APPLY ( \n");
+        sb.append("   SELECT ").append(hint).append("SUM(CASE WHEN onb.NC_STATUS <> 'CLS' AND onb.NC_STATUS <> 'VD' THEN 1 ELSE 0 END) AS OPEN_COUNT \n");
+        sb.append("   FROM NONCONFORM onb").append(lock).append("\n");
+        sb.append("   WHERE onb.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append("     AND onb.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append("     AND onb.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append("     AND onb.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append("     AND onb.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append("   HAVING COUNT(*) > 0 \n");
+        sb.append(" ) onc \n");
     }
 
     public List<GWorkOrders> getWorkOrders(List<String> businessUnits, String workOrder, String partNumber, String lotCode) {

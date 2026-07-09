@@ -17,6 +17,7 @@ public class IPInspectDetailRequestDTO {
     private String businessUnit;
     private Long ipsn;
     private Boolean restrictAttachmentLoading;
+    private Boolean forReport;
 
     public IPInspectDetailRequestDTO(Boolean lockRecord, String businessUnit, Long ipsn) {
         this.lockRecord = lockRecord;
@@ -72,6 +73,14 @@ public class IPInspectDetailRequestDTO {
 
     public void setRestrictAttachmentLoading(Boolean restrictAttachmentLoading) {
         this.restrictAttachmentLoading = restrictAttachmentLoading;
+    }
+
+    public Boolean getForReport() {
+        return forReport;
+    }
+
+    public void setForReport(Boolean forReport) {
+        this.forReport = forReport;
     }
 
     public boolean validate() throws Exception {

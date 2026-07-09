@@ -6,7 +6,7 @@
             <label>{{lang().USE_AS_A_TEST_STATION}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <button id='gtMasterTestStationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly()" (click)="openAssetNumberFindForm()">{{lang().INSERT_MULTIPLE}}</button>
+            <button id='gtMasterTestStationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(relationDataEdited == true) || tabViewOnly || domain.isGtMasterRecReadOnly() || domain.gtMaster.useAsTstStation != 'T'" (click)="openAssetNumberFindForm()">{{lang().INSERT_MULTIPLE}}</button>
             <button id='gtMasterTestStationButton2' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{lang().AUDIT_TRAIL}}" (click)="showTestStationAuditTrail()">{{lang().AUDIT_TRAIL}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -14,7 +14,7 @@
             <button id='gtMasterTestStationButton4' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='gtMasterTestStationButton5' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='gtMasterTestStationButton6' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='gtMasterTestStationButton7' class="btn" title="New" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly() || relationDataEdited == true || !useAsTestStation" [hidden]="domain.currentSelectedRecord().rstatus == 'I'"
+            <button id='gtMasterTestStationButton7' class="btn" title="New" [disabled]="tabViewOnly || domain.isGtMasterRecReadOnly() || relationDataEdited == true || domain.gtMaster.useAsTstStation != 'T'" [hidden]="domain.currentSelectedRecord().rstatus == 'I'"
                 (click)="addTestStation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button id='gtMasterTestStationButton8' class="btn" title="Delete" [disabled]="disableDeleteBtn()"
                 [hidden]="domain.currentSelectedRecord().rstatus == 'I'" (click)="deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
