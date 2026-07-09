@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, effect, signal, computed, inject} from "@angular/core";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -120,6 +122,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
     ]
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    private featureFlagService = inject(FeatureFlagService);
     elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 	serialAssignGrid = viewChild.required<GridComponent>('serialAssignGrid');
     llBomListGrid = viewChild.required<GridComponent>('llBomListGrid');
@@ -977,7 +980,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
-            }
+            },
+            // Bug 2528974: Complaint Code field, gated behind feature flag
+            ...(this.featureFlagService.isEnabled(FeatureFlagKeys.NC_COMPLAINT_CODE) ? [{
+                "id":             "complaintCode",
+                "elementType":    "input",
+                "displayLabelID": "COMPLAINT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSource":     this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue":      "complaintCode",
+                "helpdoc_key":    "COMPLAINT_CODE"
+            }] : [])
     ]);
 
         this.subAssyView.set([

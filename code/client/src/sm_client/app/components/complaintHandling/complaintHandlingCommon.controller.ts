@@ -1,5 +1,7 @@
 import { Router } from '@angular/router';
-import { signal } from '@angular/core';
+import { signal, inject } from '@angular/core';
+import { FeatureFlagService } from 'src/sm_client/app/common/featureFlag/featureFlag.service';
+import { FeatureFlagKeys } from 'src/sm_client/app/common/featureFlag/feature-flag-keys';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -58,6 +60,7 @@ export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaint
 
 export class ComplaintHandlingCommonController extends BaseComponentController {
 
+    private featureFlagService = inject(FeatureFlagService);
     focusId: string;
     currentStateName: string;
     previousStateName: string;
@@ -1336,9 +1339,19 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             let promise = this.getSerialsForNc(currentChEvaluation.chLetter);
             promiseList.push(promise);
         }
-        let chEvaluations: ChEvaluationDTO[] = [];
-        chEvaluations.push(currentChEvaluation);
         let chProductComplaint: ChProductComplaintDTO = this.getChProductComplaint(currentNumber);
+        let chEvaluations: ChEvaluationDTO[] = [];
+        // Bug 2528974: Complaint Code is captured on the Product Complaint record (CH_COMPLAINT),
+        // not the Evaluation record. Copy it onto the letter passed to NC creation so it flows to
+        // the NC Discrepancy line. Gated behind feature flag.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_COMPLAINT_CODE)) {
+            chEvaluations.push({
+                ...currentChEvaluation,
+                "complaintCode": chProductComplaint?.complaint?.complaintCode || currentChEvaluation.complaintCode || ''
+            });
+        } else {
+            chEvaluations.push(currentChEvaluation);
+        }
         let chRecord: ExtendedChRecordType = Object.assign({}, chProductComplaint.product, chProductComplaint.complaint, this.chRecord);
 
         let propertyMapObject: any = {

@@ -19,4 +19,7 @@ public final class FeatureFlagKeys {
     /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
     public static final String GT_2640113 = "com.deltek.tip.gt.2640113";
 
+    /** TFS 2528974 — Complaint Code on NC, populated from the linked CH record. Remove after GA. */
+    public static final String NC_COMPLAINT_CODE = "com.deltek.tip.nonconformance.2528974";
+
 }

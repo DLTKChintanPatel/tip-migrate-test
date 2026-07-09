@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, input, effect, signal, WritableSignal, computed, Injector} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, viewChildren, input, effect, signal, WritableSignal, computed, Injector, inject} from "@angular/core";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
@@ -188,6 +190,7 @@ type physAccountabilityDataType = {
         ProcedureCodeFindFormComponent
     ]})
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    private featureFlagService = inject(FeatureFlagService);
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     ncNumber = input<string>();
 
@@ -8158,6 +8161,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "canumber":                   "",
             "causeCode":                  this.ncType.forceCcPre || "",
             "childDocNcsn":               0,
+            // Bug 2528974: copy Complaint Code from source line, gated behind feature flag
+            // (flag off -> undefined so the key is omitted, matching pre-feature behavior)
+            "complaintCode":              this.featureFlagService.isEnabled(FeatureFlagKeys.NC_COMPLAINT_CODE) ? (parentLine.complaintCode || '') : undefined,
             "defectCode":                 parentLine.defectCode || '',
             "defectLocation":             parentLine.defectLocation || '',
             "defectQty":                  defectQty ?? 0,
