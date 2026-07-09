@@ -7,9 +7,12 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.service.UtilService;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,10 +43,30 @@ public class StaleAuditRecordsCleanUpUtility {
     @Autowired
     private GSetupDAO gSetupDOA;
 
-   
+    @Autowired
+    private FeatureFlagService featureFlagService;
+
     @PostConstruct
     public void onStartUp() {
+        if (featureFlagService.isEnabled(FeatureFlagKeys.STARTUP_GHOST_SESSION_CLEANUP) && ConnectionStats.USED_DATABASE != null) {
+            try {
+                gUserSettings.resetAllLoggedInUsers();
+            } catch (Exception ex) {
+                logger.error("Startup session reset failed — continuing with scheduled cleanup.", ex);
+            }
+        }
         identifyStaleLoginRecordsAndPerformCleanup();
+    }
+
+    @PreDestroy
+    public void onShutDown() {
+        if (featureFlagService.isEnabled(FeatureFlagKeys.STARTUP_GHOST_SESSION_CLEANUP) && ConnectionStats.USED_DATABASE != null) {
+            try {
+                gUserSettings.resetAllLoggedInUsers();
+            } catch (Exception ex) {
+                logger.error("Shutdown session reset failed.", ex);
+            }
+        }
     }
 
 //    @Scheduled(fixedDelay = 86400000)

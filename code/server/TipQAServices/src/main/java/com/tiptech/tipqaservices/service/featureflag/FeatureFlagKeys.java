@@ -19,4 +19,7 @@ public final class FeatureFlagKeys {
     /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
     public static final String GT_2640113 = "com.deltek.tip.gt.2640113";
 
+    /** TFS 2581717 - Clear ghost G_AUDIT sessions on startup/shutdown to prevent false "User Count Exceeded" after abrupt JVM kill (e.g. Windows patch). */
+    public static final String STARTUP_GHOST_SESSION_CLEANUP = "com.deltek.tip.license.2581717";
+
 }

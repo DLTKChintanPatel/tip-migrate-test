@@ -21,6 +21,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.CriteriaUpdate;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
+import java.net.InetAddress;
 import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.Date;
@@ -452,6 +453,26 @@ public class GUserSettingsDAO extends BaseDAO{
             throw ex;
         }
         return loginIdList;
+    }
+
+    @Transactional
+    public void resetAllLoggedInUsers() {
+        try {
+            String serverName = InetAddress.getLocalHost().getHostName();
+            Session session = sessionFactory.getCurrentSession();
+            CriteriaBuilder cb = session.getCriteriaBuilder();
+            CriteriaUpdate<GAudit> cu = cb.createCriteriaUpdate(GAudit.class);
+            Root<GAudit> root = cu.from(GAudit.class);
+            cu.set("isLoggedIn", "F");
+            cu.where(cb.and(
+                    cb.equal(root.get("isLoggedIn"), "T"),
+                    cb.equal(root.get("serverName"), serverName)
+            ));
+            session.createQuery(cu).executeUpdate();
+            logger.info("resetAllLoggedInUsers: ghost sessions cleared for server: " + serverName);
+        } catch (Exception ex) {
+            logger.error("Unable to reset logged-in users on startup/shutdown.", ex);
+        }
     }
 
     /**
