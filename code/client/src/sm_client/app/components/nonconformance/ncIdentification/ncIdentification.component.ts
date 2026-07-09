@@ -59,6 +59,8 @@ import { TipUiSortableEvent, TipUiSortableOptions } from "src/sm_client/app/comp
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
@@ -507,7 +509,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalReleaseNumber: number;
     allowItemMastertoFlowdata: boolean = true;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router) {
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router, private featureFlagService: FeatureFlagService) {
         super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -3358,6 +3360,24 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         // Re-evaluate supplier/site code lock state after WO populates — if PO was previously
         // cleared before WO entry, this ensures the fields are no longer locked from the old PO.
         this.setSupplierAndSiteCodeReadOnly();
+    }
+
+    // Bug 2707500: Fetch the Work Order and use its Part Standard Cost as the NC cost, mirroring
+    // the server's WO-first default (NonconformanceService.createNonconformance). Overrides the
+    // Item Master value regardless of which async load finishes first. If the WO has no cost, the
+    // Item Master value is left in place (matching the server fallback).
+    setNcPnCostFromWorkOrder(workOrder: string): void {
+        let params: WorkOrderRequestDTO = {
+            "workOrder":    workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ncIdentificationService.getWorkOrder(params).subscribe(data => {
+            if (data.workOrder && data.workOrder.partStdCost) {
+                this.ncRecord.ncPnCost = data.workOrder.partStdCost;
+                this.setPartExtendedCost();
+                this.refreshDataSource.update(v => v + 1);
+            }
+        });
     }
 
     loadPartNumberDetails(partNumber: string, modLink?: boolean): void {
@@ -7982,6 +8002,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.loadCustomDataFromOtherModule = true;
         this.saveCustomDataFromOtherModule.set(true);
         this.loadPartNumberDetails(this.ncRecord.ncPn, true);
+
+        // Bug 2707500: For WO-based IP NCs, source the Part Standard Cost from the Work Order
+        // (Legacy parity) rather than the Item Master. IP suppresses workOrderModified() and locks
+        // the Work Order field, so the WO cost is never picked up like it is for the other modules;
+        // fetch it explicitly here so it overrides the Item Master value set by
+        // loadPartNumberDetails/partInfoFromItemMaster. Feature-flag gated until GA.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_IP_COST_FROM_WORK_ORDER)
+                && this.stateParams.fromModule == "IP" && this.ncRecord.workOrder) {
+            this.setNcPnCostFromWorkOrder(this.ncRecord.workOrder);
+        }
 
         if (this.stateParams.fromModule == "GT_REPAIR" && this.ncRecord.ncToolNum ) {
             this.getGtMasterRecord(this.ncRecord.ncToolNum);

@@ -27,4 +27,7 @@ export const FeatureFlagKeys = {
   /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
   GT_2640113: 'com.deltek.tip.gt.2640113',
 
+  /** TFS 2707500 — WO-based IP NCs source Part Standard Cost from the Work Order (Legacy parity). Remove after GA. */
+  NC_IP_COST_FROM_WORK_ORDER: 'com.deltek.tip.nc.2707500',
+
 } as const;
