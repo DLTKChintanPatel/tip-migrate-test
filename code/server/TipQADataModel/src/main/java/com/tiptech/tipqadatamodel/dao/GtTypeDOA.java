@@ -1135,6 +1135,9 @@ public class GtTypeDOA extends BaseDAO {
         gtType.setCcSecondaryLocationContact("F");
         gtType.setCcAlternateLocationContact("F");
         gtType.setMaintScreen(0L);
+        gtType.setLockWarehouse("F");
+        gtType.setWarehouseValidate("O");
+        gtType.setRequireToolClass("F");
 
         return gtType;
     }
