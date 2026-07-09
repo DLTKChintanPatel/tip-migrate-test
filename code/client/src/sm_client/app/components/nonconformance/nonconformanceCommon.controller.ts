@@ -1,8 +1,10 @@
 import lodash from "lodash";
 import $log from 'hlog';
 import { Router } from '@angular/router';
-import { Signal, signal, WritableSignal } from '@angular/core';
+import { inject, Signal, signal, WritableSignal } from '@angular/core';
 import { NotificationService } from "../../common/notification/notification.service";
+import { FeatureFlagService } from "../../common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "../../common/featureFlag/feature-flag-keys";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName} from "../baseComponent.controller";
 import NonconformanceDomain from "./nonconformance.domain";
@@ -253,6 +255,8 @@ export class NonconformanceCommonController extends BaseComponentController {
     zoomElement: TipQaUiElement;
 	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection = signal<TipQaUiElement[][]>([]);
+
+    private featureFlagService = inject(FeatureFlagService);
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router) {
 
@@ -2636,6 +2640,12 @@ export class NonconformanceCommonController extends BaseComponentController {
             "ncQtyNc":              !isNullOrEmptyString(this.ncLineItem.dispPnSn) ? 1 : this.ncLineItem.lineQty,
         };
         this.ncData.ncRecord = newNcRecord;
+        // TFS 2697162: keep the DTO's ncTypeObject in sync with the child NC type so that
+        // downstream reads (ncIdentification init picks ncData.ncTypeObject over domain.getNcType())
+        // don't reuse the parent's stale ncTypeObject and overwrite ncRecord.ncType with the parent's typeCode.
+        if (this.featureFlagService.isEnabled(FeatureFlagKeys.NC_CHILD_NC_TYPE_FIX)) {
+            this.ncData.ncTypeObject = ncType;
+        }
         this.ncData.serialMaster = [];
         if (this.ncLineItem.dispPn) {
             this.ncData.ncPn = this.ncLineItem.dispPn;

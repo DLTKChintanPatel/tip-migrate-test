@@ -27,4 +27,7 @@ export const FeatureFlagKeys = {
   /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
   GT_2640113: 'com.deltek.tip.gt.2640113',
 
+  /** TFS 2697162 — Child NC created from parent's failure chain saves with parent's NC type instead of required child type. Remove after GA. */
+  NC_CHILD_NC_TYPE_FIX: 'com.deltek.tip.nc.2697162',
+
 } as const;
