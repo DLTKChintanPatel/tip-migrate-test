@@ -233,6 +233,7 @@ public class IpInspectionReportService {
         requestDTO.setIpsn(request.getIpsn());
         requestDTO.setBusinessUnit(request.getBusinessUnit());
         requestDTO.setLockRecord(false);
+        requestDTO.setForReport(true);
         IPInspectionResponseDTO ipRecordDetail = inspectionService.getIPInspectDetail(requestDTO);
 
         String addPageHeader = "F";

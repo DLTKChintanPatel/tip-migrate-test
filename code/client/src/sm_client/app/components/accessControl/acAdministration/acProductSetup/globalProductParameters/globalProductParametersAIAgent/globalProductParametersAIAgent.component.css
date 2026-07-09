@@ -3,6 +3,83 @@
     position: relative;
 }
 
+/* DELA Master Toggle */
+.dela-master-toggle-row {
+    padding: 12px 0 16px 0;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+}
+
+.dela-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dela-toggle-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.dela-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 26px;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.dela-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.dela-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    border-radius: 26px;
+    transition: background-color 0.3s;
+}
+
+.dela-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+input:checked + .dela-toggle-slider {
+    background-color: #5c7fa8;
+}
+
+input:checked + .dela-toggle-slider:before {
+    transform: translateX(26px);
+}
+
+.dela-toggle-switch input:disabled + .dela-toggle-slider {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dela-toggle-state {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    min-width: 24px;
+}
+
 .config-section {
     margin-bottom: 45px;
 }

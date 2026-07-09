@@ -442,6 +442,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             this.selectedRelation = this.processToDefectRelationGridData[this.selectedRelationIndex];
             this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
         }
+        this.dataGrid.getGridInstance().refresh();
         this.setRelationEditedFlagValue(false);
     }
 
