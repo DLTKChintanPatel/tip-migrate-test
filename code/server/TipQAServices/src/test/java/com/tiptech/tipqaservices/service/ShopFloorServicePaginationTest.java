@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.test.BaseServiceTest;
 
 import java.util.ArrayList;
@@ -69,6 +70,9 @@ class ShopFloorServicePaginationTest extends BaseServiceTest {
 
     @Mock
     private DateUtils dateUtils;
+
+    @Mock
+    private FeatureFlagService featureFlagService;
 
     @InjectMocks
     private ShopFloorService shopFloorService;
