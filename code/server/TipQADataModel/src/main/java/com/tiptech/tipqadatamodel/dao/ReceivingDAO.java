@@ -619,6 +619,38 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
+    public RiRecord getRiRecord(String businessUnit, long risn, String receiverNum, Long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiRecord(session, businessUnit, risn, receiverNum, lineNumber);
+    }
+
+    public RiRecord getRiRecord(Session session, String businessUnit, long risn, String receiverNum, Long lineNumber) {
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        if(!isNull(risn) && risn > 0) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "risn", risn));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
+            if(!isNull(lineNumber) && lineNumber > 0) {
+                conditions.add(new QueryCondition(ConditionType.EQ, "lineNumber", lineNumber));
+            }
+        }
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiRecord riRecord = querySingle(session, RiRecord.class, conditions);
+
+        if(!isNull(riRecord) && !isNullorEmpty(riRecord.getCustomerNumber())) {
+            List<String> buList = businessUnitDAO.getBusinessUnitList(businessUnit);
+            GCustomer gCustomer = customerDAO.getCustomerRecord(riRecord.getCustomerNumber(), buList);
+            if(!isNull(gCustomer)) {
+                riRecord.setCustomerName(gCustomer.getCustomerName());
+            }
+        }
+
+        return riRecord;
+    }
+
+    @Transactional
     public List<RiRecord> getMatchingSourceInspection(String businessUnit, String poNumber, String partNumber, String supplier, String siteCode, BigDecimal riLotQty, boolean activateSupplierBySite) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();

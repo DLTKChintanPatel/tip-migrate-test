@@ -27,4 +27,7 @@ export const FeatureFlagKeys = {
   /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
   GT_2640113: 'com.deltek.tip.gt.2640113',
 
+  /** TFS 2645803 — NC RI-carryover PO line disambiguation (Receiver lookup + save-time RiRecord fetch). Remove after GA. */
+  NC_RI_RECEIVER_PO_LINE_FIX: 'com.deltek.tip.nc.2645803',
+
 } as const;

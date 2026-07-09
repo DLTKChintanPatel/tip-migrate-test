@@ -127,6 +127,8 @@ import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStan
 import { NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -507,7 +509,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalReleaseNumber: number;
     allowItemMastertoFlowdata: boolean = true;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router) {
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router, private featureFlagService: FeatureFlagService) {
         super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         // Setup effects for lazy-loaded components
@@ -6140,7 +6142,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     lookUpReceiver(): void {
         if (this.ncRecord && this.ncRecord.ncRecNum && this.loadedRecNum !== this.ncRecord.ncRecNum) {
-            let params = {
+            let params: any = {
                 "receiverNumber":  this.ncRecord.ncRecNum,
                 "businessUnit":    this.ncRecord.businessUnit || this.userData.businessUnit,
                 "isNotTraceble":   false,
@@ -6148,9 +6150,21 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "isLotControlled": false
             };
 
+            const poLineDisambigOn = this.featureFlagService.isEnabled(FeatureFlagKeys.NC_RI_RECEIVER_PO_LINE_FIX);
+            if (poLineDisambigOn) {
+                if (this.ncRecord.ncPo) { params.poNumber = this.ncRecord.ncPo; }
+                if (this.ncRecord.ncLn) { params.poLineNumber = this.ncRecord.ncLn; }
+            }
+
             this.tipSharedService.angularDataService.findReceiverList( params ).subscribe( data =>{
                 if ( data.message ) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (poLineDisambigOn && data.receiverList && data.receiverList.length > 1) {
+                    // Multiple RI_RECORD rows match the receiver (multi-line PO receipt).
+                    // Do NOT silently take row[0] — let the user pick the correct line.
+                    this.openNcReceiverFindForm();
+                    this.loadedRecNum = this.ncRecord.ncRecNum;
+                    return;
                 } else if(data.receiverList && data.receiverList.length > 0) {
                     let receiverData = data.receiverList[0];
                     this.ncRecord.ncRecNum = receiverData.receiverNum;

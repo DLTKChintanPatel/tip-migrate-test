@@ -227,6 +227,8 @@ import com.tiptech.tipqaservices.dto.ValidationReportDTO;
 import com.tiptech.tipqaservices.enums.NonconformanceStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
@@ -374,6 +376,9 @@ public class NonconformanceService {
 
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private RiFirstArticleDAO riFirstArticleDAO;
@@ -1896,7 +1901,12 @@ public class NonconformanceService {
         boolean response = true;
 
         if ("V".equals(aType.getrNmbrValidate()) && "V".equals(aType.getWoValidate())) {
-            RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+            RiRecord receiver;
+            if (featureFlagService.isEnabled(FeatureFlagKeys.NC_RI_RECEIVER_PO_LINE_FIX)) {
+                receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum(), aNonconformance.getNcLn());
+            } else {
+                receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+            }
             GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
             if (!isNull(receiver) && !isNull(wo) && !receiver.getPartNumber().equals(wo.getPartNumber())) {
                 response = false;
@@ -1907,7 +1917,12 @@ public class NonconformanceService {
 
     private boolean isRcvrWoPnMatching(Nonconform aNonconformance) throws Exception {
         boolean response = true;
-        RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+        RiRecord receiver;
+        if (featureFlagService.isEnabled(FeatureFlagKeys.NC_RI_RECEIVER_PO_LINE_FIX)) {
+            receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum(), aNonconformance.getNcLn());
+        } else {
+            receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+        }
         GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
         if (!isNull(receiver) && !isNull(wo) && !receiver.getPartNumber().equals(wo.getPartNumber())) {
             response = false;
