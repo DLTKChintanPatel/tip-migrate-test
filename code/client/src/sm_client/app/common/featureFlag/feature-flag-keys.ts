@@ -24,6 +24,9 @@ export const FeatureFlagKeys = {
   // TFS 2635208 — Mechanical Life Warning Minutes & Shelf Life Warning Days on the TCM Inventory Master screen.
   TCM_INV_MASTER_LIFE_WARNING_FIELDS: 'com.deltek.tip.tcm.2635208',
 
+  /** TFS 2640113 — GT check-in bulk-apply asset status to all selected rows. Remove after GA. */
+  GT_2640113: 'com.deltek.tip.gt.2640113',
+
   /** TFS 2720355 — RI part-group criteria duplicate check moved to Save. Remove after GA. */
   RI_2720355: 'com.deltek.tip.ri.2720355',
 
