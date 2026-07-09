@@ -21,6 +21,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FeatureFlagService } from "src/sm_client/app/common/featureFlag/featureFlag.service";
+import { FeatureFlagKeys } from "src/sm_client/app/common/featureFlag/feature-flag-keys";
 
 @Component({
     selector: 'check-in-transaction-by-employee',
@@ -35,7 +37,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     StockRoomFindFormComponent,
     TipAttributeDirectivesModule
   ],
-    
+
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
@@ -44,7 +46,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
     assetStatusCodeList: string[];
     assetCriticalityFindFormComponent = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
-    
+
     @ViewChild(AssetCriticalityFindFormComponent) set assetCriticalityFindFormInit(element: AssetCriticalityFindFormComponent) {
         this.assetCriticalityFindFormComponent.componentSetter(element);
     }
@@ -55,7 +57,8 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionbyEmployeeService: CheckInTransactionByEmployeeService,
-        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router,
+        private featureFlagService: FeatureFlagService) {
         super("ByEmployee", checkInTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
@@ -108,7 +111,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
             } else {
                 if (data  && data.toolCriticalities && data.toolCriticalities.length > 0) {
                     this.domain.defaultCriticalityCode = data.toolCriticalities[0].toolCriticalityCode;
-                    this.domain.defaultPriority = data.toolCriticalities[0].priority;                     
+                    this.domain.defaultPriority = data.toolCriticalities[0].priority;
                 } else {
                     this.domain.defaultCriticalityCode = null;
                     this.domain.defaultPriority = 0;
@@ -122,7 +125,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
             let params: GtToolCriticalityRequestDTO = {
                 "status":              "A",
                 "businessUnit":        this.userData.businessUnit,
-                "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode 
+                "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode
             }
             this.checkInTransactionbyEmployeeService.listAssetCriticalityCode(params).subscribe( data => {
                 console.log( 'assetCriticalitCode:', data );
@@ -130,7 +133,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
                     this.showWarningMessage(data.message);
                 } else {
                     if (data  && data.toolCriticalities && data.toolCriticalities.length > 0) {
-                        this.domain.currentSelectedRecord.priority = data.toolCriticalities[0].priority;                     
+                        this.domain.currentSelectedRecord.priority = data.toolCriticalities[0].priority;
                     }
                 }
             });
@@ -149,7 +152,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
             } else {
                 this.assetStatusList = data.statusList ? data.statusList : [];
                 let notAllowedStatuses = ['IC', 'IS', 'OC', 'OE', 'OS', 'TI', 'TO'];
-                this.assetStatusList.forEach(row => {                    
+                this.assetStatusList.forEach(row => {
                     if (notAllowedStatuses.indexOf(row.gtStatusCode) == -1) {
                         this.assetStatusCodeList.push(row.gtStatusCode);
                     }
@@ -175,6 +178,14 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         gridRow.priority = this.domain.currentSelectedRecord.priority;
         gridRow.maintenanceDetailsUpdated = true;
         this.domain.selectedRows.forEach(row => {
+            // Bug 2640113: flag ON => apply the chosen Asset Status to every selected asset, not just the
+            // current (last-selected) row. With a multi-select check-in the item-specific panel reflects only
+            // the last selected row, so previously only that asset received the new status; the others kept
+            // their checked-out 'OE' status, which the backend maps to 'IE' on check-in. Mirrors how location
+            // is already bulk-applied to all selected rows below. Flag OFF => original behavior (not applied).
+            if (this.featureFlagService.isEnabled(FeatureFlagKeys.GT_2640113)) {
+                row.gtStatusCode = this.domain.currentSelectedRecord.gtStatusCode;
+            }
             row.location = this.domain.currentSelectedRecord.location;
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
