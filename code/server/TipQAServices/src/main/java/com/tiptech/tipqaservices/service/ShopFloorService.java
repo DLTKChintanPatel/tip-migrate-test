@@ -114,6 +114,11 @@ import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
 import com.tiptech.tipqadatamodel.dto.TextBoxAndAttachmentTypeDTO;
+import com.tiptech.tipqadatamodel.dto.CheckboxAndSectionHeaderTypeDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataCalculationTypeDTO;
+import com.tiptech.tipqadatamodel.dto.SpcDataEntryTypeDTO;
+import com.tiptech.tipqadatamodel.dto.TimeDurationTypeDTO;
+import com.tiptech.tipqadatamodel.dto.TimeLapseEventTypeDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
@@ -158,6 +163,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkinstructionListForWorkOrderRequestDTO;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagKeys;
+import com.tiptech.tipqaservices.service.featureflag.FeatureFlagService;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -244,7 +251,7 @@ public class ShopFloorService {
     private AttachmentsService attachmentsService;
 
     @Autowired
-    private com.tiptech.tipqaservices.service.featureflag.FeatureFlagService featureFlagService;
+    private FeatureFlagService featureFlagService;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -9925,6 +9932,62 @@ public class ShopFloorService {
                                     selectedOptions.size() > 0 ? selectedOptions.get(0).getRadioOptionValue() : ""));
                         }
                     };
+                }
+
+                // Bug 2403085: flatten remaining typed lists so all printable data segments appear on the PDF label.
+                // The Jasper template (batchDataLabel.jrxml) only consumes fieldLabelAndValueList — anything the
+                // dispatcher writes to the other DTO lists would otherwise be silently dropped.
+                if (featureFlagService.isEnabled(FeatureFlagKeys.SHOP_DATA_LABEL_MISSING_SEGMENTS_FIX)) {
+                    String segmentLabel = customElement.getEffectiveSegmentLabel();
+
+                    if (!isNull(dataSegment.getCustomDataCalList())) {
+                        for (CustomDataCalculationTypeDTO cdc: dataSegment.getCustomDataCalList()) {
+                            String rowKey = !isNullorEmpty(cdc.getIdentifier()) ? cdc.getIdentifier()
+                                    : (!isNullorEmpty(cdc.getValueDesc()) ? cdc.getValueDesc() : "");
+                            String rowLabel = isNullorEmpty(rowKey) ? segmentLabel : segmentLabel + " - " + rowKey;
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(rowLabel, cdc.getMeasure()));
+                        }
+                    }
+
+                    if (!isNull(dataSegment.getTimeDurationList())) {
+                        for (TimeDurationTypeDTO td: dataSegment.getTimeDurationList()) {
+                            String tdLabel = !isNullorEmpty(td.getTimeDurationLabel()) ? td.getTimeDurationLabel() : segmentLabel;
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(tdLabel + " - Start Time", td.getStartTime()));
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(tdLabel + " - End Time", td.getEndTime()));
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(tdLabel + " - Elapsed Time", td.getElapsedTime()));
+                        }
+                    }
+
+                    if (!isNull(dataSegment.getSpcDataEntryList())) {
+                        for (SpcDataEntryTypeDTO spc: dataSegment.getSpcDataEntryList()) {
+                            String spcLabel = !isNullorEmpty(spc.getSegmentName()) ? spc.getSegmentName() : segmentLabel;
+                            StringBuilder spcValue = new StringBuilder();
+                            spcValue.append("Min: ").append(isNullorEmpty(spc.getMinimum()) ? "" : spc.getMinimum());
+                            spcValue.append(" | Target: ").append(isNullorEmpty(spc.getTarget()) ? "" : spc.getTarget());
+                            spcValue.append(" | Max: ").append(isNullorEmpty(spc.getMaximum()) ? "" : spc.getMaximum());
+                            spcValue.append(" | Sample Qty: ").append(isNullorEmpty(spc.getSampleQty()) ? "" : spc.getSampleQty());
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(spcLabel, spcValue.toString()));
+                        }
+                    }
+
+                    if (!isNull(dataSegment.getCheckboxAndSectionHeaderList())) {
+                        for (CheckboxAndSectionHeaderTypeDTO cs: dataSegment.getCheckboxAndSectionHeaderList()) {
+                            if (cs.isCheckboxTypeSegBool()) {
+                                String cbLabel = !isNullorEmpty(cs.getCheckboxLabel()) ? cs.getCheckboxLabel() : segmentLabel;
+                                fieldLabelAndValueList.add(new LabelValuePairDTO(cbLabel, cs.isCheckboxCheckedBool() ? "Yes" : "No"));
+                            } else if (cs.isSectionHeaderTypeSegBool()) {
+                                String shLabel = !isNullorEmpty(cs.getSectionHeaderLabel()) ? cs.getSectionHeaderLabel() : segmentLabel;
+                                fieldLabelAndValueList.add(new LabelValuePairDTO(shLabel, ""));
+                            }
+                        }
+                    }
+
+                    if (!isNull(dataSegment.getTimeLapseEventList())) {
+                        for (TimeLapseEventTypeDTO tle: dataSegment.getTimeLapseEventList()) {
+                            String tleLabel = !isNullorEmpty(tle.getTimeLapseEventLabel()) ? tle.getTimeLapseEventLabel() : segmentLabel;
+                            fieldLabelAndValueList.add(new LabelValuePairDTO(tleLabel, tle.getEndTime()));
+                        }
+                    }
                 }
             }
         }

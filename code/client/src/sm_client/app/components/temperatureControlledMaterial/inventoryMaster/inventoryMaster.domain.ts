@@ -105,6 +105,7 @@ export interface MassUpdateFormData {
 export class InventoryMasterDomain extends EventQueueService<InventoryMasterDomainEventType, any> implements DomainInterface {
     // Regular properties (not used in templates)
     recordEdited: boolean;
+    suppressDataChanged: boolean = false;
     allInventoryStatusList: TCMInventoryStatus[];
     defaultForNewStatus: string;
     allInventoryStatusListForChangeStatus: string[];

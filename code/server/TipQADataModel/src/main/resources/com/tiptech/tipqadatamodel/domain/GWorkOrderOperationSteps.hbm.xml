@@ -265,7 +265,42 @@
     </create>
     <drop></drop>
   </database-object>
-  
+
+  <!-- Bug 2676970: latest-approved-step lookup (MAX(STEP_SN) per GROUP_ID/BUSINESS_UNIT) - callboard bottleneck. -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS7" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "PLAN_APPROVAL_STATUS", "GROUP_ID", "STEP_SN", "WORK_ORDER", "AUDIT_TRAIL_REVISION")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: MinStepSN lookup (MIN(STEP_SN) per operation step). -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS8" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "WORK_ORDER", "STEP_SN")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: page-then-decorate. Lets the inspection callboard SEEK only the work orders on the
+       call board (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER IN (call board WOs)) rather than scanning and
+       aggregating the whole business unit; turns the ~155s callboard base query into ~0.4s on a 15M-row BU. -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS9" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "WORK_ORDER", "R_STATUS", "STEP_SN", "GROUP_ID")
+    </create>
+    <drop></drop>
+  </database-object>
+
+  <!-- Bug 2676970: page-then-decorate for the witness dashboard. Lets the SFE witness call board seek the
+       witness-pending ('S') work orders rather than scanning/aggregating the whole business unit. -->
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS10" ON "G_WORK_ORDER_OPERATION_STEPS" ("BUSINESS_UNIT", "OPERATION_STATUS", "OPERATION_CODE", "OPCODE_REVISION", "WORK_ORDER")
+    </create>
+    <drop></drop>
+  </database-object>
+
   <database-object>
     <create>
       CREATE SEQUENCE  "G_WORK_ORDER_OPER_STEPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
